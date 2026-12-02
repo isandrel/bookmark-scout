@@ -11354,7 +11354,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶します。",
+        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶し、「前回保存時」はブックマークを最後に保存したフォルダとその上位フォルダを展開し、そのフォルダがなくなっていれば何も展開しません。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11368,6 +11368,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "前回のまま",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "前回保存時",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "ポップアップのブックマーク操作",

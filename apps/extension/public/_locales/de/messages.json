@@ -11446,7 +11446,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät.",
+        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät; „Wie beim letzten Speichern“ öffnet den Ordner der letzten Lesezeichen-Speicherung und seine übergeordneten Ordner, oder keinen, wenn dieser Ordner nicht mehr existiert.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11460,6 +11460,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Wie zuletzt",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Wie beim letzten Speichern",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Lesezeichenaktionen im Pop-up",

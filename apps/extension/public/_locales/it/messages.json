@@ -11446,7 +11446,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Quali cartelle sono aperte quando si apre il popup o il riquadro laterale. Come l'ultima volta le ricorda su questo dispositivo.",
+        "message": "Quali cartelle sono aperte quando si apre il popup o il riquadro laterale. Come l'ultima volta le ricorda su questo dispositivo; Come all'ultimo salvataggio apre la cartella dell'ultimo salvataggio di un segnalibro e le sue cartelle superiori, o nessuna se quella cartella non esiste più.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11460,6 +11460,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Come l'ultima volta",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Come all'ultimo salvataggio",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Azioni dei preferiti nel popup",

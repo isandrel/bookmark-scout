@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { initialExpandedFolders } from '@/lib/popup-expansion-storage';
+import {
+  initialExpandedFolders,
+  lastSavedFolderExpandedIds,
+} from '@/lib/popup-expansion-storage';
 import {
   getPopupSections,
   getPopupToolbarButtons,
@@ -115,14 +118,32 @@ describe('expand on open', () => {
     },
   ];
 
+  it('offers every Expand on Open choice in English', () => {
+    expect(getSettingsFieldMeta().popupExpandOnOpen.options?.map((option) => option.value)).toEqual([
+      'none',
+      'bookmarks_bar',
+      'last',
+      'last_saved',
+    ]);
+    expect('settings_popupExpandOnOpenSaved' in enMessages).toBe(true);
+  });
+
   it('opens nothing by default', () => {
     expect(defaultSettings.popupExpandOnOpen).toBe('none');
     expect(initialExpandedFolders('none', tree, ['1'])).toEqual([]);
   });
 
-  it('opens the bookmarks bar, or the remembered folders that still exist', () => {
+  it('opens the bookmarks bar, the folders left open last time, or the saved folder path', () => {
     expect(initialExpandedFolders('bookmarks_bar', tree, [])).toEqual(['1']);
     expect(initialExpandedFolders('last', tree, ['10', 'gone', '2'])).toEqual(['10', '2']);
+
+    // "As last saved" resolves one folder id against the current tree and opens its ancestors.
+    expect(initialExpandedFolders('last_saved', tree, ['10'])).toEqual([]);
+    expect(lastSavedFolderExpandedIds(tree, '10')).toEqual(['1', '10']);
+    expect(lastSavedFolderExpandedIds(tree, '2')).toEqual(['2']);
+    // A folder that was deleted or moved out of the tree falls back to opening nothing.
+    expect(lastSavedFolderExpandedIds(tree, 'gone')).toEqual([]);
+    expect(lastSavedFolderExpandedIds(tree, '')).toEqual([]);
   });
 });
 

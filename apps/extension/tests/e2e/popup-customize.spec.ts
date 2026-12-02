@@ -7,8 +7,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { openOptionsTab } from './options-helpers';
-import { bookmarkRow, folderRow, openPopup, seedFolder } from './popup-helpers';
-import { readSettings, STORAGE_ITEMS, setSettings, writeStored } from './storage';
+import { bookmarkRow, childTitles, folderRow, openPopup, seedFolder } from './popup-helpers';
+import { readSettings, readStored, STORAGE_ITEMS, setSettings, writeStored } from './storage';
 
 const searchBox = (page: Page) =>
   page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
@@ -188,6 +188,54 @@ test('Expand on Open opens the bookmarks bar, or the folders left open last time
   await expect.poll(expandedFolders).toContain(seeded.ids['Expand Inner'] as string);
   await page.reload();
   await expect(bookmarkRow(page, 'Expand Deep Link')).toBeVisible();
+});
+
+test('Expand on Open opens the saved folder path, and opens nothing when that folder is gone', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const seeded = await seedFolder(extensionWorker, 'E2E Saved Path', [
+    { title: 'Saved Inner' },
+  ]);
+  const innerId = seeded.ids['Saved Inner'] as string;
+
+  await setSettings(extensionWorker, { language: 'en', popupExpandOnOpen: 'last_saved' });
+  await openPopup(page, extensionId);
+  await expect
+    .poll(() => readStored(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBeFalsy();
+
+  await folderRow(page, seeded.barTitle).click();
+  await folderRow(page, 'E2E Saved Path').click();
+  const inner = folderRow(page, 'Saved Inner');
+  await expect(inner).toBeVisible();
+  await inner.hover();
+  await inner.getByRole('button', { name: 'Add current page' }).click();
+  await expect.poll(() => childTitles(extensionWorker, innerId)).toHaveLength(1);
+
+  // Only the target folder is kept: its path is found again from the current tree on open.
+  await expect
+    .poll(() => readStored<string>(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBe(innerId);
+
+  // Later expansion changes do not overwrite what the successful save recorded.
+  await folderRow(page, seeded.barTitle).click();
+  await expect(folderRow(page, 'Saved Inner')).toHaveCount(0);
+  await expect
+    .poll(() => readStored<string>(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBe(innerId);
+
+  await page.reload();
+  await expect(folderRow(page, 'E2E Saved Path')).toBeVisible();
+  await expect(folderRow(page, 'Saved Inner')).toBeVisible();
+
+  // With the saved folder gone, fall back to the original behavior: open no folders.
+  await extensionWorker.evaluate((id) => chrome.bookmarks.removeTree(id), innerId);
+  await page.reload();
+  await expect(folderRow(page, seeded.barTitle)).toBeVisible();
+  await expect(folderRow(page, 'E2E Saved Path')).toHaveCount(0);
+  await expect(folderRow(page, 'Saved Inner')).toHaveCount(0);
 });
 
 test('compact tree density makes popup rows shorter', async ({

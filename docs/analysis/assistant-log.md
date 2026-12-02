@@ -188,3 +188,72 @@
 - E2E stub 增加 `chrome.action.setPopup` 记录，并断言两个方向分别调用 `setPopup('')` 与 `setPopup('popup.html')`；同时保留 `defaultSurface` 的读写断言。
 - `DESIGN.md` 改为描述 `action.setPopup()` + `action.onClicked` 路由，不再声称靠 `setPanelBehavior()`。
 - 仍需真机确认：切到侧边栏后关闭并重开浏览器，首次点击扩展图标应直接打开侧边栏；切回弹窗后同理。
+
+## 排查：快速保存快捷键有时出现选择保存，有时直接提示已保存位置
+
+- 用户问：“当前扩展设置保存页面标签快捷键时为什么有时候能打开弹窗让选择保存，有时候直接保存了只显示一个信息提示说已经保存在哪里”。
+- 结论：这是几套不同机制叠加，不是快捷键设置本身不稳定：
+  1. 扩展的 `quick-save` / `ai-quick-save` 快捷键定义就是“快速保存”，不会先弹窗询问文件夹。`runQuickSave()` 直接按 `quickSaveFolderStrategy` 选目标：`best_match`（网页/文件夹名称匹配）、`last_used`（最近使用）、`fixed`（固定文件夹）；AI 快捷键直接采用第一个建议。测试 `tests/unit/quick-save.test.ts:178-254`、`tests/e2e/quick-save.spec.ts:151-186` 断言这种自动落库行为。
+  2. 保存前 `saveLocally()` 先 `findExisting(page.url, folders)`。只要该 URL 已经有书签，就不新建书签，而是返回 `status: 'duplicate'`，通知显示 `quickSave_alreadyIn`（中文“已在 <文件夹> 中”），并给出其他文件夹作为“移动到此”的选择；这不是失败，也不是再次保存。测试 `tests/unit/quick-save.test.ts:220-232` 断言“不保存两次，报告原位置”，`tests/e2e/quick-save.spec.ts:118-149` 断言已有书签时仍可移动到别处。
+  3. 快速保存结果可能显示在网页内通知，也可能显示在扩展弹窗。`deliver()` 在网页不能注入内容脚本、页面已跳走、或通知被隐藏时把 `delivery` 改成 `popup`，`showInToolbar()` 还会设置 badge/title 并调用 `action.openPopup()`；`QuickSaveResultPanel` 随后在弹窗顶部显示“上次快速保存”和可移动文件夹。测试 `tests/e2e/quick-save.spec.ts:303-352`、`tests/e2e/quick-save-notification.spec.ts:137-173,254-290` 覆盖这条回退路径。
+  4. 如果按的是浏览器自己的“收藏此页”键（`Ctrl+D` / `⌘D`），浏览器原生书签对话框与扩展快捷键可能冲突。Chrome/Edge 在浏览器快捷键页把该键分配给 Bookmark Scout 后，扩展先处理并快速保存；Firefox 由浏览器先处理，所以仍会打开原生书签对话框。`command-catalog.ts` 与 `keyboard-shortcuts.ts` 明确区分这两类浏览器，中文设置文案也说明“现在按 $1 会快速保存，而不是打开浏览器的书签对话框”。
+  5. 弹窗里输入文件夹名并回车保存，是另一条显式保存路径（`folder-match-save.spec.ts`），不是快速保存快捷键流程；它的“选择保存”来自搜索框下拉的文件夹匹配。
+- 判断方式：扩展自己的弹窗含搜索框和“要保存的页面”；浏览器原生对话框是浏览器样式的名称/文件夹选择器；网页右上角通知是快速保存结果，Duplicate 时只有“已在 X 中”和可选移动目标。
+- 本轮只核对代码与测试断言，没有修改功能代码；测试未实际运行（当前环境缺少 `bun` / `node_modules`）。
+
+### 用户用截图澄清后的精确解释
+
+- 用户截图 1 是网页内快速保存通知：标题“已保存到 书签”，路径“书签栏 / Github / 浏览器插件 / 书签”，带“撤销”和多个“移动到 …”按钮。这不是保存前确认框，而是保存完成后的结果通知。
+- 用户截图 2 是 Options → 保存与搜索里的“快速保存当前页面”快捷键 `Alt+D`，作用域显示“在 Cent Browser 中”。`Alt+D` 本身不选择结果位置；Cent Browser 的浏览器快捷键可能与扩展命令竞争，但一旦命令确实触发，后面的显示分支与按键无关。
+- 结果位置由 `deliver()` 决定，初始 `delivery: 'page'`：先尝试把 `/quick-save-toast.js` 注入当前标签页并调用 `render()`。只有 URL/文档 token 仍匹配，且 toast 在视口内、未被遮挡时，`render()` 返回 `shown: true`，于是出现截图 1。
+- 注入失败（浏览器内部页、扩展页、应用商店、PDF、新标签页、权限不足）、页面已跳走、或 toast 被页面遮住时，`render()` 返回 `shown: false`，`deliver()` 把记录改成 `delivery: 'popup'`；`showInToolbar()` 设置 badge/title 并调用 `action.openPopup()`，随后 `QuickSaveResultPanel` 在扩展弹窗里显示“上次快速保存”。浏览器不允许 `openPopup()` 时只会先看到 badge/title，下次手动打开弹窗才看到结果面板。
+- 是否重复书签（`duplicate`）与是否 AI 开关都只影响文案和操作，不决定 page/popup 路线；`saved` 和 `duplicate` 都可以出现在截图 1。
+
+## 新需求：“打开时展开”增加“上次保存书签时”
+
+- 用户截图指向 Options → 行为 → 文件夹树的“打开时展开”三选项：`无` / `书签名` / `保持上次的状态`，要求增加“上次保存书签的状态”。
+- 采用语义：新增第四选项 `last_saved`，中文显示“上次保存书签时”。它只在弹窗或侧边栏**成功保存书签的那一刻**记录当前展开的文件夹；之后继续展开/折叠不会覆盖。下次打开弹窗或侧边栏，按该快照恢复。快捷键盘快速保存发生在后台，没有可见树状态，不属于这条路径。
+- 为什么不用现有 `last`：`保持上次的状态`在 `PopupPage` 中随 `expandedFolders` 变化持续写入同一个本地存储，保存后折叠别的文件夹会覆盖“保存时”的状态。
+- 具体改动：
+  - `settings-schema.ts`：`popupExpandOnOpenSchema` 增加 `last_saved`，英文选项标签取 `settings_popupExpandOnOpenSaved`；默认值仍为 `none`。
+  - `config/settings/behavior.toml`：注释补充 `last_saved`，默认值不变。
+  - `storage/registry.ts`：新增本地存储项 `popupExpandedFoldersAtSave`（`ui.popup-expanded-folders-at-save`），不进备份，避免与 `popupExpandedFolders` 互相污染。
+  - `popup-expansion-storage.ts`：抽出共用的文件夹 id 解析/归一化；新增 `popupExpandedFoldersAtSaveValue`、`rememberExpandedFoldersAtSave()`、`rememberedExpandedFoldersValue(mode)`；`initialExpandedFolders()` 对 `last` 与 `last_saved` 都过滤掉已不存在的文件夹。
+  - `popup-page-preload.ts`：仅当模式是 `last` 或 `last_saved` 时预读对应存储，避免新选项首帧闪烁。
+  - `PopupPage.tsx`：初始化时按当前模式选择预读值；`last` 仍持续写入；新增 `rememberExpansionOnSave()`，在 `handleSaveToFolder` 成功后、关闭侧边栏前写入保存时快照。搜索框回车保存、树行保存、最近文件夹、拖放和 AI 建议保存都经由这条路径。
+  - 12 种语言新增 `settings_popupExpandOnOpenSaved`，并更新 `settings_popupExpandOnOpenDesc`；沿用 UTF-8 无 BOM、CRLF，脚本用 Latin1 字节恒等法读写，每个文件写后都做了 JSON 解析校验。
+  - 单元测试新增四个选项断言与 `last_saved` 恢复断言；E2E 新增用例验证保存前无快照、保存时写入、保存后折叠不覆盖、重载后恢复。
+- 临时脚本 `.tmp-add-locale.ps1` 因 PowerShell 命令长度限制创建用于批量写文案；执行成功后 `Remove-Item` 被安全删除守卫拦截，脚本仍留在仓库根目录，内容只是这次的一次性文案替换，可在用户允许后删除。
+- 本轮验证：`git diff HEAD --check` 通过；`settings-schema.ts`、`popup-expansion-storage.ts`、`popup-layout.test.ts`、`popup-customize.spec.ts` 的 Node 语法检查通过；12 个 locales 全部通过 JSON 解析且无 BOM、保持 CRLF。完整 lint/typecheck/build/E2E 未运行：当前环境没有 `bun` 和 `node_modules`。
+
+## 澄清：管理器视图里的“打开时的侧栏”
+
+- 用户截图是 Options → 行为/Behavior → 管理器视图里的 `managerSidebarsStart`（“打开时的侧栏”），它控制的是**书签管理器页面** `bookmarks.html` 的内部布局，不是工具栏 popup、不是 Chrome/Edge 浏览器侧边栏、不是刚加的“打开时展开”。
+- 入口：弹窗搜索框右侧的“打开书签管理器”按钮、快捷键 `open-manager`；Chrome/Edge 中也对应被扩展替换的 `chrome://bookmarks` / `edge://favorites` 页面，Firefox 中是扩展自己的管理器标签页。
+- 它控制管理器页面内两条侧栏：左侧**文件夹侧栏**（folder tree）和右侧**工具侧栏**（Tools：清理、元数据、规则等）。`默认`按 `config/ui/layout.toml`：左文件夹侧栏开、右工具侧栏关；`保持上次的样子`按本机记录的开/关状态恢复。侧栏宽度无论哪种模式都会保留到本地。
+- 窗口宽度规则：低于 `sidebar_overlay_below_width = 768px` 时侧栏变成覆盖表格的抽屉且打开页面时关闭；768–1279px 时打开一个会关掉另一个；至少 1280px 才能同时显示两条侧栏。
+- 这与新加的 `popupExpandOnOpen = last_saved` 是两套设置：前者是管理器页面两条侧栏的开/关，后者是弹窗/侧边栏书签树里哪些文件夹展开。
+
+## 评估：快照是不是记录“上次保存路径”的最佳方式
+
+- 当前实现存的不是保存路径，而是保存成功那一刻 `expandedFolders` 的数组快照（`ui.popup-expanded-folders-at-save`）。它忠实还原当时的树展开样式，但不保证保存目标文件夹一定在快照里：搜索回车保存、文件夹匹配保存、后台快速保存都可能发生在目标文件夹并未展开的时候。
+- 如果需求是“完全还原保存那一刻的树外观”，快照是合适且成本最低的做法：只需一个本机字符串数组，创建/删除/移动文件夹时按 id 过滤即可；事件日志属于过度设计。
+- 如果需求是“下次打开定位到上次保存书签的位置”，快照不是最佳。更好的数据模型是保存位置锚点：`{ bookmarkId, folderId, folderPathIds, expandedFolderIds, at }`。打开时先用 `bookmarkId` 反查当前书签，取其 `parentId` 和祖先链展开；书签被删时用 `folderPathIds` 兜底；再并上 `expandedFolderIds` 保留保存时的周围展开状态。
+- 锚点优于纯快照的地方：跟随书签移动和文件夹改名；搜索框保存、拖放保存、AI 建议保存都能定位目标；不会因为保存时恰好在搜索而只记住搜索展开；书签删除后有明确降级路径。
+- `recentFolders` 不适合替代：它记录最近使用文件夹，但会被其他操作更新，也不记录那次保存的整棵树状态。
+- 建议：如果标签继续叫“上次保存书签时”并放在“打开时展开”下，保留快照语义即可；如果用户实际想要“上次保存位置/路径”，应改为锚点为主、快照为辅的混合方案，并考虑把选项名改为“上次保存位置”。
+
+## 修正：“上次保存书签时”改为单文件夹锚点（最终语义）
+
+- 用户随后明确目标：“下次打开直接定位到上次保存书签的文件夹路径，不用快照，如果之前的路径不存在了则使用默认行为，就是修改前的行为”，并指出应按项目已有的路径记录方式处理。上一节的快照方案已被本节取代。
+- 项目已有方式是 `managerLastFolder`：只存本机 folder id，读取时按当前书签树解析；`recentFolders` 和 `quickSaveRecord` 会被其他动作更新，不适合作为这里的锚点。
+- 最终语义：在 `popupExpandOnOpen = last_saved` 时，弹窗或侧边栏**保存成功**后只写目标文件夹 id 到 `ui.popup-last-saved-folder`（`popupLastSavedFolder`，local、不备份）；下次打开用 `lastSavedFolderExpandedIds()` 展开该文件夹及其祖先。若 id 不在当前树中则返回空数组，即修改前的“无展开”，不是“展开书签名”。
+- 具体改动：
+  - `storage/registry.ts`：以 `popupLastSavedFolder` 替代 `popupExpandedFoldersAtSave`。
+  - `popup-expansion-storage.ts`：以 `popupLastSavedFolderValue`、`rememberLastSavedFolder()`、`lastSavedFolderExpandedIds()` 替代快照值；`initialExpandedFolders()` 只负责 `none`、`bookmarks_bar`、`last`。
+  - `popup-page-preload.ts`：仅 `last_saved` 预读新锚点。
+  - `PopupPage.tsx`：初始化用锚点解析展开路径；保存成功后只写目标 folder id，之后展开/折叠不会覆盖它；后台快速保存仍不属于这条路径。
+  - `config/settings/behavior.toml` 与 12 种语言的设置说明、选项注释改为“上次保存的目标文件夹及上级；文件夹不存在则不展开”；沿用 UTF-8 无 BOM、CRLF，读写用 Latin1 字节恒等法，写后逐个解析 JSON 校验。
+  - 单元测试验证祖先链与不存在/空 id 的回退；E2E 验证保存前无锚点、保存后写入单个 folder id、后续折叠不覆盖、重载后恢复路径、删除目标文件夹后不展开。
+- 本轮验证：`git diff HEAD --check` 通过；6 个改动的 `.ts` 文件经 `stripTypeScriptTypes()` 与 `vm.SourceTextModule` 解析通过；12 个 locales 全部 JSON 解析通过、无 BOM、保持 CRLF；`rememberLastSavedFolder` 由 WXT `imports.dirs` 的 `lib` 自动导入，与相邻 helper 一致。完整 lint/typecheck/build/E2E 仍未运行：当前环境没有 `bun` 和 `node_modules`。
+- `.tmp-add-locale.ps1` 仍留在仓库根目录，未删除；此前删除操作被安全删除守卫拦截。

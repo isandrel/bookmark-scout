@@ -10960,7 +10960,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们。",
+        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们；“上次保存书签时”会展开上次保存书签的目标文件夹及其上级，若该文件夹已不存在则不展开。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10974,6 +10974,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "保持上次的状态",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "上次保存书签时",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "弹出窗口中的书签操作",

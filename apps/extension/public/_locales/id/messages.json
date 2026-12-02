@@ -10932,7 +10932,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini.",
+        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini; Seperti saat terakhir disimpan membuka folder tujuan bookmark terakhir disimpan dan folder induknya, atau tidak membuka apa pun jika folder itu sudah tidak ada.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10946,6 +10946,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Seperti terakhir kali",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Seperti saat terakhir disimpan",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Tindakan bookmark di popup",

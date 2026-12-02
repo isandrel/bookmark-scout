@@ -10,8 +10,9 @@ group_by_folders = true
 # side panel folder; off keeps the tree still for people who drag by accident while scrolling
 drag_and_drop = true
 # Which folders are open when the popup or side panel opens: "none" (every folder closed),
-# "bookmarks_bar" (the bookmarks bar open), or "last" (the folders open when it was last closed,
-# remembered on this device)
+# "bookmarks_bar" (the bookmarks bar open), "last" (the folders open when it was last closed), or
+# "last_saved" (the folder of the last bookmark save and its ancestors, or nothing if that folder
+# no longer exists). Both remembered choices stay on this device.
 expand_on_open = "none"
 
 [links]

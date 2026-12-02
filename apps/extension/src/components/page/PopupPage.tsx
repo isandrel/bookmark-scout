@@ -191,6 +191,11 @@ function PopupPage() {
   // and the remembered folders are read before the first render (`preloadPopupPage`).
   // biome-ignore lint/correctness/useExhaustiveDependencies: only the first load expands folders.
   useEffect(() => {
+    if (expandOnOpen === 'last_saved') {
+      const folderId = getStoredValueStore(popupLastSavedFolderValue).getSnapshot().value;
+      fetchFolders((tree) => lastSavedFolderExpandedIds(tree, folderId));
+      return;
+    }
     const remembered = getStoredValueStore(popupExpandedFoldersValue).getSnapshot().value;
     fetchFolders((tree) => initialExpandedFolders(expandOnOpen, tree, remembered));
   }, [fetchFolders]);
@@ -332,6 +337,19 @@ function PopupPage() {
     window.close();
   }, [isSidePanel]);
 
+  /** "As last saved": remember only the folder a successful save targeted. */
+  const rememberLastSavedFolderOnSave = useCallback(
+    async (folderId: string) => {
+      if (expandOnOpen !== 'last_saved') return;
+      try {
+        await rememberLastSavedFolder(folderId);
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to remember the last saved folder');
+      }
+    },
+    [expandOnOpen],
+  );
+
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
     async (folderId: string, titleOverride = saveTitle) => {
@@ -347,11 +365,18 @@ function PopupPage() {
         } catch (error) {
           bookmarkLogger.error({ error }, 'Failed to track recent folder');
         }
+        await rememberLastSavedFolderOnSave(folderId);
         void closeThisSidePanel();
       }
       return success;
     },
-    [addBookmarkToFolder, closeThisSidePanel, saveTitle, withToast],
+    [
+      addBookmarkToFolder,
+      closeThisSidePanel,
+      rememberLastSavedFolderOnSave,
+      saveTitle,
+      withToast,
+    ],
   );
 
   const handleOpenManager = useCallback(() => {

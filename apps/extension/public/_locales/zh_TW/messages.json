@@ -10960,7 +10960,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們。",
+        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們；「上次儲存書籤時」會展開上次儲存書籤的目標資料夾及其上層，若該資料夾已不存在則不展開。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10974,6 +10974,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "維持上次的狀態",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "上次儲存書籤時",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "彈出視窗中的書籤操作",

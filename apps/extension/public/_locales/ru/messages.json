@@ -12494,7 +12494,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве.",
+        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве; «Как при последнем сохранении» раскрывает папку последнего сохранения закладки и её родительские папки, или не раскрывает ничего, если эта папка больше не существует.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -12508,6 +12508,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Как в прошлый раз",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Как при последнем сохранении",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Действия с закладками во всплывающем окне",

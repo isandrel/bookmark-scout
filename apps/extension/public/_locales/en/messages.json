@@ -11446,7 +11446,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Which folders are open when the popup or side panel opens. As last left remembers them on this device.",
+        "message": "Which folders are open when the popup or side panel opens. As last left remembers them on this device; As last saved opens the folder of the last bookmark save and its ancestors, or nothing if that folder is gone.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11460,6 +11460,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "As last left",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "As last saved",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Popup bookmark actions",

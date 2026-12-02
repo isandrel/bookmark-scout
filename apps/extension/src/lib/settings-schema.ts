@@ -398,7 +398,7 @@ export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
 /** Which folders are open when the popup or side panel opens. */
-export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last']);
+export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last', 'last_saved']);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
 export const linkOpenTargetSchema = z.enum(['new_tab', 'background_tab', 'current_tab']);
@@ -1049,6 +1049,7 @@ const fields = {
         none: t('settings_popupExpandOnOpenNone'),
         bookmarks_bar: t('settings_popupExpandOnOpenBar'),
         last: t('settings_popupExpandOnOpenLast'),
+        last_saved: t('settings_popupExpandOnOpenSaved'),
       })[value],
   ),
   linkOpenTarget: enumField(

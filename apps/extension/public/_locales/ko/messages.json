@@ -11354,7 +11354,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "팝업이나 사이드 패널을 열 때 펼쳐 둘 폴더입니다. 마지막 상태대로는 이 기기에 기억합니다.",
+        "message": "팝업이나 사이드 패널을 열 때 펼쳐 둘 폴더입니다. 마지막 상태대로는 이 기기에 기억하고, 마지막 저장 상태대로는 북마크를 마지막으로 저장한 폴더와 상위 폴더를 펼치며, 해당 폴더가 없으면 아무것도 펼치지 않습니다.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11368,6 +11368,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "마지막 상태대로",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "마지막 저장 상태대로",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "팝업의 북마크 작업",

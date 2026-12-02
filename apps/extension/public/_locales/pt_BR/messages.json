@@ -11446,7 +11446,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo.",
+        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo; Como da última vez que salvou abre a pasta do último salvamento de marcador e suas pastas superiores, ou nenhuma se essa pasta não existir mais.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11460,6 +11460,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Como da última vez",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Como da última vez que salvou",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Ações de favoritos no pop-up",

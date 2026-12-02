@@ -768,11 +768,11 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
   popupExpandOnOpen: tested(POPUP, [
     unit(
       'popup-layout.test.ts',
-      'opens the bookmarks bar, or the remembered folders that still exist',
+      'opens the bookmarks bar, the folders left open last time, or the saved folder path',
     ),
     e2e(
       POPUP_CUSTOMIZE,
-      'Expand on Open opens the bookmarks bar, or the folders left open last time',
+      'Expand on Open opens the saved folder path, and opens nothing when that folder is gone',
     ),
   ]),
   pageShortcutOverrides: tested(

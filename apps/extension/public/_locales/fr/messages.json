@@ -11446,7 +11446,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil.",
+        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil ; Comme au dernier enregistrement ouvre le dossier du dernier enregistrement de favori et ses dossiers parents, ou aucun si ce dossier n'existe plus.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11460,6 +11460,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Comme la dernière fois",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Comme au dernier enregistrement",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Actions des favoris dans la fenêtre contextuelle",
