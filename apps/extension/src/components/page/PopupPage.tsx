@@ -34,6 +34,13 @@ function getActionOpenPopup(): ActionOpenPopup | undefined {
   return (browser.action as unknown as { openPopup?: ActionOpenPopup } | undefined)?.openPopup;
 }
 
+/** An empty popup sends the extension icon click to the background's side panel router. */
+type ActionSetPopup = (options: { popup: string }) => Promise<void>;
+
+function getActionSetPopup(): ActionSetPopup | undefined {
+  return (browser.action as unknown as { setPopup?: ActionSetPopup } | undefined)?.setPopup;
+}
+
 function focusFolderRow(folderId: string | undefined): void {
   if (!folderId) return;
   document
@@ -359,9 +366,19 @@ function PopupPage() {
       const tab = await getCurrentTab();
       if (tab.id === undefined) throw new Error(t('popup_openSidePanelFailed'));
       await browser.sidePanel.open({ tabId: tab.id });
-      void setDefaultSurface('sidePanel').catch((error) => {
+      const setPopup = getActionSetPopup();
+      if (setPopup) {
+        try {
+          await setPopup({ popup: '' });
+        } catch (error) {
+          bookmarkLogger.error({ error }, 'Failed to disable the action popup');
+        }
+      }
+      try {
+        await setDefaultSurface('sidePanel');
+      } catch (error) {
         bookmarkLogger.error({ error }, 'Failed to remember the side panel surface');
-      });
+      }
       window.close();
     } catch (error) {
       toast.error({
@@ -381,10 +398,20 @@ function PopupPage() {
       return;
     }
     try {
+      const setPopup = getActionSetPopup();
+      if (setPopup) {
+        try {
+          await setPopup({ popup: 'popup.html' });
+        } catch (error) {
+          bookmarkLogger.error({ error }, 'Failed to restore the action popup');
+        }
+      }
       await openPopup();
-      void setDefaultSurface('popup').catch((error) => {
+      try {
+        await setDefaultSurface('popup');
+      } catch (error) {
         bookmarkLogger.error({ error }, 'Failed to remember the popup surface');
-      });
+      }
       await closeThisSidePanel();
     } catch (error) {
       toast.error({

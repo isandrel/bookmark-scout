@@ -6,7 +6,28 @@
 
 import { getSettings, subscribeToSettings } from '@/lib/settings-storage';
 
-/** `sidePanel.setPanelBehavior()` is Chromium-only and newer than some WXT browser typings. */
+const POPUP_PATH = 'popup.html';
+let currentSurface: 'popup' | 'sidePanel' = 'popup';
+
+function getActionSetPopup():
+  | ((options: { popup: string }) => Promise<void>)
+  | undefined {
+  return (
+    browser.action as unknown as {
+      setPopup?: (options: { popup: string }) => Promise<void>;
+    } | undefined
+  )?.setPopup;
+}
+
+function getSidePanelOpen(): ((options: { windowId: number }) => Promise<void>) | undefined {
+  return (
+    browser.sidePanel as unknown as {
+      open?: (options: { windowId: number }) => Promise<void>;
+    } | undefined
+  )?.open;
+}
+
+/** `setPanelBehavior()` from an earlier build would bypass our action click router. */
 function getSetPanelBehavior():
   | ((options: { openPanelOnActionClick: boolean }) => Promise<void>)
   | undefined {
@@ -18,21 +39,43 @@ function getSetPanelBehavior():
 }
 
 async function applyActionSurface(surface: 'popup' | 'sidePanel'): Promise<void> {
-  const setPanelBehavior = getSetPanelBehavior();
-  if (!setPanelBehavior) return;
-  await setPanelBehavior({ openPanelOnActionClick: surface === 'sidePanel' });
+  currentSurface = surface;
+  const setPopup = getActionSetPopup();
+  if (!setPopup) return;
+  // An empty popup makes Chrome/Edge send action.onClicked, where the panel is opened with a
+  // user gesture; a real path keeps the native popup, which needs no click listener.
+  await setPopup({ popup: surface === 'sidePanel' ? '' : POPUP_PATH });
 }
 
-/** Makes the action icon follow the surface the user last chose, across browser restarts. */
-function registerDefaultSurface(): void {
+function applyStoredSurface(): void {
   void getSettings()
     .then(({ defaultSurface }) => applyActionSurface(defaultSurface))
     .catch((error) => {
       console.error('[Background] Failed to apply the default surface:', error);
     });
+}
+
+/** Makes the action icon follow the surface the user last chose, across browser restarts. */
+function registerDefaultSurface(): void {
+  void getSetPanelBehavior()?.({ openPanelOnActionClick: false }).catch((error) => {
+    console.error('[Background] Failed to clear the side panel action behavior:', error);
+  });
+  applyStoredSurface();
   subscribeToSettings(({ defaultSurface }) => {
     void applyActionSurface(defaultSurface).catch((error) => {
       console.error('[Background] Failed to apply the default surface:', error);
+    });
+  });
+  // The service worker starts at browser startup and install, before the first action click.
+  browser.runtime.onInstalled.addListener(applyStoredSurface);
+  (browser.runtime.onStartup as { addListener?: (listener: () => void) => void } | undefined)
+    ?.addListener(applyStoredSurface);
+
+  // Fires only while the popup is disabled, i.e. in side panel mode.
+  browser.action.onClicked.addListener((tab) => {
+    if (currentSurface !== 'sidePanel') return;
+    void getSidePanelOpen()?.({ windowId: tab.windowId }).catch((error) => {
+      console.error('[Background] Failed to open the side panel from the action icon:', error);
     });
   });
 }

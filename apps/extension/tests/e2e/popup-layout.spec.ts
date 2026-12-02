@@ -71,12 +71,19 @@ type SidePanelCalls = {
   close: number[];
   windowClose: number;
   popupOpen: number;
+  setPopup: string[];
 };
 
 /** Records surface-switching API calls without opening or closing the test page. */
 async function stubSidePanel(page: Page) {
   await page.addInitScript(() => {
-    const calls: SidePanelCalls = { open: [], close: [], windowClose: 0, popupOpen: 0 };
+    const calls: SidePanelCalls = {
+      open: [],
+      close: [],
+      windowClose: 0,
+      popupOpen: 0,
+      setPopup: [],
+    };
     (window as unknown as { __sidePanelCalls: SidePanelCalls }).__sidePanelCalls = calls;
     const sidePanel = (
       chrome as unknown as {
@@ -92,9 +99,17 @@ async function stubSidePanel(page: Page) {
     sidePanel.close = async ({ tabId }) => {
       calls.close.push(tabId);
     };
-    const action = chrome as unknown as { action: { openPopup?: () => Promise<void> } };
+    const action = chrome as unknown as {
+      action: {
+        openPopup?: () => Promise<void>;
+        setPopup?: (details: { popup: string }) => Promise<void>;
+      };
+    };
     action.action.openPopup = async () => {
       calls.popupOpen += 1;
+    };
+    action.action.setPopup = async ({ popup }) => {
+      calls.setPopup.push(popup);
     };
     Object.defineProperty(window, 'close', {
       configurable: true,
@@ -405,6 +420,7 @@ test('the toolbar button switches between the popup and the side panel', async (
     close: [],
     windowClose: 1,
     popupOpen: 0,
+    setPopup: [''],
   });
   await expect
     .poll(async () => (await readSettings(extensionWorker)).defaultSurface)
@@ -415,7 +431,9 @@ test('the toolbar button switches between the popup and the side panel', async (
   const toPopup = page.getByTestId('popup-open-popup');
   await expect(toPopup).toBeVisible();
   await toPopup.click();
-  await expect.poll(() => sidePanelCalls(page)).toMatchObject({ popupOpen: 1 });
+  await expect
+    .poll(() => sidePanelCalls(page))
+    .toMatchObject({ popupOpen: 1, setPopup: ['popup.html'] });
   await expect
     .poll(async () => {
       const calls = await sidePanelCalls(page);

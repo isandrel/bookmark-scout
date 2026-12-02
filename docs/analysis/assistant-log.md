@@ -172,3 +172,19 @@
   - E2E 在两个切换方向后分别断言 `readSettings(extensionWorker).defaultSurface` 为 `sidePanel` / `popup`；`DESIGN.md` 同步说明。
 - 限制：Firefox 没有 sidePanel 权限/API，旧版 Chromium 可能没有 `setPanelBehavior()`；这些浏览器保持点击扩展图标打开弹窗，但用户仍可在支持的浏览器里用顶部按钮切换。设置项本身仍显示，便于在支持的浏览器里手动指定。
 - 仍需在依赖环境跑 lint/typecheck/build/E2E，并在 Chrome/Edge 真机验证：切到侧边栏后关闭浏览器重开，点扩展图标应直接打开侧边栏；切回弹窗后同理。
+
+### 修复：切换后扩展图标仍打开弹窗
+
+- 用户实测反馈“在弹窗切换到侧边栏后，不会保存侧边栏模式，下次点扩展图标依然是弹窗”。
+- 根因不是设置没写，而是 Chrome/Edge 的优先级：manifest 里有 `action.default_popup` 时，`sidePanel.setPanelBehavior({ openPanelOnActionClick: true })` 不会改变点击行为，弹窗仍然优先；同时 `action.onClicked` 也不会触发。此前只靠 `setPanelBehavior()` 的方案因此无效。
+- 修正为后台路由：
+  - 后台启动时（`getSettings()`、`runtime.onInstalled`、`runtime.onStartup`）以及设置变化时，用 `action.setPopup()` 应用 `defaultSurface`：弹窗模式设为 `popup.html`，侧边栏模式设为 `''`（禁用弹窗，启用 `action.onClicked`）。
+  - 启动时还会显式清除旧版本可能留下的 `setPanelBehavior({ openPanelOnActionClick: true })`，避免它绕过路由。
+  - 侧边栏模式下 `action.onClicked` 直接使用点击事件的 `tab.windowId` 调 `sidePanel.open()`，不在前面 `await` 存储读取，保住用户手势。
+  - 弹窗模式保持原生弹窗，不需要 `onClicked` 打开。
+- 页面侧切换同步做即时生效：
+  - 弹窗→侧边栏：`sidePanel.open()` 后立刻 `action.setPopup({ popup: '' })`，再 `await setDefaultSurface('sidePanel')`，最后 `window.close()`；原先“发起保存后立即关闭”可能丢掉设置，现在改为等保存完成。
+  - 侧边栏→弹窗：先 `action.setPopup({ popup: 'popup.html' })`，再 `action.openPopup()`，然后 `await setDefaultSurface('popup')`，最后关闭侧边栏。
+- E2E stub 增加 `chrome.action.setPopup` 记录，并断言两个方向分别调用 `setPopup('')` 与 `setPopup('popup.html')`；同时保留 `defaultSurface` 的读写断言。
+- `DESIGN.md` 改为描述 `action.setPopup()` + `action.onClicked` 路由，不再声称靠 `setPanelBehavior()`。
+- 仍需真机确认：切到侧边栏后关闭并重开浏览器，首次点击扩展图标应直接打开侧边栏；切回弹窗后同理。
