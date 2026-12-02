@@ -125,6 +125,13 @@ function PopupPage() {
   const [aiLoading, setAILoading] = useState(false);
   const [aiRecommendations, setAIRecommendations] = useState<FolderRecommendation[]>([]);
   const [currentTabInfo, setCurrentTabInfo] = useState<{ title: string; url: string } | null>(null);
+  const currentPage = useCurrentPage();
+  const [customPageTitle, setCustomPageTitle] = useState<string | null>(null);
+  // A different page gets its own default title; an edit only lasts for this one.
+  useEffect(() => {
+    setCustomPageTitle(null);
+  }, [currentPage?.title, currentPage?.url]);
+  const saveTitle = customPageTitle ?? currentPage?.title ?? '';
   const [pendingNewFolder, setPendingNewFolder] = useState<FolderRecommendation | null>(null);
   const [newFolderSaving, setNewFolderSaving] = useState(false);
   const [newFolderError, setNewFolderError] = useState<string | null>(null);
@@ -286,9 +293,9 @@ function PopupPage() {
 
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
-    async (folderId: string) => {
+    async (folderId: string, titleOverride = saveTitle) => {
       const success = await withToast(
-        () => addBookmarkToFolder(folderId),
+        () => addBookmarkToFolder(folderId, titleOverride),
         t('toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
@@ -302,7 +309,7 @@ function PopupPage() {
       }
       return success;
     },
-    [addBookmarkToFolder, withToast],
+    [addBookmarkToFolder, saveTitle, withToast],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -391,7 +398,7 @@ function PopupPage() {
     try {
       const result = await createRecommendedFolderBookmark(
         pendingNewFolder,
-        currentTabInfo,
+        { ...currentTabInfo, title: saveTitle || currentTabInfo.title },
         folders,
       );
       await fetchFolders();
@@ -425,7 +432,7 @@ function PopupPage() {
     } finally {
       setNewFolderSaving(false);
     }
-  }, [currentTabInfo, fetchFolders, folders, pendingNewFolder, truncateLength]);
+  }, [currentTabInfo, fetchFolders, folders, pendingNewFolder, saveTitle, truncateLength]);
 
   // Add temporary folder to tree
   const addTemporaryFolder = useCallback(
@@ -661,7 +668,14 @@ function PopupPage() {
 
   /** Each part below the search row, drawn in the order of `sections`. */
   const sectionContent: Record<PopupSection, ReactNode> = {
-    currentPage: <CurrentPageLine folders={folders} />,
+    currentPage: (
+      <CurrentPageLine
+        folders={folders}
+        page={currentPage}
+        title={saveTitle}
+        onTitleChange={setCustomPageTitle}
+      />
+    ),
     activeJobs: <ActiveJobsLine />,
     // A quick save made on a page that could not show its notification.
     quickSaveResult: <QuickSaveResultPanel />,
@@ -678,7 +692,7 @@ function PopupPage() {
       aiRecommendations.length > 0 ? (
         <AISuggestionsPanel
           recommendations={aiRecommendations}
-          pageTitle={currentTabInfo?.title ?? ''}
+          pageTitle={saveTitle || currentTabInfo?.title || ''}
           barTitle={barTitle}
           truncateLength={truncateLength}
           onSelect={handleAddToFolder}
@@ -872,7 +886,9 @@ function PopupPage() {
       <RecommendedFolderDialog
         recommendation={pendingNewFolder}
         path={pendingFolderPath}
-        bookmark={currentTabInfo}
+        bookmark={
+          currentTabInfo ? { ...currentTabInfo, title: saveTitle || currentTabInfo.title } : null
+        }
         isSaving={newFolderSaving}
         error={newFolderError}
         onOpenChange={(open) => {

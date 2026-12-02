@@ -27,6 +27,10 @@
         "message": "Halaman yang akan disimpan: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
     },
+    "newcomer_pageToSaveLabel": {
+        "message": "Halaman yang akan disimpan:",
+        "description": "Label before the editable title of the page the popup will save"
+    },
     "newcomer_searchOptions": {
         "message": "Opsi penelusuran lainnya",
         "description": "Button in the popup search box that opens a menu with Match Case, Match Whole Word, and pattern search"

@@ -27,6 +27,10 @@
         "message": "Сохраняемая страница: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
     },
+    "newcomer_pageToSaveLabel": {
+        "message": "Сохраняемая страница:",
+        "description": "Label before the editable title of the page the popup will save"
+    },
     "newcomer_searchOptions": {
         "message": "Другие параметры поиска",
         "description": "Button in the popup search box that opens a menu with Match Case, Match Whole Word, and pattern search"

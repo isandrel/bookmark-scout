@@ -1,6 +1,14 @@
-import { BookmarkCheck, FilePlus } from 'lucide-react';
+import { BookmarkCheck, FilePlus, Pencil } from 'lucide-react';
 import { useMemo } from 'react';
 import type { BookmarkTreeNode } from '@/types';
+
+type CurrentPageLineProps = {
+  folders: readonly BookmarkTreeNode[];
+  page: { title: string; url: string } | null;
+  /** The title shown in the editable first line, defaulting to the page's title. */
+  title: string;
+  onTitleChange: (title: string) => void;
+};
 
 /** The folder paths (outermost first, the root left out) of every bookmark of `url`. */
 function findSavedFolderPaths(tree: readonly BookmarkTreeNode[], url: string): string[][] {
@@ -36,18 +44,19 @@ export async function preloadCurrentPageLine(): Promise<void> {
   }
 }
 
-const lineClassName =
-  'flex h-6 shrink-0 items-center gap-1.5 border-b px-3 text-xs text-muted-foreground [@media(max-height:399px)]:hidden';
+const lineClassName = cn(
+  'group flex h-6 shrink-0 items-center gap-1.5 border-b px-3 text-xs text-muted-foreground',
+  '[@media(max-height:399px)]:hidden',
+);
 
 /**
- * One line under the popup and side panel search box naming the page a folder click saves, so a
- * first-time user sees what the folders are for, and a second one naming where the page is
- * already saved, so a save into another folder is a known second copy. Follows the tree, so a
- * save shows at once. Hidden while the page is unknown (the side panel before tab access) and,
- * like the other optional lines, below 400px of height.
+ * One line under the popup and side panel search box naming the page a folder click saves, with
+ * an editable title, and a second one naming where the page is already saved, so a save into
+ * another folder is a known second copy. Follows the tree, so a save shows at once. Hidden while
+ * the page is unknown (the side panel before tab access) and, like the other optional lines,
+ * below 400px of height.
  */
-export function CurrentPageLine({ folders }: { folders: readonly BookmarkTreeNode[] }) {
-  const page = useCurrentPage();
+export function CurrentPageLine({ folders, page, title, onTitleChange }: CurrentPageLineProps) {
   const url = page?.url;
   const savedIn = useMemo(() => {
     if (!url) return [];
@@ -56,24 +65,43 @@ export function CurrentPageLine({ folders }: { folders: readonly BookmarkTreeNod
     return findSavedFolderPaths(folders, url);
   }, [folders, url]);
   if (!page) return null;
-  const text = t('newcomer_pageToSave', page.title);
   const savedText =
     savedIn.length > 0
       ? t(
           'qaPopup_alreadySavedIn',
           formatList(
             savedIn.map((path) =>
-              path.map((title) => getBookmarkDisplayTitle(title)).join(FOLDER_PATH_SEPARATOR),
+              path
+                .map((folderTitle) => getBookmarkDisplayTitle(folderTitle))
+                .join(FOLDER_PATH_SEPARATOR),
             ),
           ),
         )
       : null;
   return (
     <>
-      <p data-testid="current-page-line" title={text} className={lineClassName}>
+      <div data-testid="current-page-line" title={title} className={lineClassName}>
         <FilePlus aria-hidden="true" className="size-3.5 shrink-0" />
-        <span className="min-w-0 truncate">{text}</span>
-      </p>
+        <span className="shrink-0">{t('newcomer_pageToSaveLabel')}</span>
+        <input
+          data-testid="current-page-title-input"
+          aria-label={t('newcomer_pageToSaveLabel')}
+          value={title}
+          onChange={(event) => onTitleChange(event.target.value)}
+          onKeyDown={(event) => event.stopPropagation()}
+          className={cn(
+            'min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none',
+            'placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring',
+          )}
+        />
+        <Pencil
+          aria-hidden="true"
+          className={cn(
+            'size-3 shrink-0 opacity-0',
+            'group-hover:opacity-100 group-focus-within:opacity-100',
+          )}
+        />
+      </div>
       {savedText && (
         <p data-testid="current-page-saved-in" title={savedText} className={lineClassName}>
           <BookmarkCheck aria-hidden="true" className="size-3.5 shrink-0" />

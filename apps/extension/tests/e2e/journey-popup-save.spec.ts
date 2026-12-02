@@ -39,11 +39,15 @@ test('a popup save by folder name appears at its path in the manager', async ({
   const notesId = seeded.ids['Typescript Notes'];
   await openPopup(page, extensionId);
   const title = await page.title();
+  const titleInput = page.getByTestId('current-page-title-input');
+  await expect(titleInput).toHaveValue(title);
+  const customTitle = 'E2E Custom page title';
+  await titleInput.fill(customTitle);
 
   const url = await saveFromPopupByFolderName(page, 'typescript notes', 'Typescript Notes');
   await expect
     .poll(() => bookmarksWithUrl(extensionWorker, url))
-    .toEqual([expect.objectContaining({ parentId: notesId, title })]);
+    .toEqual([expect.objectContaining({ parentId: notesId, title: customTitle })]);
 
   // The ?id= deep link opens the folder at its full path, with the saved page in it.
   const manager = await context.newPage();
@@ -51,8 +55,8 @@ test('a popup save by folder name appears at its path in the manager', async ({
   await expect(breadcrumbCurrent(manager)).toHaveText('Typescript Notes');
   await expect(manager.getByTestId('breadcrumb')).toContainText(seeded.barTitle);
   await expect(manager.getByTestId('breadcrumb')).toContainText('E2E Journey Save');
-  await expect(managerRow(manager, title)).toHaveCount(1);
-  expect(await childTitles(extensionWorker, notesId)).toEqual([title]);
+  await expect(managerRow(manager, customTitle)).toHaveCount(1);
+  expect(await childTitles(extensionWorker, notesId)).toEqual([customTitle]);
 });
 
 test('the manager undoes and redoes a save made in the popup', async ({

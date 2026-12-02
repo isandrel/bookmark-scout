@@ -27,6 +27,10 @@
         "message": "저장할 페이지: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
     },
+    "newcomer_pageToSaveLabel": {
+        "message": "저장할 페이지:",
+        "description": "Label before the editable title of the page the popup will save"
+    },
     "newcomer_searchOptions": {
         "message": "검색 옵션 더 보기",
         "description": "Button in the popup search box that opens a menu with Match Case, Match Whole Word, and pattern search"

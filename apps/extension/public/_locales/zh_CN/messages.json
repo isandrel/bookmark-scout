@@ -27,6 +27,10 @@
         "message": "要保存的页面：$1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
     },
+    "newcomer_pageToSaveLabel": {
+        "message": "要保存的页面：",
+        "description": "Label before the editable title of the page the popup will save"
+    },
     "newcomer_searchOptions": {
         "message": "更多搜索选项",
         "description": "Button in the popup search box that opens a menu with Match Case, Match Whole Word, and pattern search"

@@ -102,7 +102,10 @@ interface BookmarkState {
   setNewFolderName: (name: string) => void;
 
   // Bookmark operations
-  addBookmarkToFolder: (folderId: string) => Promise<BookmarkOperationResult>;
+  addBookmarkToFolder: (
+    folderId: string,
+    titleOverride?: string,
+  ) => Promise<BookmarkOperationResult>;
   createFolder: (parentId: string, name: string) => Promise<BookmarkOperationResult>;
   handleDrop: (operation: DragOperation) => Promise<BookmarkOperationResult>;
 
@@ -245,7 +248,7 @@ export const useBookmarkStore = create<BookmarkState>()(
       setNewFolderName: (newFolderName) => set({ newFolderName }),
 
       // Bookmark operations
-      addBookmarkToFolder: async (folderId) => {
+      addBookmarkToFolder: async (folderId, titleOverride) => {
         let tab: Browser.tabs.Tab;
         try {
           tab = await getCurrentTab();
@@ -260,7 +263,8 @@ export const useBookmarkStore = create<BookmarkState>()(
           set((state) => ({ addingToFolderIds: [...state.addingToFolderIds, folderId] }));
           try {
             const parentFolder = await getBookmark(folderId);
-            const truncatedTitle = await quoteToastItemTitle(tab.title);
+            const title = titleOverride?.trim() || tab.title || t('popup_untitled');
+            const truncatedTitle = await quoteToastItemTitle(title);
             const folderTitle = await quoteToastItemTitle(parentFolder.title);
 
             // Saving the same page into the same folder twice only creates a duplicate.
@@ -282,7 +286,6 @@ export const useBookmarkStore = create<BookmarkState>()(
               : undefined;
 
             // Recorded like every other change, so the manager's undo can take it back.
-            const title = tab.title || t('popup_untitled');
             const { result: created } = await recordBookmarkWrites(
               { action: 'add', title },
               (writer) => writer.create({ parentId: folderId, title, url: tab.url || '' }),
