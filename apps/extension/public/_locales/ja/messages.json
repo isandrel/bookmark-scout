@@ -11,6 +11,10 @@
         "message": "フォルダ名を入力してこのページを保存…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "ポップアップのサイズを変更",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "shortcuts_popupHint": {
         "message": "ショートカット: $1",
         "description": "Tooltip on the popup search box; $1 is the list of shortcut hints, each built from shortcuts_hintItem"

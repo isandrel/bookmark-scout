@@ -7,6 +7,7 @@ import { readConfigToml } from '../config-files';
 import { expect, test, toastRegion } from './fixtures';
 import { bookmarkRow, folderRow, openPopup, seedFolder, toggleSearchOption } from './popup-helpers';
 import {
+  readSettings,
   replaceSettings,
   STORAGE_ITEMS,
   seedAIServices,
@@ -280,4 +281,57 @@ test('tree rows show the whole title, and bookmarks their address, on hover', as
     'title',
     longFolder,
   );
+});
+
+test('dragging the popup corner resizes it and saves the size', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await replaceSettings(extensionWorker, { language: 'en' });
+  await page.setViewportSize({ width: 900, height: 800 });
+  await openPopup(page, extensionId);
+  const handle = page.getByTestId('popup-resize-handle');
+  await expect(handle).toBeVisible();
+
+  const box = await handle.boundingBox();
+  if (!box) throw new Error('Resize handle is not visible');
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 25, y + 25, { steps: 5 });
+  await page.mouse.move(x + 50, y + 50, { steps: 5 });
+  await page.mouse.up();
+
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).width))
+    .toBe('450px');
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).height))
+    .toBe('550px');
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).popupWidth)
+    .toBe(450);
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).popupHeight)
+    .toBe(550);
+
+  await handle.focus();
+  await handle.press('End');
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).width))
+    .toBe('800px');
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).height))
+    .toBe('600px');
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).popupWidth)
+    .toBe(800);
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).popupHeight)
+    .toBe(600);
+
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+  await expect(page.getByTestId('popup-resize-handle')).toHaveCount(0);
 });

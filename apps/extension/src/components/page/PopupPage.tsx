@@ -834,8 +834,8 @@ function PopupPage() {
   }
 
   return (
-    <div className="flex flex-col h-full w-full min-h-0 overflow-hidden">
-      <div className="flex flex-col h-full overflow-hidden">
+    <div className="relative flex h-full w-full min-h-0 flex-col overflow-hidden">
+      <div className="flex h-full flex-col overflow-hidden">
         <BookmarkSearch
           query={query}
           onQueryChange={setQuery}
@@ -859,6 +859,7 @@ function PopupPage() {
           <Fragment key={section}>{sectionContent[section]}</Fragment>
         ))}
       </div>
+      <PopupResizeHandle />
       <BookmarkDeleteDialog
         deletion={deletion}
         finalFocus={() => {
