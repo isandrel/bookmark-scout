@@ -184,6 +184,11 @@ test('the pencil on a tree row renames folders and bookmarks', async ({
   await folder.getByRole('button', { name: 'Rename' }).click();
   const folderDialog = page.getByRole('dialog', { name: 'Edit folder' });
   await expect(folderDialog).toBeVisible();
+  expect(
+    await folderDialog
+      .getByLabel('Name')
+      .evaluate((input) => (input as HTMLInputElement).selectionStart),
+  ).toBe(0);
   await folderDialog.getByLabel('Name').fill('E2E Renamed Folder');
   await folderDialog.getByRole('button', { name: 'Save' }).click();
 
@@ -196,6 +201,11 @@ test('the pencil on a tree row renames folders and bookmarks', async ({
   await bookmark.getByRole('button', { name: 'Rename' }).click();
   const bookmarkDialog = page.getByRole('dialog', { name: 'Edit bookmark' });
   await expect(bookmarkDialog).toBeVisible();
+  expect(
+    await bookmarkDialog
+      .getByLabel('Name')
+      .evaluate((input) => (input as HTMLInputElement).selectionStart),
+  ).toBe(0);
   await bookmarkDialog.getByLabel('Name').fill('Renamed Link');
   await bookmarkDialog.getByRole('button', { name: 'Save' }).click();
 

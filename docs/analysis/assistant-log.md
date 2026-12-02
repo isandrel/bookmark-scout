@@ -300,3 +300,11 @@
 - 修复：为 12 种语言的该条消息补齐 `placeholders`：`folder → $1`、`title → $2`，并把 description 里的 `$folder$/$title$` 改成普通文字（避免再次被当成变量）。源目录 `apps/extension/public/_locales` 与用户实际加载的构建目录 `../bookmark-scout-chrome/_locales` 都已修复；构建目录的文案是单行压缩 JSON，按原格式写回，未加 BOM。
 - 验证：两个目录下 12 种语言均 JSON 解析通过、无 BOM；扫描所有消息，不再有“message 含 `$name$` 但没有 placeholders”的条目；构建清单引用的 5 个 `__MSG_*__` 键都存在；`git diff --check` 通过。
 - 用户下一步：在 `chrome://extensions` 重新加载该目录即可；后续重新构建会从已修好的源文案生成，不会再出现这个错误。
+
+## 追问：改名对话框从末尾显示、顶部标题行应使用已保存名称
+
+- 用户反馈：① 点树行铅笔后，“修改书签”对话框的名称输入框把长标题滚动到末尾，看不到开头；② 当前页面已经保存过时，顶部“要保存的页面：”应显示已保存书签的名称，而不是重新从网页标签标题读取。
+- 修复 ①：`BookmarkEditDialog.tsx` 的标题输入框加了首次 `onFocus` 处理，对话框自动聚焦时执行 `setSelectionRange(0,0)` 并把 `scrollLeft` 归零；用 ref 保证只在首次自动聚焦时生效，用户之后再点击/输入不会被重置。输入框本来就是 `Input`（forwardRef），无需改组件。
+- 修复 ②：`CurrentPageLine.tsx` 把原来的“只找保存路径”重构为 `findSavedBookmarks()`，同时拿到已存书签标题和路径；导出 `findSavedTitle(tree,url)` 与 `savedTitleBeforeTree(url)`。预加载阶段也保存已找到的书签标题，因此首帧就用已存名称，树到达后切成树里的结果。`PopupPage.tsx` 用 `savedTitle || currentPage.title` 作为 `defaultSaveTitle`，`customPageTitle` 只覆盖用户手动改过的值；依赖里加入 `defaultSaveTitle`，所以改名保存后草稿会重置到新的已存名称。所有保存入口仍共用同一个 `saveTitle`。
+- 测试：`newcomer-copy.spec.ts` 新增“已保存页面使用书签名称”的 E2E；`popup-tree-actions.spec.ts` 的改名 E2E 断言对话框打开后输入框 `selectionStart === 0`；`DESIGN.md` 同步说明默认标题来源。
+- 验证：`git diff --check` 通过；两个改动的 E2E 文件通过 `node --experimental-strip-types --check`。当前环境仍无 bun/node_modules，完整 lint/typecheck/build/E2E 未跑；用户从 `bookmark-scout-chrome` 构建目录加载时，需要重新构建才能看到这两项源码改动（上一轮的占位符修复已直接补到构建目录）。

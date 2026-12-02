@@ -3,7 +3,7 @@
  * settings, and the Options button that leads to the bookmark export.
  */
 import { expect, test } from './fixtures';
-import { openPopup } from './popup-helpers';
+import { openPopup, seedFolder } from './popup-helpers';
 import { setSettings } from './storage';
 
 test('the popup names the page it saves', async ({ extensionId, page }) => {
@@ -25,6 +25,32 @@ test('the popup names the page it saves', async ({ extensionId, page }) => {
   await expect(page.getByTestId('current-page-title-input')).toHaveValue(
     'E2E Banana bread recipe',
   );
+});
+
+test('a saved page uses its bookmark name in the top line', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    chrome.tabs.query = (async () => [
+      {
+        id: 99,
+        index: 0,
+        windowId: 1,
+        active: true,
+        title: 'E2E Banana bread recipe',
+        url: 'https://e2e.invalid/banana-bread',
+      },
+    ]) as unknown as typeof chrome.tabs.query;
+  });
+  await seedFolder(extensionWorker, 'E2E Saved Page', [
+    { title: 'Name given when saved', url: 'https://e2e.invalid/banana-bread' },
+  ]);
+  await openPopup(page, extensionId);
+
+  await expect(page.getByTestId('current-page-saved-in')).toContainText('E2E Saved Page');
+  await expect(page.getByTestId('current-page-title-input')).toHaveValue('Name given when saved');
 });
 
 test('with AI off, AI settings are greyed out under one notice and keep their values', async ({

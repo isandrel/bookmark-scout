@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { findSavedTitle, savedTitleBeforeTree } from '@/components/bookmark/CurrentPageLine';
 import type { BookmarkEditTarget } from '@/components/bookmarks/BookmarkEditDialog';
 import type { BookmarkTreeNode, DragOperation, FaviconDisplay } from '@/types';
 import '@/styles/popup.scss';
@@ -151,11 +152,19 @@ function PopupPage() {
   const [currentTabInfo, setCurrentTabInfo] = useState<{ title: string; url: string } | null>(null);
   const currentPage = useCurrentPage();
   const [customPageTitle, setCustomPageTitle] = useState<string | null>(null);
-  // A different page gets its own default title; an edit only lasts for this one.
+  // An already saved page keeps the name it was saved under, not the tab's current title. The
+  // tree is empty on the first frame, so that name comes from the preload until it arrives.
+  const savedTitle = useMemo(() => {
+    const url = currentPage?.url;
+    if (!url) return undefined;
+    return folders.length === 0 ? savedTitleBeforeTree(url) : findSavedTitle(folders, url);
+  }, [currentPage?.url, folders]);
+  const defaultSaveTitle = savedTitle || currentPage?.title || '';
+  // A different page or a different saved name gets its own default; an edit lasts for this one.
   useEffect(() => {
     setCustomPageTitle(null);
-  }, [currentPage?.title, currentPage?.url]);
-  const saveTitle = customPageTitle ?? currentPage?.title ?? '';
+  }, [currentPage?.title, currentPage?.url, defaultSaveTitle]);
+  const saveTitle = customPageTitle ?? defaultSaveTitle;
   const [pendingNewFolder, setPendingNewFolder] = useState<FolderRecommendation | null>(null);
   const [newFolderSaving, setNewFolderSaving] = useState(false);
   const [newFolderError, setNewFolderError] = useState<string | null>(null);

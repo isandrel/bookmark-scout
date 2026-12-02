@@ -5,27 +5,38 @@ import type { BookmarkTreeNode } from '@/types';
 type CurrentPageLineProps = {
   folders: readonly BookmarkTreeNode[];
   page: { title: string; url: string } | null;
-  /** The title shown in the editable first line, defaulting to the page's title. */
+  /** The editable first line: the saved bookmark's title when there is one, else the page's. */
   title: string;
   onTitleChange: (title: string) => void;
 };
 
-/** The folder paths (outermost first, the root left out) of every bookmark of `url`. */
-function findSavedFolderPaths(tree: readonly BookmarkTreeNode[], url: string): string[][] {
-  const paths: string[][] = [];
+type SavedBookmark = {
+  title: string;
+  /** Folder path, outermost first, the root left out. */
+  path: string[];
+};
+
+/** Every bookmark of `url`, in tree order, with the name already stored for it. */
+function findSavedBookmarks(tree: readonly BookmarkTreeNode[], url: string): SavedBookmark[] {
+  const found: SavedBookmark[] = [];
   const visit = (nodes: readonly BookmarkTreeNode[], parents: string[]) => {
     for (const node of nodes) {
-      if (node.url === url) paths.push(parents);
+      if (node.url === url) found.push({ title: node.title, path: parents });
       if (!node.children) continue;
       visit(node.children, isBookmarkTreeRoot(node) ? parents : [...parents, node.title]);
     }
   };
   visit(tree, []);
-  return paths;
+  return found;
+}
+
+/** The name of the first bookmark the page already has, or undefined when it is not saved. */
+export function findSavedTitle(tree: readonly BookmarkTreeNode[], url: string): string | undefined {
+  return findSavedBookmarks(tree, url)[0]?.title;
 }
 
 /** Where the current page is saved, read before the first render, for while the tree loads. */
-let savedBeforeTree: { url: string; paths: string[][] } | undefined;
+let savedBeforeTree: { url: string; saved: SavedBookmark[] } | undefined;
 
 /**
  * Reads the current page and where it is saved before the popup's first render
@@ -36,12 +47,22 @@ export async function preloadCurrentPageLine(): Promise<void> {
   const page = await preloadCurrentPage();
   if (!page) return;
   try {
-    const saved = (await findBookmarksByUrl(page.url)).filter((node) => node.url === page.url);
-    const paths = await Promise.all(saved.map((node) => getBookmarkFolderPath(node.parentId)));
-    savedBeforeTree = { url: page.url, paths };
+    const nodes = (await findBookmarksByUrl(page.url)).filter((node) => node.url === page.url);
+    const saved = await Promise.all(
+      nodes.map(async (node) => ({
+        title: node.title,
+        path: await getBookmarkFolderPath(node.parentId),
+      })),
+    );
+    savedBeforeTree = { url: page.url, saved };
   } catch {
     // The tree, once loaded, still shows where the page is saved.
   }
+}
+
+/** The saved name to show on the first frame, before the tree arrives. */
+export function savedTitleBeforeTree(url: string): string | undefined {
+  return savedBeforeTree?.url === url ? savedBeforeTree.saved[0]?.title : undefined;
 }
 
 const lineClassName = cn(
@@ -61,8 +82,10 @@ export function CurrentPageLine({ folders, page, title, onTitleChange }: Current
   const savedIn = useMemo(() => {
     if (!url) return [];
     // The tree is empty until it loads; until then, what was read before the first render.
-    if (folders.length === 0 && savedBeforeTree?.url === url) return savedBeforeTree.paths;
-    return findSavedFolderPaths(folders, url);
+    if (folders.length === 0 && savedBeforeTree?.url === url) {
+      return savedBeforeTree.saved.map((bookmark) => bookmark.path);
+    }
+    return findSavedBookmarks(folders, url).map((bookmark) => bookmark.path);
   }, [folders, url]);
   if (!page) return null;
   const savedText =

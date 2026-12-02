@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FocusEvent, type FormEvent, useRef, useState } from 'react';
 
 /** Whether `url` is a complete URL with a scheme, such as `https://example.com/`. */
 function isAbsoluteUrl(url: string): boolean {
@@ -42,6 +42,14 @@ function BookmarkEditForm({
   const [titleError, setTitleError] = useState('');
   const [urlError, setUrlError] = useState('');
   const [saving, setSaving] = useState(false);
+  // The dialog focuses this input on open; without this, a long title is scrolled to its end.
+  const initialTitleFocus = useRef(true);
+  const showTitleStart = (event: FocusEvent<HTMLInputElement>) => {
+    if (!initialTitleFocus.current) return;
+    initialTitleFocus.current = false;
+    event.currentTarget.setSelectionRange(0, 0);
+    event.currentTarget.scrollLeft = 0;
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -116,6 +124,7 @@ function BookmarkEditForm({
           value={title}
           aria-invalid={titleError ? true : undefined}
           aria-describedby={titleError ? 'bookmark-edit-title-error' : undefined}
+          onFocus={showTitleStart}
           onChange={(event) => {
             setTitle(event.target.value);
             setTitleError('');
