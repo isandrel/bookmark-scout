@@ -467,6 +467,22 @@
         "message": "Abrir el administrador de marcadores",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "Abrir el panel lateral",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "No se pudo abrir el panel lateral.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Abrir ventana emergente",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "No se pudo abrir la ventana emergente.",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "No se pudo abrir el administrador de marcadores",
         "description": "Error toast title when the bookmark manager tab could not be opened"

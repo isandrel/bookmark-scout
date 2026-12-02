@@ -459,6 +459,22 @@
         "message": "開啟書籤管理員",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "開啟側邊欄",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "無法開啟側邊欄。",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "開啟彈出式視窗",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "無法開啟彈出式視窗。",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "無法開啟書籤管理員",
         "description": "Error toast title when the bookmark manager tab could not be opened"

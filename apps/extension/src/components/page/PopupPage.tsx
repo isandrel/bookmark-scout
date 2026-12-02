@@ -20,6 +20,20 @@ import '@/styles/popup.scss';
 /** Id of the placeholder row that holds the new-folder input. */
 const NEW_FOLDER_PLACEHOLDER_ID = 'temp-folder';
 
+/** `sidePanel.close()` landed after the browser typings WXT ships with. */
+type SidePanelClose = (options: { tabId: number }) => Promise<void>;
+
+function getSidePanelClose(): SidePanelClose | undefined {
+  return (browser.sidePanel as unknown as { close?: SidePanelClose } | undefined)?.close;
+}
+
+/** `action.openPopup()` is present in Chromium and Firefox, but not in every WXT typing. */
+type ActionOpenPopup = () => Promise<void>;
+
+function getActionOpenPopup(): ActionOpenPopup | undefined {
+  return (browser.action as unknown as { openPopup?: ActionOpenPopup } | undefined)?.openPopup;
+}
+
 function focusFolderRow(folderId: string | undefined): void {
   if (!folderId) return;
   document
@@ -50,6 +64,7 @@ function PopupPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const treeRef = useRef<PopupTreeHandle>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);
+  const isSidePanel = window.location.pathname.endsWith('/sidepanel.html');
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
   const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
 
@@ -291,6 +306,24 @@ function PopupPage() {
     [],
   );
 
+  /** Closes this side panel after a save; the toolbar popup has no window to close. */
+  const closeThisSidePanel = useCallback(async () => {
+    if (!isSidePanel) return;
+    const close = getSidePanelClose();
+    if (close) {
+      try {
+        const tab = await getCurrentTab();
+        if (tab.id !== undefined) {
+          await close({ tabId: tab.id });
+          return;
+        }
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to close the side panel');
+      }
+    }
+    window.close();
+  }, [isSidePanel]);
+
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
     async (folderId: string, titleOverride = saveTitle) => {
@@ -306,10 +339,11 @@ function PopupPage() {
         } catch (error) {
           bookmarkLogger.error({ error }, 'Failed to track recent folder');
         }
+        void closeThisSidePanel();
       }
       return success;
     },
-    [addBookmarkToFolder, saveTitle, withToast],
+    [addBookmarkToFolder, closeThisSidePanel, saveTitle, withToast],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -317,6 +351,41 @@ function PopupPage() {
       toast.error({ title: t('popup_openManagerFailed'), description: getErrorMessage(error) });
     });
   }, []);
+
+  const handleOpenSidePanel = useCallback(async () => {
+    if (!browser.sidePanel?.open) return;
+    try {
+      const tab = await getCurrentTab();
+      if (tab.id === undefined) throw new Error(t('popup_openSidePanelFailed'));
+      await browser.sidePanel.open({ tabId: tab.id });
+      window.close();
+    } catch (error) {
+      toast.error({
+        title: t('popup_openSidePanelFailed'),
+        description: getErrorMessage(error),
+      });
+    }
+  }, []);
+
+  const handleOpenPopup = useCallback(async () => {
+    const openPopup = getActionOpenPopup();
+    if (!openPopup) {
+      toast.error({
+        title: t('popup_openPopupFailed'),
+        description: t('popup_openPopupFailed'),
+      });
+      return;
+    }
+    try {
+      await openPopup();
+      await closeThisSidePanel();
+    } catch (error) {
+      toast.error({
+        title: t('popup_openPopupFailed'),
+        description: getErrorMessage(error),
+      });
+    }
+  }, [closeThisSidePanel]);
 
   /** Saves the current page into a folder, asking for tab access first where the page lacks it. */
   const saveCurrentPage = useCallback(
@@ -427,12 +496,21 @@ function PopupPage() {
       setPendingNewFolder(null);
       setAIRecommendations([]);
       setCurrentTabInfo(null);
+      void closeThisSidePanel();
     } catch (error) {
       setNewFolderError(describeRecommendedFolderError(error));
     } finally {
       setNewFolderSaving(false);
     }
-  }, [currentTabInfo, fetchFolders, folders, pendingNewFolder, saveTitle, truncateLength]);
+  }, [
+    closeThisSidePanel,
+    currentTabInfo,
+    fetchFolders,
+    folders,
+    pendingNewFolder,
+    saveTitle,
+    truncateLength,
+  ]);
 
   // Add temporary folder to tree
   const addTemporaryFolder = useCallback(
@@ -861,6 +939,8 @@ function PopupPage() {
           onAIRecommend={aiReady ? recommendForCurrentPage : undefined}
           onAskAI={askAIReady ? () => setAskAIOpen(true) : undefined}
           onOpenManager={handleOpenManager}
+          onToggleSurface={isSidePanel ? handleOpenPopup : handleOpenSidePanel}
+          isSidePanel={isSidePanel}
           searchOptions={searchOptions}
           onSearchOptionsChange={setSearchOptions}
           searchHistory={searchHistory.history}

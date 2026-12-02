@@ -5,7 +5,14 @@
 import type { Page } from '@playwright/test';
 import { readConfigToml } from '../config-files';
 import { expect, test, toastRegion } from './fixtures';
-import { bookmarkRow, folderRow, openPopup, seedFolder, toggleSearchOption } from './popup-helpers';
+import {
+  bookmarkRow,
+  childTitles,
+  folderRow,
+  openPopup,
+  seedFolder,
+  toggleSearchOption,
+} from './popup-helpers';
 import {
   readSettings,
   replaceSettings,
@@ -58,6 +65,51 @@ const overlaps = (a: Box, b: Box) =>
   b.left < a.right - 0.5 &&
   a.top < b.bottom - 0.5 &&
   b.top < a.bottom - 0.5;
+
+type SidePanelCalls = {
+  open: number[];
+  close: number[];
+  windowClose: number;
+  popupOpen: number;
+};
+
+/** Records surface-switching API calls without opening or closing the test page. */
+async function stubSidePanel(page: Page) {
+  await page.addInitScript(() => {
+    const calls: SidePanelCalls = { open: [], close: [], windowClose: 0, popupOpen: 0 };
+    (window as unknown as { __sidePanelCalls: SidePanelCalls }).__sidePanelCalls = calls;
+    const sidePanel = (
+      chrome as unknown as {
+        sidePanel: {
+          open?: (options: { tabId: number }) => Promise<void>;
+          close?: (options: { tabId: number }) => Promise<void>;
+        };
+      }
+    ).sidePanel;
+    sidePanel.open = async ({ tabId }) => {
+      calls.open.push(tabId);
+    };
+    sidePanel.close = async ({ tabId }) => {
+      calls.close.push(tabId);
+    };
+    const action = chrome as unknown as { action: { openPopup?: () => Promise<void> } };
+    action.action.openPopup = async () => {
+      calls.popupOpen += 1;
+    };
+    Object.defineProperty(window, 'close', {
+      configurable: true,
+      value: () => {
+        calls.windowClose += 1;
+      },
+    });
+  });
+}
+
+function sidePanelCalls(page: Page) {
+  return page.evaluate(
+    () => (window as unknown as { __sidePanelCalls: SidePanelCalls }).__sidePanelCalls,
+  );
+}
 
 async function expectSearchRowFits(page: Page) {
   // Measured after layout settles: the row decides its layout from measured widths.
@@ -334,4 +386,69 @@ test('dragging the popup corner resizes it and saves the size', async ({
 
   await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
   await expect(page.getByTestId('popup-resize-handle')).toHaveCount(0);
+});
+
+test('the toolbar button switches between the popup and the side panel', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  await stubSidePanel(page);
+  await openPopup(page, extensionId);
+
+  const toSidePanel = page.getByTestId('popup-open-side-panel');
+  await expect(toSidePanel).toBeVisible();
+  await toSidePanel.click();
+  await expect.poll(() => sidePanelCalls(page)).toEqual({
+    open: [expect.any(Number)],
+    close: [],
+    windowClose: 1,
+    popupOpen: 0,
+  });
+
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+  await expect(toSidePanel).toHaveCount(0);
+  const toPopup = page.getByTestId('popup-open-popup');
+  await expect(toPopup).toBeVisible();
+  await toPopup.click();
+  await expect.poll(() => sidePanelCalls(page)).toMatchObject({ popupOpen: 1 });
+  await expect
+    .poll(async () => {
+      const calls = await sidePanelCalls(page);
+      return calls.close.length + calls.windowClose;
+    })
+    .toBeGreaterThan(0);
+});
+
+test('a save from the side panel closes it after the toast', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  const seeded = await seedFolder(extensionWorker, 'E2E Side Panel Close', [
+    { title: 'Close Folder', children: [] },
+  ]);
+  await stubSidePanel(page);
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+  await expect(page.getByTestId('popup-open-side-panel')).toHaveCount(0);
+  await expect(page.getByTestId('popup-open-popup')).toBeVisible();
+
+  const search = page.getByRole('combobox', {
+    name: 'Search bookmarks, or type a folder name',
+  });
+  await search.fill('close folder');
+  const match = page.getByTestId('folder-matches').locator('[data-slot="folder-match"]').first();
+  await expect(match).toContainText('Close Folder');
+  await search.press('Enter');
+  await expect(toastRegion(page).getByText(/Bookmark Added$/)).toBeVisible();
+
+  await expect
+    .poll(async () => {
+      const calls = await sidePanelCalls(page);
+      return calls.close.length + calls.windowClose;
+    })
+    .toBe(1);
+  await expect.poll(() => childTitles(extensionWorker, seeded.ids['Close Folder'])).toHaveLength(1);
 });

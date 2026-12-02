@@ -483,6 +483,22 @@
         "message": "Открыть диспетчер закладок",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "Открыть боковую панель",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Не удалось открыть боковую панель.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Открыть всплывающее окно",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Не удалось открыть всплывающее окно.",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "Не удалось открыть диспетчер закладок",
         "description": "Error toast title when the bookmark manager tab could not be opened"

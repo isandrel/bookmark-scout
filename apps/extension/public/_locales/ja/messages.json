@@ -439,6 +439,22 @@
         "message": "ブックマークマネージャーを開く",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "サイドパネルを開く",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "サイドパネルを開けませんでした。",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "ポップアップを開く",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "ポップアップを開けませんでした。",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "ブックマークマネージャーを開けませんでした",
         "description": "Error toast title when the bookmark manager tab could not be opened"

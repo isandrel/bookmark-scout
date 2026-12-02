@@ -40,6 +40,7 @@ export const POPUP_SECTION_LABEL_KEYS = {
 export const POPUP_TOOLBAR_BUTTONS = [
   'expandAll',
   'openManager',
+  'openSidePanel',
   'theme',
   'openSettings',
   'aiRecommend',
@@ -52,6 +53,7 @@ export type PopupToolbarButton = (typeof POPUP_TOOLBAR_BUTTONS)[number];
 export const POPUP_TOOLBAR_BUTTON_LABEL_KEYS = {
   expandAll: 'popup_expandAll',
   openManager: 'popup_openManager',
+  openSidePanel: 'popup_openSidePanel',
   theme: 'settings_theme',
   openSettings: 'settings_title',
   aiRecommend: 'ai_folderRecommendation',

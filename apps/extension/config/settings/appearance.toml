@@ -76,10 +76,12 @@ sections = { default = [
 # The buttons beside the search box, in order: ids from POPUP_TOOLBAR_BUTTONS in
 # src/lib/popup-layout.ts, then the hidden ones marked with a leading "!" (src/lib/shown-ids.ts). A
 # button not named at all was added since and shows; the AI buttons still show
-# only once AI is set up, and Expand all only while a search is typed
+# only once AI is set up, Expand all only while a search is typed, and Open Side Panel
+# only in browsers with the Side Panel API
 toolbar_buttons = { default = [
   "expandAll",
   "openManager",
+  "openSidePanel",
   "theme",
   "!openSettings",
   "aiRecommend",

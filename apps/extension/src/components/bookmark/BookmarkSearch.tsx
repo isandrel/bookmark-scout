@@ -12,6 +12,8 @@ import {
   type LucideIcon,
   MessageCircle,
   Moon,
+  PanelLeft,
+  PanelRight,
   Regex,
   Search,
   Settings,
@@ -193,6 +195,10 @@ interface BookmarkSearchProps {
   onAskAI?: () => void;
   /** Opens the bookmark manager in a new tab. */
   onOpenManager?: () => void;
+  /** Switches between the toolbar popup and the side panel. */
+  onToggleSurface?: () => void;
+  /** True when this UI is the side panel, so the button offers to open the popup. */
+  isSidePanel?: boolean;
   isAIEnabled?: boolean;
   isAILoading?: boolean;
   searchOptions: SearchOptions;
@@ -215,6 +221,8 @@ export function BookmarkSearch({
   onAIRecommend,
   onAskAI,
   onOpenManager,
+  onToggleSurface,
+  isSidePanel = false,
   isAIEnabled = false,
   isAILoading = false,
   searchOptions,
@@ -369,6 +377,25 @@ export function BookmarkSearch({
         <LibraryBig className="h-4 w-4" />
       </Button>
     ) : null,
+    openSidePanel:
+      onToggleSurface && (isSidePanel || browser.sidePanel?.open) ? (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="shrink-0"
+          {...sample}
+          data-testid={isSidePanel ? 'popup-open-popup' : 'popup-open-side-panel'}
+          onClick={onToggleSurface}
+          title={t(isSidePanel ? 'popup_openPopup' : 'popup_openSidePanel')}
+          aria-label={t(isSidePanel ? 'popup_openPopup' : 'popup_openSidePanel')}
+        >
+          {isSidePanel ? (
+            <PanelLeft className="h-4 w-4" />
+          ) : (
+            <PanelRight className="h-4 w-4" />
+          )}
+        </Button>
+      ) : null,
     openSettings: (
       <Button
         variant="ghost"

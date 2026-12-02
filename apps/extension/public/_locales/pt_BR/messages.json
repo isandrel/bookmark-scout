@@ -467,6 +467,22 @@
         "message": "Abrir gerenciador de favoritos",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "Abrir painel lateral",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Não foi possível abrir o painel lateral.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Abrir popup",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Não foi possível abrir o popup.",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "Não foi possível abrir o gerenciador de favoritos",
         "description": "Error toast title when the bookmark manager tab could not be opened"

@@ -459,6 +459,22 @@
         "message": "북마크 관리자 열기",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
     },
+    "popup_openSidePanel": {
+        "message": "사이드 패널 열기",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "사이드 패널을 열 수 없습니다.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "팝업 열기",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "팝업을 열 수 없습니다.",
+        "description": "Toast title when the toolbar popup could not be opened"
+    },
     "popup_openManagerFailed": {
         "message": "북마크 관리자를 열 수 없습니다",
         "description": "Error toast title when the bookmark manager tab could not be opened"

@@ -41,3 +41,113 @@
 - 需在完整 Bun 环境执行 lint、typecheck、Chrome 构建和 `journey-popup-save` / `newcomer-copy` E2E。
 - 标题覆盖只作用于弹窗/侧边栏的可见保存路径；快捷键快速保存不由这个输入框影响，这是刻意的。
 - 用户清空输入框时回退到当前标签页标题，而不是保存空标题。
+
+## 追问：向下拖拽是否有限制
+
+- 是的，向下拖高度有上限。当前配置在 `apps/extension/config/settings/appearance.toml:36-37`：宽度 300–800px、高度 300–600px，默认 400×500，步进 50px。
+- 浏览器工具栏弹窗本身有尺寸上限，Chrome/Edge 通常是 800×600；`use-popup-size.ts` 的 `clampPopupSize()` 在拖动时会把值钳制到这两个范围，并按整数像素四舍五入，所以拖到底就是 600px 高，再往外拖不会继续变大。
+- 键盘 `End` 也会直接到 800×600，`Home` 回到 300×300；方向键每次 50px。
+- Firefox 理论上可允许更大的弹窗，但本项目所有浏览器共用这套配置，保持一致，因此同样限制在 600px 高。
+- 如果确实需要更高的列表区域，可以改用侧边栏（铺满浏览器侧边面板）或书签管理器页面；工具栏弹窗无法绕过浏览器上限。
+
+### 2026-12-02 追问：能否把高度调到“不超过屏幕”
+
+- 结论：**工具栏 action popup 不能**。浏览器对 action popup 有硬性尺寸上限，Chromium 系为 800×600，Firefox 也是 800×600；浏览器先测量 HTML 内容，再在这个上限内绘制弹窗，没有 JS/CSS API 能把它放大到屏幕高度。`chrome.windows` 调整的是浏览器窗口，不是 action popup。
+- 参考：
+  - https://extension.js.org/zh-Hans/docs/implementation-guide/popup-sizing （Chromium 与 Firefox 都是 800×600 硬上限，内容超出只出滚动条）
+  - https://bugzilla.mozilla.org/show_bug.cgi?id=1545886 （Firefox 用户提出放大 WebExtension popup 的诉求，被关闭为重复需求）
+  - https://addons.mozilla.org/firefox/addon/chrome-tab-search （Firefox 附加组件页明确说明 popup 限 800×600）
+- 当前实现已经把设置上限压在浏览器上限内：`appearance.toml` 高 300–600、宽 300–800，`clampPopupSize()` 再钳制一次。把配置改成屏幕高度只会得到“设置写 1200、实际弹窗仍 600px”的不一致。
+- 可行替代方案：
+  1. **侧边栏**：`sidepanel.html` 复用 `PopupPage`，铺满侧边面板，高度随浏览器窗口，用户还能拖侧栏宽度；无需新增页面。
+  2. **独立扩展窗口 / 新标签页**：在弹窗里加一个“放大”按钮，用 `browser.windows.create({ url: 'popup.html', height: <屏幕可用高度> })` 或 `browser.tabs.create({ url: 'popup.html' })` 打开同一个界面；这样可以按屏幕尺寸设置高度，但它不再是工具栏弹窗，关闭行为和焦点行为不同。
+  3. **书签管理器**：已有完整高度页面，但不是快速保存弹窗。
+- 已向用户说明限制并等待选择：要“侧边栏/管理器”路线，还是新增“在大窗口打开”入口。
+
+### “大窗口入口”具体是什么
+
+- 不是把工具栏弹窗撑大，而是在现有弹窗搜索框右侧加一个小按钮（例如 `Maximize2` 图标，`aria-label` 为“在大窗口打开”/ `Open in large window`），点击后打开**同一个** `PopupPage` UI，但承载界面换成可接近屏幕高度的扩展窗口或标签页。
+- 两种承载方式：
+  1. **独立扩展窗口（推荐）**：调用 `browser.windows.create({ url: browser.runtime.getURL('popup.html?surface=window'), type: 'popup', width, height })`。高度取 `window.screen.availHeight` 减去配置的外边距，宽度取当前弹窗宽度或配置的默认值。它仍集中在自己的小窗口里，行为接近原弹窗，可以通过 `browser.windows.update()` 随拖拽调整尺寸。
+  2. **新标签页**：调用 `browser.tabs.create({ url: browser.runtime.getURL('popup.html') })`，直接占满整个标签页区域，实现最简单、高度天然接近屏幕，但外观和普通网页一样，且关闭行为不同。
+- 需要一起处理的细节：
+  - 给大窗口传 `?surface=window`，页面里据此隐藏/改造现有的 `PopupResizeHandle`：普通工具栏弹窗继续用 CSS 变量预览；独立窗口改为调用 `browser.windows.update()` 改变真实窗口尺寸。
+  - 尺寸默认值、边距、上限不能写死在 `src/`，应放 `config/ui/` 并由 `readConfig` 校验；沿用现有的 `popupWidth/popupHeight` 作为宽度/初始高度。
+  - 入口按钮需要 12 种语言文案，并在 `DESIGN.md` 的搜索行说明。
+  - E2E 覆盖按钮打开新页面/窗口、标题编辑和保存仍可用；由于 Playwright 对扩展窗口的捕获方式不同，标签页方案更容易测试。
+- 该入口不改变点击工具栏图标的默认行为；用户仍可继续用 600px 小弹窗，只是多一个“放大”选择。
+
+### 再次确认：高度上限就是 600px
+
+- 是的。工具栏扩展弹窗（action popup）的浏览器硬上限是 **800×600**，高度最多 600px；本项目 `config/settings/appearance.toml:37` 也把 `popupHeight` 配成 `min=300, max=600, default=500`，拖动时 `clampPopupSize()` 会再次钳制。
+- 宽度同理最多 800px。这个限制来自浏览器本身，不是本项目代码刻意限制得比浏览器更严；改配置项只能降低上限，不能突破浏览器上限。
+- 只有换成侧边栏、独立扩展窗口或标签页，才能超过 600px 高度。
+
+## 新需求：在弹窗加“切换侧边栏”选项，侧边栏保存后自动关闭
+
+### 调研
+
+- 项目已经有 `sidepanel.html` 入口，复用同一个 `PopupPage`；`sidePanel` 权限已在 Chrome/Edge 清单里声明（Firefox 没有此 API，需要运行时隐藏按钮）。
+- `browser.sidePanel.open()` 必须来自用户手势；弹窗搜索框按钮点击满足要求。打开时用 `tabId` 走标签页专用面板，便于之后用 `browser.sidePanel.close({ tabId })` 精确关闭。
+- `sidePanel.close()` 是 Chrome 141+ API；旧版本没有该 API 时回退到 `window.close()`，并捕获错误记录日志，不影响保存结果。
+- 搜索框右侧按钮不是硬编码进 JSX：现有 `POPUP_TOOLBAR_BUTTONS` + `config/settings/appearance.toml` 的 `toolbar_buttons` 决定顺序和显隐，新按钮应作为新 id 加入，保持可定制和低宽度自动堆叠行为。
+
+### 实现计划
+
+1. `popup-layout.ts` 新增 `openSidePanel` 按钮 id 和 Options 标签键；`appearance.toml` 默认显示。
+2. `BookmarkSearch` 接受 `onOpenSidePanel`，渲染 `PanelRight` 图标按钮；仅在回调存在且 `browser.sidePanel?.open` 可用时显示。
+3. `PopupPage` 提供打开回调：取当前标签页 → `browser.sidePanel.open({ tabId })` → `window.close()`；错误用新文案 toast。
+4. `PopupPage` 识别当前是否为 `sidepanel.html`，保存成功后调用 `browser.sidePanel.close({ tabId })`（或 `window.close()` 回退）；普通按钮保存、搜索框 Enter 保存、树行保存和 AI 新建文件夹保存都走同一路径。
+5. 12 种语言新增 `popup_openSidePanel` 与 `popup_openSidePanelFailed`；`DESIGN.md` 更新搜索行说明；E2E 覆盖按钮可见性和侧边栏不显示该按钮。
+
+### 实际改动
+
+- `src/lib/popup-layout.ts`：`POPUP_TOOLBAR_BUTTONS` 增加 `openSidePanel`，Options 标签键指向 `popup_openSidePanel`。
+- `config/settings/appearance.toml`：默认 `toolbar_buttons` 增加 `openSidePanel`；注释说明它只在有 Side Panel API 的浏览器显示。因为 `shown-ids.ts` 会把“存储列表未命名的新 id”按配置位置插入，此前自定义过按钮顺序的用户也会看到这个新按钮，除非手动隐藏。
+- `src/components/bookmark/BookmarkSearch.tsx`：新增可选 `onOpenSidePanel`，按工具栏按钮注册表渲染 `PanelRight` 图标按钮（`data-testid="popup-open-side-panel"`）。只有回调存在且 `browser.sidePanel?.open` 可用时显示，因此 Firefox 自动隐藏。
+- `src/components/page/PopupPage.tsx`：
+  - `isSidePanel` 由 `window.location.pathname.endsWith('/sidepanel.html')` 判断；打开侧栏的回调只在弹窗传入。
+  - 打开流程：取当前标签页 → `browser.sidePanel.open({ tabId })` → `window.close()`；失败时 toast `popup_openSidePanelFailed`。
+  - 保存成功（普通保存、Enter 保存到匹配文件夹、树行保存、AI 新建文件夹成功或重复）后调用 `closeSidePanelAfterSave()`；仅在侧栏页面生效，优先 `sidePanel.close({ tabId })`，不可用时回退 `window.close()`，关闭失败只记日志，不影响保存 toast。
+  - 修正过一次声明顺序问题：`handleSaveToFolder` 的依赖数组不能先于 `closeSidePanelAfterSave` 的 `const` 初始化引用它，否则渲染阶段会触发 TDZ 错误；现在关闭回调定义在保存回调之前。
+  - 为 `sidePanel.close()` 增加 `SidePanelClose` 类型封装并经由 `getSidePanelClose()` 读取；该 API 晚于项目所依赖的 WXT 浏览器类型，直接访问可能在 typecheck 下报错。
+- `public/_locales/*/messages.json`：12 种语言均新增 `popup_openSidePanel` 和 `popup_openSidePanelFailed`。
+- `DESIGN.md`：侧栏说明改为“保存成功后 toast 出现后关闭”，搜索行组件说明增加 `PanelRight` 按钮及其浏览器限制。
+- `tests/e2e/popup-layout.spec.ts`：新增两个 E2E：弹窗显示并能点击“打开侧边栏”，侧栏自身隐藏该按钮；侧栏保存成功后触发一次关闭（`sidePanel.close` 或 `window.close` 回退都算满足契约）。测试用 init script 拦截 `chrome.sidePanel.open/close` 与 `window.close`，避免真的关闭测试页或侧栏。
+
+### 离线验证
+
+- `git diff --check`：通过；只有 `docs/analysis/assistant-log.md` 的 LF/CRLF 提示。
+- 12 个 `messages.json` 均可用 `JSON.parse` 解析，并包含 `popup_openSidePanel`、`popup_openSidePanelFailed`、`newcomer_pageToSaveLabel`。
+- 新增 TS/E2E 代码行均不超过 100 字符；仓库原有的长行未改动。
+- `node --experimental-strip-types --check` 对 `popup-layout.ts` 与 `popup-layout.spec.ts` 的语法抽查通过。
+- 环境无 `bun`、无 `node_modules`，因此 `nx run extension:lint`、typecheck、build 和 Playwright E2E 尚未运行；这不是实现失败，只是缺少依赖。
+
+### 仍需真机/依赖环境验证
+
+1. `bun install` 后执行 `bunx nx run extension:lint`、`bunx nx run extension:typecheck`、`bunx nx run extension:build:chrome`。
+2. 在 Chrome/Edge 中点击弹窗的 `PanelRight` 按钮，确认侧栏打开且弹窗关闭；在 Firefox 中确认按钮不显示。
+3. 在侧栏保存一个书签，确认书签写入成功、toast 可见，且侧栏随后关闭；在旧版 Chromium 上确认 `window.close()` 回退行为。
+4. 若 `sidePanel.close()` 在目标 Chrome 版本不可用，考虑把 `browser.sidePanel.close` 的兼容封装抽成可单测工具，避免依赖 E2E 的回退分支推断。
+
+### 追问：设置在哪里切换
+
+- 用户问“设置在哪里切换”。这里的“切换”不是一个全局默认模式开关，而是弹窗搜索框右侧的可配置按钮；Options 控制的是这个按钮是否显示及顺序。
+- 路径：扩展 Options → **外观** → **弹出窗口** → **工具栏按钮**。列表里勾选 **打开侧边栏** 即显示按钮，取消勾选即隐藏，可拖动排序；该项默认勾选。
+- 实际使用：在弹窗里点搜索框右侧的 `PanelRight`「打开侧边栏」按钮，会打开当前标签页的侧边栏并关闭弹窗。侧边栏里没有“切回弹窗”的按钮，浏览器自己的侧边栏关闭按钮即可退出。
+- 实现依据：`PopupLayoutPanel` 的 `setting="popupToolbarButtons"` 列表使用 `POPUP_TOOLBAR_BUTTON_LABEL_KEYS` 渲染标签；`openSidePanel` 对应 `popup_openSidePanel`（中文“打开侧边栏”）。Firefox 无 Side Panel API，即使设置里勾选，按钮也不会渲染。
+
+### 追问：按钮放在弹窗哪里最好，要能随时切换
+
+- 用户接着问“把这个选项添加到弹窗的哪个位置比较好，能随时切换”。
+- 结论：放在**顶部搜索工具栏**，也就是现有 `PanelRight` 所在的那一行。理由：这一行在 `BookmarkSearch` 里，位于可滚动书签树之外，始终固定在弹窗顶部；它本来就是“打开管理器、主题、设置、AI”等跨页面动作的家。放这里不会随树滚动消失，也不会挤占底部 28px 快捷键提示条。
+- 浏览器能力确认：`action.openPopup()` 在 Chrome/Edge 88+、Firefox 109+ 可用，且必须在用户手势里调用。因此可以做真正的双向切换，而不是只能单向打开侧边栏。
+- 已把单向按钮改成双向：
+  - 弹窗：`data-testid="popup-open-side-panel"`，`PanelRight`，标题“打开侧边栏”，点击后 `sidePanel.open({ tabId })` → `window.close()`。
+  - 侧边栏：`data-testid="popup-open-popup"`，`PanelLeft`，标题“打开弹窗”，点击后先 `action.openPopup()`（保持用户手势），再 `closeThisSidePanel()`。
+  - `closeSidePanelAfterSave` 改名为 `closeThisSidePanel`，保存后与切换回弹窗共用同一个关闭逻辑。
+  - `getActionOpenPopup()` 做类型兼容封装，避免 WXT 类型未包含 `openPopup` 时 typecheck 报错。
+- 12 种语言新增 `popup_openPopup`（打开弹窗）与 `popup_openPopupFailed`（无法打开弹窗）；写入前确认全部是 UTF-8 无 BOM、CRLF，写回时按原编码/原换行追加，已再次解析校验。
+- E2E 更新：`popup-layout.spec.ts` 的 stub 增加 `chrome.action.openPopup` 记录；第一个用例改为验证弹窗→侧边栏→弹窗双向切换；第二个用例仍验证侧边栏保存后关闭，并确认侧边栏显示的是“打开弹窗”按钮。
+- `DESIGN.md` 同步改为双向切换说明。
+- 仍需在依赖环境跑 lint/typecheck/build/E2E，并在 Chrome/Edge 真机确认从侧边栏点“打开弹窗”时浏览器确实弹出工具栏弹窗。
