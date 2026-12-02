@@ -11018,5 +11018,23 @@
     "settings_popupMenusKeep": {
         "message": "“$1”中至少有一项始终显示。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "书签已重命名",
+        "description": "该页面已保存在文件夹中，因此更新了书签名称。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "“$folder$”中的书签已改名为“$title$”。",
+        "description": "在弹窗中修改已保存书签名称后的提示。folder 是文件夹，title 是新名称。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

@@ -11504,5 +11504,23 @@
     "settings_popupMenusKeep": {
         "message": "At least one of $1 stays shown.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Bookmark renamed",
+        "description": "The page was already saved in the folder, so its bookmark title was updated."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "The bookmark in \"$folder$\" is now named \"$title$\".",
+        "description": "Toast after renaming an already saved bookmark from the Page to save title. folder is the folder, title the new title.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

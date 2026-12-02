@@ -15,6 +15,8 @@ export type BookmarkOperationResult = {
   skipped?: boolean;
   /** Nothing happened and nothing needs to be said: a repeated click or a drop in place. */
   silent?: boolean;
+  /** The page was already saved in the folder, and its bookmark title was updated. */
+  titleUpdated?: boolean;
 };
 
 /** `expand`/`collapse` open or close every folder of the search results; `null` is automatic. */
@@ -258,18 +260,33 @@ export const useBookmarkStore = create<BookmarkState>()(
         }
 
         // The duplicate check below cannot see a save that has not finished yet, so a double
-        // click, or two clicks before the first save lands, must not start a second save.
-        return runOnce(`add\n${folderId}\n${tab.url ?? ''}`, async () => {
+        // click, or two clicks before the first save lands, must not start a second save. The title
+        // is part of the key: renaming the page and saving again is a different operation.
+        const title = titleOverride?.trim() || tab.title || t('popup_untitled');
+        return runOnce(`add\n${folderId}\n${tab.url ?? ''}\n${title}`, async () => {
           set((state) => ({ addingToFolderIds: [...state.addingToFolderIds, folderId] }));
           try {
             const parentFolder = await getBookmark(folderId);
-            const title = titleOverride?.trim() || tab.title || t('popup_untitled');
             const truncatedTitle = await quoteToastItemTitle(title);
             const folderTitle = await quoteToastItemTitle(parentFolder.title);
 
-            // Saving the same page into the same folder twice only creates a duplicate.
+            // Saving the same page into the same folder twice does not create a second bookmark.
+            // A changed title at the top of the popup renames the one that is already there.
             const siblings = tab.url ? await getBookmarkChildren(folderId) : [];
-            if (siblings.some((child) => child.url === tab.url)) {
+            const existing = tab.url ? siblings.find((child) => child.url === tab.url) : undefined;
+            if (existing) {
+              if (title !== existing.title) {
+                await recordBookmarkWrites(
+                  { action: 'edit', title: existing.title },
+                  (writer) => writer.update(existing.id, { title }),
+                );
+                await treeSync.applyChanges([{ type: 'changed', id: existing.id, title }]);
+                return {
+                  success: true,
+                  titleUpdated: true,
+                  message: t('toast_bookmarkTitleUpdatedDesc', [folderTitle, truncatedTitle]),
+                };
+              }
               return {
                 success: false,
                 skipped: true,

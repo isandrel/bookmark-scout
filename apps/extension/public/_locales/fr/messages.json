@@ -11504,5 +11504,23 @@
     "settings_popupMenusKeep": {
         "message": "Au moins une de ces commandes reste affichée : $1.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Favori renommé",
+        "description": "La page était déjà enregistrée dans le dossier, donc le titre du favori a été mis à jour."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Le favori dans « $folder $ » s’appelle désormais « $title $ ».",
+        "description": "Notification après le renommage d’un favori déjà enregistré. folder est le dossier, title le nouveau titre.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

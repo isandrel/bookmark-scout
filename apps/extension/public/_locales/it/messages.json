@@ -11504,5 +11504,23 @@
     "settings_popupMenusKeep": {
         "message": "Almeno uno tra $1 resta visibile.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Segnalibro rinominato",
+        "description": "La pagina era già salvata nella cartella, quindi è stato aggiornato il titolo del segnalibro."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Il segnalibro in \"$folder$\" ora si chiama \"$title$\".",
+        "description": "Notifica dopo la rinomina di un segnalibro già salvato. folder è la cartella, title il nuovo titolo.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

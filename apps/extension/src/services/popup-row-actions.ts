@@ -31,6 +31,8 @@ export type ActionPopupHost = {
   addFolder: (folder: BookmarkTreeNode) => void;
   /** Starts the popup's delete flow: confirmation when enabled, then an undo toast. */
   requestDeletion: (node: BookmarkTreeNode) => void;
+  /** Opens the rename dialog for the bookmark or folder. */
+  edit: (node: BookmarkTreeNode) => void;
   /** The URLs opening the node would open: the bookmark, or the bookmarks directly in a folder. */
   openableUrls: (node: BookmarkTreeNode) => string[];
   /** Opens the node (asking first for many tabs). */

@@ -11412,5 +11412,23 @@
     "settings_popupMenusKeep": {
         "message": "$1 중 하나 이상은 항상 표시됩니다.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "북마크 이름을 변경했습니다",
+        "description": "이미 폴더에 저장된 페이지이므로 북마크 이름을 업데이트했습니다."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "\"$folder$\"의 북마크 이름을 \"$title$\"로 변경했습니다.",
+        "description": "저장된 북마크의 이름을 바꿀 때 표시되는 알림입니다. folder는 폴더, title은 새 이름입니다.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

@@ -269,3 +269,34 @@
 - 12 种语言新增 `popup_foldersOnly`、`popup_showAllBookmarks`、`settings_popupFoldersOnly`、`settings_popupFoldersOnlyDesc`；沿用 UTF-8 无 BOM、CRLF，用 Latin1 字节恒等法写回，写后逐个解析 JSON 校验。
 - 测试：`popup-layout.test.ts` 验证纯树过滤与 device 默认；`popup-customize.spec.ts` 验证按钮切换、网页行消失、文件夹路径保留、重载后状态保持、关闭后网页行恢复；`settings-matrix.ts` 补齐覆盖。
 - 本轮验证：`git diff HEAD --check` 通过；7 个改动的 `.ts` 文件经 `stripTypeScriptTypes()` 与 `vm.SourceTextModule` 解析通过；12 个 locales 的新键、JSON、无 BOM、CRLF 全部通过。完整 lint/typecheck/build/E2E 仍未运行：当前环境没有 `bun` 和 `node_modules`。
+
+## 新需求：树行“改名”按钮 + 已保存网页改标题后保存应更新名称
+
+- 用户反馈两点：① 弹窗/侧边栏行尾悬停按钮（展开、加书签、加文件夹、删除、⋯）缺少改名入口；② 顶部“要保存的页面：”输入框改了标题后再保存到已有该 URL 的文件夹，只提示“已经保存过”，希望直接更新已有书签名称。
+- 根因：
+  - `services/item-actions.ts` 的 `edit` 只有 `itemMenu`（管理器用），没有 `popupMenu`，所以弹窗树拿不到这个动作；图标 `pencil` 已存在。
+  - `stores/bookmark-store.ts` 的 `addBookmarkToFolder` 在重复分支只比较 `siblings.some(child.url === tab.url)` 后返回 `{ success:false, skipped:true }`；`titleOverride` 只用于拼 toast，没有写入浏览器。`runOnce` 的 key 也不含标题，改标题后立刻再保存会被静默吞掉。
+- 实现：
+  - `item-actions.ts` 给 `edit` 补 `popupMenu`：标签 `menu_rename`，`available` 排除 Firefox 分隔符和不可修改节点，`run` 调 `host.edit(node)`。
+  - `services/popup-row-actions.ts` 的 `ActionPopupHost` 新增 `edit`；`components/bookmark/PopupTreeProvider.tsx` 新增 `onEdit` prop 并接进 actionHost。
+  - `config/ui/popup-actions.toml`：`bookmark = [["delete","edit"], ...]`、`folder = [["expandSubfolders","addBookmark","addFolder","edit","delete"], ...]`，按钮数改为 2/5，铅笔默认就显示在原按钮旁边；用户仍可在 Options → 行为 → 弹窗菜单里隐藏或重排。
+  - `PopupPage.tsx` 新增 `editTarget` 状态与 `handleEditNode` / `handleEditClose`，把树行节点转成管理器的 `Bookmark` 后复用 `BookmarkEditDialog`；`onSaved={refreshFolders}`，树靠已有 `bookmarks.onChanged` 事件即时更新。对话框沿用 `recordBookmarkWrites`，所以 Ctrl+Z 和历史记录照常工作。
+  - `BookmarkEditDialog.tsx` 加可选 `contentClassName`，弹窗传 `w-11/12 max-w-sm p-4`，适配 300–800px 弹窗；管理器调用不受影响。
+  - `bookmark-store.ts`：标题提前计算并加入 `runOnce` key；重复分支改为找 `existing`，标题不同则 `recordBookmarkWrites({action:'edit'})` + `writer.update(id,{title})` + `treeSync.applyChanges([{type:'changed'}])`，返回 `success:true, titleUpdated:true` 和新 toast；标题相同才保留原来的“已保存”提示。
+  - `PopupPage.tsx` 的 `withToast` 支持成功标题回调，保存结果按 `titleUpdated` 选 “Bookmark added” 或 “Bookmark renamed”。AI 建议的新建文件夹路径也同步：`ai-recommendation.ts` 在重复分支里按传入标题改名并返回 `titleUpdated`，`handleConfirmNewFolder` 用同一个“已重命名”toast，避免同一弹窗里两条保存路径表现不一致。
+  - 12 种语言新增 `toast_bookmarkTitleUpdated` 与 `toast_bookmarkTitleUpdatedDesc`；沿用 UTF-8 无 BOM + CRLF，Latin1 字节恒等法写入。一次性脚本 `.tmp-add-locale-renamed.cjs` 已删除。
+  - `DESIGN.md` 更新顶部标题行的重复保存语义和树行 Rename 按钮说明。
+- 测试：
+  - `popup-action-menus.test.ts`：默认按钮改为 Delete+Rename（文件夹为五个），校验 `edit` 标签与 host 回调；`popup-customize.spec.ts` 同步更新按钮断言。
+  - `bookmark-store.test.ts`：新增“已保存网页改标题后再次保存会改名、只留一个书签、进入 undo 历史”的用例。
+  - `ai-recommendation.test.ts`：新增 AI 新建路径重复时改名的用例，原重复用例断言 `titleUpdated` 为空。
+  - `popup-tree-actions.spec.ts`：新增用铅笔按钮分别改文件夹名和网页名的 E2E；`journey-popup-save.spec.ts`：新增顶部改标题后再次保存更新已有书签的 E2E。
+- 验证：`git diff --check` 通过；12 个 locales 全部 JSON 解析通过、无 BOM、保持 CRLF；10 个改动的 `.ts` 文件通过 `node --experimental-strip-types --check`。当前环境无 `bun`/`node_modules`，完整 lint/typecheck/build/E2E 仍未运行；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome` 和新增的三组 E2E，并在 Chrome/Edge 真机确认铅笔按钮、改名即时刷新、以及改标题后保存只更新名称不弹“已经保存过”。
+
+## 修复：加载构建目录报 “Variable $folder$ used but not defined.”
+
+- 用户从 `D:/Source/4 插件/bookmark-scout-chrome` 加载未打包扩展时，Chrome 报 “Variable $folder$ used but not defined. 无法加载清单。”
+- 根因：本轮新增的 `toast_bookmarkTitleUpdatedDesc` 文案使用了命名占位符 `$folder$` / `$title$`，但没有像其它文案那样提供 `placeholders` 定义；Chrome 加载扩展时会校验 `_locales/*/messages.json`，发现未声明的变量就拒绝加载。
+- 修复：为 12 种语言的该条消息补齐 `placeholders`：`folder → $1`、`title → $2`，并把 description 里的 `$folder$/$title$` 改成普通文字（避免再次被当成变量）。源目录 `apps/extension/public/_locales` 与用户实际加载的构建目录 `../bookmark-scout-chrome/_locales` 都已修复；构建目录的文案是单行压缩 JSON，按原格式写回，未加 BOM。
+- 验证：两个目录下 12 种语言均 JSON 解析通过、无 BOM；扫描所有消息，不再有“message 含 `$name$` 但没有 placeholders”的条目；构建清单引用的 5 个 `__MSG_*__` 键都存在；`git diff --check` 通过。
+- 用户下一步：在 `chrome://extensions` 重新加载该目录即可；后续重新构建会从已修好的源文案生成，不会再出现这个错误。

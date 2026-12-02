@@ -13,7 +13,12 @@ import { bookmarksWithUrl } from './quick-save-helpers';
 test.use({ grantPermissions: ['tabs'], viewport: { width: 1400, height: 900 } });
 
 /** Saves the page the popup runs in to the folder matching `query`, and returns its address. */
-async function saveFromPopupByFolderName(page: Page, query: string, folderTitle: string) {
+async function saveFromPopupByFolderName(
+  page: Page,
+  query: string,
+  folderTitle: string,
+  toastTitle: RegExp = /Bookmark Added$/,
+) {
   const search = page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
   await search.fill(query);
   const match = page.getByTestId('folder-matches').locator('[data-slot="folder-match"]').first();
@@ -21,7 +26,7 @@ async function saveFromPopupByFolderName(page: Page, query: string, folderTitle:
   // What the welcome page promises: Enter saves into the first match, highlighted meanwhile.
   await expect(match).toHaveAttribute('data-active', 'true');
   await search.press('Enter');
-  await expect(toastRegion(page).getByText(/Bookmark Added$/)).toBeVisible();
+  await expect(toastRegion(page).getByText(toastTitle)).toBeVisible();
   return page.url();
 }
 
@@ -57,6 +62,40 @@ test('a popup save by folder name appears at its path in the manager', async ({
   await expect(manager.getByTestId('breadcrumb')).toContainText('E2E Journey Save');
   await expect(managerRow(manager, customTitle)).toHaveCount(1);
   expect(await childTitles(extensionWorker, notesId)).toEqual([customTitle]);
+});
+
+test('renaming an already saved page from the popup updates its bookmark title', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  const seeded = await seedFolder(extensionWorker, 'E2E Journey Rename', [
+    { title: 'Typescript Notes', children: [] },
+  ]);
+  const notesId = seeded.ids['Typescript Notes'];
+  await openPopup(page, extensionId);
+  const url = page.url();
+  const originalTitle = await page.title();
+  await saveFromPopupByFolderName(page, 'typescript notes', 'Typescript Notes');
+  await expect
+    .poll(() => bookmarksWithUrl(extensionWorker, url))
+    .toEqual([expect.objectContaining({ parentId: notesId, title: originalTitle })]);
+
+  await page.getByTestId('current-page-title-input').fill('Renamed from the popup');
+  await saveFromPopupByFolderName(
+    page,
+    'typescript notes',
+    'Typescript Notes',
+    /Bookmark renamed$/,
+  );
+
+  // One bookmark, with the new title: the second save did not create a copy or say "Already saved".
+  await expect
+    .poll(() => bookmarksWithUrl(extensionWorker, url))
+    .toEqual([expect.objectContaining({ parentId: notesId, title: 'Renamed from the popup' })]);
+  expect(await childTitles(extensionWorker, notesId)).toEqual(['Renamed from the popup']);
+  await expect(toastRegion(page).getByText('Already saved')).toHaveCount(0);
 });
 
 test('the manager undoes and redoes a save made in the popup', async ({

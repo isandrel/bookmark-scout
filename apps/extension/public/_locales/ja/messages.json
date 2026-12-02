@@ -11412,5 +11412,23 @@
     "settings_popupMenusKeep": {
         "message": "「$1」のうち少なくとも 1 つは常に表示されます。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "ブックマーク名を変更しました",
+        "description": "このページはすでにフォルダーに保存されているため、ブックマーク名を更新しました。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "「$folder$」内のブックマーク名を「$title$」に変更しました。",
+        "description": "保存済みブックマークを改名したときの通知。folder はフォルダー、title は新しい名前です。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

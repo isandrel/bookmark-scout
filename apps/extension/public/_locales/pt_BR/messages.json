@@ -11504,5 +11504,23 @@
     "settings_popupMenusKeep": {
         "message": "Pelo menos um destes comandos continua visível: $1.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Marcador renomeado",
+        "description": "A página já estava salva na pasta, então o título do marcador foi atualizado."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "O marcador em \"$folder$\" agora se chama \"$title$\".",
+        "description": "Aviso ao renomear um marcador já salvo. folder é a pasta e title o novo título.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

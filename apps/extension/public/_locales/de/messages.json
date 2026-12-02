@@ -11504,5 +11504,23 @@
     "settings_popupMenusKeep": {
         "message": "Mindestens einer der Befehle $1 bleibt sichtbar.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Lesezeichen umbenannt",
+        "description": "Die Seite war bereits im Ordner gespeichert, daher wurde der Titel des Lesezeichens aktualisiert."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Das Lesezeichen in „$folder$“ heißt jetzt „$title$“.",
+        "description": "Meldung nach dem Umbenennen eines bereits gespeicherten Lesezeichens. folder ist der Ordner, title der neue Titel.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

@@ -10990,5 +10990,23 @@
     "settings_popupMenusKeep": {
         "message": "Setidaknya salah satu dari $1 tetap ditampilkan.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Markah diganti nama",
+        "description": "Halaman sudah tersimpan di folder, jadi judul markahnya yang diperbarui."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Markah di \"$folder$\" sekarang bernama \"$title$\".",
+        "description": "Notifikasi setelah mengganti nama markah yang sudah tersimpan. folder adalah folder, title judul baru.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

@@ -11018,5 +11018,23 @@
     "settings_popupMenusKeep": {
         "message": "「$1」中至少有一項會一直顯示。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "書籤已重新命名",
+        "description": "此頁面已儲存在資料夾中，因此更新了書籤名稱。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "「$folder$」中的書籤已改名為「$title$」。",
+        "description": "在彈窗中修改已儲存書籤名稱後的提示。folder 是資料夾，title 是新名稱。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
     }
 }

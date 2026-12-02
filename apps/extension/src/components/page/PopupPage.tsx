@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import type { BookmarkEditTarget } from '@/components/bookmarks/BookmarkEditDialog';
 import type { BookmarkTreeNode, DragOperation, FaviconDisplay } from '@/types';
 import '@/styles/popup.scss';
 
@@ -296,7 +297,7 @@ function PopupPage() {
   const withToast = useCallback(
     async (
       operation: () => Promise<BookmarkOperationResult>,
-      successTitle: string,
+      successTitle: string | ((result: BookmarkOperationResult) => string),
       errorTitle: string,
       successNote?: (result: BookmarkOperationResult) => string | undefined,
     ) => {
@@ -312,7 +313,7 @@ function PopupPage() {
       }
       const note = successNote?.(result);
       toast.success({
-        title: successTitle,
+        title: typeof successTitle === 'function' ? successTitle(result) : successTitle,
         description: note ? `${result.message} ${note}` : result.message,
       });
       return true;
@@ -356,7 +357,7 @@ function PopupPage() {
     async (folderId: string, titleOverride = saveTitle) => {
       const success = await withToast(
         () => addBookmarkToFolder(folderId, titleOverride),
-        t('toast_bookmarkAdded'),
+        (result) => t(result.titleUpdated ? 'toast_bookmarkTitleUpdated' : 'toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
       if (success) {
@@ -541,11 +542,19 @@ function PopupPage() {
       const path = result.folderTitles
         .map((title) => truncateText(getBookmarkDisplayTitle(title), truncateLength))
         .join(FOLDER_PATH_SEPARATOR);
-      if (result.status === 'duplicate') {
+      if (result.status === 'duplicate' && !result.titleUpdated) {
         // Nothing changed, like saving a page into a folder that already has it.
         toast({
           title: t('ai_newFolderDuplicate'),
           description: t('ai_newFolderDuplicateDesc', path),
+        });
+      } else if (result.titleUpdated) {
+        toast.success({
+          title: t('toast_bookmarkTitleUpdated'),
+          description: t('toast_bookmarkTitleUpdatedDesc', [
+            path,
+            saveTitle || currentTabInfo?.title || '',
+          ]),
         });
       } else {
         toast.success({
@@ -629,6 +638,30 @@ function PopupPage() {
   const restoreFocusAfterRender = useCallback(() => {
     requestAnimationFrame(() => restoreFocus());
   }, [restoreFocus]);
+
+  /** The pencil on a tree row edits the same fields as the manager's Edit dialog. */
+  const [editTarget, setEditTarget] = useState<BookmarkEditTarget | null>(null);
+  const handleEditNode = useCallback(
+    (node: BookmarkTreeNode) => {
+      rememberFocus(node.parentId);
+      setEditTarget({
+        mode: 'edit',
+        bookmark: {
+          type: node.children !== undefined ? ItemTypeEnum.Folder : ItemTypeEnum.Link,
+          id: node.id,
+          parentId: node.parentId,
+          title: node.title,
+          url: node.url,
+          folderPath: '',
+        },
+      });
+    },
+    [rememberFocus],
+  );
+  const handleEditClose = useCallback(() => {
+    setEditTarget(null);
+    restoreFocusAfterRender();
+  }, [restoreFocusAfterRender]);
 
   const handleAddFolder = useCallback(
     (folderId: string) => {
@@ -930,6 +963,7 @@ function PopupPage() {
                 onAddFolder={handleAddFolder}
                 onDeleteFolder={(node) => handleDeleteRequest(node, 'folder')}
                 onDeleteBookmark={(node) => handleDeleteRequest(node, 'bookmark')}
+                onEdit={handleEditNode}
                 onCreateFolder={handleCreateFolder}
                 onCancelCreateFolder={handleCancelCreateFolder}
                 onNewFolderNameChange={setNewFolderName}
@@ -1039,6 +1073,12 @@ function PopupPage() {
         }}
       />
       <BookmarkOpenDialog opener={opener} />
+      <BookmarkEditDialog
+        target={editTarget}
+        onClose={handleEditClose}
+        onSaved={refreshFolders}
+        contentClassName="w-11/12 max-w-sm p-4"
+      />
       <RecommendedFolderDialog
         recommendation={pendingNewFolder}
         path={pendingFolderPath}

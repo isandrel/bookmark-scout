@@ -35,9 +35,10 @@ test('a popup row ⋯ menu lists the configured actions and hiding one in Option
   const row = bookmarkRow(page, 'Row Menu Link');
   await expect(row).toBeVisible();
 
-  // Delete stays the row's button; the open commands are in ⋯.
+  // Delete and Rename stay the row's buttons; the open commands are in ⋯.
   await row.hover();
   await expect(row.getByRole('button', { name: 'Delete bookmark' })).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Rename' })).toBeVisible();
   const menuButton = row.getByRole('button', { name: 'Open menu' });
   await menuButton.click();
   expect(await menuItemNames(page)).toEqual(
@@ -78,12 +79,13 @@ test('a popup row ⋯ menu lists the configured actions and hiding one in Option
   expect(names).not.toContain('Open in new window');
   await page.keyboard.press('Escape');
 
-  // Hiding Delete makes the next command the row's button.
+  // Hiding Delete leaves Rename as the row's first button, then the next command.
   await panel.getByRole('checkbox', { name: 'Delete' }).click();
   await page.reload();
   await searchBox(page).fill('Row Menu Link');
   await row.hover();
   await expect(row.getByRole('button', { name: 'Delete bookmark' })).toHaveCount(0);
+  await expect(row.getByRole('button', { name: 'Rename' })).toBeVisible();
   await expect(row.getByRole('button', { name: 'Open in new tab' })).toBeVisible();
 });
 

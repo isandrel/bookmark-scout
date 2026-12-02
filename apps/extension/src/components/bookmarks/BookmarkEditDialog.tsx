@@ -19,6 +19,8 @@ type BookmarkEditDialogProps = {
   target: BookmarkEditTarget | null;
   onClose: () => void;
   onSaved: () => void | Promise<void>;
+  /** Lets the popup use a dialog that fits a 300–800px toolbar popup. */
+  contentClassName?: string;
 };
 
 const isFolderTarget = (target: BookmarkEditTarget) =>
@@ -171,7 +173,12 @@ const DIALOG_TEXT = {
 } as const satisfies Record<string, Record<string, readonly [MessageKey, MessageKey]>>;
 
 /** Edits a bookmark's title and URL or a folder's title, or adds a bookmark or folder. */
-export function BookmarkEditDialog({ target, onClose, onSaved }: BookmarkEditDialogProps) {
+export function BookmarkEditDialog({
+  target,
+  onClose,
+  onSaved,
+  contentClassName,
+}: BookmarkEditDialogProps) {
   const [titleKey, descriptionKey] = target
     ? DIALOG_TEXT[target.mode][isFolderTarget(target) ? 'folder' : 'bookmark']
     : DIALOG_TEXT.edit.bookmark;
@@ -182,7 +189,7 @@ export function BookmarkEditDialog({ target, onClose, onSaved }: BookmarkEditDia
         if (!open) onClose();
       }}
     >
-      <DialogContent>
+      <DialogContent className={contentClassName}>
         <DialogHeader>
           <DialogTitle>{t(titleKey)}</DialogTitle>
           <DialogDescription>{t(descriptionKey)}</DialogDescription>
