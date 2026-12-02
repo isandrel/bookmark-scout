@@ -479,6 +479,22 @@
         "message": "Свернуть все",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Показывать только папки",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Показать все закладки",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Только папки",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Показывать только папки в дереве всплывающего окна и боковой панели, скрывая веб-закладки.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Открыть диспетчер закладок",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

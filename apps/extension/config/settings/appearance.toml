@@ -33,6 +33,9 @@ show_trailing_slash = false
 # Which surface the extension's action icon opens: "popup" or "sidePanel". The surface switch in
 # the popup and side panel writes this, so the next action-icon click opens the last chosen one.
 default_surface = "popup"
+# Show only folders in the popup and side panel tree, hiding web bookmarks so a path is easier to
+# follow. The Folders only button next to the surface switch writes this setting on this device.
+folders_only = false
 # Popup window size in pixels. Chrome and Edge cap extension popups at 800x600, so larger stored
 # values snap to the limit (clamp) instead of resetting. src/entrypoints/popup/index.html opens at
 # the defaults and minimums; a unit test keeps it in step with these values.
@@ -85,6 +88,7 @@ toolbar_buttons = { default = [
   "expandAll",
   "openManager",
   "openSidePanel",
+  "foldersOnly",
   "theme",
   "!openSettings",
   "aiRecommend",

@@ -25,6 +25,8 @@ export type PopupTreeProps = {
   onToggleExpandAllChildren: (node: BookmarkTreeNode) => void;
   /** Open folders, to tell whether every subfolder of a folder is open. */
   expandedIds: readonly string[];
+  /** Whether bookmark rows are hidden, so folder counts come from the whole tree. */
+  foldersOnly?: boolean;
   /** Opens bookmarks (asking first for many tabs). */
   onOpen: (urls: readonly string[], target: BookmarkOpenTarget) => void;
   /** Whether this browser lets the extension open private windows. */

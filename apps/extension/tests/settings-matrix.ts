@@ -481,6 +481,10 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     [e2e(POPUP_CUSTOMIZE, 'compact tree density makes popup rows shorter')],
     'Kept on this device.',
   ),
+  popupFoldersOnly: tested('components/bookmark/BookmarkSearch.tsx', [
+    unit('popup-layout.test.ts', 'is a device setting, off by default'),
+    e2e(POPUP_CUSTOMIZE, 'Folders only hides web bookmarks and keeps the folder path'),
+  ]),
   popupSections: tested(
     POPUP,
     [

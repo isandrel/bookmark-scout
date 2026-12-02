@@ -463,6 +463,22 @@
         "message": "Comprimi tutto",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostra solo le cartelle",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Mostra tutti i segnalibri",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Solo cartelle",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Mostra solo le cartelle nell'albero del popup e del riquadro laterale, nascondendo i segnalibri web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Apri gestione preferiti",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

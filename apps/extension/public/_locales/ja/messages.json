@@ -435,6 +435,22 @@
         "message": "すべて折りたたむ",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "フォルダーのみ表示",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "すべてのブックマークを表示",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "フォルダーのみ",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "ポップアップとサイドパネルのツリーでウェブブックマークを隠し、フォルダーのみ表示します。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "ブックマークマネージャーを開く",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

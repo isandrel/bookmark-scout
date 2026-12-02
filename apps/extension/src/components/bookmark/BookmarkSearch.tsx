@@ -7,6 +7,7 @@ import {
   CaseSensitive,
   ChevronDown,
   ChevronUp,
+  FolderTree,
   History,
   LibraryBig,
   type LucideIcon,
@@ -199,6 +200,10 @@ interface BookmarkSearchProps {
   onToggleSurface?: () => void;
   /** True when this UI is the side panel, so the button offers to open the popup. */
   isSidePanel?: boolean;
+  /** Whether the tree currently hides web bookmarks and shows folders only. */
+  foldersOnly: boolean;
+  /** Turns the folders-only tree view on or off. */
+  onToggleFoldersOnly: () => void;
   isAIEnabled?: boolean;
   isAILoading?: boolean;
   searchOptions: SearchOptions;
@@ -223,6 +228,8 @@ export function BookmarkSearch({
   onOpenManager,
   onToggleSurface,
   isSidePanel = false,
+  foldersOnly,
+  onToggleFoldersOnly,
   isAIEnabled = false,
   isAILoading = false,
   searchOptions,
@@ -396,6 +403,21 @@ export function BookmarkSearch({
           )}
         </Button>
       ) : null,
+    foldersOnly: (
+      <Button
+        variant="ghost"
+        size="icon"
+        className={cn('shrink-0', foldersOnly && 'bg-accent text-primary')}
+        {...sample}
+        data-testid="popup-folders-only"
+        aria-pressed={foldersOnly}
+        onClick={onToggleFoldersOnly}
+        title={t(foldersOnly ? 'popup_showAllBookmarks' : 'popup_foldersOnly')}
+        aria-label={t(foldersOnly ? 'popup_showAllBookmarks' : 'popup_foldersOnly')}
+      >
+        <FolderTree className="h-4 w-4" />
+      </Button>
+    ),
     openSettings: (
       <Button
         variant="ghost"

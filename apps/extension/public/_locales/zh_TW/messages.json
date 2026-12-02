@@ -455,6 +455,22 @@
         "message": "全部收合",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "只顯示資料夾",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "顯示所有書籤",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "僅顯示資料夾",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "在彈出視窗與側邊面板的書籤樹中只顯示資料夾，隱藏網頁書籤。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "開啟書籤管理員",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

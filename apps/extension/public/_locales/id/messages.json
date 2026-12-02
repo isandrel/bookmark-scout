@@ -455,6 +455,22 @@
         "message": "Ciutkan semua",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Hanya tampilkan folder",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Tampilkan semua bookmark",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Hanya folder",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Hanya tampilkan folder di pohon popup dan panel samping, menyembunyikan bookmark web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Buka pengelola bookmark",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

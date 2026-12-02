@@ -152,6 +152,51 @@ test('a toolbar button hidden in Options leaves the popup', async ({
   await expect(page.getByRole('button', { name: 'Dark mode' })).toHaveCount(0);
 });
 
+test('Folders only hides web bookmarks and keeps the folder path', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const seeded = await seedFolder(extensionWorker, 'E2E Folders Only', [
+    {
+      title: 'Nested Folder',
+      children: [{ title: 'Nested Link', url: 'https://nested.e2e.invalid/' }],
+    },
+    { title: 'Top Link', url: 'https://top.e2e.invalid/' },
+  ]);
+  await setSettings(extensionWorker, { language: 'en' });
+  await openPopup(page, extensionId);
+
+  const bar = folderRow(page, seeded.barTitle);
+  await bar.click();
+  await folderRow(page, 'E2E Folders Only').click();
+  await folderRow(page, 'Nested Folder').click();
+  await expect(bookmarkRow(page, 'Top Link')).toBeVisible();
+  await expect(bookmarkRow(page, 'Nested Link')).toBeVisible();
+
+  const toggle = page.getByTestId('popup-folders-only');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(async () => (await readSettings(extensionWorker)).popupFoldersOnly).toBe(true);
+  await expect(bookmarkRow(page, 'Top Link')).toHaveCount(0);
+  await expect(bookmarkRow(page, 'Nested Link')).toHaveCount(0);
+  await expect(folderRow(page, 'Nested Folder')).toBeVisible();
+
+  // It stays on across opens; turning it off brings the bookmarks back in the same place.
+  await page.reload();
+  const restored = page.getByTestId('popup-folders-only');
+  await expect(restored).toHaveAttribute('aria-pressed', 'true');
+  await folderRow(page, seeded.barTitle).click();
+  await folderRow(page, 'E2E Folders Only').click();
+  await folderRow(page, 'Nested Folder').click();
+  await expect(bookmarkRow(page, 'Top Link')).toHaveCount(0);
+  await expect(bookmarkRow(page, 'Nested Link')).toHaveCount(0);
+  await restored.click();
+  await expect(bookmarkRow(page, 'Top Link')).toBeVisible();
+  await expect(bookmarkRow(page, 'Nested Link')).toBeVisible();
+});
+
 test('Expand on Open opens the bookmarks bar, or the folders left open last time', async ({
   extensionId,
   extensionWorker,

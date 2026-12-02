@@ -301,6 +301,7 @@ export const DEVICE_SETTING_KEYS = [
    * row height, and the hover card's details. (Their row menus, like every menu, sync.)
    */
   'defaultSurface',
+  'popupFoldersOnly',
   'popupSections',
   'popupToolbarButtons',
   'treeDensity',

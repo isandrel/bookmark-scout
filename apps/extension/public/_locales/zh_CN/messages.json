@@ -455,6 +455,22 @@
         "message": "全部收起",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "只显示文件夹",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "显示全部书签",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "仅显示文件夹",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "在弹出窗口和侧边栏的书签树中只显示文件夹，隐藏网页书签。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "打开书签管理器",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

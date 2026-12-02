@@ -176,6 +176,7 @@ function PopupPage() {
   const { value: storedSections } = useSetting('popupSections');
   const sections = useMemo(() => getPopupSections(storedSections), [storedSections]);
   const { value: expandOnOpen } = useSetting('popupExpandOnOpen');
+  const { value: foldersOnly, setValue: setFoldersOnly } = useSetting('popupFoldersOnly');
 
   // Debounce search query using configurable delay
   const debouncedQuery = useDebounce(query, searchDebounceMs);
@@ -727,15 +728,28 @@ function PopupPage() {
     [rememberFocus, requestDeletion, restoreFocusAfterRender],
   );
 
+  // The folders-only button hides bookmark rows after search filtering, so folder matches stay
+  // searchable while the tree itself only shows the path to each folder.
+  const visibleFilteredFolders = useMemo(
+    () => (foldersOnly ? foldersOnlyTree(filteredFolders) : filteredFolders),
+    [filteredFolders, foldersOnly],
+  );
   const sortedFolders = useMemo(() => {
     const visibleFolders = creatingFolderId
-      ? addTemporaryFolder(filteredFolders, creatingFolderId)
-      : filteredFolders;
+      ? addTemporaryFolder(visibleFilteredFolders, creatingFolderId)
+      : visibleFilteredFolders;
 
     return sortBookmarkTree(getTopLevelBookmarkNodes(visibleFolders), sortOrder, folders, {
       groupFolders: groupByFolders,
     });
-  }, [addTemporaryFolder, creatingFolderId, filteredFolders, folders, groupByFolders, sortOrder]);
+  }, [
+    addTemporaryFolder,
+    creatingFolderId,
+    folders,
+    groupByFolders,
+    sortOrder,
+    visibleFilteredFolders,
+  ]);
 
   const totalSearchMatches = useMemo(
     () => (activeQuery ? countSearchMatches(sortedFolders) : 0),
@@ -921,6 +935,7 @@ function PopupPage() {
                 onNewFolderNameChange={setNewFolderName}
                 onToggleExpandAllChildren={toggleExpandAllChildren}
                 expandedIds={expandedFolders}
+                foldersOnly={foldersOnly}
                 onOpen={opener.open}
                 privateWindowsAllowed={privateWindowsAllowed}
                 canReorder={canReorder}
@@ -1000,6 +1015,8 @@ function PopupPage() {
           onOpenManager={handleOpenManager}
           onToggleSurface={isSidePanel ? handleOpenPopup : handleOpenSidePanel}
           isSidePanel={isSidePanel}
+          foldersOnly={foldersOnly}
+          onToggleFoldersOnly={() => void setFoldersOnly(!foldersOnly)}
           searchOptions={searchOptions}
           onSearchOptionsChange={setSearchOptions}
           searchHistory={searchHistory.history}

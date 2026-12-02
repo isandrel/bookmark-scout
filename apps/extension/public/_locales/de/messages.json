@@ -463,6 +463,22 @@
         "message": "Alle einklappen",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Nur Ordner anzeigen",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Alle Lesezeichen anzeigen",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Nur Ordner",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Im Baum des Pop-ups und der Seitenleiste nur Ordner anzeigen und Web-Lesezeichen ausblenden.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Lesezeichen-Manager öffnen",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

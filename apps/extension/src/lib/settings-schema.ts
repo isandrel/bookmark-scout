@@ -1091,6 +1091,7 @@ const fields = {
     (value) =>
       value === 'popup' ? t('settings_defaultSurfacePopup') : t('settings_defaultSurfaceSidePanel'),
   ),
+  popupFoldersOnly: switchField('appearance.popup.folders_only', 'popupFoldersOnly'),
   treeDensity: enumField(
     'appearance.popup.tree_density',
     'treeDensity',
@@ -2039,6 +2040,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         labelKey: 'settings_sectionPopup',
         fields: [
           'defaultSurface',
+          'popupFoldersOnly',
           'popupWidth',
           'popupHeight',
           'truncateLength',

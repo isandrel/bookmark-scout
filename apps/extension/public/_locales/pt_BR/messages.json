@@ -463,6 +463,22 @@
         "message": "Recolher tudo",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostrar apenas pastas",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Mostrar todos os marcadores",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Apenas pastas",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Mostrar apenas pastas na árvore do pop-up e do painel lateral, ocultando os marcadores da web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Abrir gerenciador de favoritos",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"

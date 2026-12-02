@@ -257,3 +257,15 @@
   - 单元测试验证祖先链与不存在/空 id 的回退；E2E 验证保存前无锚点、保存后写入单个 folder id、后续折叠不覆盖、重载后恢复路径、删除目标文件夹后不展开。
 - 本轮验证：`git diff HEAD --check` 通过；6 个改动的 `.ts` 文件经 `stripTypeScriptTypes()` 与 `vm.SourceTextModule` 解析通过；12 个 locales 全部 JSON 解析通过、无 BOM、保持 CRLF；`rememberLastSavedFolder` 由 WXT `imports.dirs` 的 `lib` 自动导入，与相邻 helper 一致。完整 lint/typecheck/build/E2E 仍未运行：当前环境没有 `bun` 和 `node_modules`。
 - `.tmp-add-locale.ps1` 仍留在仓库根目录，未删除；此前删除操作被安全删除守卫拦截。
+
+## 新增：弹窗/侧边栏“仅文件夹”视图按钮
+
+- 用户要求：“再加个选项，放在切换侧边栏按钮的旁边，可以让他只显示书签的文件夹，不显示其他具体的网页列表，更方便寻找路径”。
+- 实现位置按项目惯例：把它做成普通 popup 工具栏按钮 `foldersOnly`，排在 `openSidePanel` 后，因此默认就在切换弹窗/侧边栏按钮旁边；用户仍可在 Options → 外观 → 弹窗里隐藏或重排它。
+- 开关状态保存到设备设置 `popupFoldersOnly`（`appearance.popup.folders_only`，默认 `false`，device），与 `defaultSurface`、`treeDensity` 等一样只属于本机屏幕布局，不同步。
+- 过滤逻辑：`foldersOnlyTree()` 从当前（可能已经搜索过滤过的）树中删除网页节点，只保留文件夹及文件夹后代；文件夹本身即使只含网页也保留为空文件夹，路径不会断。搜索仍可用，结果树里只显示命中的文件夹及祖先。
+- `PopupPage` 先按搜索过滤再做 folders-only 过滤，然后排序渲染；`PopupTreeProvider` 收到 `foldersOnly`，`FolderRow` 在这个模式下从完整树取项目数量，展开箭头只按可见的子文件夹判断，避免“有隐藏网页却显示可展开”的误导。
+- 按钮是 `aria-pressed` 开关：关时提示“只显示文件夹”，开时提示“显示全部书签”；`BookmarkSearch` 用 `FolderTree` 图标，开启时高亮。
+- 12 种语言新增 `popup_foldersOnly`、`popup_showAllBookmarks`、`settings_popupFoldersOnly`、`settings_popupFoldersOnlyDesc`；沿用 UTF-8 无 BOM、CRLF，用 Latin1 字节恒等法写回，写后逐个解析 JSON 校验。
+- 测试：`popup-layout.test.ts` 验证纯树过滤与 device 默认；`popup-customize.spec.ts` 验证按钮切换、网页行消失、文件夹路径保留、重载后状态保持、关闭后网页行恢复；`settings-matrix.ts` 补齐覆盖。
+- 本轮验证：`git diff HEAD --check` 通过；7 个改动的 `.ts` 文件经 `stripTypeScriptTypes()` 与 `vm.SourceTextModule` 解析通过；12 个 locales 的新键、JSON、无 BOM、CRLF 全部通过。完整 lint/typecheck/build/E2E 仍未运行：当前环境没有 `bun` 和 `node_modules`。

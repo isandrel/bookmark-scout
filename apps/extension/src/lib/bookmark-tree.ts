@@ -34,6 +34,18 @@ export function folderIds(nodes: readonly Pick<BookmarkTreeNode, 'id' | 'childre
   return nodes.flatMap((node) => (node.children ? [node.id, ...folderIds(node.children)] : []));
 }
 
+/**
+ * A copy of `nodes` with bookmarks removed, keeping every folder and its folder descendants.
+ * A folder that holds only bookmarks stays as an empty folder, so its place in the path remains.
+ */
+export function foldersOnlyTree(nodes: readonly BookmarkTreeNode[]): BookmarkTreeNode[] {
+  return nodes.flatMap((node) =>
+    node.children === undefined
+      ? []
+      : [{ ...node, children: foldersOnlyTree(node.children) }],
+  );
+}
+
 /** The browser's invisible root is the only node without a parent, in every browser. */
 export function isBookmarkTreeRoot(node: Pick<BookmarkTreeNode, 'parentId'>): boolean {
   return !node.parentId;

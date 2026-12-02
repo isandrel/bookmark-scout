@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { foldersOnlyTree } from '@/lib/bookmark-tree';
 import {
   initialExpandedFolders,
   lastSavedFolderExpandedIds,
@@ -77,6 +78,52 @@ describe('popup toolbar buttons', () => {
     expect(getPopupToolbarButtons(['!theme'])).toEqual(
       POPUP_TOOLBAR_BUTTONS.filter((id) => id !== 'theme'),
     );
+  });
+});
+
+describe('folders only tree view', () => {
+  it('keeps every folder and drops bookmarks, including from a folder with no subfolders', () => {
+    const tree: BookmarkTreeNode[] = [
+      {
+        id: 'root',
+        title: '',
+        children: [
+          {
+            id: 'bar',
+            parentId: 'root',
+            title: 'Bookmarks bar',
+            children: [
+              {
+                id: 'work',
+                parentId: 'bar',
+                title: 'Work',
+                children: [
+                  { id: 'link', parentId: 'work', title: 'A link', url: 'https://a.invalid/' },
+                ],
+              },
+              { id: 'top', parentId: 'bar', title: 'Top link', url: 'https://b.invalid/' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    expect(foldersOnlyTree(tree)).toEqual([
+      {
+        ...tree[0],
+        children: [
+          {
+            ...(tree[0]?.children?.[0] as BookmarkTreeNode),
+            children: [{ id: 'work', parentId: 'bar', title: 'Work', children: [] }],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('is a device setting, off by default', () => {
+    expect(defaultSettings.popupFoldersOnly).toBe(false);
+    expect(getSettingScope('popupFoldersOnly')).toBe('device');
   });
 });
 
