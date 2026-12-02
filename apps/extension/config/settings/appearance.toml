@@ -30,6 +30,9 @@ time_format = "auto"
 show_trailing_slash = false
 
 [popup]
+# Which surface the extension's action icon opens: "popup" or "sidePanel". The surface switch in
+# the popup and side panel writes this, so the next action-icon click opens the last chosen one.
+default_surface = "popup"
 # Popup window size in pixels. Chrome and Edge cap extension popups at 800x600, so larger stored
 # values snap to the limit (clamp) instead of resetting. src/entrypoints/popup/index.html opens at
 # the defaults and minimums; a unit test keeps it in step with these values.

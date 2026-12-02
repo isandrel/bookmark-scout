@@ -389,6 +389,10 @@ export function getManagerFieldLabel(field: ManagerCardField | PreviewField): st
     coverSource: t('settings_previewFieldCoverSource'),
   }[field];
 }
+/** Which surface the extension action icon opens; the toolbar switch writes this. */
+export const defaultSurfaceSchema = z.enum(['popup', 'sidePanel']);
+export type DefaultSurface = z.infer<typeof defaultSurfaceSchema>;
+
 /** How tall the popup and side panel tree's rows are (`config/ui/popup-tree-view.toml`). */
 export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
@@ -1078,6 +1082,13 @@ const fields = {
     'appearance.popup.hover_card_fields',
     'hoverCardFields',
     SHOWN_ID_PATTERN,
+  ),
+  defaultSurface: enumField(
+    'appearance.popup.default_surface',
+    'defaultSurface',
+    defaultSurfaceSchema,
+    (value) =>
+      value === 'popup' ? t('settings_defaultSurfacePopup') : t('settings_defaultSurfaceSidePanel'),
   ),
   treeDensity: enumField(
     'appearance.popup.tree_density',
@@ -2025,7 +2036,14 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'popup',
         labelKey: 'settings_sectionPopup',
-        fields: ['popupWidth', 'popupHeight', 'truncateLength', 'treeDensity', 'showHoverDetails'],
+        fields: [
+          'defaultSurface',
+          'popupWidth',
+          'popupHeight',
+          'truncateLength',
+          'treeDensity',
+          'showHoverDetails',
+        ],
         panel: 'popupLayout',
       },
       {

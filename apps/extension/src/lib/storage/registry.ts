@@ -289,6 +289,7 @@ export const DEVICE_SETTING_KEYS = [
    * The popup and side panel's layout suits one screen as well: their parts and toolbar buttons,
    * row height, and the hover card's details. (Their row menus, like every menu, sync.)
    */
+  'defaultSurface',
   'popupSections',
   'popupToolbarButtons',
   'treeDensity',

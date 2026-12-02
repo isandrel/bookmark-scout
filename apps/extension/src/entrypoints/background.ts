@@ -4,6 +4,39 @@
  * listeners, and storage housekeeping.
  */
 
+import { getSettings, subscribeToSettings } from '@/lib/settings-storage';
+
+/** `sidePanel.setPanelBehavior()` is Chromium-only and newer than some WXT browser typings. */
+function getSetPanelBehavior():
+  | ((options: { openPanelOnActionClick: boolean }) => Promise<void>)
+  | undefined {
+  return (
+    browser.sidePanel as unknown as {
+      setPanelBehavior?: (options: { openPanelOnActionClick: boolean }) => Promise<void>;
+    } | undefined
+  )?.setPanelBehavior;
+}
+
+async function applyActionSurface(surface: 'popup' | 'sidePanel'): Promise<void> {
+  const setPanelBehavior = getSetPanelBehavior();
+  if (!setPanelBehavior) return;
+  await setPanelBehavior({ openPanelOnActionClick: surface === 'sidePanel' });
+}
+
+/** Makes the action icon follow the surface the user last chose, across browser restarts. */
+function registerDefaultSurface(): void {
+  void getSettings()
+    .then(({ defaultSurface }) => applyActionSurface(defaultSurface))
+    .catch((error) => {
+      console.error('[Background] Failed to apply the default surface:', error);
+    });
+  subscribeToSettings(({ defaultSurface }) => {
+    void applyActionSurface(defaultSurface).catch((error) => {
+      console.error('[Background] Failed to apply the default surface:', error);
+    });
+  });
+}
+
 // defineBackground is auto-imported by WXT
 export default defineBackground(() => {
   // Data from older releases is not migrated: keys this release does not register are removed.
@@ -15,6 +48,8 @@ export default defineBackground(() => {
   void restrictLocalStorageAccess();
   // Saves settings a closing Options page hands over.
   registerSettingsSaveListener();
+  // Opens the action icon's last chosen surface, kept in sync as the setting changes.
+  registerDefaultSurface();
   registerPromptCleanup();
   // Bookmark changes made outside Bookmark Scout, for the History; before the listeners below.
   registerBookmarkObserver();

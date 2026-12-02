@@ -406,6 +406,9 @@ test('the toolbar button switches between the popup and the side panel', async (
     windowClose: 1,
     popupOpen: 0,
   });
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).defaultSurface)
+    .toBe('sidePanel');
 
   await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
   await expect(toSidePanel).toHaveCount(0);
@@ -419,6 +422,7 @@ test('the toolbar button switches between the popup and the side panel', async (
       return calls.close.length + calls.windowClose;
     })
     .toBeGreaterThan(0);
+  await expect.poll(async () => (await readSettings(extensionWorker)).defaultSurface).toBe('popup');
 });
 
 test('a save from the side panel closes it after the toast', async ({

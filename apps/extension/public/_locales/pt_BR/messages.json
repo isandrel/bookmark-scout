@@ -775,6 +775,22 @@
         "message": "Pop-up",
         "description": "Settings section heading: popup size and how long titles may be"
     },
+    "settings_defaultSurface": {
+        "message": "Abrir ao clicar no ícone",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Escolha se o ícone da extensão abre o popup ou o painel lateral. A troca feita no popup também salva a escolha.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Painel lateral",
+        "description": "Default surface option: the browser side panel"
+    },
     "settings_sectionNotifications": {
         "message": "Notificações",
         "description": "Settings section heading: notification (toast) settings"

@@ -775,6 +775,22 @@
         "message": "Ventana emergente",
         "description": "Settings section heading: popup size and how long titles may be"
     },
+    "settings_defaultSurface": {
+        "message": "Abrir al pulsar el icono",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Elige si el icono de la extensión abre la ventana emergente o el panel lateral. Cambiar desde la ventana emergente también recuerda la elección.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Ventana emergente",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Panel lateral",
+        "description": "Default surface option: the browser side panel"
+    },
     "settings_sectionNotifications": {
         "message": "Notificaciones",
         "description": "Settings section heading: notification (toast) settings"

@@ -767,6 +767,22 @@
         "message": "팝업",
         "description": "Settings section heading: popup size and how long titles may be"
     },
+    "settings_defaultSurface": {
+        "message": "확장 프로그램 아이콘 클릭 시 열기",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "확장 프로그램 아이콘을 클릭할 때 팝업 또는 사이드 패널 중 무엇을 열지 선택합니다. 팝업에서 전환해도 선택이 저장됩니다.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "팝업",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "사이드 패널",
+        "description": "Default surface option: the browser side panel"
+    },
     "settings_sectionNotifications": {
         "message": "알림",
         "description": "Settings section heading: notification (toast) settings"

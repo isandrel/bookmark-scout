@@ -100,6 +100,7 @@ function PopupPage() {
   const setSearchOptions = useBookmarkStore((state) => state.setSearchOptions);
 
   // Get configurable settings
+  const { setValue: setDefaultSurface } = useSetting('defaultSurface');
   const { value: searchDebounceMs } = useSetting('searchDebounceMs');
   // Off while the setting is off or, in Firefox, while data sharing for AI is not allowed.
   const aiEnabled = useEffectiveSetting('aiEnabled');
@@ -358,6 +359,9 @@ function PopupPage() {
       const tab = await getCurrentTab();
       if (tab.id === undefined) throw new Error(t('popup_openSidePanelFailed'));
       await browser.sidePanel.open({ tabId: tab.id });
+      void setDefaultSurface('sidePanel').catch((error) => {
+        bookmarkLogger.error({ error }, 'Failed to remember the side panel surface');
+      });
       window.close();
     } catch (error) {
       toast.error({
@@ -365,7 +369,7 @@ function PopupPage() {
         description: getErrorMessage(error),
       });
     }
-  }, []);
+  }, [setDefaultSurface]);
 
   const handleOpenPopup = useCallback(async () => {
     const openPopup = getActionOpenPopup();
@@ -378,6 +382,9 @@ function PopupPage() {
     }
     try {
       await openPopup();
+      void setDefaultSurface('popup').catch((error) => {
+        bookmarkLogger.error({ error }, 'Failed to remember the popup surface');
+      });
       await closeThisSidePanel();
     } catch (error) {
       toast.error({
@@ -385,7 +392,7 @@ function PopupPage() {
         description: getErrorMessage(error),
       });
     }
-  }, [closeThisSidePanel]);
+  }, [closeThisSidePanel, setDefaultSurface]);
 
   /** Saves the current page into a folder, asking for tab access first where the page lacks it. */
   const saveCurrentPage = useCallback(

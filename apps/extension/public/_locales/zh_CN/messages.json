@@ -767,6 +767,22 @@
         "message": "弹出窗口",
         "description": "Settings section heading: popup size and how long titles may be"
     },
+    "settings_defaultSurface": {
+        "message": "点击扩展图标时打开",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "选择点击扩展图标时显示弹窗还是侧边栏。在弹窗里切换也会记住你的选择。",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "弹窗",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "侧边栏",
+        "description": "Default surface option: the browser side panel"
+    },
     "settings_sectionNotifications": {
         "message": "通知",
         "description": "Settings section heading: notification (toast) settings"

@@ -151,3 +151,24 @@
 - E2E 更新：`popup-layout.spec.ts` 的 stub 增加 `chrome.action.openPopup` 记录；第一个用例改为验证弹窗→侧边栏→弹窗双向切换；第二个用例仍验证侧边栏保存后关闭，并确认侧边栏显示的是“打开弹窗”按钮。
 - `DESIGN.md` 同步改为双向切换说明。
 - 仍需在依赖环境跑 lint/typecheck/build/E2E，并在 Chrome/Edge 真机确认从侧边栏点“打开弹窗”时浏览器确实弹出工具栏弹窗。
+
+### 追问：Options 里的“工具栏按钮”设置是否去除
+
+- 用户问“Options → 外观 → 弹出窗口 → 工具栏按钮这个去除了吗”。
+- 没有去除。`PopupLayoutPanel` 仍有 `setting="popupToolbarButtons"`；`settings-schema.ts` 仍注册该字段；`popup-layout.ts` 仍有 `openSidePanel` 选项；`BookmarkSearch` 仍读取 `popupToolbarButtons` 决定按钮顺序与显隐。
+- 当前语义：这个设置控制顶部双向切换按钮是否出现在工具栏、以及排在什么位置；按钮本身的具体行为（弹窗→侧边栏 / 侧边栏→弹窗）不受它影响。
+- 若用户希望按钮固定常驻、完全不再出现在该设置列表里，需要把 `openSidePanel` 从 `POPUP_TOOLBAR_BUTTONS` 与默认配置移除，并在 `BookmarkSearch` 里改为无条件渲染；这属于另一次改动，当前尚未做。
+
+### 新需求：记住切换结果，下次点扩展图标直接打开对应界面
+
+- 用户指出当前切换不会保存，每次点扩展图标总是弹窗，希望“切换后保存，下次按保存的配置显示侧边栏或弹窗”。
+- 方案：新增设备级设置 `defaultSurface`（`popup` / `sidePanel`，默认 `popup`），由顶部双向切换按钮写入；后台启动时和设置变化时调用 `browser.sidePanel.setPanelBehavior({ openPanelOnActionClick })`，浏览器会持久化这个行为，所以重启后点扩展图标仍按上次选择打开。
+- 具体改动：
+  - `config/settings/appearance.toml` 的 `[popup]` 增加 `default_surface = "popup"`。
+  - `settings-schema.ts` 增加 `defaultSurfaceSchema` 与 `defaultSurface` 字段，放入 Options → 外观 → 弹出窗口的首项；`storage/registry.ts` 把它列为设备级设置。
+  - `background.ts` 增加 `registerDefaultSurface()`：`getSettings()` 初始应用一次，`subscribeToSettings()` 后随设置变化应用；`getSetPanelBehavior()` 做类型兼容封装，浏览器无 `sidePanel` 或该 API 时安全跳过。
+  - `PopupPage` 在 `handleOpenSidePanel` 成功后写 `sidePanel`，在 `handleOpenPopup` 成功后写 `popup`；两次都在关闭当前页面前发起保存，`useSetting` 的 `pagehide` 兜底也能覆盖快速关闭。
+  - 12 种语言新增 `settings_defaultSurface`、`settings_defaultSurfaceDesc`、`settings_defaultSurfacePopup`、`settings_defaultSurfaceSidePanel`；沿用 UTF-8 无 BOM + CRLF 原格式追加。
+  - E2E 在两个切换方向后分别断言 `readSettings(extensionWorker).defaultSurface` 为 `sidePanel` / `popup`；`DESIGN.md` 同步说明。
+- 限制：Firefox 没有 sidePanel 权限/API，旧版 Chromium 可能没有 `setPanelBehavior()`；这些浏览器保持点击扩展图标打开弹窗，但用户仍可在支持的浏览器里用顶部按钮切换。设置项本身仍显示，便于在支持的浏览器里手动指定。
+- 仍需在依赖环境跑 lint/typecheck/build/E2E，并在 Chrome/Edge 真机验证：切到侧边栏后关闭浏览器重开，点扩展图标应直接打开侧边栏；切回弹窗后同理。
