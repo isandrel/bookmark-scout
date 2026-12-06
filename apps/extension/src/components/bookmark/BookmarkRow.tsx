@@ -41,7 +41,7 @@ export function BookmarkRow({ row }: { row: PopupTreeRow }) {
         }}
         data-slot="drag-handle"
         className={cn(
-          'flex min-w-0 flex-1 cursor-default items-center focus-visible:outline-none active:cursor-grabbing',
+          'flex min-w-0 flex-1 cursor-default items-center focus-visible:outline-none',
           draggingId === node.id && 'dragging',
         )}
       >

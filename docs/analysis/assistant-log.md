@@ -319,8 +319,8 @@
 ## 追问：树行悬浮光标改为默认箭头
 
 - 用户反馈：悬浮文件夹或网址行时出现手型光标，希望平时是普通鼠标箭头，只在按住拖拽时显示手型。
-- 修复：`FolderRow.tsx` 的树触发区 `cursor-pointer` → `cursor-default`，文件夹拖拽手柄 `cursor-grab` → `cursor-default`；`BookmarkRow.tsx` 的链接行 `cursor-grab` → `cursor-default`。两处都保留 `active:cursor-grabbing`，`popup.scss` 里拖拽中的 `.dragging { cursor: grabbing }` 不变；行内操作按钮的光标不受影响。
-- 验证：`git diff --check` 通过。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`，并在弹窗里确认悬浮是箭头、按下才是抓手、拖起来仍是 grabbing。
+- 修复：`FolderRow.tsx` 的树触发区 `cursor-pointer` → `cursor-default`，文件夹拖拽手柄 `cursor-grab` → `cursor-default`；`BookmarkRow.tsx` 的链接行 `cursor-grab` → `cursor-default`。拖拽手柄和链接行上的 `active:cursor-grabbing` 也已去掉，因为 `:active` 在普通点击按下时同样生效，会误显示抓手；现在只有 `draggingId === node.id` 加上的 `.dragging { cursor: grabbing }` 才是手型，行内操作按钮的光标不受影响。
+- 验证：`git diff --check` 通过。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`，并在弹窗里确认悬浮和轻点都是箭头、真正拖动时才是 grabbing。
 
 ## 优化：快速保存通知增加“打开弹窗/侧边栏”按钮
 

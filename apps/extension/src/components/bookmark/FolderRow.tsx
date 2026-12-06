@@ -89,7 +89,7 @@ export function FolderRow({
           ref={rowRef(node, 'folder')}
           data-slot="drag-handle"
           className={cn(
-            'relative flex min-w-0 flex-1 cursor-default items-center active:cursor-grabbing',
+            'relative flex min-w-0 flex-1 cursor-default items-center',
             draggingId === node.id && 'dragging',
           )}
         >
