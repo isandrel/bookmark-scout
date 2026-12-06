@@ -126,8 +126,11 @@ const STYLES = `
   position: absolute;
   top: var(--bar-height, 32px);
   min-width: 220px;
+  max-width: calc(100vw - 16px);
   max-height: 70vh;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
   padding: 4px;
   background: #ffffff;
   color: #202124;
@@ -135,36 +138,16 @@ const STYLES = `
   border-radius: 6px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
   font: 12px/1.2 Arial, sans-serif;
-  column-width: var(--menu-column-width, 229px);
+  column-width: auto;
   column-gap: 8px;
 }
-.menu.single-column { column-width: auto; }
+.menu.multi-column { column-width: var(--menu-column-width, 229px); }
+.menu::-webkit-scrollbar { display: none; }
 .menu-row, .menu-item { break-inside: avoid; }
 .menu[hidden], .children[hidden] { display: none; }
 .menu-row { display: block; }
 .menu-item { display: flex; width: 100%; max-width: none; }
 .menu-item.folder .chevron { margin-left: auto; }
-.menu-back {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 4px 6px;
-  margin: -2px -2px 4px;
-  border-bottom: 1px solid #dadce0;
-}
-.menu-back button {
-  all: unset;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.menu-back button:hover { background: #f1f3f4; }
-.menu-back button:focus-visible { outline: 2px solid #1a73e8; outline-offset: -2px; }
-.menu-back .label { font-weight: 600; }
 .children { padding-left: 14px; }
 .chevron { display: inline-block; width: 10px; transition: transform 120ms ease; }
 .chevron.open { transform: rotate(90deg); }
@@ -174,8 +157,6 @@ const STYLES = `
   .item:hover, .menu-item:hover, .overflow:hover { background: #303134; }
   .icon { color: #9aa0a6; }
   .menu { background: #292a2d; color: #e8eaed; border-color: #3c4043; }
-  .menu-back { border-bottom-color: #3c4043; }
-  .menu-back button:hover { background: #303134; }
   .empty { color: #9aa0a6; }
 }
 `;
@@ -211,6 +192,7 @@ let currentOverflowItems: WebBookmarksBarItem[] = [];
 let overflowLayoutPending = false;
 let overflowObserver: ResizeObserver | undefined;
 let submenuPanels: HTMLElement[] = [];
+let menuLeaveTimer: number | undefined;
 let currentFavicon: WebBookmarksBarFaviconDisplay = {
   show: true,
   size: DEFAULT_FAVICON_SIZE,
@@ -462,11 +444,48 @@ function closeDescendantSubmenus(parent: HTMLElement): void {
 }
 
 function hideMenu(): void {
+  clearTimeout(menuLeaveTimer);
   closeSubmenus();
   if (!currentMenu) return;
   currentMenu.hidden = true;
   currentHost?.classList.remove('menu-open');
   hoverMenuShown = false;
+}
+
+/** A menu with multi-column overflow has no visible scrollbar; the wheel scrolls it sideways. */
+function enableMenuWheel(menu: HTMLElement): void {
+  if (menu.dataset.wheelReady === '1') return;
+  menu.dataset.wheelReady = '1';
+  menu.addEventListener(
+    'wheel',
+    (event) => {
+      if (event.deltaX !== 0 || menu.scrollWidth <= menu.clientWidth) return;
+      event.preventDefault();
+      menu.scrollLeft = Math.max(
+        0,
+        Math.min(menu.scrollWidth - menu.clientWidth, menu.scrollLeft + event.deltaY),
+      );
+    },
+    { passive: false },
+  );
+}
+
+/** Use columns only when the menu cannot fit its items in one column. */
+function applyMenuColumns(menu: HTMLElement): void {
+  menu.classList.remove('multi-column');
+  if (!barSettings.menuMultiColumn) return;
+  if (menu.scrollHeight > menu.clientHeight + 1) menu.classList.add('multi-column');
+}
+
+/** Hide a menu shortly after the pointer leaves it; entering a child menu cancels the timer. */
+function enableMenuDismiss(menu: HTMLElement, onLeave: () => void): void {
+  if (menu.dataset.dismissReady === '1') return;
+  menu.dataset.dismissReady = '1';
+  menu.addEventListener('mouseenter', () => clearTimeout(menuLeaveTimer));
+  menu.addEventListener('mouseleave', () => {
+    clearTimeout(menuLeaveTimer);
+    menuLeaveTimer = window.setTimeout(onLeave, 120);
+  });
 }
 
 /** Open a folder in its own menu panel to the right, like the browser's bookmarks bar. */
@@ -481,19 +500,8 @@ function showSubmenu(
   panel.hidden = true;
   panel.dataset.slot = 'submenu';
   currentRoot?.append(panel);
-  const back = element('div', 'menu-back');
-  const backButton = element('button', 'back');
-  backButton.type = 'button';
-  backButton.textContent = '‹';
-  backButton.setAttribute('aria-label', 'Back');
-  backButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    closeSubmenuFrom(panel);
-  });
-  const title = element('span', 'label');
-  title.textContent = item.title;
-  back.append(backButton, title);
-  panel.append(back);
+  enableMenuWheel(panel);
+  enableMenuDismiss(panel, () => closeSubmenuFrom(panel));
   if (item.children?.length) {
     renderMenuItems(item.children, panel, panel, favicon);
   } else {
@@ -502,10 +510,11 @@ function showSubmenu(
     panel.append(empty);
   }
   panel.hidden = false;
+  applyMenuColumns(panel);
   const rect = trigger.getBoundingClientRect();
   const height = panel.getBoundingClientRect().height;
   panel.style.left = `${Math.max(8, Math.min(rect.right + 4, window.innerWidth - 236))}px`;
-  panel.style.top = `${Math.max(8, Math.min(rect.top - 32, window.innerHeight - height - 8))}px`;
+  panel.style.top = `${Math.max(8, Math.min(rect.top - 4, window.innerHeight - height - 8))}px`;
   submenuPanels.push(panel);
   requestIcons(iconLinks(item.children ?? [], true));
 }
@@ -526,6 +535,9 @@ function renderMenuItems(
       const chevron = element('span', 'chevron');
       chevron.textContent = '›';
       button.append(folderIcon(), label, chevron);
+      button.addEventListener('mouseenter', () => {
+        if (!menu.hidden) showSubmenu(button, item, menu, favicon);
+      });
       button.addEventListener('click', (event) => {
         event.stopPropagation();
         showSubmenu(button, item, menu, favicon);
@@ -563,6 +575,7 @@ function showFolderMenu(
   favicon: WebBookmarksBarFaviconDisplay,
 ): void {
   closeSubmenus();
+  enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
   menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 228))}px`;
   menu.replaceChildren();
@@ -575,16 +588,19 @@ function showFolderMenu(
     menu.append(empty);
   }
   menu.hidden = false;
+  applyMenuColumns(menu);
   currentHost?.classList.add('menu-open');
 }
 
 function showRootMenu(menu: HTMLElement, favicon: WebBookmarksBarFaviconDisplay): void {
   closeSubmenus();
+  enableMenuWheel(menu);
   menu.style.left = '8px';
   menu.replaceChildren();
   renderMenuItems(currentItems, menu, menu, favicon);
   requestIcons(iconLinks(currentItems, true));
   menu.hidden = false;
+  applyMenuColumns(menu);
   currentHost?.classList.add('menu-open');
   hoverMenuShown = true;
 }
@@ -640,6 +656,7 @@ function showOverflowMenu(
   favicon: WebBookmarksBarFaviconDisplay,
 ): void {
   closeSubmenus();
+  enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
   menu.style.left = `${Math.max(8, Math.min(rect.right - 220, window.innerWidth - 228))}px`;
   menu.replaceChildren();
@@ -652,6 +669,7 @@ function showOverflowMenu(
     menu.append(empty);
   }
   menu.hidden = false;
+  applyMenuColumns(menu);
   currentHost?.classList.add('menu-open');
 }
 
@@ -766,6 +784,8 @@ function mount(): void {
   const menu = element('div', 'menu');
   menu.hidden = true;
   menu.dataset.slot = 'menu';
+  enableMenuWheel(menu);
+  enableMenuDismiss(menu, hideMenu);
   root.append(bar, menu);
   document.documentElement.append(host);
   addSpacer();
