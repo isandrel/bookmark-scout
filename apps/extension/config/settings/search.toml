@@ -54,7 +54,7 @@ history_max = { default = 10, min = 1, max = 50, step = 1 }
 # Enable recent folders quick select panel
 recent_folders_enabled = true
 # Maximum number of recent folders to show for quick select
-recent_folders_max = { default = 5, min = 1, max = 10, step = 1 }
+recent_folders_max = { default = 5, min = 1, max = 20, step = 1 }
 # Default name for newly created folders
 default_new_folder_name = { default = "New Folder", min_length = 1, max_length = 100 }
 
@@ -75,7 +75,7 @@ contexts = { default = ["link"], max_items = 3, max_length = 9 }
 entries = { default = [], max_items = 2, max_length = 14 }
 # How many recent folders the menu lists. Separate from Recent Folders Max, which is the popup's;
 # at most the number of recent folders kept (src/lib/recent-folders-storage.ts)
-recent_max = { default = 5, min = 1, max = 10, step = 1, integer = true }
+recent_max = { default = 5, min = 1, max = 20, step = 1, integer = true }
 
 [address_bar]
 # Address Bar Search: typing the keyword (config/ui/omnibox.toml) and a space in the address bar

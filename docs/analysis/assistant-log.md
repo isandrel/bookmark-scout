@@ -344,7 +344,7 @@
 ## 追问：最近文件夹上限与路径提示时机
 
 - 用户问题：最近文件夹设置最多 10 个，为什么代码里还有 `RECENT_FOLDERS_STORAGE_LIMIT`；截图里只显示 9 个；悬浮路径提示能否改时机。
-- 说明：`search.toml` 里 `recentFoldersMax` 与 `contextMenuRecentMax` 的上限都是 10，两者共用一份存储，所以 `RECENT_FOLDERS_STORAGE_LIMIT = max(两者)` 也是 10，不是额外隐藏上限。弹窗实际只按 `maxFolders`（即 `recentFoldersMax`）`slice`。少于 10 个通常是 `reconcileWithBookmarks()` 清掉了已删除/找不到的文件夹，或者当前设置值本就小于 10。本次不改上限。
+- 说明：`search.toml` 里 `recentFoldersMax` 与 `contextMenuRecentMax` 的上限原本都是 10，两者共用一份存储，所以 `RECENT_FOLDERS_STORAGE_LIMIT = max(两者)` 也不是额外隐藏上限。弹窗实际只按 `maxFolders`（即 `recentFoldersMax`）`slice`。少于 10 个通常是 `reconcileWithBookmarks()` 清掉了已删除/找不到的文件夹，或者当前设置值本就小于 10。当时本次未改上限，后来按用户要求改为 20。
 - 修复：`RecentFoldersPanel.tsx` 把 chip 的原生 `title` 换成项目的 `Tooltip` / `TooltipTrigger` / `TooltipContent`，内容仍是 `popup_addToFolderTitle` 的完整路径，`aria-label` 保留；现在跟随“Tooltip Delay”设置（默认 200ms，0–2000ms），设为 0 即悬停即显示。`popup-layout.spec.ts` 改为断言自定义 tooltip 文本，`DESIGN.md` 同步说明。
 - 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和 `popup-layout` E2E，并在真机确认悬浮延迟随设置变化、点击保存仍正常。
 
@@ -354,3 +354,10 @@
 - 澄清：该设置只驱动项目的自定义 Tooltip（`TooltipProvider`），不控制浏览器原生 `title` 或“详情卡片延迟”。此前代码中实际消费者是书签管理器搜索框末尾的 `?` 帮助按钮；本次改成最近文件夹 chip 路径提示也使用它。
 - 文案：保留原有说明句，并在其后追加具体位置：“管理器搜索框 ? 按钮”和“弹窗/侧边栏最近文件夹完整路径提示”，并说明不影响浏览器原生提示和书签详情卡片；12 个 `_locales/*/messages.json` 与文档站三份 `settings*.mdx` 同步。
 - 验证：12 个 locale JSON 均可解析，`git diff --check` 与编码/CRLF 检查通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑。
+
+## 提高：最近文件夹上限从 10 到 20
+
+- 用户选择：弹窗“最近文件夹最多显示”与右键菜单“最近使用的文件夹”上限都改为 20，默认值仍为 5，不自动把已有设置从 10 改成 20。
+- 配置：`config/settings/search.toml` 的 `recent_folders_max` 与 `recent_max` 都把 `max` 从 10 改为 20；`RECENT_FOLDERS_STORAGE_LIMIT = max(两者)` 自动变成 20，存储不再在 10 条处截断。
+- 测试：`settings-storage.test.ts` 里范围错误文案的期望由 `1 to 10` / `1〜10` 改成 `1 to 20` / `1〜20`。`upgrade-from-0.3.4.test.ts` 中的 `[1, 10]` 是旧版本历史边界，不能改。
+- 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit`，并在设置里把值手动调到 20 后确认弹窗和右键菜单都显示 20 个。
