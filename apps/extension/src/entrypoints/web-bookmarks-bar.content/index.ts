@@ -17,7 +17,6 @@ import {
 } from '@/lib/web-bookmarks-bar-protocol';
 
 const HOST_ATTRIBUTE = 'data-bookmark-scout-web-bar';
-const SPACER_ATTRIBUTE = 'data-bookmark-scout-web-bar-spacer';
 const BASE_HEIGHT_PX = 32;
 const ROW_PADDING_PX = 4;
 const DEFAULT_FAVICON_SIZE = 16;
@@ -30,7 +29,8 @@ const BUILTIN_LINK_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="
 const HOST_STYLES: Readonly<Record<string, string>> = {
   all: 'initial',
   display: 'block',
-  position: 'fixed',
+  position: 'sticky',
+  flex: '0 0 auto',
   top: '0',
   left: '0',
   right: '0',
@@ -399,12 +399,6 @@ function applyBarSettings(host: HTMLElement, favicon: WebBookmarksBarFaviconDisp
     'hover-mode',
     barSettings.displayMode === 'hover' && !(barSettings.newTabAlways && isNewTabPage()),
   );
-  const spacer = document.body?.querySelector<HTMLElement>(`[${SPACER_ATTRIBUTE}]`);
-  if (spacer) {
-    spacer.style.height = `${height}px`;
-    spacer.style.flexBasis = `${height}px`;
-    spacer.style.display = barSettings.enabled ? '' : 'none';
-  }
 }
 
 function setBarEnabled(host: HTMLElement, enabled: boolean): void {
@@ -715,15 +709,6 @@ function renderItems(
   layoutOverflow(items, list, overflow);
 }
 
-/** Keep the page's normal content below the fixed bar, as the browser's own bar does. */
-function addSpacer(): void {
-  if (!document.body || document.body.querySelector(`[${SPACER_ATTRIBUTE}]`)) return;
-  const spacer = document.createElement('div');
-  spacer.setAttribute(SPACER_ATTRIBUTE, '');
-  spacer.style.cssText = `height:${BASE_HEIGHT_PX}px;width:100%;flex:0 0 ${BASE_HEIGHT_PX}px;`;
-  document.body.prepend(spacer);
-}
-
 async function load(
   items: HTMLElement,
   overflow: HTMLButtonElement,
@@ -787,8 +772,8 @@ function mount(): void {
   enableMenuWheel(menu);
   enableMenuDismiss(menu, hideMenu);
   root.append(bar, menu);
-  document.documentElement.append(host);
-  addSpacer();
+  if (document.body) document.body.prepend(host);
+  else document.documentElement.append(host);
   applyBarSettings(host, currentFavicon);
   overflow.addEventListener('click', (event) => {
     event.stopPropagation();
