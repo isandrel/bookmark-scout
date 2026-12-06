@@ -221,15 +221,17 @@ test('recent folder chips name the parents of folders with the same title', asyn
   const homeChip = page.getByRole('button', { name: 'Add to "E2E Home / Inbox"', exact: true });
   await expect(workChip).toHaveText('InboxE2E Work');
   await expect(homeChip).toHaveText('InboxE2E Home');
-  await expect(workChip).toHaveAttribute('title', `Add to "${work.barTitle} / E2E Work / Inbox"`);
+  const tooltip = page.locator('[data-slot="tooltip"]').last();
+  await workChip.hover();
+  await expect(tooltip).toHaveText(`Add to "${work.barTitle} / E2E Work / Inbox"`);
   // A unique title shows no parents, but its tooltip still has the whole path.
+  await page.mouse.move(0, 0);
   const uniqueChip = page.getByRole('button', { name: 'Add to "E2E Unique Recent"', exact: true });
   await expect(uniqueChip).toHaveText('E2E Unique Recent');
-  await expect(uniqueChip).toHaveAttribute(
-    'title',
-    `Add to "${unique.barTitle} / E2E Unique Recent"`,
-  );
+  await uniqueChip.hover();
+  await expect(tooltip).toHaveText(`Add to "${unique.barTitle} / E2E Unique Recent"`);
 
+  await page.mouse.move(0, 0);
   await homeChip.click();
   await expect(toastRegion(page).getByText(/Bookmark Added$/)).toBeVisible();
   await expect

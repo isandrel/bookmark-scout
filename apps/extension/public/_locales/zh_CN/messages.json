@@ -9288,7 +9288,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "指针停留在控件上多久后显示说明",
+        "message": "指针停留在控件上多久后显示说明；具体指书签管理器搜索框末尾的 ? 帮助按钮，以及弹窗/侧边栏“最近”文件夹的完整路径提示；不影响浏览器原生提示和书签详情卡片。",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

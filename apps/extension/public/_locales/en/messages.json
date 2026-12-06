@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "How long the pointer rests on a control before its explanation appears",
+        "message": "How long the pointer rests on a control before its explanation appears — specifically the ? button at the end of the manager's search box and the full-path tooltip on a Recent folders chip in the popup/side panel; native browser tooltips and bookmark detail cards are not affected.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

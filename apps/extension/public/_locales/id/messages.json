@@ -9260,7 +9260,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Berapa lama kursor berada di atas kontrol sebelum penjelasannya muncul",
+        "message": "Berapa lama kursor berada di atas kontrol sebelum penjelasannya muncul; khususnya tombol ? di akhir kotak pencarian pengelola dan tooltip jalur lengkap pada chip folder terbaru di popup/panel samping; tooltip asli browser dan kartu detail bookmark tidak terpengaruh.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

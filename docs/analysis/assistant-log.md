@@ -340,3 +340,17 @@
 - 布局：第一行、保存行为与右侧按钮不变。`IndexTabTextButton` / `CaptureCoverButton` 依然只在页面已保存过、且对应设置开启时出现；第二行现在始终显示（`current-page-folder-path`），已保存行保留 `current-page-saved-in` 便于既有定位。
 - 测试：`folder-match-save.spec.ts` 更新已保存路径断言，并新增未保存页面最近文件夹面包屑 + 树/面包屑双向联动 + Enter 保存 E2E。`DESIGN.md` 同步布局说明。
 - 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和 `folder-match-save` E2E，并在真机确认多保存路径、折叠树跳转与紧凑高度下的显示。
+
+## 追问：最近文件夹上限与路径提示时机
+
+- 用户问题：最近文件夹设置最多 10 个，为什么代码里还有 `RECENT_FOLDERS_STORAGE_LIMIT`；截图里只显示 9 个；悬浮路径提示能否改时机。
+- 说明：`search.toml` 里 `recentFoldersMax` 与 `contextMenuRecentMax` 的上限都是 10，两者共用一份存储，所以 `RECENT_FOLDERS_STORAGE_LIMIT = max(两者)` 也是 10，不是额外隐藏上限。弹窗实际只按 `maxFolders`（即 `recentFoldersMax`）`slice`。少于 10 个通常是 `reconcileWithBookmarks()` 清掉了已删除/找不到的文件夹，或者当前设置值本就小于 10。本次不改上限。
+- 修复：`RecentFoldersPanel.tsx` 把 chip 的原生 `title` 换成项目的 `Tooltip` / `TooltipTrigger` / `TooltipContent`，内容仍是 `popup_addToFolderTitle` 的完整路径，`aria-label` 保留；现在跟随“Tooltip Delay”设置（默认 200ms，0–2000ms），设为 0 即悬停即显示。`popup-layout.spec.ts` 改为断言自定义 tooltip 文本，`DESIGN.md` 同步说明。
+- 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和 `popup-layout` E2E，并在真机确认悬浮延迟随设置变化、点击保存仍正常。
+
+## 优化：补全“提示延迟”设置说明
+
+- 用户反馈：设置页原来的“指针停留在控件上多久后显示说明”太笼统，看不出具体控制哪里。
+- 澄清：该设置只驱动项目的自定义 Tooltip（`TooltipProvider`），不控制浏览器原生 `title` 或“详情卡片延迟”。此前代码中实际消费者是书签管理器搜索框末尾的 `?` 帮助按钮；本次改成最近文件夹 chip 路径提示也使用它。
+- 文案：保留原有说明句，并在其后追加具体位置：“管理器搜索框 ? 按钮”和“弹窗/侧边栏最近文件夹完整路径提示”，并说明不影响浏览器原生提示和书签详情卡片；12 个 `_locales/*/messages.json` 与文档站三份 `settings*.mdx` 同步。
+- 验证：12 个 locale JSON 均可解析，`git diff --check` 与编码/CRLF 检查通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑。

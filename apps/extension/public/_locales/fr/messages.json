@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Temps pendant lequel le pointeur reste sur une commande avant que son explication s'affiche",
+        "message": "Temps pendant lequel le pointeur reste sur une commande avant que son explication s'affiche ; plus précisément le bouton ? à la fin du champ de recherche du gestionnaire et l'infobulle avec le chemin complet d'une pastille « Dossiers récents » dans le popup/le panneau latéral ; les infobulles natives du navigateur et les cartes de détails des favoris ne sont pas concernées.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
