@@ -361,3 +361,26 @@
 - 配置：`config/settings/search.toml` 的 `recent_folders_max` 与 `recent_max` 都把 `max` 从 10 改为 20；`RECENT_FOLDERS_STORAGE_LIMIT = max(两者)` 自动变成 20，存储不再在 10 条处截断。
 - 测试：`settings-storage.test.ts` 里范围错误文案的期望由 `1 to 10` / `1〜10` 改成 `1 to 20` / `1〜20`。`upgrade-from-0.3.4.test.ts` 中的 `[1, 10]` 是旧版本历史边界，不能改。
 - 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit`，并在设置里把值手动调到 20 后确认弹窗和右键菜单都显示 20 个。
+
+## 新增：网页顶部固定横向书签栏
+
+- 用户要求：不是弹窗里，而是像 Chrome 顶部书签栏一样，在普通网页内容区顶部做一条固定横条，所有网页都显示。
+- 边界：扩展无法在浏览器 chrome 区域绘制或替换原生书签栏；这次实现的是页面内容区的固定条，带 32px 占位，使正文从条下方开始。要常驻所有普通网页，新增 WXT `defineContentScript`，`matches: ['<all_urls>']`、`document_idle`、仅顶层 frame；安装会多出“读取和更改所有网站数据”的警告。
+- 结构：`lib/web-bookmarks-bar-protocol.ts` 定义 `web-bookmarks-bar/get` 与纯数据项；`services/web-bookmarks-bar.ts` 在 background 用 `fetchBookmarkTree` + `findBookmarksBarFolder` 返回书签栏一级树（过滤分隔符与不可打开网址）；`entrypoints/web-bookmarks-bar.content/index.ts` 用 shadow root + `CSSStyleSheet` 注入横条、网址新标签打开、文件夹多级菜单、横向滚动、外部点击/Esc 关闭菜单。
+- 测试：新增 `web-bookmarks-bar.spec.ts` 覆盖网页可见、占位、一级项目、文件夹菜单和点击网址打开；`install-warnings.spec.ts` 改为期望安装时书签 + 所有网站两条警告。`store/permissions.md` 同步内容脚本、安装主机权限与警告，`DESIGN.md` 增加布局说明。
+- 验证：`git diff --check` 与新增/修改的 `.ts` 语法检查通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和 `web-bookmarks-bar` E2E，并在真机确认各类网页、深色模式、文件夹菜单和点击跳转。
+
+## 修复：内容脚本 entrypoint 未被 WXT 识别
+
+- 现象：扩展版本已是 `0.3.6`，但 Service Worker 中 `chrome.runtime.getManifest().content_scripts` 为 `undefined`，网页中 `document.querySelector('[data-bookmark-scout-web-bar]')` 返回 `null`。
+- 根因：WXT 只把 `content.ts`、`xxx.content.ts`、`xxx.content/index.ts` 识别为内容脚本；原来的 `entrypoints/web-bookmarks-bar/index.ts` 被当成未列出脚本，不会写入 manifest 的 `content_scripts`。
+- 修复：用 `git mv` 改为 `entrypoints/web-bookmarks-bar.content/index.ts`；同步所有路径引用；`install-warnings.spec.ts` 现在除了 `<all_urls>`，还断言生成的 `content-scripts/web-bookmarks-bar.js`，防止再次漏掉。
+- 版本：修复版从 `0.3.6` 升到 `0.3.7`，便于和已安装的无横条版本区分；根 `package.json`、`apps/extension/package.json` 和 `bun.lock` 同步。
+- 验证：需重新构建后在 Service Worker 控制台确认 `content_scripts` 包含 `<all_urls>` 且 `js` 含 `content-scripts/web-bookmarks-bar.js`，再刷新普通网页确认横条出现。
+
+## 收尾：固定书签栏的安装权限与文案一致性
+
+- 安装权限改为两条：书签 + 固定书签栏所需的 `<all_urls>` 全站访问。因为安装时已授予全站访问，网站工具、读取网页内容、浏览时捕获封面以及 AI 服务商地址检查都不再产生新的站点访问提示；撤销全站访问会同时停止横条注入并让这些功能失去该访问。
+- 同步范围：`permissions*.mdx` 12 份、`first-save/installation/privacy*.mdx`、`guide/dead-links*.mdx`、根目录与模板 README、商店 listings/checklists/权限与隐私文档、网站消息 JSON、扩展 DESIGN/AGENTS、内部 skill 与助手日志。历史 CHANGELOG 条目不改。
+- 测试修正：`manifest-config.test.ts` 不再断言纯 `createManifest()` 含内容脚本，改由 E2E 检查 WXT 生成的 `<all_urls>` 内容脚本；`install-warnings.spec.ts` 的隔离权限变体剔除生成的内容脚本，避免 `bookmarksAlone` 额外带出全站警告；`web-bookmarks-bar.spec.ts` 增加 32px 占位与横向滚动断言。
+- 验证：`git diff --check`、全部改动 `.ts` 的 `node --experimental-strip-types --check`、48 个网站/扩展 locale JSON 的 `JSON.parse`、133 个改动文本文件的 BOM/行尾一致性检查均通过。注意 `core.autocrlf=true`：Git blob 是 LF、工作树是 CRLF，不能按 blob 与工作树行尾不同来判定编码被破坏。当前环境仍无 bun/node_modules，完整 lint/typecheck/build/unit/E2E 未跑。

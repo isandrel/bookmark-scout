@@ -47,7 +47,7 @@
     },
     "apps/extension": {
       "name": "@bookmark-scout/extension",
-      "version": "0.3.5",
+      "version": "0.3.7",
       "dependencies": {
         "@ai-sdk/anthropic": "^4.0.104",
         "@ai-sdk/azure": "^4.0.125",

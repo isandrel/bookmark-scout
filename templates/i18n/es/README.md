@@ -65,8 +65,8 @@ La próxima vez, basta con pulsar {{ shortcuts["commands.quick-save"].both }} en
 
 Lo que te pedirá el navegador:
 
-- **Al instalarla:** *«Leer y modificar tus marcadores».* Es lo único que {{ site.name }} necesita para empezar.
-- **Solo cuando usas una función que necesita más**, después de una breve explicación de {{ site.name }}. Por ejemplo, comprobar los enlaces rotos pide permiso para visitar esos sitios web, y guardar desde el panel lateral pide ver qué pestaña está abierta. Si dices que no, solo esa función queda desactivada.
+- **Al instalarla:** *«Leer y modificar tus marcadores»* y *«Leer y modificar todos tus datos en todos los sitios web».* El acceso a todos los sitios es para la barra fija de marcadores que {{ site.name }} muestra arriba en cada página web normal; la barra solo muestra marcadores y no lee la página.
+- **Solo cuando usas una función que necesita más**, después de una breve explicación de {{ site.name }}. Por ejemplo, guardar desde el panel lateral pide ver qué pestaña está abierta, y usar la caché de iconos del navegador pide leer los iconos que el navegador ya guardó. Si dices que no, solo esa función queda desactivada. Las herramientas de sitios web, **Leer el contenido de la página** y **Capturar portadas al navegar** no añaden ninguna nueva solicitud de acceso: usan el acceso a todos los sitios que ya se concedió al instalar para la barra fija.
 
 Consulta [cada permiso y para qué se necesita]({{ docs_url }}/permissions).
 

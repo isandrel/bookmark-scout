@@ -1,6 +1,6 @@
 # Permission Justifications
 
-Derived on 2026-10-23 from the built manifests, which `apps/extension/manifest.config.ts` generates per browser (checked by `tests/unit/manifest-config.test.ts`, and by `tests/e2e/install-warnings.spec.ts`, which asks Chromium for the install-time and prompt warnings of the built manifest and fails if installing shows more than the bookmarks warning):
+Derived from the built manifests, which `apps/extension/manifest.config.ts` and WXT's content-script entry generate per browser (checked by `tests/unit/manifest-config.test.ts`, and by `tests/e2e/install-warnings.spec.ts`, which asks Chromium for the install-time and prompt warnings of the built manifest and expects the bookmarks and all-websites warnings):
 
 ```bash
 NX_DAEMON=false bunx nx run extension:build:chrome
@@ -11,9 +11,9 @@ NX_DAEMON=false bunx nx run extension:build:edge
 
 Rebuild and compare before each submission. If a permission is added or removed, update this file, the docs `permissions.mdx`, and the privacy documents; update the README's Permissions summary (`templates/README*.md`) only if what the browser asks at install changes.
 
-## Built manifests at version 0.3.5
+## Built manifests at version 0.3.7
 
-Every permission that a browser lets an extension ask for later is optional and requested only when the user turns on or runs the feature that needs it. The table of permissions and features is `apps/extension/src/lib/permission-catalog.ts`; the manifests and the runtime requests both read it.
+Every API permission that a browser lets an extension ask for later is optional and requested only when the user turns on or runs the feature that needs it. The fixed bookmarks bar's content script adds `<all_urls>` host access at install, so the optional host patterns below need no further prompt. The table of permissions and features is `apps/extension/src/lib/permission-catalog.ts`; the manifests and the runtime requests both read it.
 
 | Key | Chrome `chrome-mv3` | Edge `edge-mv3` | Firefox `firefox-mv3` |
 | --- | --- | --- | --- |
@@ -21,11 +21,11 @@ Every permission that a browser lets an extension ask for later is optional and 
 | `permissions` (granted at install) | `bookmarks`, `storage`, `activeTab`, `sidePanel`, `scripting`, `offscreen`, `alarms` | Same as Chrome | `bookmarks`, `storage`, `activeTab`, `scripting`, `alarms`, `contextMenus` |
 | `optional_permissions` | `tabs`, `favicon`, `contextMenus`, `nativeMessaging` | Same as Chrome | `tabs`, `nativeMessaging`, `http://*/*`, `https://*/*`, `<all_urls>` |
 | Optional host access | `optional_host_permissions`: `http://*/*`, `https://*/*`, `<all_urls>` | Same as Chrome | Same as Chrome |
-| Host permissions at install | None | None | None |
+| Host permissions at install | `<all_urls>` from the `web-bookmarks-bar` content script | Same as Chrome | Same as Chrome |
 | `chrome_url_overrides` | `bookmarks` → `bookmarks.html` | Same as Chrome | Absent |
 | Side panel or sidebar | `side_panel.default_path` | Same as Chrome | `sidebar_action.default_panel` |
 | `web_accessible_resources` | None | None | None |
-| Content scripts | None declared. After a quick save shortcut, `quick-save-toast.js` is injected into that one tab with `scripting.executeScript`, and with Save a Cover With Quick Save and Fetch Covers on, one packaged function that returns its preview image meta tags. With Index Page Text on, the popup's Index this page's text runs one packaged function in the active tab after that click | Same as Chrome | Same as Chrome |
+| Content scripts | `web-bookmarks-bar` on `<all_urls>`, `document_idle`, top frames only, for the fixed horizontal bookmarks bar in web pages. After a quick save shortcut, `quick-save-toast.js` is injected into that one tab with `scripting.executeScript`, and with Save a Cover With Quick Save and Fetch Covers on, one packaged function that returns its preview image meta tags. With Index Page Text on, the popup's Index this page's text runs one packaged function in the active tab after that click | Same as Chrome | Same as Chrome |
 | `commands` | `quick-save` (⌥⇧S on Mac (Alt+Shift+S on Windows and Linux)) and `ai-quick-save` (⌥⇧D on Mac (Alt+Shift+D on Windows and Linux)), the suggested keys in `[commands]` of `apps/extension/config/ui/shortcuts.toml` | Same as Chrome | Same as Chrome |
 | `omnibox` | `keyword` from `apps/extension/config/ui/omnibox.toml`, for Address Bar Search (off until the user turns it on in Options; it asks for no permission, and the search runs on the device) | Same as Chrome | Same as Chrome |
 | `browser_specific_settings.gecko` | Not applicable | Not applicable | `id`: `bookmark-scout@isandrel.github.io`, `strict_min_version`: `140.0`, `data_collection_permissions`: `required: ["none"]`, `optional: ["authenticationInfo", "bookmarksInfo", "browsingActivity", "websiteContent"]` (see [`privacy-disclosures.md`](privacy-disclosures.md#firefox-add-ons-data-collection-declaration)); no `gecko_android`, so AMO lists the add-on for desktop only |
@@ -36,8 +36,8 @@ Why the rest stay required: `bookmarks` is the product; `storage` holds settings
 
 | Browser | Before (0.2.0 as released) | After |
 | --- | --- | --- |
-| Chrome and Edge | "Read and change your bookmarks", "Read your browsing history" (`tabs`) | "Read and change your bookmarks"; the optional `favicon` has its own warning, "Read the icons of the websites you visit", shown only when it is requested |
-| Firefox | "Read and modify bookmarks", "Access browser tabs" | "Read and modify bookmarks"; data collection: "doesn't require data collection" |
+| Chrome and Edge | "Read and change your bookmarks", "Read your browsing history" (`tabs`) | "Read and change your bookmarks", "Read and change all your data on all websites" (the fixed bookmarks bar); the optional `favicon` has its own warning, "Read the icons of the websites you visit", shown only when it is requested |
+| Firefox | "Read and modify bookmarks", "Access browser tabs" | "Read and modify bookmarks", access to all websites for the fixed bookmarks bar; data collection: "doesn't require data collection" |
 
 ### When each optional permission is requested
 
@@ -156,21 +156,21 @@ Optional, never granted at install. Requested only when the user turns on "Allow
 
 Code: `agentBridge` and `localSkills` in `src/lib/permission-catalog.ts`, `src/services/agent-bridge.ts`, `src/services/ask-ai-local-skills.ts`, and the program in `packages/mcp-bridge`. The native host name is `com.bookmark_scout.bridge`; its manifest allows only this extension's store id (`chrome-extension://<id>/`, or the Firefox add-on id).
 
-### Optional host access: `http://*/*`, `https://*/*`
+### Host access: `http://*/*`, `https://*/*`, `<all_urls>`
 
 ```text
-Not granted at install. Requested at click time in three cases. (1) When the user runs Check Dead Links, Metadata Fetcher, Refresh Site Icons, Index Page Text (which keeps the readable text of the pages on this device for search), or Fetch Covers (which keeps a small copy of each page's preview image on this device for the manager's cards), the extension asks for access to only the sites of the bookmarks in that run (each site with its subdomains, so its own redirects and icon files stay inside), so it can request the bookmarked pages (and, for Refresh Site Icons, an icon file on each bookmarked site; for Fetch Covers, the preview image a page names, on its own site or another granted site) directly; a run over more than 20 sites asks for all websites, because bookmarks can point to any site. Once all websites are granted, Ask AI can also check bookmarked links the same way. Requests are sent without cookies. Check Dead Links, Metadata Fetcher, Refresh Site Icons, and Fetch Covers read only the page head (titles, descriptions, icon links, preview images); Index Page Text downloads each page, up to 2 MB, and keeps only its readable text. If the user declines, nothing is scanned. (2) When the user clicks Verify Service or Refresh Models for an AI provider, the browser asks for access to that one provider origin only. (3) When the user turns on Read page content in the AI settings, the browser asks for access to all websites so folder recommendations, Auto-Tagging, and Content Summarizer can download the pages, without cookies, and send their readable text to the AI provider the user configured. Pages on the local network are not read while Skip Local Network Pages is on (the default). If the user declines, the setting stays off.
+All-site access (`<all_urls>`) is granted at install for the fixed bookmarks bar, so the optional `http://*/*` and `https://*/*` patterns add no further prompt. (1) When the user runs Check Dead Links, Metadata Fetcher, Refresh Site Icons, Index Page Text (which keeps the readable text of the pages on this device for search), or Fetch Covers (which keeps a small copy of each page's preview image on this device for the manager's cards), the extension still limits the browser request to the sites of the bookmarks in that run (each site with its subdomains, so its own redirects and icon files stay inside), so it can request the bookmarked pages (and, for Refresh Site Icons, an icon file on each bookmarked site; for Fetch Covers, the preview image a page names, on its own site or another granted site) directly; a run over more than 20 sites uses all websites, which is already granted. Ask AI can also check bookmarked links the same way. Requests are sent without cookies. Check Dead Links, Metadata Fetcher, Refresh Site Icons, and Fetch Covers read only the page head (titles, descriptions, icon links, preview images); Index Page Text downloads each page, up to 2 MB, and keeps only its readable text. If the user revokes the all-site access later, the bar is no longer injected and these tools lose that access. (2) When the user clicks Verify Service or Refresh Models for an AI provider, the same grant covers that one provider origin, so no second prompt appears. (3) When the user turns on Read page content in the AI settings, folder recommendations, Auto-Tagging, and Content Summarizer use the all-site access already granted, downloading the pages without cookies and sending their readable text to the AI provider the user configured. Pages on the local network are not read while Skip Local Network Pages is on (the default). If the user declines the setting, it stays off.
 ```
 
 Code: `webAccess` and `pageReading` in `src/lib/permission-catalog.ts`, the per-run sites in `src/lib/site-access.ts`, `requestProviderHostAccess` in `src/services/ai-settings.ts`, `requestWithTimeout` in `src/services/bookmark-network-tools.ts` (`credentials: 'omit'`), `readPageText` in `src/services/page-reader.ts`, and `scanPageTexts` in `src/services/page-text.ts` (the per-page size limit is `max_bytes` in `apps/extension/config/bookmarks/page-text.toml`).
 
-### Optional host access: `<all_urls>`
+### Host access: `<all_urls>` for the fixed bar and Capture Covers While Browsing
 
 ```text
-Not granted at install. Requested only when the user turns on "Capture Covers While Browsing" in Settings (off by default), after a dialog that explains it. With it, when a bookmarked page finishes loading in the active tab of the focused window, the extension waits a moment, checks the tab still shows that page, and takes one picture of the visible tab with tabs.captureVisibleTab, which browsers allow without a click only with <all_urls>; the http and https patterns are not enough. The picture is shrunk and kept on this device as the bookmark's cover in the manager's cards; it is never sent anywhere. No picture is taken in private windows unless the user also turns on "Also Capture in Private Windows" (off by default) and the browser lets the extension run there, and none of the extension's or the browser's own pages, of local files, of pages that are not bookmarked, or of sites the user lists under "Never Capture These Sites". The extension reads the address of pages that load in the active tab only to compare it with the bookmarks. Turning the setting off stops the pictures.
+Granted at install because the `web-bookmarks-bar` content script matches `<all_urls>`. It draws a fixed horizontal strip at the top of ordinary web pages, showing the direct children of the browser's bookmarks bar; bookmarks open in a new tab and folders open a nested menu. The bar receives bookmark titles and addresses from the background and does not read page text or send page data. The optional declaration for "Capture Covers While Browsing" uses the same grant: Settings still explains why the setting needs it (off by default), but no new site-access prompt appears. With it, when a bookmarked page finishes loading in the active tab of the focused window, the extension waits a moment, checks the tab still shows that page, and takes one picture of the visible tab with tabs.captureVisibleTab, which browsers allow without a click only with <all_urls>; the http and https patterns are not enough. The picture is shrunk and kept on this device as the bookmark's cover in the manager's cards; it is never sent anywhere. No picture is taken in private windows unless the user also turns on "Also Capture in Private Windows" (off by default) and the browser lets the extension run there, and none of the extension's or the browser's own pages, of local files, of pages that are not bookmarked, or of sites the user lists under "Never Capture These Sites". The extension reads the address of pages that load in the active tab only to compare it with the bookmarks. Turning the setting off stops the pictures.
 ```
 
-Code: `browseCovers` in `src/lib/permission-catalog.ts`, `src/services/browse-covers.ts`, `shrinkTabPicture` in `src/services/covers.ts`, and `src/lib/cover-store.ts`.
+Code: `src/entrypoints/web-bookmarks-bar.content/`, `src/services/web-bookmarks-bar.ts`, `browseCovers` in `src/lib/permission-catalog.ts`, `src/services/browse-covers.ts`, `shrinkTabPicture` in `src/services/covers.ts`, and `src/lib/cover-store.ts`.
 
 ### Bookmarks page override (Chrome and Edge)
 

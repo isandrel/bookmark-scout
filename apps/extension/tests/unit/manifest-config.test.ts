@@ -48,7 +48,8 @@ describe('manifest config', () => {
         'contextMenus',
         'nativeMessaging',
       ]);
-      // `<all_urls>` only for Capture Covers While Browsing, asked for when it is turned on.
+      // Optional host patterns for the website tools and Capture Covers While Browsing. The fixed
+      // bar's `<all_urls>` content script grants all-site access at install, so these add no prompt.
       expect(manifest.optional_host_permissions).toEqual([
         'http://*/*',
         'https://*/*',
@@ -69,12 +70,12 @@ describe('manifest config', () => {
   });
 
   it.each(['chrome', 'edge', 'firefox'] as const)(
-    'installs the %s build with the bookmarks warning only',
+    'declares only bookmarks as a warned API permission at install in %s',
     (browser) => {
       // Permissions no browser warns about at install (checked with Chromium's
-      // getPermissionWarningsByManifest and Firefox's permission strings). Anything with a warning
-      // is optional and asked for when a feature needs it; tests/e2e/install-warnings.spec.ts
-      // asks Chromium itself.
+      // getPermissionWarningsByManifest and Firefox's permission strings). WXT adds the
+      // `<all_urls>` fixed-bar content script outside this pure manifest function, so the
+      // install-time all-websites warning is covered by tests/e2e/install-warnings.spec.ts.
       const warningFree = [
         'storage',
         'activeTab',
@@ -92,7 +93,6 @@ describe('manifest config', () => {
       );
       expect(warned).toEqual(['bookmarks']);
       expect(manifest.host_permissions ?? []).toEqual([]);
-      expect(manifest.content_scripts ?? []).toEqual([]);
     },
   );
 

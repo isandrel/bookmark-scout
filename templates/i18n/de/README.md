@@ -65,8 +65,8 @@ Beim nächsten Mal drücken Sie auf der Seite einfach {{ shortcuts["commands.qui
 
 Was Ihr Browser abfragt:
 
-- **Bei der Installation:** *„Deine Lesezeichen lesen und ändern“.* Mehr braucht {{ site.name }} für den Anfang nicht.
-- **Nur wenn Sie eine Funktion verwenden, die mehr braucht**, nach einer kurzen Erklärung von {{ site.name }}. Die Prüfung auf defekte Links fragt zum Beispiel, ob sie diese Websites aufrufen darf, und das Speichern über die Seitenleiste, ob sie sehen darf, welcher Tab geöffnet ist. Wenn Sie ablehnen, bleibt nur diese eine Funktion aus.
+- **Bei der Installation:** *„Deine Lesezeichen lesen und ändern“* und *„Alle deine Daten auf allen Websites lesen und ändern“.* Letzteres ist für die feste Lesezeichenleiste nötig, die {{ site.name }} oben auf jeder gewöhnlichen Webseite anzeigt; die Leiste zeigt nur Lesezeichen und liest die Seite nicht.
+- **Nur wenn Sie eine Funktion verwenden, die mehr braucht**, nach einer kurzen Erklärung von {{ site.name }}. Das Speichern über die Seitenleiste fragt zum Beispiel, ob {{ site.name }} sehen darf, welcher Tab geöffnet ist, und der Symbol-Cache des Browsers, ob er die bereits gespeicherten Symbole lesen darf. Wenn Sie ablehnen, bleibt nur diese eine Funktion aus. Website-Tools, **Seiteninhalt lesen** und **Titelbilder beim Surfen aufnehmen** lösen keine neue Zugriffsabfrage aus: Sie nutzen den Zugriff auf alle Websites, der bei der Installation bereits für die feste Leiste gewährt wurde.
 
 Hier sehen Sie [jede Berechtigung und wofür sie gebraucht wird]({{ docs_url }}/permissions).
 

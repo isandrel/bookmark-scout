@@ -3,10 +3,10 @@ import { expect, test } from './fixtures';
 
 /**
  * What the browser shows when someone installs the extension, computed by the browser itself
- * (`management.getPermissionWarningsByManifest`) for the built manifest. Installing must ask only
- * to read and change bookmarks; everything else is optional and asked for when a feature needs
- * it. A permission with a warning added to the required list fails here, whatever the unit tests
- * think its warning is.
+ * (`management.getPermissionWarningsByManifest`) for the built manifest. Installing must ask to
+ * read and change bookmarks and to access all websites for the fixed bookmarks bar; the other
+ * API permissions are optional and asked for when a feature needs them. A permission with a
+ * warning added to the required list fails here, whatever the unit tests think its warning is.
  *
  * The runtime prompts are pinned too, in English in Chromium, because the store listings and the
  * docs quote them ("What your browser will ask, and why").
@@ -22,7 +22,14 @@ type Manifest = chrome.runtime.Manifest & {
 async function readWarnings(worker: Worker) {
   return worker.evaluate(async () => {
     const manifest = chrome.runtime.getManifest() as Manifest;
-    const { optional_permissions = [], optional_host_permissions = [], ...installed } = manifest;
+    // Keep the generated content script for the install check, but leave it out of the isolated
+    // permission variants below so their warnings describe only the permissions being tested.
+    const {
+      optional_permissions = [],
+      optional_host_permissions = [],
+      content_scripts = [],
+      ...installed
+    } = manifest;
     const warnings = (variant: object) =>
       chrome.management.getPermissionWarningsByManifest(JSON.stringify(variant));
     const withPermissions = (permissions: string[], hosts: string[] = []) =>
@@ -34,6 +41,7 @@ async function readWarnings(worker: Worker) {
     return {
       install: await warnings(manifest),
       installedHosts: manifest.host_permissions ?? [],
+      contentScripts: content_scripts.map(({ matches, js }) => ({ matches, js })),
       bookmarksAlone: await withPermissions(['bookmarks']),
       optionalAlone,
       optionalHosts: optional_host_permissions,
@@ -55,14 +63,29 @@ async function readWarnings(worker: Worker) {
   });
 }
 
-test('installing asks only to read and change bookmarks', async ({ extensionWorker }) => {
+test('installing asks for bookmarks and all websites for the fixed bar', async ({
+  extensionWorker,
+}) => {
   const warnings = await readWarnings(extensionWorker);
 
   expect(warnings.installedHosts).toEqual([]);
+  // WXT generates this content script from `src/entrypoints/web-bookmarks-bar.content/`.
+  // The `.content` suffix is required; a plain directory is treated as an unlisted script.
+  expect(warnings.contentScripts).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        matches: expect.arrayContaining(['<all_urls>']),
+        js: expect.arrayContaining([expect.stringMatching(/content-scripts\/web-bookmarks-bar\.js$/)]),
+      }),
+    ]),
+  );
   expect(warnings.bookmarksAlone).toHaveLength(1);
-  expect(warnings.install).toEqual(warnings.bookmarksAlone);
-  // Website access is optional only: http and https for the tools, and every page
-  // (`<all_urls>`) for Capture Covers While Browsing.
+  // The fixed bookmarks bar is a content script on <all_urls>, so Chrome now warns about all
+  // websites at install. The other website access stays optional.
+  expect(warnings.install).toEqual(
+    expect.arrayContaining([...warnings.bookmarksAlone, ...warnings.allUrls]),
+  );
+  expect(warnings.install).toHaveLength(2);
   expect(warnings.optionalHosts).toEqual(['http://*/*', 'https://*/*', '<all_urls>']);
 });
 

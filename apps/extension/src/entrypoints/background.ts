@@ -127,6 +127,8 @@ export default defineBackground(() => {
 
   // Quick save shortcuts; listeners must be added synchronously so a key press can wake the worker.
   registerQuickSave();
+  // The fixed bookmarks bar injected into web pages reads the bar through this message.
+  registerWebBookmarksBar();
   // Address Bar Search: the keyword in the address bar, answered while the setting is on.
   registerAddressBarSearch();
 

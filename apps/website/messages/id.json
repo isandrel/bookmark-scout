@@ -239,7 +239,7 @@
       "lede": "Gratis, dan tidak perlu membuat akun.",
       "desktopOnly": "Bookmark Scout berfungsi di browser pada komputer, bukan di ponsel atau tablet.",
       "add": "Tambahkan ke {browser} — gratis",
-      "permissions": "{browser} hanya meminta satu hal saat instalasi: “Membaca dan mengubah bookmark Anda.” Fitur lain baru meminta izin saat pertama kali Anda menggunakannya. <docs>Apa yang diminta dan mengapa</docs>",
+      "permissions": "{browser} hanya meminta dua hal saat instalasi: “Membaca dan mengubah bookmark Anda” dan “Membaca dan mengubah semua data Anda di semua situs” untuk bilah bookmark tetap. Fitur lain baru meminta izin saat pertama kali Anda menggunakannya. <docs>Apa yang diminta dan mengapa</docs>",
       "comingSoon": "<b>{browser}</b>: segera hadir di {store}.",
       "advanced": "Lanjutan: instal secara manual",
       "advancedLede": "Gunakan cara ini hanya untuk mencoba Bookmark Scout di browser yang store-nya belum mencantumkannya. Anda mengunduhnya dari GitHub, dan salinan yang diinstal dengan cara ini tidak diperbarui secara otomatis.",

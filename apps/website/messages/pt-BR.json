@@ -239,7 +239,7 @@
       "lede": "É gratuito, e você não precisa criar uma conta.",
       "desktopOnly": "O Bookmark Scout funciona em um navegador no computador, não em celulares nem tablets.",
       "add": "Adicionar ao {browser} — grátis",
-      "permissions": "O {browser} pede só uma coisa na instalação: “Ler e alterar seus favoritos”. Os outros recursos só pedem permissão quando você os usa pela primeira vez. <docs>O que ele pede e por quê</docs>",
+      "permissions": "O {browser} pede duas coisas na instalação: “Ler e alterar seus favoritos” e “Ler e mudar seus dados em qualquer site” para a barra de favoritos fixa. Os outros recursos só pedem permissão quando você os usa pela primeira vez. <docs>O que ele pede e por quê</docs>",
       "comingSoon": "<b>{browser}</b>: em breve na loja {store}.",
       "advanced": "Avançado: instalar manualmente",
       "advancedLede": "Use esta opção só para experimentar o Bookmark Scout em um navegador cuja loja ainda não o oferece. Você o baixa do GitHub, e uma cópia instalada dessa forma não se atualiza sozinha.",

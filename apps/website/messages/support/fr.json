@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Vérifier les liens morts, Récupération des métadonnées, Actualiser les icônes de site, Indexer le texte des pages ou Récupérer les couvertures n'a rien analysé",
                         "a": [
-                            "Ces outils ont besoin d'accéder aux sites Web, un accès que Bookmark Scout n'obtient pas à l'installation. Le navigateur le demande la première fois que vous les lancez ; si vous refusez, rien n'est analysé.",
-                            "Relancez l'outil et autorisez l'accès lorsque le navigateur le demande."
+                            "Ces outils utilisent l'accès à tous les sites que Bookmark Scout demande déjà à l'installation pour afficher la barre de favoris fixe : leur lancement n'ajoute aucune nouvelle demande d'accès. Ils suivent toujours leurs propres règles de périmètre, de cookies et de fenêtres privées. Si rien n'a été analysé, vérifiez que vous n'avez pas révoqué l'accès à tous les sites dans les paramètres des extensions et que les sites sont bien dans le périmètre de l'outil.",
+                            "Relancez l'outil après avoir rétabli l'accès à tous les sites dans les paramètres des extensions, si vous l'aviez révoqué."
                         ]
                     },
                     "aiSetup": {
                         "q": "Les fonctionnalités d'IA sont absentes ou ne répondent pas",
                         "a": [
                             "L'IA est facultative et désactivée par défaut. Pour l'utiliser, activez-la dans les paramètres, section IA, choisissez votre entreprise d'IA et collez-y la clé de votre compte ; le guide de l'IA, dans la documentation, indique où la trouver. Un programme d'IA gratuit sur votre propre ordinateur, comme Ollama, ne nécessite pas de clé.",
-                            "Cliquez sur Vérifier le service pour tester la connexion. La première fois, le navigateur demande l'accès au site de ce fournisseur ; autorisez-le pour que l'extension puisse joindre le fournisseur."
+                            "Cliquez sur Vérifier le service pour tester la connexion. Cela utilise l'accès à tous les sites accordé à l'installation pour la barre de favoris fixe ; aucune nouvelle demande d'accès au site n'apparaît et la requête ne va qu'à ce fournisseur."
                         ]
                     }
                 }

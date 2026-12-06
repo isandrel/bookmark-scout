@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "„Defekte Links prüfen“, der Metadatenabruf, „Website-Symbole aktualisieren“, „Seitentext indexieren“ oder „Titelbilder laden“ hat nichts geprüft",
                         "a": [
-                            "Diese Tools benötigen Zugriff auf Websites, den Bookmark Scout bei der Installation nicht erhält. Der Browser fragt beim ersten Ausführen nach; wenn Sie ablehnen, wird nichts geprüft.",
-                            "Führen Sie das Tool erneut aus und erlauben Sie den Zugriff, wenn der Browser nachfragt."
+                            "Diese Tools nutzen den All-Websites-Zugriff, den Bookmark Scout bereits bei der Installation für die feste Lesezeichenleiste anfordert; beim Ausführen entsteht keine neue Abfrage. Sie folgen weiterhin ihren eigenen Regeln für Umfang, Cookies und private Fenster. Wenn nichts geprüft wurde, kontrollieren Sie, ob Sie den All-Websites-Zugriff in den Erweiterungseinstellungen widerrufen haben und ob die Websites im Umfang des Tools liegen.",
+                            "Führen Sie das Tool erneut aus, nachdem Sie den All-Websites-Zugriff in den Erweiterungseinstellungen wiederhergestellt haben, falls Sie ihn widerrufen hatten."
                         ]
                     },
                     "aiSetup": {
                         "q": "KI-Funktionen fehlen oder reagieren nicht",
                         "a": [
                             "KI ist optional und standardmäßig deaktiviert. Um sie zu nutzen, aktivieren Sie sie in den Einstellungen unter „KI“, wählen Ihr KI-Unternehmen und fügen dort den Schlüssel aus Ihrem Konto ein; die KI-Anleitung in der Dokumentation zeigt, wo Sie ihn finden. Ein kostenloses KI-Programm auf Ihrem eigenen Computer, etwa Ollama, benötigt keinen Schlüssel.",
-                            "Klicken Sie auf „Dienst überprüfen“, um die Verbindung zu testen. Beim ersten Mal fragt der Browser nach Zugriff auf die Website dieses Anbieters; erlauben Sie ihn, damit die Erweiterung den Anbieter erreichen kann."
+                            "Klicken Sie auf „Dienst überprüfen“, um die Verbindung zu testen. Dabei wird der bei der Installation für die feste Lesezeichenleiste gewährte All-Websites-Zugriff genutzt, es erscheint keine neue Website-Abfrage; die Anfrage geht weiterhin nur an diesen Anbieter."
                         ]
                     }
                 }

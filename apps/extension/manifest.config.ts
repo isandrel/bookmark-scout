@@ -77,9 +77,10 @@ export function createManifest({ browser }: Pick<ConfigEnv, 'browser'>): UserMan
     omnibox: { keyword: readOmniboxKeyword() },
     permissions: permissions as UserManifest['permissions'],
     optional_permissions: optional as UserManifest['optional_permissions'],
-    // Requested at click time only, never at install: website access for the network tools and
-    // page reading, per-origin access for the AI provider Verify Service check, and every page
-    // (`<all_urls>`) for Capture Covers While Browsing.
+    // Declared for click-time website access (network tools, page reading, one AI provider origin,
+    // and Capture Covers While Browsing). The web-bookmarks-bar content-script entrypoint matches
+    // `<all_urls>`, so that host access is already granted at install and these requests add no
+    // further site-access prompt; WXT adds that content script when it builds the entrypoint.
     optional_host_permissions: getManifestOptionalOrigins(),
     ...(browser === 'firefox'
       ? {

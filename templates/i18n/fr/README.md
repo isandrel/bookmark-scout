@@ -65,8 +65,8 @@ La prochaine fois, appuyez simplement sur {{ shortcuts["commands.quick-save"].bo
 
 Ce que votre navigateur va vous demander :
 
-- **À l'installation :** *« Accéder à vos favoris et les modifier ».* C'est tout ce dont {{ site.name }} a besoin pour commencer.
-- **Uniquement lorsque vous utilisez une fonctionnalité qui en demande plus**, après une courte explication de {{ site.name }}. Par exemple, la vérification des liens morts demande l'accès aux sites Web concernés, et l'enregistrement depuis le panneau latéral demande à voir quel onglet est ouvert. Si vous refusez, seule cette fonctionnalité reste désactivée.
+- **À l'installation :** *« Accéder à vos favoris et les modifier »* et *« Lire et modifier toutes vos données sur tous les sites Web ».* L'accès à tous les sites sert à afficher la barre de favoris fixe en haut de chaque page Web ordinaire. La barre ne fait qu'afficher les favoris et ne lit pas la page.
+- **Uniquement lorsque vous utilisez une fonctionnalité qui en demande plus**, après une courte explication de {{ site.name }}. Par exemple, l'enregistrement depuis le panneau latéral demande à voir quel onglet est ouvert, et l'utilisation du cache d'icônes du navigateur demande à lire les icônes que le navigateur a déjà enregistrées. Si vous refusez, seule cette fonctionnalité reste désactivée. Les outils de sites Web, **Lire le contenu des pages** et **Capturer les couvertures en naviguant** n'ajoutent aucune nouvelle demande d'accès : ils utilisent l'accès à tous les sites déjà accordé à l'installation pour la barre fixe.
 
 Consultez [chaque autorisation et la raison pour laquelle elle est nécessaire]({{ docs_url }}/permissions).
 

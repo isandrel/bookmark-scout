@@ -26,8 +26,8 @@ Firefox is a supported browser with its own build (`dist/firefox-mv3`). Most cod
 
 - **Onboarding:** the welcome page opens on a first install only, and not for an `about:debugging` temporary install (`open_on_temporary_install` in `config/ui/welcome.toml`). The maintainer declined an uninstall feedback page and an update page for now (2026-10-31); do not add them unasked.
 - **Accessibility:** give the toolbar button and the sidebar commands users can assign keys to (`_execute_action`, `_execute_sidebar_action`, declared without keys), and when a badge shows a result, put its meaning in the button title.
-- **Permissions:** ask at the moment of use, explain each in the AMO listing (`store/listings/`), and keep install to the bookmarks prompt.
-- **Security:** no remote code, no relaxed CSP, nothing injected into pages except the quick save notification in a closed shadow root that sets text only, never `moz-extension://` URLs.
+- **Permissions:** ask at the moment of use, explain each in the AMO listing (`store/listings/`), and expect install to show the bookmarks and all-sites warnings for the fixed bar's `<all_urls>` content script, with other permissions still at first use.
+- **Security:** no remote code, no relaxed CSP, nothing injected into pages except the quick save notification in a closed shadow root that sets text only and the fixed bookmarks bar's WXT content script (`<all_urls>`, top frames only) in its own isolated shadow root, never `moz-extension://` URLs.
 
 ## No Android
 
