@@ -73,6 +73,8 @@ function PopupPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const treeRef = useRef<PopupTreeHandle>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);
+  // "As last saved" reveals its folder once the tree renders it, before the user touches scroll.
+  const lastSavedRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
   const isSidePanel = window.location.pathname.endsWith('/sidepanel.html');
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
   const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
@@ -204,12 +206,26 @@ function PopupPage() {
   useEffect(() => {
     if (expandOnOpen === 'last_saved') {
       const folderId = getStoredValueStore(popupLastSavedFolderValue).getSnapshot().value;
+      lastSavedRevealRef.current = folderId ? { folderId, done: false } : null;
       fetchFolders((tree) => lastSavedFolderExpandedIds(tree, folderId));
       return;
     }
+    lastSavedRevealRef.current = null;
     const remembered = getStoredValueStore(popupExpandedFoldersValue).getSnapshot().value;
     fetchFolders((tree) => initialExpandedFolders(expandOnOpen, tree, remembered));
   }, [fetchFolders]);
+
+  // The saved folder's path is open in the first tree render; scroll to that row without moving
+  // focus out of the search box. Later refreshes and searches leave the user's scroll alone.
+  useEffect(() => {
+    const reveal = lastSavedRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    if (!expandedFolders.includes(reveal.folderId)) return;
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.scrollToRow(reveal.folderId);
+    reveal.done = true;
+  }, [activeQuery, expandedFolders, isLoading]);
 
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {

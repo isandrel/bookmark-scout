@@ -21,10 +21,12 @@ import {
 } from 'react';
 import type { BookmarkTreeNode } from '@/types';
 
-/** Moves focus through rows by id, rendered or not. */
+/** Moves focus through rows by id, rendered or not, and reveals rows without taking focus. */
 export type PopupTreeHandle = {
   /** Scrolls the row into view and focuses it once it is rendered. */
   focusRow: (id: string) => void;
+  /** Scrolls the row into view without changing focus, for the folder opened on load. */
+  scrollToRow: (id: string) => void;
   /** The row `offset` rows away from `id`, in display order; undefined past either end. */
   rowIdAt: (id: string, offset: number) => string | undefined;
   firstRowId: () => string | undefined;
@@ -152,6 +154,11 @@ export function PopupTree({
         focusedIndexRef.current = index;
         virtualizer.scrollToIndex(index, { align: 'auto' });
         setPendingFocusId(id);
+      },
+      scrollToRow: (id) => {
+        const index = indexById.get(id);
+        if (index === undefined) return;
+        virtualizer.scrollToIndex(index, { align: 'center' });
       },
       rowIdAt: (id, offset) => {
         const index = indexById.get(id);

@@ -308,3 +308,10 @@
 - 修复 ②：`CurrentPageLine.tsx` 把原来的“只找保存路径”重构为 `findSavedBookmarks()`，同时拿到已存书签标题和路径；导出 `findSavedTitle(tree,url)` 与 `savedTitleBeforeTree(url)`。预加载阶段也保存已找到的书签标题，因此首帧就用已存名称，树到达后切成树里的结果。`PopupPage.tsx` 用 `savedTitle || currentPage.title` 作为 `defaultSaveTitle`，`customPageTitle` 只覆盖用户手动改过的值；依赖里加入 `defaultSaveTitle`，所以改名保存后草稿会重置到新的已存名称。所有保存入口仍共用同一个 `saveTitle`。
 - 测试：`newcomer-copy.spec.ts` 新增“已保存页面使用书签名称”的 E2E；`popup-tree-actions.spec.ts` 的改名 E2E 断言对话框打开后输入框 `selectionStart === 0`；`DESIGN.md` 同步说明默认标题来源。
 - 验证：`git diff --check` 通过；两个改动的 E2E 文件通过 `node --experimental-strip-types --check`。当前环境仍无 bun/node_modules，完整 lint/typecheck/build/E2E 未跑；用户从 `bookmark-scout-chrome` 构建目录加载时，需要重新构建才能看到这两项源码改动（上一轮的占位符修复已直接补到构建目录）。
+
+## 追问：「上次保存书签时」展开路径后没有滚动定位
+
+- 用户反馈：`expand_on_open = "last_saved"` 会展开上次保存的文件夹路径，但弹窗仍停在列表顶部，看不到目标文件夹。
+- 修复：`PopupTreeHandle` 新增 `scrollToRow(id)`，复用虚拟列表按 id 找行并 `scrollToIndex(index, { align: 'center' })`，和 `focusRow` 分开，不抢搜索框焦点。`PopupPage.tsx` 在挂载时把上次保存的文件夹记入 `lastSavedRevealRef`；新增 effect 等首次树加载完成、目标文件夹出现在 `expandedFolders` 后调用一次 `scrollToRow`，用 `done` 标记避免后续刷新或搜索再改动用户的滚动位置。
+- 测试：`popup-customize.spec.ts` 的目标保存路径 E2E 先塞 30 个同级文件夹，让目标行落在可视区外；刷新后断言目标行 `toBeInViewport()`，且 `[data-slot="popup-tree-scroll"]` 的 `scrollTop > 0`。
+- 验证：`git diff --check` 通过；E2E 文件通过 `node --experimental-strip-types --check`。当前环境仍无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome` 和这条 E2E，并在弹窗/侧边栏确认滚动定位后焦点仍在搜索框。

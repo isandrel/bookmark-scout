@@ -242,7 +242,12 @@ test('Expand on Open opens the saved folder path, and opens nothing when that fo
   extensionWorker,
   page,
 }) => {
+  // Enough siblings that the saved folder starts well below the tree's visible area.
+  const filler = Array.from({ length: 30 }, (_, index) => ({
+    title: `Filler ${String(index).padStart(2, '0')}`,
+  }));
   const seeded = await seedFolder(extensionWorker, 'E2E Saved Path', [
+    ...filler,
     { title: 'Saved Inner' },
   ]);
   const innerId = seeded.ids['Saved Inner'] as string;
@@ -275,7 +280,9 @@ test('Expand on Open opens the saved folder path, and opens nothing when that fo
 
   await page.reload();
   await expect(folderRow(page, 'E2E Saved Path')).toBeVisible();
-  await expect(folderRow(page, 'Saved Inner')).toBeVisible();
+  await expect(folderRow(page, 'Saved Inner')).toBeInViewport();
+  const scroll = page.locator('[data-slot="popup-tree-scroll"]');
+  await expect.poll(() => scroll.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 
   // With the saved folder gone, fall back to the original behavior: open no folders.
   await extensionWorker.evaluate((id) => chrome.bookmarks.removeTree(id), innerId);
