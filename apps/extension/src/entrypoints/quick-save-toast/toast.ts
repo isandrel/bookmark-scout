@@ -17,14 +17,15 @@ import {
   QUICK_SAVE_MESSAGE,
   type QuickSaveActionMessage,
   type QuickSaveActionResponse,
+  type QuickSaveOpenSurfaceMessage,
   type QuickSaveRenderResult,
   type QuickSaveToastBinding,
   type QuickSaveToastView,
 } from '@/lib/quick-save-protocol';
 
-/** Sends an action to the background and resolves to its answer. */
+/** Sends a button press to the background and resolves to its answer, if it has one. */
 export type QuickSaveToastSend = (
-  message: QuickSaveActionMessage,
+  message: QuickSaveActionMessage | QuickSaveOpenSurfaceMessage,
 ) => Promise<QuickSaveActionResponse | undefined>;
 
 const HOST_ATTRIBUTE = 'data-bookmark-scout';
@@ -399,6 +400,22 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     }
   };
 
+  /** Opens a surface without a background round trip that would wait before the browser API. */
+  const openSurface = async (surface: 'popup' | 'sidePanel', event: Event) => {
+    if (!event.isTrusted || !mounted) return;
+    const state = mounted;
+    for (const button of state.toast.querySelectorAll('button')) button.disabled = true;
+    try {
+      await send({ type: QUICK_SAVE_MESSAGE.openSurface, surface });
+    } catch {
+      if (mounted === state) {
+        for (const button of state.toast.querySelectorAll('button')) button.disabled = false;
+      }
+      return;
+    }
+    if (mounted === state) dismiss(false);
+  };
+
   function mount(): Mounted {
     const host = document.createElement('div');
     host.setAttribute(HOST_ATTRIBUTE, HOST_VALUE);
@@ -503,7 +520,9 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
         button.dataset.action = action.id;
         if (action.primary) button.toggleAttribute('data-primary', true);
         button.addEventListener('click', (event) =>
-          act({ type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id }, event),
+          action.id === 'openSurface' && action.surface
+            ? openSurface(action.surface, event)
+            : act({ type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id }, event),
         );
         actions.append(button);
       });

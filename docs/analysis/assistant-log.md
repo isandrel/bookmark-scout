@@ -321,3 +321,12 @@
 - 用户反馈：悬浮文件夹或网址行时出现手型光标，希望平时是普通鼠标箭头，只在按住拖拽时显示手型。
 - 修复：`FolderRow.tsx` 的树触发区 `cursor-pointer` → `cursor-default`，文件夹拖拽手柄 `cursor-grab` → `cursor-default`；`BookmarkRow.tsx` 的链接行 `cursor-grab` → `cursor-default`。两处都保留 `active:cursor-grabbing`，`popup.scss` 里拖拽中的 `.dragging { cursor: grabbing }` 不变；行内操作按钮的光标不受影响。
 - 验证：`git diff --check` 通过。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`，并在弹窗里确认悬浮是箭头、按下才是抓手、拖起来仍是 grabbing。
+
+## 优化：快速保存通知增加“打开弹窗/侧边栏”按钮
+
+- 用户反馈：快捷收藏自动选的路径不满意时，希望能从通知直接跳到弹窗或侧边栏改；打开哪种按 `defaultSurface` 配置决定。
+- 协议：`QUICK_SAVE_MESSAGE.openSurface` 独立消息 + `quickSaveOpenSurfaceSchema`；`QUICK_SAVE_TOAST_ACTIONS` 增加 `openSurface`，通知动作的 view 里带 `surface`，由 `settings.defaultSurface` 生成。这样后台打开 API 前不需要 `await` storage，保留点击的用户手势（Chrome 官方侧边栏示例也是这条链路）。
+- 后台：`quick-save.ts` 的 `openNotificationSurface` 直接调 `sidePanel.open({windowId|tabId})` 或 `action.openPopup()`；`registerQuickSave` 的 `onMessage` 同步解析该消息后立即调用，不先读存储/记录。原 `handleQuickSaveAction` 的 `openSurface` 分支只返回 `{ view: null }`。
+- 前端：`quick-save-toast/toast.ts` 的该按钮发独立消息后本地关闭通知（不清除记录，Undo 仍可用）；`QuickSaveResultPanel` 也按 `action.surface` 转发同一消息，避免弹窗里出现空操作按钮。按钮复用已有的 `popup_openPopup` / `popup_openSidePanel` 12 语文案，不新增翻译。
+- 测试：`quick-save.test.ts` 的 `quickSaveActions` 调用补 `settings` 参数；已保存/移动后的动作预期加入 `openSurface`；新增单测校验弹窗/侧边栏两种配置下的按钮文案和 `surface`。`DESIGN.md` 同步说明。
+- 验证：`git diff --check` 通过；改动的 `.ts` 文件通过 `node --experimental-strip-types --check`。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和快速保存 E2E，并在真机确认按钮确实打开配置的界面（侧边栏/弹窗），且通知关闭后 Undo 仍可从弹窗使用。

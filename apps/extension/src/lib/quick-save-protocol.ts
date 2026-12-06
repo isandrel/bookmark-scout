@@ -9,6 +9,11 @@ export const QUICK_SAVE_MESSAGE = {
   /** The notification or the popup asks the background to act on the last quick save. */
   action: 'quick-save/action',
   /**
+   * The notification asks the background to open the configured surface. Separate from `action`
+   * so it runs synchronously on the click and keeps the browser's user gesture.
+   */
+  openSurface: 'quick-save/open-surface',
+  /**
    * The background asks the AI host page for folder suggestions, page text, a page head, or the
    * readable text of a page it downloaded.
    */
@@ -38,6 +43,8 @@ export type AIHostErrorKind = 'answer' | 'keyRequired';
 /** Buttons the notification can show; each is also an action message the background answers. */
 export const QUICK_SAVE_TOAST_ACTIONS = [
   'undo',
+  // Opens the popup or side panel the action icon uses, to change where the bookmark went.
+  'openSurface',
   // Removes the cover Save a Cover With Quick Save stored, keeping the bookmark.
   'removeCover',
   'openAISettings',
@@ -69,8 +76,13 @@ export type QuickSaveToastView = {
   detail?: string;
   /** A sentence about a fallback or failure. */
   note?: string;
-  /** The first `primary` one is drawn filled. */
-  actions: { id: QuickSaveToastActionId; label: string; primary?: boolean }[];
+  /** The first `primary` one is drawn filled; `surface` travels back with `openSurface`. */
+  actions: {
+    id: QuickSaveToastActionId;
+    label: string;
+    primary?: boolean;
+    surface?: 'popup' | 'sidePanel';
+  }[];
   /** "Move to", over the alternatives. */
   alternativesLabel: string;
   alternatives: { index: number; label: string; title: string }[];
@@ -109,6 +121,13 @@ export type QuickSaveActionMessage = {
   /** The quick save the notification shows; a stale notification cannot act on a newer one. */
   id: string;
 } & ({ action: 'dismiss' | QuickSaveToastActionId } | { action: 'move'; index: number });
+
+/** A click on "Open popup" / "Open side panel" in a quick save notification. */
+export type QuickSaveOpenSurfaceMessage = {
+  type: typeof QUICK_SAVE_MESSAGE.openSurface;
+  /** Taken from the setting when the notification view was built. */
+  surface: 'popup' | 'sidePanel';
+};
 
 /** The background's answer to an action: the notification's next state, or null to close it. */
 export type QuickSaveActionResponse = { view: QuickSaveToastView | null };

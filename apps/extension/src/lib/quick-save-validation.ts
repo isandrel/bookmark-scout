@@ -31,6 +31,11 @@ export const quickSaveActionSchema = z.union([
   }),
 ]) satisfies z.ZodType<QuickSaveActionMessage>;
 
+export const quickSaveOpenSurfaceSchema = z.strictObject({
+  type: z.literal(QUICK_SAVE_MESSAGE.openSurface),
+  surface: z.enum(['popup', 'sidePanel']),
+}) satisfies z.ZodType<QuickSaveOpenSurfaceMessage>;
+
 export const quickSaveHostFetchSchema = z.strictObject({
   type: z.literal(QUICK_SAVE_MESSAGE.hostFetch),
   token: messageId,
