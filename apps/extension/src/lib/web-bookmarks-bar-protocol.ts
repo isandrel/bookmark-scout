@@ -35,9 +35,28 @@ export type WebBookmarksBarFaviconDisplay = {
   size: number;
 };
 
+/** The Options > Web bookmarks bar settings the injected bar needs. */
+export type WebBookmarksBarSettings = {
+  enabled: boolean;
+  iconStyle: 'builtin' | 'popup';
+  itemMaxWidth: number;
+  menuMultiColumn: boolean;
+  menuColumnWidth: number;
+  hoverMenu: boolean;
+  hoverEdgePx: number;
+  hoverOpenDelayMs: number;
+  hoverCloseDistancePx: number;
+  newestFirst: boolean;
+  iconsOnly: boolean;
+  newTabAlways: boolean;
+  middleClickFolder: boolean;
+  displayMode: 'always' | 'hover';
+};
+
 export type WebBookmarksBarResponse = {
   items: WebBookmarksBarItem[];
   favicon: WebBookmarksBarFaviconDisplay;
+  settings: WebBookmarksBarSettings;
 };
 
 export type WebBookmarksBarIconLink = {

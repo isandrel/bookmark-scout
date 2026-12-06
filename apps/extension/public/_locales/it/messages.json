@@ -11522,5 +11522,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Barra dei preferiti web",
+            "description": "Etichetta dell’impostazione: Barra dei preferiti web"
+        },
+        "settings_webBarDesc": {
+            "message": "Mostra la barra dei preferiti in ogni pagina e sceglie l’aspetto dei pulsanti",
+            "description": "Descrizione dell’impostazione: Mostra la barra dei preferiti in ogni pagina e sceglie l’aspetto dei pulsanti"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barra dei preferiti web",
+            "description": "Etichetta dell’impostazione: Barra dei preferiti web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Mostra la barra dei preferiti orizzontale",
+            "description": "Etichetta dell’impostazione: Mostra la barra dei preferiti orizzontale"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Fissa una barra dei preferiti orizzontale in cima alle pagine web",
+            "description": "Descrizione dell’impostazione: Fissa una barra dei preferiti orizzontale in cima alle pagine web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Stile delle icone",
+            "description": "Etichetta dell’impostazione: Stile delle icone"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Icone SVG integrate o stesse icone del sito del popup",
+            "description": "Descrizione dell’impostazione: Icone SVG integrate o stesse icone del sito del popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG integrato",
+            "description": "Etichetta dell’opzione: SVG integrato"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Icone del sito del popup",
+            "description": "Etichetta dell’opzione: Icone del sito del popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Larghezza massima del pulsante preferito",
+            "description": "Etichetta dell’impostazione: Larghezza massima del pulsante preferito"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "I titoli lunghi vengono accorciati a questa larghezza",
+            "description": "Descrizione dell’impostazione: I titoli lunghi vengono accorciati a questa larghezza"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Etichetta dell’opzione: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Mostra il menu dei preferiti su colonne",
+            "description": "Etichetta dell’impostazione: Mostra il menu dei preferiti su colonne"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Disponi le voci del menu su più colonne",
+            "description": "Descrizione dell’impostazione: Disponi le voci del menu su più colonne"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Larghezza colonna del menu",
+            "description": "Etichetta dell’impostazione: Larghezza colonna del menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Larghezza di ogni colonna nel menu dei preferiti",
+            "description": "Descrizione dell’impostazione: Larghezza di ogni colonna nel menu dei preferiti"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Apri il menu dei preferiti dal bordo sinistro",
+            "description": "Etichetta dell’impostazione: Apri il menu dei preferiti dal bordo sinistro"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Posiziona il puntatore vicino al bordo sinistro per aprire il menu",
+            "description": "Descrizione dell’impostazione: Posiziona il puntatore vicino al bordo sinistro per aprire il menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona sensibile del bordo sinistro",
+            "description": "Etichetta dell’impostazione: Zona sensibile del bordo sinistro"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Quanto vicino al bordo sinistro deve essere il puntatore",
+            "description": "Descrizione dell’impostazione: Quanto vicino al bordo sinistro deve essere il puntatore"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Apri il menu dopo",
+            "description": "Etichetta dell’impostazione: Apri il menu dopo"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Quanto tempo il puntatore resta nella zona prima dell’apertura",
+            "description": "Descrizione dell’impostazione: Quanto tempo il puntatore resta nella zona prima dell’apertura"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Chiudi il menu dopo lo spostamento",
+            "description": "Etichetta dell’impostazione: Chiudi il menu dopo lo spostamento"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Quanto il puntatore deve allontanarsi dal bordo sinistro per chiudere",
+            "description": "Descrizione dell’impostazione: Quanto il puntatore deve allontanarsi dal bordo sinistro per chiudere"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Mostra prima i preferiti aggiunti di recente",
+            "description": "Etichetta dell’impostazione: Mostra prima i preferiti aggiunti di recente"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Inverti l’ordine per mettere per primo il preferito più recente",
+            "description": "Descrizione dell’impostazione: Inverti l’ordine per mettere per primo il preferito più recente"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Mostra solo le icone nella barra dei preferiti",
+            "description": "Etichetta dell’impostazione: Mostra solo le icone nella barra dei preferiti"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Nascondi i titoli nella barra orizzontale; i menu mantengono i loro",
+            "description": "Descrizione dell’impostazione: Nascondi i titoli nella barra orizzontale; i menu mantengono i loro"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Mostra sempre la barra in una nuova scheda",
+            "description": "Etichetta dell’impostazione: Mostra sempre la barra in una nuova scheda"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Mantieni la barra visibile in una nuova scheda anche in modalità hover",
+            "description": "Descrizione dell’impostazione: Mantieni la barra visibile in una nuova scheda anche in modalità hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clic con il pulsante centrale su una cartella apre tutti i preferiti",
+            "description": "Etichetta dell’impostazione: Clic con il pulsante centrale su una cartella apre tutti i preferiti"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Apri tutti i preferiti di una cartella in nuove schede con il pulsante centrale",
+            "description": "Descrizione dell’impostazione: Apri tutti i preferiti di una cartella in nuove schede con il pulsante centrale"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Modalità di visualizzazione della barra",
+            "description": "Etichetta dell’impostazione: Modalità di visualizzazione della barra"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Sempre visibile o mostrata al passaggio del mouse",
+            "description": "Descrizione dell’impostazione: Sempre visibile o mostrata al passaggio del mouse"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Mostra sempre",
+            "description": "Etichetta dell’opzione: Mostra sempre"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Mostra al passaggio del mouse",
+            "description": "Etichetta dell’opzione: Mostra al passaggio del mouse"
+        }
 }

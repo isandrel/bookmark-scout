@@ -4,7 +4,7 @@
  * port and sent as each one becomes available.
  */
 import { getBookmarkDisplayTitle } from '@/lib/bookmark-tree';
-import { defaultSettings } from '@/lib/settings-schema';
+import { defaultSettings, type Settings } from '@/lib/settings-schema';
 import { getSettings } from '@/lib/settings-storage';
 import {
   buildSiteIconLookup,
@@ -21,6 +21,7 @@ import {
   type WebBookmarksBarIconsRequest,
   type WebBookmarksBarItem,
   type WebBookmarksBarResponse,
+  type WebBookmarksBarSettings,
 } from '@/lib/web-bookmarks-bar-protocol';
 import { fetchBookmarkTree, findBookmarksBarFolder, getSiteIconUrl } from '@/services/bookmarks';
 import { hasPermission } from '@/services/permissions';
@@ -119,6 +120,26 @@ function defaultFavicon(): WebBookmarksBarFaviconDisplay {
   return { show: defaultSettings.showFavicons, size: defaultSettings.faviconSize };
 }
 
+/** The subset of settings the injected bar needs to draw itself. */
+function barSettings(settings: Settings): WebBookmarksBarSettings {
+  return {
+    enabled: settings.webBarEnabled,
+    iconStyle: settings.webBarIconStyle,
+    itemMaxWidth: settings.webBarItemMaxWidth,
+    menuMultiColumn: settings.webBarMenuMultiColumn,
+    menuColumnWidth: settings.webBarMenuColumnWidth,
+    hoverMenu: settings.webBarHoverMenu,
+    hoverEdgePx: settings.webBarHoverEdgePx,
+    hoverOpenDelayMs: settings.webBarHoverOpenDelayMs,
+    hoverCloseDistancePx: settings.webBarHoverCloseDistancePx,
+    newestFirst: settings.webBarNewestFirst,
+    iconsOnly: settings.webBarIconsOnly,
+    newTabAlways: settings.webBarNewTabAlways,
+    middleClickFolder: settings.webBarMiddleClickFolder,
+    displayMode: settings.webBarDisplayMode,
+  };
+}
+
 function isIconsRequest(value: unknown): value is WebBookmarksBarIconsRequest {
   if (!value || typeof value !== 'object') return false;
   const request = value as Partial<WebBookmarksBarIconsRequest>;
@@ -186,10 +207,15 @@ export function registerWebBookmarksBar(): void {
       const response: WebBookmarksBarResponse = {
         items: toItems(bar?.children ?? []),
         favicon,
+        settings: barSettings(settings),
       };
       sendResponse(response);
     })().catch(() => {
-      sendResponse({ items: [], favicon: defaultFavicon() } satisfies WebBookmarksBarResponse);
+      sendResponse({
+        items: [],
+        favicon: defaultFavicon(),
+        settings: barSettings(defaultSettings),
+      } satisfies WebBookmarksBarResponse);
     });
     return true;
   });

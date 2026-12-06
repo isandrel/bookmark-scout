@@ -11522,5 +11522,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Barra de marcadores web",
+            "description": "Etiqueta de ajuste: Barra de marcadores web"
+        },
+        "settings_webBarDesc": {
+            "message": "Muestra la barra de marcadores en cada página y elige el aspecto de sus botones",
+            "description": "Descripción del ajuste: Muestra la barra de marcadores en cada página y elige el aspecto de sus botones"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barra de marcadores web",
+            "description": "Etiqueta de ajuste: Barra de marcadores web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Mostrar barra horizontal de marcadores",
+            "description": "Etiqueta de ajuste: Mostrar barra horizontal de marcadores"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Fijar una barra horizontal de marcadores arriba de las páginas web",
+            "description": "Descripción del ajuste: Fijar una barra horizontal de marcadores arriba de las páginas web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Estilo de iconos",
+            "description": "Etiqueta de ajuste: Estilo de iconos"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Iconos SVG integrados o los mismos iconos del sitio que en la ventana emergente",
+            "description": "Descripción del ajuste: Iconos SVG integrados o los mismos iconos del sitio que en la ventana emergente"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG integrado",
+            "description": "Etiqueta de opción: SVG integrado"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Iconos del sitio de la ventana emergente",
+            "description": "Etiqueta de opción: Iconos del sitio de la ventana emergente"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Ancho máximo del botón de marcador",
+            "description": "Etiqueta de ajuste: Ancho máximo del botón de marcador"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Los títulos largos se acortan a este ancho",
+            "description": "Descripción del ajuste: Los títulos largos se acortan a este ancho"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Etiqueta de opción: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Mostrar el menú de marcadores en columnas",
+            "description": "Etiqueta de ajuste: Mostrar el menú de marcadores en columnas"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Distribuir las entradas del menú en varias columnas",
+            "description": "Descripción del ajuste: Distribuir las entradas del menú en varias columnas"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Ancho de columna del menú",
+            "description": "Etiqueta de ajuste: Ancho de columna del menú"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Ancho de cada columna en el menú de marcadores",
+            "description": "Descripción del ajuste: Ancho de cada columna en el menú de marcadores"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Abrir el menú de marcadores desde el borde izquierdo",
+            "description": "Etiqueta de ajuste: Abrir el menú de marcadores desde el borde izquierdo"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Colocar el puntero cerca del borde izquierdo para abrir el menú",
+            "description": "Descripción del ajuste: Colocar el puntero cerca del borde izquierdo para abrir el menú"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona del borde izquierdo",
+            "description": "Etiqueta de ajuste: Zona del borde izquierdo"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Qué cerca del borde izquierdo debe estar el puntero",
+            "description": "Descripción del ajuste: Qué cerca del borde izquierdo debe estar el puntero"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Abrir el menú después de",
+            "description": "Etiqueta de ajuste: Abrir el menú después de"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Cuánto tiempo permanece el puntero en la zona antes de abrir el menú",
+            "description": "Descripción del ajuste: Cuánto tiempo permanece el puntero en la zona antes de abrir el menú"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Cerrar el menú al alejarse",
+            "description": "Etiqueta de ajuste: Cerrar el menú al alejarse"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Qué lejos debe moverse el puntero del borde izquierdo para cerrar el menú",
+            "description": "Descripción del ajuste: Qué lejos debe moverse el puntero del borde izquierdo para cerrar el menú"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Mostrar primero los marcadores recién añadidos",
+            "description": "Etiqueta de ajuste: Mostrar primero los marcadores recién añadidos"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Invertir el orden para que el marcador más reciente aparezca primero",
+            "description": "Descripción del ajuste: Invertir el orden para que el marcador más reciente aparezca primero"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Mostrar solo iconos en la barra de marcadores",
+            "description": "Etiqueta de ajuste: Mostrar solo iconos en la barra de marcadores"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Ocultar títulos en la barra horizontal; los menús conservan los suyos",
+            "description": "Descripción del ajuste: Ocultar títulos en la barra horizontal; los menús conservan los suyos"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Mostrar siempre la barra en una pestaña nueva",
+            "description": "Etiqueta de ajuste: Mostrar siempre la barra en una pestaña nueva"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Mantener la barra visible en pestañas nuevas incluso en modo hover",
+            "description": "Descripción del ajuste: Mantener la barra visible en pestañas nuevas incluso en modo hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clic central en una carpeta para abrir todos sus marcadores",
+            "description": "Etiqueta de ajuste: Clic central en una carpeta para abrir todos sus marcadores"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Abrir todos los marcadores de una carpeta en pestañas nuevas con el botón central",
+            "description": "Descripción del ajuste: Abrir todos los marcadores de una carpeta en pestañas nuevas con el botón central"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Modo de visualización de la barra de marcadores",
+            "description": "Etiqueta de ajuste: Modo de visualización de la barra de marcadores"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Siempre visible o mostrada al pasar el puntero",
+            "description": "Descripción del ajuste: Siempre visible o mostrada al pasar el puntero"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Mostrar siempre",
+            "description": "Etiqueta de opción: Mostrar siempre"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Mostrar al pasar el puntero",
+            "description": "Etiqueta de opción: Mostrar al pasar el puntero"
+        }
 }

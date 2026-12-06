@@ -11522,5 +11522,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Web-Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Web-Lesezeichenleiste"
+        },
+        "settings_webBarDesc": {
+            "message": "Zeigt die Lesezeichenleiste auf jeder Seite an und legt das Aussehen der Schaltflächen fest",
+            "description": "Einstellungsbeschreibung: Zeigt die Lesezeichenleiste auf jeder Seite an und legt das Aussehen der Schaltflächen fest"
+        },
+        "settings_sectionWebBar": {
+            "message": "Web-Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Web-Lesezeichenleiste"
+        },
+        "settings_webBarEnabled": {
+            "message": "Horizontale Lesezeichenleiste anzeigen",
+            "description": "Einstellungsbezeichnung: Horizontale Lesezeichenleiste anzeigen"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Eine horizontale Lesezeichenleiste oben auf Webseiten anheften",
+            "description": "Einstellungsbeschreibung: Eine horizontale Lesezeichenleiste oben auf Webseiten anheften"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Symbolstil",
+            "description": "Einstellungsbezeichnung: Symbolstil"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Integrierte SVG-Symbole oder dieselben Website-Symbole wie im Popup",
+            "description": "Einstellungsbeschreibung: Integrierte SVG-Symbole oder dieselben Website-Symbole wie im Popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "Integriertes SVG",
+            "description": "Optionsbezeichnung: Integriertes SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Website-Symbole aus dem Popup",
+            "description": "Optionsbezeichnung: Website-Symbole aus dem Popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Maximale Breite der Lesezeichen-Schaltfläche",
+            "description": "Einstellungsbezeichnung: Maximale Breite der Lesezeichen-Schaltfläche"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Lange Titel werden auf diese Breite gekürzt",
+            "description": "Einstellungsbeschreibung: Lange Titel werden auf diese Breite gekürzt"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Optionsbezeichnung: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Lesezeichenmenü in Spalten anzeigen",
+            "description": "Einstellungsbezeichnung: Lesezeichenmenü in Spalten anzeigen"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Menüeinträge auf mehrere Spalten verteilen",
+            "description": "Einstellungsbeschreibung: Menüeinträge auf mehrere Spalten verteilen"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Menüspaltenbreite",
+            "description": "Einstellungsbezeichnung: Menüspaltenbreite"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Breite jeder Spalte im Lesezeichenmenü",
+            "description": "Einstellungsbeschreibung: Breite jeder Spalte im Lesezeichenmenü"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Lesezeichenmenü vom linken Rand öffnen",
+            "description": "Einstellungsbezeichnung: Lesezeichenmenü vom linken Rand öffnen"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Zeiger in die Nähe des linken Rands bewegen, um das Menü zu öffnen",
+            "description": "Einstellungsbeschreibung: Zeiger in die Nähe des linken Rands bewegen, um das Menü zu öffnen"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Hotzone am linken Rand",
+            "description": "Einstellungsbezeichnung: Hotzone am linken Rand"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Wie nahe am linken Rand der Zeiger sein muss",
+            "description": "Einstellungsbeschreibung: Wie nahe am linken Rand der Zeiger sein muss"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Menü öffnen nach",
+            "description": "Einstellungsbezeichnung: Menü öffnen nach"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Wie lange der Zeiger in der Zone verweilt, bevor das Menü aufgeht",
+            "description": "Einstellungsbeschreibung: Wie lange der Zeiger in der Zone verweilt, bevor das Menü aufgeht"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Menü nach Bewegung schließen",
+            "description": "Einstellungsbezeichnung: Menü nach Bewegung schließen"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Wie weit der Zeiger sich vom linken Rand entfernen muss, damit das Menü schließt",
+            "description": "Einstellungsbeschreibung: Wie weit der Zeiger sich vom linken Rand entfernen muss, damit das Menü schließt"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Neu hinzugefügte Lesezeichen zuerst anzeigen",
+            "description": "Einstellungsbezeichnung: Neu hinzugefügte Lesezeichen zuerst anzeigen"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Reihenfolge umkehren, damit das neueste Lesezeichen zuerst steht",
+            "description": "Einstellungsbeschreibung: Reihenfolge umkehren, damit das neueste Lesezeichen zuerst steht"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Nur Symbole in der Lesezeichenleiste anzeigen",
+            "description": "Einstellungsbezeichnung: Nur Symbole in der Lesezeichenleiste anzeigen"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Titel in der horizontalen Leiste ausblenden; Menüs behalten ihre Titel",
+            "description": "Einstellungsbeschreibung: Titel in der horizontalen Leiste ausblenden; Menüs behalten ihre Titel"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Leiste immer auf einem neuen Tab anzeigen",
+            "description": "Einstellungsbezeichnung: Leiste immer auf einem neuen Tab anzeigen"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Leiste auch im Hover-Modus auf neuen Tabs sichtbar halten",
+            "description": "Einstellungsbeschreibung: Leiste auch im Hover-Modus auf neuen Tabs sichtbar halten"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Mittelsklick auf einen Ordner öffnet alle Lesezeichen",
+            "description": "Einstellungsbezeichnung: Mittelsklick auf einen Ordner öffnet alle Lesezeichen"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Alle Lesezeichen eines Ordners per Mittelsklick in neuen Tabs öffnen",
+            "description": "Einstellungsbeschreibung: Alle Lesezeichen eines Ordners per Mittelsklick in neuen Tabs öffnen"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Anzeigemodus der Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Anzeigemodus der Lesezeichenleiste"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Immer sichtbar oder nur beim Hover anzeigen",
+            "description": "Einstellungsbeschreibung: Immer sichtbar oder nur beim Hover anzeigen"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Immer anzeigen",
+            "description": "Optionsbezeichnung: Immer anzeigen"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Bei Hover anzeigen",
+            "description": "Optionsbezeichnung: Bei Hover anzeigen"
+        }
 }

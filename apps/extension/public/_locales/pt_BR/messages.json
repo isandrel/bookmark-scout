@@ -11522,5 +11522,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Barra de favoritos da web",
+            "description": "Rótulo da configuração: Barra de favoritos da web"
+        },
+        "settings_webBarDesc": {
+            "message": "Mostra a barra de favoritos em todas as páginas e escolhe a aparência dos botões",
+            "description": "Descrição da configuração: Mostra a barra de favoritos em todas as páginas e escolhe a aparência dos botões"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barra de favoritos da web",
+            "description": "Rótulo da configuração: Barra de favoritos da web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Mostrar barra horizontal de favoritos",
+            "description": "Rótulo da configuração: Mostrar barra horizontal de favoritos"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Fixar uma barra horizontal de favoritos no topo das páginas web",
+            "description": "Descrição da configuração: Fixar uma barra horizontal de favoritos no topo das páginas web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Estilo de ícones",
+            "description": "Rótulo da configuração: Estilo de ícones"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Ícones SVG integrados ou os mesmos ícones de site do popup",
+            "description": "Descrição da configuração: Ícones SVG integrados ou os mesmos ícones de site do popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG integrado",
+            "description": "Rótulo da opção: SVG integrado"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Ícones de site do popup",
+            "description": "Rótulo da opção: Ícones de site do popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Largura máxima do botão de favorito",
+            "description": "Rótulo da configuração: Largura máxima do botão de favorito"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Títulos longos são reduzidos a essa largura",
+            "description": "Descrição da configuração: Títulos longos são reduzidos a essa largura"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Rótulo da opção: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Mostrar menu de favoritos em colunas",
+            "description": "Rótulo da configuração: Mostrar menu de favoritos em colunas"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Distribuir as entradas do menu em várias colunas",
+            "description": "Descrição da configuração: Distribuir as entradas do menu em várias colunas"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Largura da coluna do menu",
+            "description": "Rótulo da configuração: Largura da coluna do menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Largura de cada coluna no menu de favoritos",
+            "description": "Descrição da configuração: Largura de cada coluna no menu de favoritos"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Abrir o menu de favoritos pela borda esquerda",
+            "description": "Rótulo da configuração: Abrir o menu de favoritos pela borda esquerda"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Posicionar o ponteiro perto da borda esquerda para abrir o menu",
+            "description": "Descrição da configuração: Posicionar o ponteiro perto da borda esquerda para abrir o menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona sensível da borda esquerda",
+            "description": "Rótulo da configuração: Zona sensível da borda esquerda"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Quão perto da borda esquerda o ponteiro deve estar",
+            "description": "Descrição da configuração: Quão perto da borda esquerda o ponteiro deve estar"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Abrir o menu após",
+            "description": "Rótulo da configuração: Abrir o menu após"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Quanto tempo o ponteiro permanece na zona antes de abrir",
+            "description": "Descrição da configuração: Quanto tempo o ponteiro permanece na zona antes de abrir"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Fechar o menu após mover",
+            "description": "Rótulo da configuração: Fechar o menu após mover"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Quanto o ponteiro deve se afastar da borda esquerda para fechar",
+            "description": "Descrição da configuração: Quanto o ponteiro deve se afastar da borda esquerda para fechar"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Mostrar favoritos adicionados recentemente primeiro",
+            "description": "Rótulo da configuração: Mostrar favoritos adicionados recentemente primeiro"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Inverter a ordem para colocar o favorito mais recente primeiro",
+            "description": "Descrição da configuração: Inverter a ordem para colocar o favorito mais recente primeiro"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Mostrar apenas ícones na barra de favoritos",
+            "description": "Rótulo da configuração: Mostrar apenas ícones na barra de favoritos"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Ocultar títulos na barra horizontal; os menus mantêm os seus",
+            "description": "Descrição da configuração: Ocultar títulos na barra horizontal; os menus mantêm os seus"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Sempre mostrar a barra em uma nova aba",
+            "description": "Rótulo da configuração: Sempre mostrar a barra em uma nova aba"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Manter a barra visível em uma nova aba mesmo no modo hover",
+            "description": "Descrição da configuração: Manter a barra visível em uma nova aba mesmo no modo hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clique do meio em uma pasta abre todos os favoritos",
+            "description": "Rótulo da configuração: Clique do meio em uma pasta abre todos os favoritos"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Abrir todos os favoritos de uma pasta em novas abas com o botão do meio",
+            "description": "Descrição da configuração: Abrir todos os favoritos de uma pasta em novas abas com o botão do meio"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Modo de exibição da barra de favoritos",
+            "description": "Rótulo da configuração: Modo de exibição da barra de favoritos"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Sempre visível ou mostrado ao passar o mouse",
+            "description": "Descrição da configuração: Sempre visível ou mostrado ao passar o mouse"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Sempre mostrar",
+            "description": "Rótulo da opção: Sempre mostrar"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Mostrar ao passar o mouse",
+            "description": "Rótulo da opção: Mostrar ao passar o mouse"
+        }
 }

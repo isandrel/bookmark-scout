@@ -11430,5 +11430,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Web ブックマークバー",
+            "description": "設定ラベル: Web ブックマークバー"
+        },
+        "settings_webBarDesc": {
+            "message": "すべてのページにブックマークバーを表示し、ボタンの外観を選びます",
+            "description": "設定の説明: すべてのページにブックマークバーを表示し、ボタンの外観を選びます"
+        },
+        "settings_sectionWebBar": {
+            "message": "Web ブックマークバー",
+            "description": "設定ラベル: Web ブックマークバー"
+        },
+        "settings_webBarEnabled": {
+            "message": "横型ブックマークバーを表示",
+            "description": "設定ラベル: 横型ブックマークバーを表示"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Web ページの上部に横型ブックマークバーを固定します",
+            "description": "設定の説明: Web ページの上部に横型ブックマークバーを固定します"
+        },
+        "settings_webBarIconStyle": {
+            "message": "アイコンスタイル",
+            "description": "設定ラベル: アイコンスタイル"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "組み込み SVG アイコン、またはポップアップと同じサイトアイコン",
+            "description": "設定の説明: 組み込み SVG アイコン、またはポップアップと同じサイトアイコン"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "組み込み SVG",
+            "description": "オプションのラベル: 組み込み SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "ポップアップのサイトアイコン",
+            "description": "オプションのラベル: ポップアップのサイトアイコン"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "ブックマークボタンの最大幅",
+            "description": "設定ラベル: ブックマークボタンの最大幅"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "長いタイトルはこの幅で省略されます",
+            "description": "設定の説明: 長いタイトルはこの幅で省略されます"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "オプションのラベル: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "ブックマークメニューを複数列で表示",
+            "description": "設定ラベル: ブックマークメニューを複数列で表示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "メニューの項目を複数列に配置します",
+            "description": "設定の説明: メニューの項目を複数列に配置します"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "メニューの列幅",
+            "description": "設定ラベル: メニューの列幅"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "ブックマークメニューの各列の幅",
+            "description": "設定の説明: ブックマークメニューの各列の幅"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "左端からブックマークメニューを開く",
+            "description": "設定ラベル: 左端からブックマークメニューを開く"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "ポインターを左端付近に置くとメニューが開きます",
+            "description": "設定の説明: ポインターを左端付近に置くとメニューが開きます"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左端の感応範囲",
+            "description": "設定ラベル: 左端の感応範囲"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "ポインターが左端からどれだけ近いかに設定します",
+            "description": "設定の説明: ポインターが左端からどれだけ近いかに設定します"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "メニューを開くまでの時間",
+            "description": "設定ラベル: メニューを開くまでの時間"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "メニューが開くまで感応範囲に留まる時間です",
+            "description": "設定の説明: メニューが開くまで感応範囲に留まる時間です"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移動後にメニューを閉じる",
+            "description": "設定ラベル: 移動後にメニューを閉じる"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "メニューを閉じるために左端から移動する距離です",
+            "description": "設定の説明: メニューを閉じるために左端から移動する距離です"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "追加したばかりのブックマークを先頭に表示",
+            "description": "設定ラベル: 追加したばかりのブックマークを先頭に表示"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "ブラウザーのブックマークバーの順序を逆にして最新を先頭にします",
+            "description": "設定の説明: ブラウザーのブックマークバーの順序を逆にして最新を先頭にします"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "ブックマークバーではアイコンのみ表示",
+            "description": "設定ラベル: ブックマークバーではアイコンのみ表示"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "横型バーではタイトルを隠します。フォルダーメニューはタイトルを保持します",
+            "description": "設定の説明: 横型バーではタイトルを隠します。フォルダーメニューはタイトルを保持します"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "新しいタブで常にバーを表示",
+            "description": "設定ラベル: 新しいタブで常にバーを表示"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "ホバー表示モードでも新しいタブではバーを表示し続けます",
+            "description": "設定の説明: ホバー表示モードでも新しいタブではバーを表示し続けます"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "フォルダーを中クリックですべてのブックマークを開く",
+            "description": "設定ラベル: フォルダーを中クリックですべてのブックマークを開く"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "フォルダー内のすべてのブックマークを新しいタブで開きます",
+            "description": "設定の説明: フォルダー内のすべてのブックマークを新しいタブで開きます"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "ブックマークバーの表示モード",
+            "description": "設定ラベル: ブックマークバーの表示モード"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "常に表示するか、ホバー時に表示するか",
+            "description": "設定の説明: 常に表示するか、ホバー時に表示するか"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "常に表示",
+            "description": "オプションのラベル: 常に表示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "ホバー時に表示",
+            "description": "オプションのラベル: ホバー時に表示"
+        }
 }

@@ -299,6 +299,14 @@ export const managerSidebarsStartSchema = z.enum(['default', 'remember']);
 export const managerCardSizeSchema = z.enum(['small', 'medium', 'large']);
 export type ManagerCardSize = z.infer<typeof managerCardSizeSchema>;
 
+/** Icon set used by the fixed web bookmarks bar. */
+export const webBarIconStyleSchema = z.enum(['builtin', 'popup']);
+export type WebBarIconStyle = z.infer<typeof webBarIconStyleSchema>;
+
+/** Whether the fixed web bookmarks bar stays visible or appears on hover. */
+export const webBarDisplayModeSchema = z.enum(['always', 'hover']);
+export type WebBarDisplayMode = z.infer<typeof webBarDisplayModeSchema>;
+
 /** What a card of the manager's cards view can show below its title (`managerCardFields`). */
 export const MANAGER_CARD_FIELDS = ['cover', 'url', 'folder', 'tags', 'summary'] as const;
 export type ManagerCardField = (typeof MANAGER_CARD_FIELDS)[number];
@@ -985,6 +993,49 @@ const fields = {
   showFavicons: switchField('appearance.theme_icons.show_favicons', 'showFavicons'),
   browserIconCache: switchField('appearance.theme_icons.browser_icon_cache', 'browserIconCache'),
   faviconSize: numberChoiceField('appearance.theme_icons.favicon_size', 'faviconSize'),
+  webBarEnabled: switchField('web_bar.enabled', 'webBarEnabled'),
+  webBarIconStyle: enumField(
+    'web_bar.icon_style',
+    'webBarIconStyle',
+    webBarIconStyleSchema,
+    (value) =>
+      value === 'builtin'
+        ? t('settings_webBarIconStyleBuiltin')
+        : t('settings_webBarIconStylePopup'),
+  ),
+  webBarItemMaxWidth: numberChoiceField('web_bar.item_max_width', 'webBarItemMaxWidth'),
+  webBarMenuMultiColumn: switchField('web_bar.menu_multi_column', 'webBarMenuMultiColumn'),
+  webBarMenuColumnWidth: numberField('web_bar.menu_column_width', 'webBarMenuColumnWidth', {
+    unit: 'px',
+  }),
+  webBarHoverMenu: switchField('web_bar.hover_menu', 'webBarHoverMenu'),
+  webBarHoverEdgePx: numberField('web_bar.hover_edge_px', 'webBarHoverEdgePx', { unit: 'px' }),
+  webBarHoverOpenDelayMs: numberField(
+    'web_bar.hover_open_delay_ms',
+    'webBarHoverOpenDelayMs',
+    { unit: 'ms' },
+  ),
+  webBarHoverCloseDistancePx: numberField(
+    'web_bar.hover_close_distance_px',
+    'webBarHoverCloseDistancePx',
+    { unit: 'px' },
+  ),
+  webBarNewestFirst: switchField('web_bar.newest_first', 'webBarNewestFirst'),
+  webBarIconsOnly: switchField('web_bar.icons_only', 'webBarIconsOnly'),
+  webBarNewTabAlways: switchField('web_bar.new_tab_always', 'webBarNewTabAlways'),
+  webBarMiddleClickFolder: switchField(
+    'web_bar.middle_click_folder',
+    'webBarMiddleClickFolder',
+  ),
+  webBarDisplayMode: enumField(
+    'web_bar.display_mode',
+    'webBarDisplayMode',
+    webBarDisplayModeSchema,
+    (value) =>
+      value === 'hover'
+        ? t('settings_webBarDisplayHover')
+        : t('settings_webBarDisplayAlways'),
+  ),
   showTrailingSlash: switchField('appearance.addresses.show_trailing_slash', 'showTrailingSlash'),
 
   searchDebounceMs: numberField('search.search.debounce_ms', 'searchDelay', { unit: 'ms' }),
@@ -2053,6 +2104,28 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         id: 'notifications',
         labelKey: 'settings_sectionNotifications',
         fields: ['toastDurationMs', 'tooltipDelayMs', 'hoverCardOpenDelayMs', 'toastPosition'],
+      },
+    ]),
+    webBar: category('settings_webBar', 'settings_webBarDesc', [
+      {
+        id: 'webBar',
+        labelKey: 'settings_sectionWebBar',
+        toggle: 'webBarEnabled',
+        fields: [
+          'webBarIconStyle',
+          'webBarItemMaxWidth',
+          'webBarIconsOnly',
+          'webBarDisplayMode',
+          'webBarNewestFirst',
+          'webBarNewTabAlways',
+          'webBarMiddleClickFolder',
+          'webBarMenuMultiColumn',
+          'webBarMenuColumnWidth',
+          'webBarHoverMenu',
+          'webBarHoverEdgePx',
+          'webBarHoverOpenDelayMs',
+          'webBarHoverCloseDistancePx',
+        ],
       },
     ]),
     behavior: category('settings_behavior', 'settings_behaviorDesc', [

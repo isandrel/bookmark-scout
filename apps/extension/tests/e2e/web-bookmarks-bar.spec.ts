@@ -109,3 +109,139 @@ test.describe('web bar favicon settings', () => {
     await expect(spacer).toHaveCSS('height', '32px');
   });
 });
+
+test.describe('web bar appearance settings', () => {
+  test('built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings', async ({
+    extensionId,
+    extensionWorker,
+    page,
+  }) => {
+    await extensionWorker.evaluate(async () => {
+      const [root] = await chrome.bookmarks.getTree();
+      const bar = root.children?.find((node) => node.children !== undefined);
+      if (!bar) throw new Error('No bookmarks bar');
+      const folder = await chrome.bookmarks.create({
+        parentId: bar.id,
+        title: 'E2E Settings Folder',
+      });
+      await chrome.bookmarks.create({
+        parentId: folder.id,
+        title: 'E2E Settings Child',
+        url: 'https://settings-child.e2e.invalid/',
+      });
+      await chrome.bookmarks.create({
+        parentId: bar.id,
+        title: 'E2E First Link',
+        url: 'https://first.e2e.invalid/',
+      });
+      await chrome.bookmarks.create({
+        parentId: bar.id,
+        title: 'E2E Second Link',
+        url: 'https://second.e2e.invalid/',
+      });
+    });
+    await setSettings(extensionWorker, {
+      webBarEnabled: true,
+      webBarIconStyle: 'builtin',
+      webBarItemMaxWidth: 100,
+      webBarIconsOnly: true,
+      webBarDisplayMode: 'hover',
+      webBarNewestFirst: false,
+      webBarMenuMultiColumn: false,
+      webBarMenuColumnWidth: 300,
+      webBarHoverMenu: false,
+    });
+    await page.route('https://*.e2e.invalid/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Web page</h1>' }),
+    );
+    await page.goto(`https://web-bar-settings.e2e.invalid/?id=${extensionId}`);
+
+    const bar = page.locator('[data-bookmark-scout-web-bar]');
+    await expect(bar).toHaveClass(/icons-only/);
+    await expect(bar).toHaveClass(/hover-mode/);
+    const first = bar.locator('[data-slot="items"] > *').first();
+    await expect(first).toContainText('E2E Settings Folder');
+    await expect(first).toHaveCSS('max-width', '100px');
+    const link = bar.locator('a', { hasText: 'E2E First Link' });
+    await expect(link.locator('[data-icon-source="builtin"]')).toBeVisible();
+    await expect(link.locator('.label')).toBeHidden();
+
+    await first.click();
+    const menu = bar.locator('[data-slot="menu"]');
+    await expect(menu).toHaveClass(/single-column/);
+    await expect(menu).toHaveCSS('column-width', 'auto');
+
+    await setSettings(extensionWorker, { webBarEnabled: false });
+    await page.reload();
+    await expect(bar).toBeHidden();
+  });
+
+  test('hover menu opens from the left edge and closes after moving away', async ({
+    extensionId,
+    extensionWorker,
+    page,
+  }) => {
+    await extensionWorker.evaluate(async () => {
+      const [root] = await chrome.bookmarks.getTree();
+      const bar = root.children?.find((node) => node.children !== undefined);
+      if (!bar) throw new Error('No bookmarks bar');
+      await chrome.bookmarks.create({
+        parentId: bar.id,
+        title: 'E2E Hover Link',
+        url: 'https://hover.e2e.invalid/',
+      });
+    });
+    await setSettings(extensionWorker, {
+      webBarHoverMenu: true,
+      webBarHoverEdgePx: 10,
+      webBarHoverOpenDelayMs: 50,
+      webBarHoverCloseDistancePx: 100,
+    });
+    await page.route('https://*.e2e.invalid/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Web page</h1>' }),
+    );
+    await page.goto(`https://web-bar-hover.e2e.invalid/?id=${extensionId}`);
+
+    const bar = page.locator('[data-bookmark-scout-web-bar]');
+    const menu = bar.locator('[data-slot="menu"]');
+    await page.mouse.move(4, 200);
+    await expect(menu).toBeVisible();
+    await expect(menu).toContainText('E2E Hover Link');
+    await page.mouse.move(300, 200);
+    await expect(menu).toBeHidden();
+  });
+
+  test('middle-clicking a folder opens its bookmarks in new tabs', async ({
+    extensionId,
+    extensionWorker,
+    page,
+  }) => {
+    await extensionWorker.evaluate(async () => {
+      const [root] = await chrome.bookmarks.getTree();
+      const bar = root.children?.find((node) => node.children !== undefined);
+      if (!bar) throw new Error('No bookmarks bar');
+      const folder = await chrome.bookmarks.create({
+        parentId: bar.id,
+        title: 'E2E Middle Folder',
+      });
+      await chrome.bookmarks.create({
+        parentId: folder.id,
+        title: 'E2E Middle Link',
+        url: 'https://middle.e2e.invalid/',
+      });
+    });
+    await page.route('https://*.e2e.invalid/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Web page</h1>' }),
+    );
+    await page.goto(`https://web-bar-middle.e2e.invalid/?id=${extensionId}`);
+
+    const folder = page
+      .locator('[data-bookmark-scout-web-bar] button', { hasText: 'E2E Middle Folder' })
+      .first();
+    const popupPromise = page.waitForEvent('popup');
+    await folder.dispatchEvent('auxclick', { button: 1 });
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL('https://middle.e2e.invalid/');
+    await popup.close();
+  });
+});

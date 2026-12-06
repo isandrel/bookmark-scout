@@ -11430,5 +11430,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "웹 북마크 바",
+            "description": "설정 레이블: 웹 북마크 바"
+        },
+        "settings_webBarDesc": {
+            "message": "모든 페이지에 북마크 바를 표시하고 버튼 모양을 선택합니다",
+            "description": "설정 설명: 모든 페이지에 북마크 바를 표시하고 버튼 모양을 선택합니다"
+        },
+        "settings_sectionWebBar": {
+            "message": "웹 북마크 바",
+            "description": "설정 레이블: 웹 북마크 바"
+        },
+        "settings_webBarEnabled": {
+            "message": "가로 북마크 바 표시",
+            "description": "설정 레이블: 가로 북마크 바 표시"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "웹 페이지 상단에 가로 북마크 바를 고정합니다",
+            "description": "설정 설명: 웹 페이지 상단에 가로 북마크 바를 고정합니다"
+        },
+        "settings_webBarIconStyle": {
+            "message": "아이콘 스타일",
+            "description": "설정 레이블: 아이콘 스타일"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "내장 SVG 아이콘 또는 팝업과 동일한 사이트 아이콘",
+            "description": "설정 설명: 내장 SVG 아이콘 또는 팝업과 동일한 사이트 아이콘"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "내장 SVG",
+            "description": "옵션 레이블: 내장 SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "팝업 사이트 아이콘",
+            "description": "옵션 레이블: 팝업 사이트 아이콘"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "북마크 버튼 최대 너비",
+            "description": "설정 레이블: 북마크 버튼 최대 너비"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "긴 제목은 이 너비에 맞춰 줄입니다",
+            "description": "설정 설명: 긴 제목은 이 너비에 맞춰 줄입니다"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "옵션 레이블: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "북마크 메뉴를 여러 열로 표시",
+            "description": "설정 레이블: 북마크 메뉴를 여러 열로 표시"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "메뉴 항목을 여러 열에 배치합니다",
+            "description": "설정 설명: 메뉴 항목을 여러 열에 배치합니다"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "메뉴 열 너비",
+            "description": "설정 레이블: 메뉴 열 너비"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "북마크 메뉴에서 각 열의 너비입니다",
+            "description": "설정 설명: 북마크 메뉴에서 각 열의 너비입니다"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "왼쪽 가장자리에서 북마크 메뉴 열기",
+            "description": "설정 레이블: 왼쪽 가장자리에서 북마크 메뉴 열기"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "포인터를 왼쪽 가장자리 근처에 두면 메뉴가 열립니다",
+            "description": "설정 설명: 포인터를 왼쪽 가장자리 근처에 두면 메뉴가 열립니다"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "왼쪽 가장자리 감지 영역",
+            "description": "설정 레이블: 왼쪽 가장자리 감지 영역"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "포인터가 왼쪽 가장자리에서 얼마나 가까워야 하는지입니다",
+            "description": "설정 설명: 포인터가 왼쪽 가장자리에서 얼마나 가까워야 하는지입니다"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "메뉴 열기 지연",
+            "description": "설정 레이블: 메뉴 열기 지연"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "메뉴가 열리기 전 감지 영역에 머무는 시간입니다",
+            "description": "설정 설명: 메뉴가 열리기 전 감지 영역에 머무는 시간입니다"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "이동 후 메뉴 닫기",
+            "description": "설정 레이블: 이동 후 메뉴 닫기"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "메뉴를 닫기 위해 포인터가 왼쪽 가장자리에서 이동해야 하는 거리입니다",
+            "description": "설정 설명: 메뉴를 닫기 위해 포인터가 왼쪽 가장자리에서 이동해야 하는 거리입니다"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "새로 추가한 북마크를 먼저 표시",
+            "description": "설정 레이블: 새로 추가한 북마크를 먼저 표시"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "브라우저 북마크 바 순서를 뒤집어 최신 북마크를 먼저 표시합니다",
+            "description": "설정 설명: 브라우저 북마크 바 순서를 뒤집어 최신 북마크를 먼저 표시합니다"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "북마크 바에서 아이콘만 표시",
+            "description": "설정 레이블: 북마크 바에서 아이콘만 표시"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "가로 바에서 제목을 숨깁니다. 폴더 메뉴는 제목을 유지합니다",
+            "description": "설정 설명: 가로 바에서 제목을 숨깁니다. 폴더 메뉴는 제목을 유지합니다"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "새 탭에서 항상 바 표시",
+            "description": "설정 레이블: 새 탭에서 항상 바 표시"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "호버 모드에서도 새 탭에서 바를 계속 표시합니다",
+            "description": "설정 설명: 호버 모드에서도 새 탭에서 바를 계속 표시합니다"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "폴더를 중간 클릭해 모든 북마크 열기",
+            "description": "설정 레이블: 폴더를 중간 클릭해 모든 북마크 열기"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "폴더 안의 모든 북마크를 새 탭에서 엽니다",
+            "description": "설정 설명: 폴더 안의 모든 북마크를 새 탭에서 엽니다"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "북마크 바 표시 모드",
+            "description": "설정 레이블: 북마크 바 표시 모드"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "항상 표시하거나 호버할 때 표시합니다",
+            "description": "설정 설명: 항상 표시하거나 호버할 때 표시합니다"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "항상 표시",
+            "description": "옵션 레이블: 항상 표시"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "호버할 때 표시",
+            "description": "옵션 레이블: 호버할 때 표시"
+        }
 }

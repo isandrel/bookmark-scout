@@ -11008,5 +11008,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Bilah bookmark web",
+            "description": "Label pengaturan: Bilah bookmark web"
+        },
+        "settings_webBarDesc": {
+            "message": "Menampilkan bilah bookmark di setiap halaman dan memilih tampilan tombolnya",
+            "description": "Deskripsi pengaturan: Menampilkan bilah bookmark di setiap halaman dan memilih tampilan tombolnya"
+        },
+        "settings_sectionWebBar": {
+            "message": "Bilah bookmark web",
+            "description": "Label pengaturan: Bilah bookmark web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Tampilkan bilah bookmark horizontal",
+            "description": "Label pengaturan: Tampilkan bilah bookmark horizontal"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Sematkan bilah bookmark horizontal di atas halaman web",
+            "description": "Deskripsi pengaturan: Sematkan bilah bookmark horizontal di atas halaman web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Gaya ikon",
+            "description": "Label pengaturan: Gaya ikon"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Ikon SVG bawaan atau ikon situs yang sama seperti di popup",
+            "description": "Deskripsi pengaturan: Ikon SVG bawaan atau ikon situs yang sama seperti di popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG bawaan",
+            "description": "Label opsi: SVG bawaan"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Ikon situs popup",
+            "description": "Label opsi: Ikon situs popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Lebar maksimum tombol bookmark",
+            "description": "Label pengaturan: Lebar maksimum tombol bookmark"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Judul panjang dipotong sesuai lebar ini",
+            "description": "Deskripsi pengaturan: Judul panjang dipotong sesuai lebar ini"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Label opsi: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Tampilkan menu bookmark dalam kolom",
+            "description": "Label pengaturan: Tampilkan menu bookmark dalam kolom"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Sebarkan entri menu ke beberapa kolom",
+            "description": "Deskripsi pengaturan: Sebarkan entri menu ke beberapa kolom"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Lebar kolom menu",
+            "description": "Label pengaturan: Lebar kolom menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Lebar setiap kolom di menu bookmark",
+            "description": "Deskripsi pengaturan: Lebar setiap kolom di menu bookmark"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Buka menu bookmark dari tepi kiri",
+            "description": "Label pengaturan: Buka menu bookmark dari tepi kiri"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Arahkan kursor dekat tepi kiri untuk membuka menu",
+            "description": "Deskripsi pengaturan: Arahkan kursor dekat tepi kiri untuk membuka menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona tepi kiri",
+            "description": "Label pengaturan: Zona tepi kiri"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Seberapa dekat kursor ke tepi kiri untuk memicu menu",
+            "description": "Deskripsi pengaturan: Seberapa dekat kursor ke tepi kiri untuk memicu menu"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Buka menu setelah",
+            "description": "Label pengaturan: Buka menu setelah"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Berapa lama kursor berada di zona sebelum menu terbuka",
+            "description": "Deskripsi pengaturan: Berapa lama kursor berada di zona sebelum menu terbuka"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Tutup menu setelah menjauh",
+            "description": "Label pengaturan: Tutup menu setelah menjauh"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Seberapa jauh kursor bergerak dari tepi kiri untuk menutup menu",
+            "description": "Deskripsi pengaturan: Seberapa jauh kursor bergerak dari tepi kiri untuk menutup menu"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Tampilkan bookmark yang baru ditambahkan lebih dulu",
+            "description": "Label pengaturan: Tampilkan bookmark yang baru ditambahkan lebih dulu"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Balik urutan agar bookmark terbaru berada di depan",
+            "description": "Deskripsi pengaturan: Balik urutan agar bookmark terbaru berada di depan"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Tampilkan hanya ikon di bilah bookmark",
+            "description": "Label pengaturan: Tampilkan hanya ikon di bilah bookmark"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Sembunyikan judul di bilah horizontal; menu tetap menyimpan judulnya",
+            "description": "Deskripsi pengaturan: Sembunyikan judul di bilah horizontal; menu tetap menyimpan judulnya"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Selalu tampilkan bilah di tab baru",
+            "description": "Label pengaturan: Selalu tampilkan bilah di tab baru"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Pertahankan bilah tetap terlihat di tab baru meski dalam mode hover",
+            "description": "Deskripsi pengaturan: Pertahankan bilah tetap terlihat di tab baru meski dalam mode hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Klik tengah pada folder untuk membuka semua bookmark",
+            "description": "Label pengaturan: Klik tengah pada folder untuk membuka semua bookmark"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Buka semua bookmark dalam folder di tab baru dengan klik tengah",
+            "description": "Deskripsi pengaturan: Buka semua bookmark dalam folder di tab baru dengan klik tengah"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Mode tampilan bilah bookmark",
+            "description": "Label pengaturan: Mode tampilan bilah bookmark"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Selalu terlihat atau muncul saat hover",
+            "description": "Deskripsi pengaturan: Selalu terlihat atau muncul saat hover"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Selalu tampilkan",
+            "description": "Label opsi: Selalu tampilkan"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Tampilkan saat hover",
+            "description": "Label opsi: Tampilkan saat hover"
+        }
 }

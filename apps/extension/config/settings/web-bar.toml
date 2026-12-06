@@ -1,0 +1,34 @@
+# Defaults for Options > Web bookmarks bar, read by src/lib/settings-schema.ts.
+# This file is already the settings.web_bar namespace; adding a [web_bar] table would nest it twice.
+
+# Pin the fixed horizontal bar to the top of ordinary web pages.
+enabled = true
+# "builtin" uses the bar's own SVG icons; "popup" uses the popup's saved site icons.
+icon_style = "popup"
+# Maximum width of one bookmark button; long titles are shortened to fit.
+item_max_width = { default = 160, options = [
+  { value = 100, label = "settings_webBarWidthPx" },
+  { value = 160, label = "settings_webBarWidthPx" },
+  { value = 220, label = "settings_webBarWidthPx" },
+  { value = 280, label = "settings_webBarWidthPx" },
+  { value = 360, label = "settings_webBarWidthPx" },
+] }
+# Folder menus flow into columns of this width when multi-column is on.
+menu_multi_column = true
+menu_column_width = { default = 229, min = 120, max = 400, step = 1, integer = true }
+# Show a menu of the bar's items when the pointer rests near the window's left edge.
+hover_menu = false
+hover_edge_px = { default = 10, min = 0, max = 100, step = 1, integer = true }
+hover_open_delay_ms = { default = 50, min = 0, max = 1000, step = 50, integer = true }
+hover_close_distance_px = { default = 100, min = 20, max = 400, step = 10, integer = true }
+# Keep the browser bookmarks bar's original folder and bookmark order by default.
+# Turn this on only when newly added bookmarks should appear first.
+newest_first = false
+# Hide bookmark labels from the horizontal bar; folder menus keep theirs.
+icons_only = false
+# Keep the bar visible on a new tab even in hover display mode.
+new_tab_always = true
+# A middle click on a folder opens every bookmark inside it in new tabs.
+middle_click_folder = true
+# "always" keeps the bar visible; "hover" reveals it while the pointer is over the toolbar area.
+display_mode = "always"

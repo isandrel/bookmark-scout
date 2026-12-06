@@ -11036,5 +11036,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "網頁書籤列",
+            "description": "設定名稱：網頁書籤列"
+        },
+        "settings_webBarDesc": {
+            "message": "在每個網頁頂端顯示書籤列，並選擇按鈕外觀",
+            "description": "設定說明：在每個網頁頂端顯示書籤列，並選擇按鈕外觀"
+        },
+        "settings_sectionWebBar": {
+            "message": "網頁書籤列",
+            "description": "設定名稱：網頁書籤列"
+        },
+        "settings_webBarEnabled": {
+            "message": "顯示橫向書籤列",
+            "description": "設定名稱：顯示橫向書籤列"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "在網頁頂端固定顯示一條橫向書籤列",
+            "description": "設定說明：在網頁頂端固定顯示一條橫向書籤列"
+        },
+        "settings_webBarIconStyle": {
+            "message": "圖示樣式",
+            "description": "設定名稱：圖示樣式"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "內建 SVG 圖示，或與彈出視窗相同的網站圖示",
+            "description": "設定說明：內建 SVG 圖示，或與彈出視窗相同的網站圖示"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "內建 SVG",
+            "description": "選項名稱：內建 SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "彈出視窗的網站圖示",
+            "description": "選項名稱：彈出視窗的網站圖示"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "書籤按鈕最大寬度",
+            "description": "設定名稱：書籤按鈕最大寬度"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "超過此寬度的標題會省略顯示",
+            "description": "設定說明：超過此寬度的標題會省略顯示"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 像素",
+            "description": "選項名稱：$1 像素"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "資料夾選單多欄顯示",
+            "description": "設定名稱：資料夾選單多欄顯示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "資料夾選單中的項目分成多欄顯示",
+            "description": "設定說明：資料夾選單中的項目分成多欄顯示"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "選單欄寬",
+            "description": "設定名稱：選單欄寬"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "資料夾選單中每欄的寬度",
+            "description": "設定說明：資料夾選單中每欄的寬度"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "滑鼠移到視窗左側時開啟書籤選單",
+            "description": "設定名稱：滑鼠移到視窗左側時開啟書籤選單"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "滑鼠停在左邊緣附近時自動開啟選單",
+            "description": "設定說明：滑鼠停在左邊緣附近時自動開啟選單"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左邊緣感應範圍",
+            "description": "設定名稱：左邊緣感應範圍"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "滑鼠距離左邊緣多近才會觸發選單",
+            "description": "設定說明：滑鼠距離左邊緣多近才會觸發選單"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "選單開啟延遲",
+            "description": "設定名稱：選單開啟延遲"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "滑鼠停在感應區域多久後開啟選單",
+            "description": "設定說明：滑鼠停在感應區域多久後開啟選單"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移動多遠後關閉選單",
+            "description": "設定名稱：移動多遠後關閉選單"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "滑鼠離開左邊緣多遠後自動關閉選單",
+            "description": "設定說明：滑鼠離開左邊緣多遠後自動關閉選單"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "新加入的書籤顯示在最前面",
+            "description": "設定名稱：新加入的書籤顯示在最前面"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "反轉瀏覽器書籤列順序，讓最新書籤排在最前",
+            "description": "設定說明：反轉瀏覽器書籤列順序，讓最新書籤排在最前"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "在書籤列只顯示圖示",
+            "description": "設定名稱：在書籤列只顯示圖示"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "橫向書籤列隱藏標題，資料夾選單仍顯示標題",
+            "description": "設定說明：橫向書籤列隱藏標題，資料夾選單仍顯示標題"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "總是在新分頁顯示書籤列",
+            "description": "設定名稱：總是在新分頁顯示書籤列"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "即使顯示方式是滑鼠懸停，新分頁也始終顯示書籤列",
+            "description": "設定說明：即使顯示方式是滑鼠懸停，新分頁也始終顯示書籤列"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "中鍵點擊資料夾時開啟全部書籤",
+            "description": "設定名稱：中鍵點擊資料夾時開啟全部書籤"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "中鍵點擊資料夾，在新分頁開啟其中所有書籤",
+            "description": "設定說明：中鍵點擊資料夾，在新分頁開啟其中所有書籤"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "書籤列顯示方式",
+            "description": "設定名稱：書籤列顯示方式"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "始終顯示，或滑鼠移到工具列區域時顯示",
+            "description": "設定說明：始終顯示，或滑鼠移到工具列區域時顯示"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "總是顯示",
+            "description": "選項名稱：總是顯示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "滑鼠在工具列時顯示",
+            "description": "選項名稱：滑鼠在工具列時顯示"
+        }
 }

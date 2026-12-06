@@ -11522,5 +11522,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "Barre de favoris web",
+            "description": "Libellé du paramètre : Barre de favoris web"
+        },
+        "settings_webBarDesc": {
+            "message": "Affiche la barre de favoris sur chaque page et choisit l’apparence de ses boutons",
+            "description": "Description du paramètre : Affiche la barre de favoris sur chaque page et choisit l’apparence de ses boutons"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barre de favoris web",
+            "description": "Libellé du paramètre : Barre de favoris web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Afficher la barre de favoris horizontale",
+            "description": "Libellé du paramètre : Afficher la barre de favoris horizontale"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Épingler une barre de favoris horizontale en haut des pages web",
+            "description": "Description du paramètre : Épingler une barre de favoris horizontale en haut des pages web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Style d’icônes",
+            "description": "Libellé du paramètre : Style d’icônes"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Icônes SVG intégrées ou mêmes icônes de site que dans le popup",
+            "description": "Description du paramètre : Icônes SVG intégrées ou mêmes icônes de site que dans le popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG intégré",
+            "description": "Libellé d’option : SVG intégré"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Icônes de site du popup",
+            "description": "Libellé d’option : Icônes de site du popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Largeur maximale du bouton de favori",
+            "description": "Libellé du paramètre : Largeur maximale du bouton de favori"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Les titres longs sont raccourcis à cette largeur",
+            "description": "Description du paramètre : Les titres longs sont raccourcis à cette largeur"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Libellé d’option : $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Afficher le menu des favoris en colonnes",
+            "description": "Libellé du paramètre : Afficher le menu des favoris en colonnes"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Répartir les entrées du menu sur plusieurs colonnes",
+            "description": "Description du paramètre : Répartir les entrées du menu sur plusieurs colonnes"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Largeur des colonnes du menu",
+            "description": "Libellé du paramètre : Largeur des colonnes du menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Largeur de chaque colonne dans le menu des favoris",
+            "description": "Description du paramètre : Largeur de chaque colonne dans le menu des favoris"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Ouvrir le menu des favoris depuis le bord gauche",
+            "description": "Libellé du paramètre : Ouvrir le menu des favoris depuis le bord gauche"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Poser le pointeur près du bord gauche pour ouvrir le menu",
+            "description": "Description du paramètre : Poser le pointeur près du bord gauche pour ouvrir le menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zone de déclenchement du bord gauche",
+            "description": "Libellé du paramètre : Zone de déclenchement du bord gauche"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Distance maximale au bord gauche pour déclencher le menu",
+            "description": "Description du paramètre : Distance maximale au bord gauche pour déclencher le menu"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Ouvrir le menu après",
+            "description": "Libellé du paramètre : Ouvrir le menu après"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Durée pendant laquelle le pointeur reste dans la zone avant l’ouverture",
+            "description": "Description du paramètre : Durée pendant laquelle le pointeur reste dans la zone avant l’ouverture"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Fermer le menu après déplacement",
+            "description": "Libellé du paramètre : Fermer le menu après déplacement"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Distance depuis le bord gauche avant la fermeture du menu",
+            "description": "Description du paramètre : Distance depuis le bord gauche avant la fermeture du menu"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Afficher d’abord les favoris ajoutés récemment",
+            "description": "Libellé du paramètre : Afficher d’abord les favoris ajoutés récemment"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Inverser l’ordre pour placer le favori le plus récent en premier",
+            "description": "Description du paramètre : Inverser l’ordre pour placer le favori le plus récent en premier"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Afficher uniquement les icônes dans la barre de favoris",
+            "description": "Libellé du paramètre : Afficher uniquement les icônes dans la barre de favoris"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Masquer les titres de la barre horizontale ; les menus gardent les leurs",
+            "description": "Description du paramètre : Masquer les titres de la barre horizontale ; les menus gardent les leurs"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Toujours afficher la barre dans un nouvel onglet",
+            "description": "Libellé du paramètre : Toujours afficher la barre dans un nouvel onglet"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Garder la barre visible dans un nouvel onglet même en mode survol",
+            "description": "Description du paramètre : Garder la barre visible dans un nouvel onglet même en mode survol"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clic molette sur un dossier pour ouvrir tous ses favoris",
+            "description": "Libellé du paramètre : Clic molette sur un dossier pour ouvrir tous ses favoris"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Ouvrir tous les favoris d’un dossier dans de nouveaux onglets avec le bouton molette",
+            "description": "Description du paramètre : Ouvrir tous les favoris d’un dossier dans de nouveaux onglets avec le bouton molette"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Mode d’affichage de la barre de favoris",
+            "description": "Libellé du paramètre : Mode d’affichage de la barre de favoris"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Toujours visible ou affiché au survol",
+            "description": "Description du paramètre : Toujours visible ou affiché au survol"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Toujours afficher",
+            "description": "Libellé d’option : Toujours afficher"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Afficher au survol",
+            "description": "Libellé d’option : Afficher au survol"
+        }
 }

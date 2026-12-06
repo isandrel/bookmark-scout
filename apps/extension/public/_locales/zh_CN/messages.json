@@ -11036,5 +11036,149 @@
                 "example": "Example Domain"
             }
         }
-    }
+    },
+        "settings_webBar": {
+            "message": "网页书签栏",
+            "description": "设置名称：网页书签栏"
+        },
+        "settings_webBarDesc": {
+            "message": "在网页顶部显示书签栏，并设置按钮外观",
+            "description": "设置说明：在网页顶部显示书签栏，并设置按钮外观"
+        },
+        "settings_sectionWebBar": {
+            "message": "网页书签栏",
+            "description": "设置名称：网页书签栏"
+        },
+        "settings_webBarEnabled": {
+            "message": "显示横向书签栏",
+            "description": "设置名称：显示横向书签栏"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "在网页顶部固定显示一条横向书签栏",
+            "description": "设置说明：在网页顶部固定显示一条横向书签栏"
+        },
+        "settings_webBarIconStyle": {
+            "message": "图标样式",
+            "description": "设置名称：图标样式"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "内置 SVG 图标，或与弹窗相同的站点图标",
+            "description": "设置说明：内置 SVG 图标，或与弹窗相同的站点图标"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "内置 SVG",
+            "description": "选项名称：内置 SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "弹窗站点图标",
+            "description": "选项名称：弹窗站点图标"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "书签按钮最大宽度",
+            "description": "设置名称：书签按钮最大宽度"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "超过此宽度的标题会省略显示",
+            "description": "设置说明：超过此宽度的标题会省略显示"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 像素",
+            "description": "选项名称：$1 像素"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "文件夹菜单多列显示",
+            "description": "设置名称：文件夹菜单多列显示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "文件夹菜单中的项目分成多列显示",
+            "description": "设置说明：文件夹菜单中的项目分成多列显示"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "菜单列宽",
+            "description": "设置名称：菜单列宽"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "文件夹菜单中每列的宽度",
+            "description": "设置说明：文件夹菜单中每列的宽度"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "鼠标移到窗口左侧时打开书签菜单",
+            "description": "设置名称：鼠标移到窗口左侧时打开书签菜单"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "鼠标停在左边缘附近时自动打开菜单",
+            "description": "设置说明：鼠标停在左边缘附近时自动打开菜单"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左边缘感应范围",
+            "description": "设置名称：左边缘感应范围"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "鼠标距离左边缘多近才会触发菜单",
+            "description": "设置说明：鼠标距离左边缘多近才会触发菜单"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "菜单打开延迟",
+            "description": "设置名称：菜单打开延迟"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "鼠标停在感应区域多久后打开菜单",
+            "description": "设置说明：鼠标停在感应区域多久后打开菜单"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移动多远后关闭菜单",
+            "description": "设置名称：移动多远后关闭菜单"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "鼠标离开左边缘多远后自动关闭菜单",
+            "description": "设置说明：鼠标离开左边缘多远后自动关闭菜单"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "新加的书签显示在最前面",
+            "description": "设置名称：新加的书签显示在最前面"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "反转浏览器书签栏顺序，让最新书签排在最前",
+            "description": "设置说明：反转浏览器书签栏顺序，让最新书签排在最前"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "在书签栏只显示图标",
+            "description": "设置名称：在书签栏只显示图标"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "横向书签栏隐藏标题，文件夹菜单仍显示标题",
+            "description": "设置说明：横向书签栏隐藏标题，文件夹菜单仍显示标题"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "总是在新标签页显示书签栏",
+            "description": "设置名称：总是在新标签页显示书签栏"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "即使显示方式是悬停，新标签页也始终显示书签栏",
+            "description": "设置说明：即使显示方式是悬停，新标签页也始终显示书签栏"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "中键点击文件夹时打开全部书签",
+            "description": "设置名称：中键点击文件夹时打开全部书签"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "中键点击文件夹，在新标签页打开其中所有书签",
+            "description": "设置说明：中键点击文件夹，在新标签页打开其中所有书签"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "书签栏显示方式",
+            "description": "设置名称：书签栏显示方式"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "始终显示，或鼠标移到工具栏区域时显示",
+            "description": "设置说明：始终显示，或鼠标移到工具栏区域时显示"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "总是显示",
+            "description": "选项名称：总是显示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "鼠标在工具栏时显示",
+            "description": "选项名称：鼠标在工具栏时显示"
+        }
 }
