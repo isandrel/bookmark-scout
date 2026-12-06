@@ -384,3 +384,18 @@
 - 同步范围：`permissions*.mdx` 12 份、`first-save/installation/privacy*.mdx`、`guide/dead-links*.mdx`、根目录与模板 README、商店 listings/checklists/权限与隐私文档、网站消息 JSON、扩展 DESIGN/AGENTS、内部 skill 与助手日志。历史 CHANGELOG 条目不改。
 - 测试修正：`manifest-config.test.ts` 不再断言纯 `createManifest()` 含内容脚本，改由 E2E 检查 WXT 生成的 `<all_urls>` 内容脚本；`install-warnings.spec.ts` 的隔离权限变体剔除生成的内容脚本，避免 `bookmarksAlone` 额外带出全站警告；`web-bookmarks-bar.spec.ts` 增加 32px 占位与横向滚动断言。
 - 验证：`git diff --check`、全部改动 `.ts` 的 `node --experimental-strip-types --check`、48 个网站/扩展 locale JSON 的 `JSON.parse`、133 个改动文本文件的 BOM/行尾一致性检查均通过。注意 `core.autocrlf=true`：Git blob 是 LF、工作树是 CRLF，不能按 blob 与工作树行尾不同来判定编码被破坏。当前环境仍无 bun/node_modules，完整 lint/typecheck/build/unit/E2E 未跑。
+
+## 网页固定书签栏复用弹窗图标逻辑
+
+- 用户要求：网页横条上的图标要和弹窗一样，由设置里相同的开关控制，弹窗怎么显示横条就怎么显示。
+- 共用逻辑：`lib/site-icon-storage.ts` 抽出 `buildSiteIconLookup` / `lookupSiteIconFromLookup`，弹窗的 Zustand store 与后台共用「精确 origin → 同主机另一协议 / www → 最新 https」的优先级，不再两处实现。`services/web-bookmarks-bar.ts` 按弹窗的 `SiteIcon` 顺序解析：保存的站点图标优先，其次是「Use the browser's icon cache」开启且 `favicon` 权限已授予时的浏览器图标，最后为空让内容脚本画地球 fallback。
+- 安全边界：manifest 故意没有 `web_accessible_resources`，网页不能通过扩展加载 `/_favicon/`。后台把浏览器缓存图标取回后转成 data URL 随消息发出；原始扩展 URL 不进入页面 DOM。内容脚本监听 settings / site-icons.cache 的存储变化，页面不刷新也能跟随设置更新。
+- 展示：横条链接图标采用 `showFavicons` / `faviconSize`，请求尺寸与弹窗一样是显示尺寸的两倍；图片失败用同一个地球 fallback 和 `data-icon-source`。文件夹沿用弹窗固定 16px 的 lucide 风格文件夹图标，不受「Hide favicons」影响；横条与占位高度随大图标增长，32px 图标时是 40px。
+- 测试：`web-bookmarks-bar.spec.ts` 断言默认 fallback、文件夹图标、浏览器缓存图标来源/尺寸/data URL、大图标占位高度，以及关闭 favicon 后只隐藏站点图标；`site-icons.test.ts` 增加共用查找表的单元测试；`DESIGN.md` 同步说明。
+
+## 修复：网页书签栏图标拖慢首屏
+
+- 用户反馈：统一图标逻辑后明显变卡，刷新网页后要等约 1 秒才显示。
+- 根因：上一版在后台 `sendResponse` 之前先等所有链接图标解析完；浏览器缓存图标需要逐个 `fetch('/_favicon/')` 再转 data URL，最慢的一个图标把整条书签树响应拖住，所以横条本身也跟着晚出现。
+- 修复：拆分两条通道。`web-bookmarks-bar/get` 只读设置与书签树，立即返回并渲染；图标改走 `web-bookmarks-bar-icons` 长连接，后台按每个图标完成的先后逐条 `postMessage`，内容脚本先把占位地球换成图片。一级链接在横条渲染后请求，文件夹菜单里的链接只在菜单打开时请求，已解析的 id 不重复请求。设置或站点图标缓存变化时新连接替换旧连接，旧消息被 generation 丢弃。
+- 验证：`web-bookmarks-bar.spec.ts` 的浏览器图标断言仍覆盖渐进到达后的最终状态；`DESIGN.md` 同步说明。修复后用户应看到横条先出现、图标随后补齐，而不是整条横条等图标。

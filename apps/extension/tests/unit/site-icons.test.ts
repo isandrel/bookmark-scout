@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import {
+  buildSiteIconLookup,
   clearSiteIconCache,
   fitSiteIconCache,
   getSiteIconCache,
+  lookupSiteIconFromLookup,
   normalizeSiteIconCache,
   saveSiteIcons,
 } from '@/lib/site-icon-storage';
@@ -349,6 +351,27 @@ describe('site icon rendering', () => {
     expect(lookupSiteIcon(state, 'https://www.b.test/x')).toBe('data:image/png;base64,Qg==');
     expect(lookupSiteIcon(state, 'https://c.test/')).toBeUndefined();
     expect(lookupSiteIcon(state, 'javascript:void(0)')).toBeUndefined();
+  });
+
+  it('builds the web bar lookup from storage with the popup icon preference', () => {
+    const lookup = buildSiteIconLookup({
+      'http://a.test': { icon: 'data:image/png;base64,QQ==', fetchedAt: 10 },
+      'https://a.test': { icon: 'data:image/png;base64,Qg==', fetchedAt: 1 },
+      'https://www.a.test': { icon: 'data:image/png;base64,Qw==', fetchedAt: 2 },
+      'https://www.b.test': { icon: 'data:image/png;base64,Qx==', fetchedAt: 3 },
+    });
+    expect(lookupSiteIconFromLookup(lookup, 'https://a.test/page')).toBe(
+      'data:image/png;base64,Qg==',
+    );
+    expect(lookupSiteIconFromLookup(lookup, 'http://a.test/page')).toBe(
+      'data:image/png;base64,QQ==',
+    );
+    expect(lookupSiteIconFromLookup(lookup, 'http://other.a.test/page')).toBe(
+      'data:image/png;base64,Qw==',
+    );
+    expect(lookupSiteIconFromLookup(lookup, 'https://b.test/page')).toBe(
+      'data:image/png;base64,Qx==',
+    );
   });
 
   it('prefers a saved icon over the browser icon cache, which is used only when allowed', () => {
