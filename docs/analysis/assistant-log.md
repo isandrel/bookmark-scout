@@ -315,3 +315,9 @@
 - 修复：`PopupTreeHandle` 新增 `scrollToRow(id)`，复用虚拟列表按 id 找行并 `scrollToIndex(index, { align: 'center' })`，和 `focusRow` 分开，不抢搜索框焦点。`PopupPage.tsx` 在挂载时把上次保存的文件夹记入 `lastSavedRevealRef`；新增 effect 等首次树加载完成、目标文件夹出现在 `expandedFolders` 后调用一次 `scrollToRow`，用 `done` 标记避免后续刷新或搜索再改动用户的滚动位置。
 - 测试：`popup-customize.spec.ts` 的目标保存路径 E2E 先塞 30 个同级文件夹，让目标行落在可视区外；刷新后断言目标行 `toBeInViewport()`，且 `[data-slot="popup-tree-scroll"]` 的 `scrollTop > 0`。
 - 验证：`git diff --check` 通过；E2E 文件通过 `node --experimental-strip-types --check`。当前环境仍无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome` 和这条 E2E，并在弹窗/侧边栏确认滚动定位后焦点仍在搜索框。
+
+## 追问：树行悬浮光标改为默认箭头
+
+- 用户反馈：悬浮文件夹或网址行时出现手型光标，希望平时是普通鼠标箭头，只在按住拖拽时显示手型。
+- 修复：`FolderRow.tsx` 的树触发区 `cursor-pointer` → `cursor-default`，文件夹拖拽手柄 `cursor-grab` → `cursor-default`；`BookmarkRow.tsx` 的链接行 `cursor-grab` → `cursor-default`。两处都保留 `active:cursor-grabbing`，`popup.scss` 里拖拽中的 `.dragging { cursor: grabbing }` 不变；行内操作按钮的光标不受影响。
+- 验证：`git diff --check` 通过。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`，并在弹窗里确认悬浮是箭头、按下才是抓手、拖起来仍是 grabbing。

@@ -55,7 +55,7 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         // Long names are cut off, so hovering shows the whole name.
         title={getBookmarkDisplayTitle(node.title)}
         onClick={onToggle}
-        className="group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-pointer items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none"
+        className="group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-default items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none"
       >
         <span
           data-slot="tree-indicator"
@@ -71,7 +71,7 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
           ref={rowRef(node, 'folder')}
           data-slot="drag-handle"
           className={cn(
-            'relative flex min-w-0 flex-1 cursor-grab items-center active:cursor-grabbing',
+            'relative flex min-w-0 flex-1 cursor-default items-center active:cursor-grabbing',
             draggingId === node.id && 'dragging',
           )}
         >
