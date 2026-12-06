@@ -330,3 +330,13 @@
 - 前端：`quick-save-toast/toast.ts` 的该按钮发独立消息后本地关闭通知（不清除记录，Undo 仍可用）；`QuickSaveResultPanel` 也按 `action.surface` 转发同一消息，避免弹窗里出现空操作按钮。按钮复用已有的 `popup_openPopup` / `popup_openSidePanel` 12 语文案，不新增翻译。
 - 测试：`quick-save.test.ts` 的 `quickSaveActions` 调用补 `settings` 参数；已保存/移动后的动作预期加入 `openSurface`；新增单测校验弹窗/侧边栏两种配置下的按钮文案和 `surface`。`DESIGN.md` 同步说明。
 - 验证：`git diff --check` 通过；改动的 `.ts` 文件通过 `node --experimental-strip-types --check`。当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和快速保存 E2E，并在真机确认按钮确实打开配置的界面（侧边栏/弹窗），且通知关闭后 Undo 仍可从弹窗使用。
+
+## 优化：当前页面第二行改为可导航文件夹面包屑
+
+- 用户要求：`要保存的页面：` 下面一行不再显示“已保存在 …”纯文本，而是统一显示资源管理器式路径（如 `书签栏 › GitHub › 常用网址`）。已保存页面的判断逻辑不变，只是改为每个实际保存节点一行面包屑；未保存页面显示当前选中文件夹路径。
+- 数据：`findSavedBookmarks` 与预加载路径改为带文件夹 id 的 `BookmarkFolderSegment`，`lib/bookmark-tree.ts` 新增 `findFolderPath`，面包屑每段都能反查树节点。预加载仍保留首帧路径，但现在也带 id。
+- 状态：`PopupPage` 新增 `selectedFolderId`，初始值取 `recentFolders[0]`（快捷保存/打开后最近使用的文件夹），保存成功后同步更新；失效 id 回退到书签栏或第一个永久文件夹。树节点点击会选中并更新面包屑，文件夹行有 `aria-selected` 与选中底色。
+- 联动：点击面包屑段落会清除搜索（如有）、展开目标的所有祖先、滚动并聚焦目标树行；复用现有“Enter 保存到聚焦文件夹”快捷键，所以后续保存落到该文件夹。首次树加载的“上次保存位置”滚动逻辑保持不动。
+- 布局：第一行、保存行为与右侧按钮不变。`IndexTabTextButton` / `CaptureCoverButton` 依然只在页面已保存过、且对应设置开启时出现；第二行现在始终显示（`current-page-folder-path`），已保存行保留 `current-page-saved-in` 便于既有定位。
+- 测试：`folder-match-save.spec.ts` 更新已保存路径断言，并新增未保存页面最近文件夹面包屑 + 树/面包屑双向联动 + Enter 保存 E2E。`DESIGN.md` 同步布局说明。
+- 验证：`git diff --check` 通过；当前环境无 bun/node_modules，lint/typecheck/build/E2E 未跑；需在有依赖的环境跑 `bunx nx run extension:lint`、`typecheck`、`build:chrome`、`test:unit` 和 `folder-match-save` E2E，并在真机确认多保存路径、折叠树跳转与紧凑高度下的显示。

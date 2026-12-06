@@ -57,6 +57,9 @@ type PopupTreeProps = {
   roots: readonly BookmarkTreeNode[];
   expandedIds: readonly string[];
   setFolderExpanded: (folderId: string, expanded: boolean) => void;
+  /** The folder the breadcrumb shows as selected. */
+  selectedFolderId: string | null;
+  onSelectFolder: (folderId: string) => void;
   /** The element that scrolls the tree. */
   scrollRef: RefObject<HTMLElement | null>;
   onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => void;
@@ -67,6 +70,8 @@ export function PopupTree({
   roots,
   expandedIds,
   setFolderExpanded,
+  selectedFolderId,
+  onSelectFolder,
   scrollRef,
   onKeyDown,
   handleRef,
@@ -225,6 +230,8 @@ export function PopupTree({
               {row.kind === 'folder' ? (
                 <FolderRow
                   row={row}
+                  selected={row.node.id === selectedFolderId}
+                  onSelect={() => onSelectFolder(row.node.id)}
                   onToggle={() => setFolderExpanded(row.node.id, !row.expanded)}
                 />
               ) : row.kind === 'bookmark' ? (

@@ -21,7 +21,17 @@ export function NewFolderRow() {
 }
 
 /** One folder row; render it inside a `PopupTreeProvider`. */
-export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () => void }) {
+export function FolderRow({
+  row,
+  selected,
+  onSelect,
+  onToggle,
+}: {
+  row: PopupTreeRow;
+  selected: boolean;
+  onSelect: () => void;
+  onToggle: () => void;
+}) {
   const { rowRef, draggingId, actionHost, foldersOnly, fullNode } = usePopupTree();
   const { node } = row;
 
@@ -45,7 +55,9 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         aria-setsize={row.setSize}
         // An empty folder has nothing to expand, so it is a leaf.
         aria-expanded={visibleChildCount > 0 ? row.expanded : undefined}
+        aria-selected={selected}
         data-panel-open={row.expanded || undefined}
+        data-selected={selected ? 'true' : undefined}
         {...{
           [POPUP_TREE_ROW_ID_ATTRIBUTE]: node.id,
           [POPUP_TREE_FOLDER_ATTRIBUTE]: node.id,
@@ -54,8 +66,14 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         }}
         // Long names are cut off, so hovering shows the whole name.
         title={getBookmarkDisplayTitle(node.title)}
-        onClick={onToggle}
-        className="group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-default items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none"
+        onClick={() => {
+          onSelect();
+          onToggle();
+        }}
+        className={cn(
+          'group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-default items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none',
+          selected && 'bg-accent/60',
+        )}
       >
         <span
           data-slot="tree-indicator"

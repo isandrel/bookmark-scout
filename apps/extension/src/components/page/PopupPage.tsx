@@ -75,6 +75,9 @@ function PopupPage() {
   const treeScrollRef = useRef<HTMLDivElement>(null);
   // "As last saved" reveals its folder once the tree renders it, before the user touches scroll.
   const lastSavedRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
+  // A breadcrumb click reveals the same row later, but focuses it so Enter saves into that folder.
+  const breadcrumbRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
+  const [breadcrumbRevealRequest, setBreadcrumbRevealRequest] = useState(0);
   const isSidePanel = window.location.pathname.endsWith('/sidepanel.html');
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
   const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
@@ -146,6 +149,14 @@ function PopupPage() {
   const folderMatchWeights = useFolderMatchWeights();
   const { value: recentFolders } = useStoredValue(recentFoldersValue);
   const recentFolderIds = useMemo(() => recentFolders.map((folder) => folder.id), [recentFolders]);
+  // The breadcrumb starts at the most recently used folder, which is the same state the recent
+  // chips show after a quick save. Clicks in the tree or a breadcrumb take over from it.
+  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(
+    () => recentFolders[0]?.id ?? null,
+  );
+  useEffect(() => {
+    setSelectedFolderId((current) => current ?? recentFolders[0]?.id ?? null);
+  }, [recentFolders]);
   const setExpandFoldersOnSearch = useBookmarkStore((state) => state.setExpandFoldersOnSearch);
   const { value: aiAutoTriggerOnOpen, isLoading: aiAutoTriggerLoading } =
     useSetting('aiAutoTriggerOnOpen');
@@ -227,6 +238,21 @@ function PopupPage() {
     reveal.done = true;
   }, [activeQuery, expandedFolders, isLoading]);
 
+  // A breadcrumb segment only needs its ancestors open to be a visible row; focusing it keeps the
+  // existing shortcut rule ("Enter saves into the focused folder") true after the jump.
+  useEffect(() => {
+    const reveal = breadcrumbRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    const ancestors = (findFolderPath(folders, reveal.folderId) ?? [])
+      .slice(0, -1)
+      .map((segment) => segment.id);
+    if (!ancestors.every((id) => expandedFolders.includes(id))) return;
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.focusRow(reveal.folderId);
+    reveal.done = true;
+  }, [activeQuery, breadcrumbRevealRequest, expandedFolders, folders, isLoading]);
+
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {
     if (expandOnOpen !== 'last' || isLoading || activeQuery) return;
@@ -241,6 +267,23 @@ function PopupPage() {
 
   // Its title differs per browser and language, so it is read from the tree.
   const barTitle = useMemo(() => findBookmarksBarFolder(folders)?.title, [folders]);
+
+  // A stale recent id (the folder was deleted elsewhere) falls back to the bookmarks bar, or the
+  // first permanent folder in browsers without one, so there is always a path to show.
+  const defaultFolderId = useMemo(
+    () => findBookmarksBarFolder(folders)?.id ?? getTopLevelBookmarkNodes(folders)[0]?.id ?? null,
+    [folders],
+  );
+  const activeFolderId = useMemo(
+    () =>
+      selectedFolderId && findNode(folders, selectedFolderId) ? selectedFolderId : defaultFolderId,
+    [defaultFolderId, folders, selectedFolderId],
+  );
+  const selectedFolderFallback = useMemo(() => {
+    const recent = recentFolders.find((folder) => folder.id === activeFolderId);
+    if (!recent) return undefined;
+    return { id: recent.id, path: [{ id: recent.id, title: recent.title }] };
+  }, [activeFolderId, recentFolders]);
 
   const favicon = useMemo<FaviconDisplay>(
     () => ({ show: showFavicons, size: faviconSize }),
@@ -476,6 +519,7 @@ function PopupPage() {
   /** Saves the current page into a folder, asking for tab access first where the page lacks it. */
   const saveCurrentPage = useCallback(
     async (folderId: string): Promise<boolean> => {
+      setSelectedFolderId(folderId);
       try {
         const saved = await runWithCurrentTab(async () => {
           await getCurrentTab();
@@ -509,6 +553,25 @@ function PopupPage() {
         expanded ? [...new Set([...prev, folderId])] : prev.filter((id) => id !== folderId),
       ),
     [setExpandedFolders],
+  );
+  const selectFolderFromBreadcrumb = useCallback(
+    (folderId: string) => {
+      setSelectedFolderId(folderId);
+      // A search filters the tree, so leave it before revealing the row the crumb points at.
+      if (activeQuery) {
+        setQuery('');
+        setDebouncedQuery('');
+      }
+      const ancestors = (findFolderPath(folders, folderId) ?? [])
+        .slice(0, -1)
+        .map((segment) => segment.id);
+      if (ancestors.length > 0) {
+        setExpandedFolders((prev) => [...new Set([...prev, ...ancestors])]);
+      }
+      breadcrumbRevealRef.current = { folderId, done: false };
+      setBreadcrumbRevealRequest((request) => request + 1);
+    },
+    [activeQuery, folders, setDebouncedQuery, setExpandedFolders, setQuery],
   );
   const handleTreeKeyDown = usePopupTreeKeys({
     searchInputRef: inputRef,
@@ -883,6 +946,9 @@ function PopupPage() {
         page={currentPage}
         title={saveTitle}
         onTitleChange={setCustomPageTitle}
+        selectedFolderId={activeFolderId}
+        onSelectFolder={selectFolderFromBreadcrumb}
+        selectedFolderFallback={selectedFolderFallback}
       />
     ),
     activeJobs: <ActiveJobsLine />,
@@ -1006,6 +1072,8 @@ function PopupPage() {
                   roots={displayFolders}
                   expandedIds={expandedFolders}
                   setFolderExpanded={setFolderExpanded}
+                  selectedFolderId={activeFolderId}
+                  onSelectFolder={setSelectedFolderId}
                   scrollRef={treeScrollRef}
                   onKeyDown={handleTreeKeyDown}
                   handleRef={treeRef}
