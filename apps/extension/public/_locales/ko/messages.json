@@ -11495,6 +11495,14 @@
             "message": "북마크 메뉴에서 각 열의 너비입니다",
             "description": "설정 설명: 북마크 메뉴에서 각 열의 너비입니다"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "열로 나누기 전까지의 행 수",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "폴더 메뉴는 이 행 수를 넘을 때까지 한 열로 표시됩니다. 메뉴 높이도 같은 행 수를 기준으로 합니다.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "왼쪽 가장자리에서 북마크 메뉴 열기",
             "description": "설정 레이블: 왼쪽 가장자리에서 북마크 메뉴 열기"

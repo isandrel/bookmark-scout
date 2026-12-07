@@ -11587,6 +11587,14 @@
             "message": "Largura de cada coluna no menu de favoritos",
             "description": "Descrição da configuração: Largura de cada coluna no menu de favoritos"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Linhas antes de dividir em colunas",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Um menu de pasta usa uma coluna até ultrapassar este número de linhas; a altura do menu segue o mesmo número de linhas.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Abrir o menu de favoritos pela borda esquerda",
             "description": "Rótulo da configuração: Abrir o menu de favoritos pela borda esquerda"

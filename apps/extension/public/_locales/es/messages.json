@@ -11587,6 +11587,14 @@
             "message": "Ancho de cada columna en el menú de marcadores",
             "description": "Descripción del ajuste: Ancho de cada columna en el menú de marcadores"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Filas antes de dividir en columnas",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Un menú de carpeta usa una columna hasta superar este número de filas; la altura del menú se calcula con el mismo número de filas.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Abrir el menú de marcadores desde el borde izquierdo",
             "description": "Etiqueta de ajuste: Abrir el menú de marcadores desde el borde izquierdo"

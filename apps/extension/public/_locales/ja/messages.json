@@ -11495,6 +11495,14 @@
             "message": "ブックマークメニューの各列の幅",
             "description": "設定の説明: ブックマークメニューの各列の幅"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "列に分けるまでの行数",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "フォルダーメニューは、この行数を超えるまで1列で表示されます。メニューの高さも同じ行数で決まります。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "左端からブックマークメニューを開く",
             "description": "設定ラベル: 左端からブックマークメニューを開く"

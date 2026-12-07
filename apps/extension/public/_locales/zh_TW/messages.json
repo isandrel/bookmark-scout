@@ -11101,6 +11101,14 @@
             "message": "資料夾選單中每欄的寬度",
             "description": "設定說明：資料夾選單中每欄的寬度"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "單欄最多顯示行數",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "資料夾選單超過這個行數才分成多欄；選單高度也按行數計算。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "滑鼠移到視窗左側時開啟書籤選單",
             "description": "設定名稱：滑鼠移到視窗左側時開啟書籤選單"

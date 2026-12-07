@@ -42,6 +42,7 @@ export type WebBookmarksBarSettings = {
   itemMaxWidth: number;
   menuMultiColumn: boolean;
   menuColumnWidth: number;
+  menuMaxRows: number;
   hoverMenu: boolean;
   hoverEdgePx: number;
   hoverOpenDelayMs: number;

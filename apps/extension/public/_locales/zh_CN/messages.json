@@ -11101,6 +11101,14 @@
             "message": "文件夹菜单中每列的宽度",
             "description": "设置说明：文件夹菜单中每列的宽度"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "单列最多显示行数",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "文件夹菜单超过这个行数才分成多列；菜单高度也按行数计算。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "鼠标移到窗口左侧时打开书签菜单",
             "description": "设置名称：鼠标移到窗口左侧时打开书签菜单"

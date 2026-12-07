@@ -308,6 +308,12 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
     ),
   ]),
+  webBarMenuMaxRows: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
   webBarHoverMenu: tested(WEB_BAR, [
     e2e(
       'web-bookmarks-bar.spec.ts',

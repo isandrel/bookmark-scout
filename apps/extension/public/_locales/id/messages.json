@@ -11073,6 +11073,14 @@
             "message": "Lebar setiap kolom di menu bookmark",
             "description": "Deskripsi pengaturan: Lebar setiap kolom di menu bookmark"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Baris sebelum menu dibagi ke kolom",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Menu folder tetap satu kolom hingga jumlah barisnya melebihi nilai ini; tinggi menu mengikuti jumlah baris yang sama.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Buka menu bookmark dari tepi kiri",
             "description": "Label pengaturan: Buka menu bookmark dari tepi kiri"

@@ -42,6 +42,8 @@ export type SettingsFieldMeta = {
   maxLength?: number;
   /** Numbers use a stepper; a slider suits only fractional values such as a confidence. */
   control?: 'slider';
+  /** Show a slider beside the number stepper for quick adjustment. */
+  slider?: boolean;
   /**
    * Shown divided by this, in `unit`: a value stored in milliseconds can be edited in seconds.
    * The stored value and its bounds stay in the stored unit.
@@ -506,7 +508,7 @@ const UNIT_MESSAGE_KEYS = {
 
 type SettingUnit = keyof typeof UNIT_MESSAGE_KEYS;
 
-type FieldExtras = Pick<SettingsFieldMeta, 'control' | 'percent'> & {
+type FieldExtras = Pick<SettingsFieldMeta, 'control' | 'percent' | 'slider'> & {
   unit?: SettingUnit;
   /** Edit in a friendlier unit: `{ unit: 's', scale: 1000 }` for a value stored in ms. */
   display?: { unit: SettingUnit; scale: number };
@@ -1007,18 +1009,25 @@ const fields = {
   webBarMenuMultiColumn: switchField('web_bar.menu_multi_column', 'webBarMenuMultiColumn'),
   webBarMenuColumnWidth: numberField('web_bar.menu_column_width', 'webBarMenuColumnWidth', {
     unit: 'px',
+    slider: true,
+  }),
+  webBarMenuMaxRows: numberField('web_bar.menu_max_rows', 'webBarMenuMaxRows', {
+    slider: true,
   }),
   webBarHoverMenu: switchField('web_bar.hover_menu', 'webBarHoverMenu'),
-  webBarHoverEdgePx: numberField('web_bar.hover_edge_px', 'webBarHoverEdgePx', { unit: 'px' }),
+  webBarHoverEdgePx: numberField('web_bar.hover_edge_px', 'webBarHoverEdgePx', {
+    unit: 'px',
+    slider: true,
+  }),
   webBarHoverOpenDelayMs: numberField(
     'web_bar.hover_open_delay_ms',
     'webBarHoverOpenDelayMs',
-    { unit: 'ms' },
+    { unit: 'ms', slider: true },
   ),
   webBarHoverCloseDistancePx: numberField(
     'web_bar.hover_close_distance_px',
     'webBarHoverCloseDistancePx',
-    { unit: 'px' },
+    { unit: 'px', slider: true },
   ),
   webBarNewestFirst: switchField('web_bar.newest_first', 'webBarNewestFirst'),
   webBarIconsOnly: switchField('web_bar.icons_only', 'webBarIconsOnly'),
@@ -2121,6 +2130,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
           'webBarMiddleClickFolder',
           'webBarMenuMultiColumn',
           'webBarMenuColumnWidth',
+          'webBarMenuMaxRows',
           'webBarHoverMenu',
           'webBarHoverEdgePx',
           'webBarHoverOpenDelayMs',

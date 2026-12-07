@@ -693,6 +693,40 @@ export function SettingsFieldRow({
 
       case 'number': {
         const numeric = value as number;
+        const display =
+          meta.unlimited && numeric === -1
+            ? t('settings_noLimit')
+            : meta.percent
+              ? formatPercent(numeric)
+              : `${numeric}${meta.unit ?? ''}`;
+        if (meta.slider && meta.control !== 'slider') {
+          return (
+            <div className="flex w-full items-center gap-3 sm:w-settings-slider">
+              <Slider
+                id={controlId}
+                value={[meta.unlimited ? toUnlimitedSliderValue(numeric) : numeric]}
+                onValueChange={([next]) =>
+                  onChange(meta.unlimited ? fromUnlimitedSliderValue(next) : next)
+                }
+                min={meta.unlimited ? 0 : meta.min}
+                max={meta.max}
+                step={meta.step}
+                aria-labelledby={labelId}
+                aria-valuetext={display}
+                className="min-w-0 flex-1"
+              />
+              <NumberStepper
+                id={`${controlId}-number`}
+                meta={meta}
+                value={numeric}
+                labelledBy={labelId}
+                describedBy={describedBy}
+                invalid={Boolean(invalid)}
+                onChange={onChange}
+              />
+            </div>
+          );
+        }
         if (meta.control !== 'slider') {
           return (
             <NumberStepper
@@ -707,12 +741,6 @@ export function SettingsFieldRow({
           );
         }
         const position = meta.unlimited ? toUnlimitedSliderValue(numeric) : numeric;
-        const display =
-          meta.unlimited && numeric === -1
-            ? t('settings_noLimit')
-            : meta.percent
-              ? formatPercent(numeric)
-              : `${numeric}${meta.unit ?? ''}`;
         return (
           <div className="flex w-full items-center gap-3 sm:w-settings-slider">
             <Slider

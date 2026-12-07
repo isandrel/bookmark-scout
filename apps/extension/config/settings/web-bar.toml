@@ -16,6 +16,9 @@ item_max_width = { default = 160, options = [
 # Folder menus flow into columns of this width when multi-column is on.
 menu_multi_column = true
 menu_column_width = { default = 229, min = 120, max = 400, step = 1, integer = true }
+# A folder menu splits into columns once it has more rows than this. The same value sets the
+# menu's maximum height as `rows * item height + padding`.
+menu_max_rows = { default = 30, min = 5, max = 100, step = 1, integer = true }
 # Show a menu of the bar's items when the pointer rests near the window's left edge.
 hover_menu = false
 hover_edge_px = { default = 10, min = 0, max = 100, step = 1, integer = true }

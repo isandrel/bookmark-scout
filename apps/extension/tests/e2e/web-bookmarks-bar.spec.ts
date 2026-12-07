@@ -149,6 +149,7 @@ test.describe('web bar appearance settings', () => {
       webBarNewestFirst: false,
       webBarMenuMultiColumn: false,
       webBarMenuColumnWidth: 300,
+      webBarMenuMaxRows: 30,
       webBarHoverMenu: false,
     });
     await page.route('https://*.e2e.invalid/**', (route) =>

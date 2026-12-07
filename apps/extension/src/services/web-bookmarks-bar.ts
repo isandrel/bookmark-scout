@@ -128,6 +128,7 @@ function barSettings(settings: Settings): WebBookmarksBarSettings {
     itemMaxWidth: settings.webBarItemMaxWidth,
     menuMultiColumn: settings.webBarMenuMultiColumn,
     menuColumnWidth: settings.webBarMenuColumnWidth,
+    menuMaxRows: settings.webBarMenuMaxRows,
     hoverMenu: settings.webBarHoverMenu,
     hoverEdgePx: settings.webBarHoverEdgePx,
     hoverOpenDelayMs: settings.webBarHoverOpenDelayMs,

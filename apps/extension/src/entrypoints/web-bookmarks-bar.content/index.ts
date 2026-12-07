@@ -127,7 +127,7 @@ const STYLES = `
   top: var(--bar-height, 32px);
   min-width: var(--menu-column-width, 229px);
   max-width: calc(100vw - 16px);
-  max-height: 70vh;
+  max-height: calc(var(--menu-max-rows, 30) * var(--item-height, 24px) + 8px);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -168,6 +168,7 @@ function defaultBarSettings(): WebBookmarksBarSettings {
     itemMaxWidth: 160,
     menuMultiColumn: true,
     menuColumnWidth: 229,
+    menuMaxRows: 30,
     hoverMenu: false,
     hoverEdgePx: 10,
     hoverOpenDelayMs: 50,
@@ -392,6 +393,7 @@ function applyBarSettings(host: HTMLElement, favicon: WebBookmarksBarFaviconDisp
   host.style.setProperty('--bar-height', `${height}px`, 'important');
   host.style.setProperty('--item-max-width', `${barSettings.itemMaxWidth}px`, 'important');
   host.style.setProperty('--menu-column-width', `${barSettings.menuColumnWidth}px`, 'important');
+  host.style.setProperty('--menu-max-rows', `${barSettings.menuMaxRows}`, 'important');
   host.style.setProperty('height', `${height}px`, 'important');
   host.classList.toggle('icons-only', barSettings.iconsOnly);
   host.classList.toggle('single-column', !barSettings.menuMultiColumn);
@@ -464,11 +466,11 @@ function enableMenuWheel(menu: HTMLElement): void {
   );
 }
 
-/** Use columns only when the menu cannot fit its items in one column. */
+/** Use columns only when the menu has more rows than the configured single-column limit. */
 function applyMenuColumns(menu: HTMLElement): void {
   menu.classList.remove('multi-column');
   if (!barSettings.menuMultiColumn) return;
-  if (menu.scrollHeight > menu.clientHeight + 1) menu.classList.add('multi-column');
+  if (menu.children.length > barSettings.menuMaxRows) menu.classList.add('multi-column');
 }
 
 /** Hide a menu shortly after the pointer leaves it; entering a child menu cancels the timer. */

@@ -11587,6 +11587,14 @@
             "message": "Width of each column in a folder menu",
             "description": "Setting description: Width of each column in a folder menu"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Rows before menus split into columns",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "A folder menu uses one column until it has more rows than this; the menu height follows the same row count.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Open the bookmarks menu from the left edge",
             "description": "Setting label: Open the bookmarks menu from the left edge"

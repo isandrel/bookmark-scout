@@ -12635,6 +12635,14 @@
             "message": "Ширина каждого столбца в меню закладок",
             "description": "Описание настройки: Ширина каждого столбца в меню закладок"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Строк до разделения на столбцы",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Меню папки остаётся в одном столбце, пока число строк не превысит это значение; высота меню рассчитывается по тому же числу строк.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Открывать меню закладок от левого края",
             "description": "Название настройки: Открывать меню закладок от левого края"

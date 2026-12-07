@@ -11587,6 +11587,14 @@
             "message": "Larghezza di ogni colonna nel menu dei preferiti",
             "description": "Descrizione dell’impostazione: Larghezza di ogni colonna nel menu dei preferiti"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Righe prima della suddivisione in colonne",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Un menu di cartella usa una colonna fino a superare questo numero di righe; l'altezza del menu segue lo stesso numero di righe.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Apri il menu dei preferiti dal bordo sinistro",
             "description": "Etichetta dell’impostazione: Apri il menu dei preferiti dal bordo sinistro"

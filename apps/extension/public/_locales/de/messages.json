@@ -11587,6 +11587,14 @@
             "message": "Breite jeder Spalte im Lesezeichenmenü",
             "description": "Einstellungsbeschreibung: Breite jeder Spalte im Lesezeichenmenü"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Zeilen bis zum Spaltenumbruch",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Ein Ordnermenü bleibt einspaltig, bis es mehr Zeilen als dieser Wert hat; die Menühöhe richtet sich nach derselben Zeilenzahl.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Lesezeichenmenü vom linken Rand öffnen",
             "description": "Einstellungsbezeichnung: Lesezeichenmenü vom linken Rand öffnen"

@@ -11587,6 +11587,14 @@
             "message": "Largeur de chaque colonne dans le menu des favoris",
             "description": "Description du paramètre : Largeur de chaque colonne dans le menu des favoris"
         },
+        "settings_webBarMenuMaxRows": {
+            "message": "Lignes avant passage en colonnes",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Un menu de dossier reste sur une colonne tant qu'il ne dépasse pas ce nombre de lignes ; la hauteur du menu suit le même nombre de lignes.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
         "settings_webBarHoverMenu": {
             "message": "Ouvrir le menu des favoris depuis le bord gauche",
             "description": "Libellé du paramètre : Ouvrir le menu des favoris depuis le bord gauche"
