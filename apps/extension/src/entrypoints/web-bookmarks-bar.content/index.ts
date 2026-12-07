@@ -88,6 +88,8 @@ const STYLES = `
   cursor: pointer;
 }
 .item:hover, .menu-item:hover { background: #f1f3f4; }
+.item.clicked, .menu-item.clicked { background: #d2e3fc; }
+.item.clicked:hover, .menu-item.clicked:hover { background: #c7daf7; }
 .item:focus-visible, .menu-item:focus-visible { outline: 2px solid #1a73e8; outline-offset: -2px; }
 .link { cursor: pointer; }
 .icon {
@@ -156,6 +158,8 @@ const STYLES = `
 @media (prefers-color-scheme: dark) {
   .bar { background: #202124; color: #e8eaed; border-bottom-color: #3c4043; }
   .item:hover, .menu-item:hover, .overflow:hover { background: #303134; }
+  .item.clicked, .menu-item.clicked { background: #28436a; }
+  .item.clicked:hover, .menu-item.clicked:hover { background: #31507d; }
   .icon { color: #9aa0a6; }
   .menu { background: #292a2d; color: #e8eaed; border-color: #3c4043; }
   .empty { color: #9aa0a6; }
@@ -195,6 +199,7 @@ let overflowLayoutPending = false;
 let overflowObserver: ResizeObserver | undefined;
 let submenuPanels: HTMLElement[] = [];
 let menuLeaveTimer: number | undefined;
+let clickedBookmarkId: string | undefined;
 let currentFavicon: WebBookmarksBarFaviconDisplay = {
   show: true,
   size: DEFAULT_FAVICON_SIZE,
@@ -202,6 +207,18 @@ let currentFavicon: WebBookmarksBarFaviconDisplay = {
 let loadGeneration = 0;
 let hoverTimer: number | undefined;
 let hoverMenuShown = false;
+
+function markClickedBookmark(itemId: string, node: HTMLElement): void {
+  clickedBookmarkId = itemId;
+  currentRoot?.querySelectorAll('.clicked').forEach((node) => {
+    node.classList.remove('clicked');
+  });
+  node.classList.add('clicked');
+}
+
+function restoreClickedState(node: HTMLElement, itemId: string): void {
+  node.classList.toggle('clicked', clickedBookmarkId === itemId);
+}
 
 function applyStyles(root: ShadowRoot): void {
   try {
@@ -548,6 +565,7 @@ function renderMenuItems(
       const row = element('div', 'menu-row');
       const button = element('button', 'menu-item folder');
       button.type = 'button';
+      restoreClickedState(button, item.id);
       const label = element('span', 'label');
       label.textContent = item.title;
       const chevron = element('span', 'chevron');
@@ -558,6 +576,7 @@ function renderMenuItems(
       });
       button.addEventListener('click', (event) => {
         event.stopPropagation();
+        markClickedBookmark(item.id, button);
         showSubmenu(button, item, menu, favicon);
       });
       row.append(button);
@@ -569,6 +588,7 @@ function renderMenuItems(
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.dataset.itemId = item.id;
+    restoreClickedState(link, item.id);
     const linkIcon = siteIcon(item, favicon);
     if (linkIcon) link.append(linkIcon);
     const label = element('span', 'label');
@@ -579,6 +599,7 @@ function renderMenuItems(
         return;
       }
       event.preventDefault();
+      markClickedBookmark(item.id, link);
       openUrl(item.url);
       hideMenu();
     });
@@ -633,6 +654,7 @@ function createItemNode(
     const button = element('button', 'item folder');
     button.type = 'button';
     button.dataset.itemId = item.id;
+    restoreClickedState(button, item.id);
     button.append(folderIcon());
     const label = element('span', 'label');
     label.textContent = item.title;
@@ -644,6 +666,7 @@ function createItemNode(
     });
     button.addEventListener('click', (event) => {
       event.stopPropagation();
+      markClickedBookmark(item.id, button);
       showFolderMenu(button, item, menu, favicon);
     });
     button.addEventListener('auxclick', (event) => {
@@ -658,6 +681,7 @@ function createItemNode(
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.dataset.itemId = item.id;
+  restoreClickedState(link, item.id);
   const linkIcon = siteIcon(item, favicon);
   if (linkIcon) link.append(linkIcon);
   const label = element('span', 'label');
@@ -668,6 +692,7 @@ function createItemNode(
       return;
     }
     event.preventDefault();
+    markClickedBookmark(item.id, link);
     openUrl(item.url);
   });
   return link;
