@@ -90,6 +90,8 @@ const STYLES = `
 .item:hover, .menu-item:hover { background: #f1f3f4; }
 .item.clicked, .menu-item.clicked { background: #d2e3fc; }
 .item.clicked:hover, .menu-item.clicked:hover { background: #c7daf7; }
+.menu-item.tree-clicked { background: #d2e3fc; }
+.menu-item.tree-clicked:hover { background: #c7daf7; }
 .item:focus-visible, .menu-item:focus-visible { outline: 2px solid #1a73e8; outline-offset: -2px; }
 .link { cursor: pointer; }
 .icon {
@@ -159,6 +161,8 @@ const STYLES = `
   .item:hover, .menu-item:hover, .overflow:hover { background: #303134; }
   .item.clicked, .menu-item.clicked { background: #28436a; }
   .item.clicked:hover, .menu-item.clicked:hover { background: #31507d; }
+  .menu-item.tree-clicked { background: #28436a; }
+  .menu-item.tree-clicked:hover { background: #31507d; }
   .icon { color: #9aa0a6; }
   .menu { background: #292a2d; color: #e8eaed; border-color: #3c4043; }
   .empty { color: #9aa0a6; }
@@ -199,6 +203,7 @@ let overflowObserver: ResizeObserver | undefined;
 let submenuPanels: HTMLElement[] = [];
 let menuLeaveTimer: number | undefined;
 let clickedBookmarkId: string | undefined;
+const treeClickedIds = new Map<string, string>();
 let currentFavicon: WebBookmarksBarFaviconDisplay = {
   show: true,
   size: DEFAULT_FAVICON_SIZE,
@@ -209,7 +214,7 @@ let hoverMenuShown = false;
 
 function markClickedBookmark(itemId: string, node: HTMLElement): void {
   clickedBookmarkId = itemId;
-  currentRoot?.querySelectorAll('.clicked').forEach((node) => {
+  currentRoot?.querySelectorAll('.bar .clicked').forEach((node) => {
     node.classList.remove('clicked');
   });
   node.classList.add('clicked');
@@ -219,9 +224,33 @@ function restoreClickedState(node: HTMLElement, itemId: string): void {
   node.classList.toggle('clicked', clickedBookmarkId === itemId);
 }
 
+function treeKeyOf(menu: HTMLElement): string {
+  return menu.dataset.treeKey ?? 'menu';
+}
+
+function restoreTreeClickedState(menu: HTMLElement, itemId: string, node: HTMLElement): void {
+  node.classList.toggle('tree-clicked', treeClickedIds.get(treeKeyOf(menu)) === itemId);
+}
+
+function markTreeClicked(menu: HTMLElement, itemId: string, node: HTMLElement): void {
+  treeClickedIds.set(treeKeyOf(menu), itemId);
+  menu.querySelectorAll('.tree-clicked').forEach((node) => {
+    node.classList.remove('tree-clicked');
+  });
+  node.classList.add('tree-clicked');
+}
+
+function clearTreeClickedStates(): void {
+  treeClickedIds.clear();
+  currentRoot?.querySelectorAll('.tree-clicked').forEach((node) => {
+    node.classList.remove('tree-clicked');
+  });
+}
+
 function clearClickedBookmark(): void {
   clickedBookmarkId = undefined;
-  currentRoot?.querySelectorAll('.clicked').forEach((node) => {
+  clearTreeClickedStates();
+  currentRoot?.querySelectorAll('.bar .clicked').forEach((node) => {
     node.classList.remove('clicked');
   });
 }
@@ -554,6 +583,7 @@ function showSubmenu(
     if (pointerEnteredDescendantSubmenu(event, panel)) return;
     closeSubmenuFrom(panel);
   });
+  panel.dataset.treeKey = item.id;
   if (item.children?.length) {
     renderMenuItems(item.children, panel, panel, favicon);
   } else {
@@ -582,19 +612,19 @@ function renderMenuItems(
       const row = element('div', 'menu-row');
       const button = element('button', 'menu-item folder');
       button.type = 'button';
-      restoreClickedState(button, item.id);
+      restoreTreeClickedState(menu, item.id, button);
       const label = element('span', 'label');
       label.textContent = item.title;
       const chevron = element('span', 'chevron');
       chevron.textContent = '›';
       button.append(folderIcon(), label, chevron);
       button.addEventListener('mouseenter', () => {
-        hoverClickedBookmark(item.id, button);
+        markTreeClicked(menu, item.id, button);
         if (!menu.hidden) showSubmenu(button, item, menu, favicon);
       });
       button.addEventListener('click', (event) => {
         event.stopPropagation();
-        markClickedBookmark(item.id, button);
+        markTreeClicked(menu, item.id, button);
         showSubmenu(button, item, menu, favicon);
       });
       row.append(button);
@@ -606,21 +636,20 @@ function renderMenuItems(
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.dataset.itemId = item.id;
-    restoreClickedState(link, item.id);
+    restoreTreeClickedState(menu, item.id, link);
     const linkIcon = siteIcon(item, favicon);
     if (linkIcon) link.append(linkIcon);
     const label = element('span', 'label');
     label.textContent = item.title;
     link.append(label);
-    link.addEventListener('mouseenter', () => hoverClickedBookmark(item.id, link));
+    link.addEventListener('mouseenter', () => markTreeClicked(menu, item.id, link));
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
       }
       event.preventDefault();
-      markClickedBookmark(item.id, link);
+      markTreeClicked(menu, item.id, link);
       openUrl(item.url);
-      hideMenu();
     });
     container.append(link);
   }
@@ -636,6 +665,7 @@ function showFolderMenu(
   enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
   menu.replaceChildren();
+  menu.dataset.treeKey = item.id;
   if (item.children?.length) {
     renderMenuItems(item.children, menu, menu, favicon);
     requestIcons(iconLinks(item.children, true));
@@ -656,6 +686,7 @@ function showRootMenu(menu: HTMLElement, favicon: WebBookmarksBarFaviconDisplay)
   enableMenuWheel(menu);
   menu.style.left = '8px';
   menu.replaceChildren();
+  menu.dataset.treeKey = 'root';
   renderMenuItems(currentItems, menu, menu, favicon);
   requestIcons(iconLinks(currentItems, true));
   menu.hidden = false;
@@ -707,7 +738,6 @@ function createItemNode(
   const label = element('span', 'label');
   label.textContent = item.title;
   link.append(label);
-  link.addEventListener('mouseenter', () => hoverClickedBookmark(item.id, link));
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
@@ -729,6 +759,7 @@ function showOverflowMenu(
   enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
   menu.replaceChildren();
+  menu.dataset.treeKey = 'overflow';
   if (currentOverflowItems.length > 0) {
     renderMenuItems(currentOverflowItems, menu, menu, favicon);
     requestIcons(iconLinks(currentOverflowItems, true));
