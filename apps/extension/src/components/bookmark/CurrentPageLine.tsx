@@ -1,7 +1,14 @@
-import { BookmarkCheck, FilePlus, Folder, Pencil } from 'lucide-react';
+import { BookmarkCheck, FilePlus, Folder, Pencil, Trash2 } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
 import type { BookmarkFolderSegment } from '@/lib/bookmark-tree';
 import type { BookmarkTreeNode } from '@/types';
+
+export type CurrentPageBookmark = {
+  id: string;
+  title: string;
+  /** Folder path, outermost first, the root left out. */
+  path: BookmarkFolderSegment[];
+};
 
 type CurrentPageLineProps = {
   folders: readonly BookmarkTreeNode[];
@@ -14,20 +21,19 @@ type CurrentPageLineProps = {
   onSelectFolder: (folderId: string) => void;
   /** Recent folder's own name, for the first frame before the tree arrives. */
   selectedFolderFallback?: { id: string; path: readonly BookmarkFolderSegment[] };
-};
-
-type SavedBookmark = {
-  title: string;
-  /** Folder path, outermost first, the root left out. */
-  path: BookmarkFolderSegment[];
+  /** Deletes one saved location with an undo toast, without a confirmation dialog. */
+  onRemoveBookmark: (bookmark: CurrentPageBookmark) => void;
 };
 
 /** Every bookmark of `url`, in tree order, with the name already stored for it. */
-function findSavedBookmarks(tree: readonly BookmarkTreeNode[], url: string): SavedBookmark[] {
-  const found: SavedBookmark[] = [];
+function findSavedBookmarks(
+  tree: readonly BookmarkTreeNode[],
+  url: string,
+): CurrentPageBookmark[] {
+  const found: CurrentPageBookmark[] = [];
   const visit = (nodes: readonly BookmarkTreeNode[], parents: BookmarkFolderSegment[]) => {
     for (const node of nodes) {
-      if (node.url === url) found.push({ title: node.title, path: parents });
+      if (node.url === url) found.push({ id: node.id, title: node.title, path: parents });
       if (!node.children) continue;
       const path = isBookmarkTreeRoot(node)
         ? parents
@@ -59,7 +65,7 @@ export function findSavedTitle(tree: readonly BookmarkTreeNode[], url: string): 
 }
 
 /** Where the current page is saved, read before the first render, for while the tree loads. */
-let savedBeforeTree: { url: string; saved: SavedBookmark[] } | undefined;
+let savedBeforeTree: { url: string; saved: CurrentPageBookmark[] } | undefined;
 
 /**
  * Reads the current page and where it is saved before the popup's first render
@@ -73,6 +79,7 @@ export async function preloadCurrentPageLine(): Promise<void> {
     const nodes = (await findBookmarksByUrl(page.url)).filter((node) => node.url === page.url);
     const saved = await Promise.all(
       nodes.map(async (node) => ({
+        id: node.id,
         title: node.title,
         path: await getFolderSegments(node.parentId),
       })),
@@ -152,16 +159,19 @@ export function CurrentPageLine({
   selectedFolderId,
   onSelectFolder,
   selectedFolderFallback,
+  onRemoveBookmark,
 }: CurrentPageLineProps) {
   const url = page?.url;
-  const savedPaths = useMemo(() => {
+  const savedBookmarks = useMemo(() => {
     if (!url) return [];
     // The tree is empty until it loads; until then, what was read before the first render.
-    if (folders.length === 0 && savedBeforeTree?.url === url) {
-      return savedBeforeTree.saved.map((bookmark) => bookmark.path);
-    }
-    return findSavedBookmarks(folders, url).map((bookmark) => bookmark.path);
+    if (folders.length === 0 && savedBeforeTree?.url === url) return savedBeforeTree.saved;
+    return findSavedBookmarks(folders, url);
   }, [folders, url]);
+  const savedPaths = useMemo(
+    () => savedBookmarks.map((bookmark) => bookmark.path),
+    [savedBookmarks],
+  );
   const selectedPath = useMemo(() => {
     if (!selectedFolderId) return [];
     const inTree = findFolderPath(folders, selectedFolderId);
@@ -212,10 +222,25 @@ export function CurrentPageLine({
               <Folder aria-hidden="true" className="size-3.5 shrink-0" />
             )}
             <FolderBreadcrumb path={path} onSelectFolder={onSelectFolder} />
-            {savedPaths.length > 0 && index === 0 && (
+            {savedPaths.length > 0 && (
               <span className="ml-auto flex shrink-0 items-center gap-0.5">
-                <IndexTabTextButton url={page.url} />
-                <CaptureCoverButton url={page.url} />
+                {index === 0 && (
+                  <>
+                    <IndexTabTextButton url={page.url} />
+                    <CaptureCoverButton url={page.url} />
+                  </>
+                )}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  data-testid="current-page-remove-bookmark"
+                  className="size-5 shrink-0 text-muted-foreground hover:text-destructive-text"
+                  aria-label={t('popup_deleteBookmark')}
+                  title={t('popup_deleteBookmark')}
+                  onClick={() => onRemoveBookmark(savedBookmarks[index])}
+                >
+                  <Trash2 aria-hidden="true" className="size-3" />
+                </Button>
               </span>
             )}
           </div>

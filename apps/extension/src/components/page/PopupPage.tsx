@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { findSavedTitle, savedTitleBeforeTree } from '@/components/bookmark/CurrentPageLine';
 import type { BookmarkEditTarget } from '@/components/bookmarks/BookmarkEditDialog';
+import { deleteBookmarksWithUndo } from '@/hooks/use-bookmark-deletion';
 import type { BookmarkTreeNode, DragOperation, FaviconDisplay } from '@/types';
 import '@/styles/popup.scss';
 
@@ -949,6 +950,21 @@ function PopupPage() {
         selectedFolderId={activeFolderId}
         onSelectFolder={selectFolderFromBreadcrumb}
         selectedFolderFallback={selectedFolderFallback}
+        onRemoveBookmark={(bookmark) => {
+          rememberFocus(bookmark.path.at(-1)?.id);
+          // The Undo toast is the confirmation here; skip the extra dialog.
+          void deleteBookmarksWithUndo(
+            [
+              {
+                id: bookmark.id,
+                title: bookmark.title,
+                type: 'bookmark',
+                ...(currentPage?.url ? { url: currentPage.url } : {}),
+              },
+            ],
+            { onChanged: refreshFolders, recordHistory: true },
+          ).then(restoreFocusAfterRender);
+        }}
       />
     ),
     activeJobs: <ActiveJobsLine />,
