@@ -108,7 +108,7 @@ const STYLES = `
   flex-basis: 16px;
 }
 .icon.bookmark-favicon { border-radius: 2px; object-fit: contain; }
-.icons-only .bar .label { display: none; }
+:host(.icons-only) .bar .link .label { display: none; }
 .overflow {
   all: unset;
   display: inline-flex;
@@ -127,9 +127,8 @@ const STYLES = `
 .menu {
   position: absolute;
   top: var(--bar-height, 32px);
-  min-width: 0;
-  width: var(--menu-column-width, 229px);
-  max-width: none;
+  min-width: var(--menu-column-width, 229px);
+  max-width: calc(100vw - 16px);
   max-height: calc(var(--menu-max-rows, 30) * var(--item-height, 24px) + 8px);
   overflow-x: auto;
   overflow-y: auto;
@@ -218,6 +217,18 @@ function markClickedBookmark(itemId: string, node: HTMLElement): void {
 
 function restoreClickedState(node: HTMLElement, itemId: string): void {
   node.classList.toggle('clicked', clickedBookmarkId === itemId);
+}
+
+function clearClickedBookmark(): void {
+  clickedBookmarkId = undefined;
+  currentRoot?.querySelectorAll('.clicked').forEach((node) => {
+    node.classList.remove('clicked');
+  });
+}
+
+function hoverClickedBookmark(itemId: string, node: HTMLElement): void {
+  if (clickedBookmarkId === undefined || clickedBookmarkId === itemId) return;
+  markClickedBookmark(itemId, node);
 }
 
 function applyStyles(root: ShadowRoot): void {
@@ -572,6 +583,7 @@ function renderMenuItems(
       chevron.textContent = '›';
       button.append(folderIcon(), label, chevron);
       button.addEventListener('mouseenter', () => {
+        hoverClickedBookmark(item.id, button);
         if (!menu.hidden) showSubmenu(button, item, menu, favicon);
       });
       button.addEventListener('click', (event) => {
@@ -594,6 +606,7 @@ function renderMenuItems(
     const label = element('span', 'label');
     label.textContent = item.title;
     link.append(label);
+    link.addEventListener('mouseenter', () => hoverClickedBookmark(item.id, link));
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
@@ -660,6 +673,7 @@ function createItemNode(
     label.textContent = item.title;
     button.append(label);
     button.addEventListener('mouseenter', () => {
+      hoverClickedBookmark(item.id, button);
       if (menu.hidden) return;
       clearTimeout(menuLeaveTimer);
       showFolderMenu(button, item, menu, favicon);
@@ -687,6 +701,7 @@ function createItemNode(
   const label = element('span', 'label');
   label.textContent = item.title;
   link.append(label);
+  link.addEventListener('mouseenter', () => hoverClickedBookmark(item.id, link));
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
@@ -849,7 +864,10 @@ function mount(): void {
   document.addEventListener(
     'pointerdown',
     (event) => {
-      if (!event.composedPath().includes(host)) hideMenu();
+      if (!event.composedPath().includes(host)) {
+        clearClickedBookmark();
+        hideMenu();
+      }
     },
     true,
   );
