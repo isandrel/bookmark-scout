@@ -17,6 +17,8 @@ export type BookmarkOperationResult = {
   silent?: boolean;
   /** The page was already saved in the folder, and its bookmark title was updated. */
   titleUpdated?: boolean;
+  /** The bookmark the operation created, kept, or renamed, for callers that reveal its row. */
+  bookmarkId?: string;
 };
 
 /** `expand`/`collapse` open or close every folder of the search results; `null` is automatic. */
@@ -284,12 +286,14 @@ export const useBookmarkStore = create<BookmarkState>()(
                 return {
                   success: true,
                   titleUpdated: true,
+                  bookmarkId: existing.id,
                   message: t('toast_bookmarkTitleUpdatedDesc', [folderTitle, truncatedTitle]),
                 };
               }
               return {
                 success: false,
                 skipped: true,
+                bookmarkId: existing.id,
                 message: t('toast_bookmarkAlreadyInFolderDesc', [truncatedTitle, folderTitle]),
               };
             }
@@ -313,6 +317,7 @@ export const useBookmarkStore = create<BookmarkState>()(
             const added = t('toast_bookmarkAddedDesc', [truncatedTitle, folderTitle]);
             return {
               success: true,
+              bookmarkId: created.id,
               message: otherFolderTitle
                 ? `${added} ${t('qaPopup_secondCopyNote', otherFolderTitle)}`
                 : added,

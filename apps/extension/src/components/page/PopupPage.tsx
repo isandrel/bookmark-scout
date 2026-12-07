@@ -79,6 +79,13 @@ function PopupPage() {
   // A breadcrumb click reveals the same row later, but focuses it so Enter saves into that folder.
   const breadcrumbRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
   const [breadcrumbRevealRequest, setBreadcrumbRevealRequest] = useState(0);
+  // Saving in this page reveals the bookmark itself, not just the folder it went into.
+  const savedBookmarkRevealRef = useRef<{
+    bookmarkId: string;
+    folderId: string;
+    done: boolean;
+  } | null>(null);
+  const [savedBookmarkRevealRequest, setSavedBookmarkRevealRequest] = useState(0);
   const isSidePanel = window.location.pathname.endsWith('/sidepanel.html');
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
   const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
@@ -254,6 +261,30 @@ function PopupPage() {
     reveal.done = true;
   }, [activeQuery, breadcrumbRevealRequest, expandedFolders, folders, isLoading]);
 
+  // A save made here focuses its bookmark row once the tree shows it, expanding the whole path
+  // first; unlike the breadcrumb's folder row, a bookmark needs its own folder open too.
+  useEffect(() => {
+    const reveal = savedBookmarkRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    if (!findNode(folders, reveal.bookmarkId)) return;
+    const path = (findFolderPath(folders, reveal.folderId) ?? []).map((segment) => segment.id);
+    if (!path.every((id) => expandedFolders.includes(id))) {
+      setExpandedFolders((prev) => [...new Set([...prev, ...path])]);
+      return;
+    }
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.focusRow(reveal.bookmarkId);
+    reveal.done = true;
+  }, [
+    activeQuery,
+    expandedFolders,
+    folders,
+    isLoading,
+    savedBookmarkRevealRequest,
+    setExpandedFolders,
+  ]);
+
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {
     if (expandOnOpen !== 'last' || isLoading || activeQuery) return;
@@ -424,11 +455,28 @@ function PopupPage() {
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
     async (folderId: string, titleOverride = saveTitle) => {
+      let result: BookmarkOperationResult | undefined;
       const success = await withToast(
-        () => addBookmarkToFolder(folderId, titleOverride),
-        (result) => t(result.titleUpdated ? 'toast_bookmarkTitleUpdated' : 'toast_bookmarkAdded'),
+        async () => {
+          result = await addBookmarkToFolder(folderId, titleOverride);
+          return result;
+        },
+        (operation) => t(operation.titleUpdated ? 'toast_bookmarkTitleUpdated' : 'toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
+      if (result?.bookmarkId) {
+        // A search filters the row away; leave it before asking the tree to focus the bookmark.
+        if (activeQuery) {
+          setQuery('');
+          setDebouncedQuery('');
+        }
+        savedBookmarkRevealRef.current = {
+          bookmarkId: result.bookmarkId,
+          folderId,
+          done: false,
+        };
+        setSavedBookmarkRevealRequest((request) => request + 1);
+      }
       if (success) {
         try {
           const folder = await getBookmark(folderId);
@@ -442,10 +490,13 @@ function PopupPage() {
       return success;
     },
     [
+      activeQuery,
       addBookmarkToFolder,
       closeThisSidePanel,
       rememberLastSavedFolderOnSave,
       saveTitle,
+      setDebouncedQuery,
+      setQuery,
       withToast,
     ],
   );
