@@ -722,6 +722,7 @@ export function SettingsFieldRow({
                 labelledBy={labelId}
                 describedBy={describedBy}
                 invalid={Boolean(invalid)}
+                inline
                 onChange={onChange}
               />
             </div>

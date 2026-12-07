@@ -615,6 +615,11 @@ function createItemNode(
     const label = element('span', 'label');
     label.textContent = item.title;
     button.append(label);
+    button.addEventListener('mouseenter', () => {
+      if (menu.hidden) return;
+      clearTimeout(menuLeaveTimer);
+      showFolderMenu(button, item, menu, favicon);
+    });
     button.addEventListener('click', (event) => {
       event.stopPropagation();
       showFolderMenu(button, item, menu, favicon);
