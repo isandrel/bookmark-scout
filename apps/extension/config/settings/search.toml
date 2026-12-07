@@ -96,7 +96,7 @@ folder_strategy = "best_match"
 fixed_folder = ""
 # How many other folders the notification offers to move the page to: without AI, the next best
 # matching folders; with AI, the other suggestions, up to Maximum Recommendations
-alternatives = { default = 3, min = 0, max = 8, step = 1 }
+alternatives = { default = 3, min = 0, max = 20, step = 1 }
 # Milliseconds before the quick save notification closes on its own; hovering or focusing it
 # pauses the countdown, and "Saving…" stays until the save finishes
 notification_ms = { default = 8000, min = 2000, max = 60000, step = 1000 }
