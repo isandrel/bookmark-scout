@@ -5,6 +5,7 @@
  */
 
 import { ChevronRight, Folder } from 'lucide-react';
+import { useDragHandleCursor } from './use-tree-dnd';
 
 /** The new-folder input shown in place of a temporary node. */
 export function NewFolderRow() {
@@ -34,6 +35,7 @@ export function FolderRow({
 }) {
   const { rowRef, draggingId, actionHost, foldersOnly, fullNode } = usePopupTree();
   const { node } = row;
+  const { grabbing, onPointerDown: onDragPointerDown } = useDragHandleCursor<HTMLSpanElement>();
 
   const canAddChildren = actionHost.canAddTo(node);
   // Only folders may be rows in folders-only mode, but the count still tells how many items the
@@ -88,6 +90,8 @@ export function FolderRow({
         <span
           ref={rowRef(node, 'folder')}
           data-slot="drag-handle"
+          onPointerDown={onDragPointerDown}
+          style={grabbing ? { cursor: 'grabbing' } : undefined}
           className={cn(
             'relative flex min-w-0 flex-1 cursor-default items-center',
             draggingId === node.id && 'dragging',

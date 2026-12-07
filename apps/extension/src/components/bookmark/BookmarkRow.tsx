@@ -2,6 +2,7 @@
  * A bookmark row of the popup tree, with drag and drop and its action buttons
  * (`PopupRowButtons`). Render it inside a `PopupTreeProvider`.
  */
+import { useDragHandleCursor } from './use-tree-dnd';
 
 export function BookmarkRow({ row }: { row: PopupTreeRow }) {
   const { favicon, rowRef, draggingId } = usePopupTree();
@@ -15,6 +16,7 @@ export function BookmarkRow({ row }: { row: PopupTreeRow }) {
   // Where a click on the row goes; the icon for it shows with the row's hover actions.
   const linkTarget = useLinkTarget();
   const openable = !separator && isOpenableUrl(node.url);
+  const { grabbing, onPointerDown: onDragPointerDown } = useDragHandleCursor<HTMLAnchorElement>();
 
   return (
     // At least one icon-button tall; a larger site icon grows the row instead of touching the next.
@@ -40,6 +42,8 @@ export function BookmarkRow({ row }: { row: PopupTreeRow }) {
           if (!separator && isOpenableUrl(node.url)) onLinkClick(event, node.url);
         }}
         data-slot="drag-handle"
+        onPointerDown={onDragPointerDown}
+        style={grabbing ? { cursor: 'grabbing' } : undefined}
         className={cn(
           'flex min-w-0 flex-1 cursor-default items-center focus-visible:outline-none',
           draggingId === node.id && 'dragging',
