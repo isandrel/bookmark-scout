@@ -125,7 +125,7 @@ const STYLES = `
 .menu {
   position: absolute;
   top: var(--bar-height, 32px);
-  min-width: 220px;
+  min-width: var(--menu-column-width, 229px);
   max-width: calc(100vw - 16px);
   max-height: 70vh;
   overflow-x: hidden;
@@ -506,8 +506,8 @@ function showSubmenu(
   panel.hidden = false;
   applyMenuColumns(panel);
   const rect = trigger.getBoundingClientRect();
-  const height = panel.getBoundingClientRect().height;
-  panel.style.left = `${Math.max(8, Math.min(rect.right + 4, window.innerWidth - 236))}px`;
+  const { width, height } = panel.getBoundingClientRect();
+  panel.style.left = `${Math.max(8, Math.min(rect.right + 4, window.innerWidth - width - 8))}px`;
   panel.style.top = `${Math.max(8, Math.min(rect.top - 4, window.innerHeight - height - 8))}px`;
   submenuPanels.push(panel);
   requestIcons(iconLinks(item.children ?? [], true));
@@ -571,7 +571,6 @@ function showFolderMenu(
   closeSubmenus();
   enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
-  menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 228))}px`;
   menu.replaceChildren();
   if (item.children?.length) {
     renderMenuItems(item.children, menu, menu, favicon);
@@ -583,6 +582,8 @@ function showFolderMenu(
   }
   menu.hidden = false;
   applyMenuColumns(menu);
+  const width = menu.getBoundingClientRect().width;
+  menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))}px`;
   currentHost?.classList.add('menu-open');
 }
 
@@ -652,7 +653,6 @@ function showOverflowMenu(
   closeSubmenus();
   enableMenuWheel(menu);
   const rect = trigger.getBoundingClientRect();
-  menu.style.left = `${Math.max(8, Math.min(rect.right - 220, window.innerWidth - 228))}px`;
   menu.replaceChildren();
   if (currentOverflowItems.length > 0) {
     renderMenuItems(currentOverflowItems, menu, menu, favicon);
@@ -664,6 +664,11 @@ function showOverflowMenu(
   }
   menu.hidden = false;
   applyMenuColumns(menu);
+  const width = menu.getBoundingClientRect().width;
+  menu.style.left = `${Math.max(
+    8,
+    Math.min(rect.right - width, window.innerWidth - width - 8),
+  )}px`;
   currentHost?.classList.add('menu-open');
 }
 
