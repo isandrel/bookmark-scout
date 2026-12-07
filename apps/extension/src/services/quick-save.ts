@@ -203,9 +203,10 @@ const FAILURE_TITLES: Record<z.infer<typeof failureSchema>, MessageKey> = {
 };
 
 /**
- * The buttons for `record`: Undo after a save, Open popup/side panel to change where it went, and
- * Remove cover once quick save stored a cover; after a failed AI quick save of a page, Retry (or
- * Open AI settings when AI is not set up) and Save without AI, which uses the Quick save setting.
+ * The buttons for `record`: Undo after a save, Open popup/side panel which undoes that save before
+ * opening the surface to change where it goes, and Remove cover once quick save stored a cover;
+ * after a failed AI quick save of a page, Retry (or Open AI settings when AI is not set up) and
+ * Save without AI, which uses the Quick save setting.
  */
 export function quickSaveActions(
   record: QuickSaveRecord,
@@ -254,6 +255,7 @@ function viewFrame(settings: Settings) {
     label: t('extName'),
     alternativesLabel: t('quickSave_moveTo'),
     dismissLabel: t('action_dismiss'),
+    tooltipDelayMs: settings.tooltipDelayMs,
     visibleTolerancePx: quickSaveConfig.visible_tolerance_px,
     documentTokenBytes: INPUT_LIMITS.ids.document_token_bytes,
   } satisfies Partial<QuickSaveToastView>;
@@ -1057,7 +1059,8 @@ export async function handleQuickSaveAction(
       await quickSaveRecordValue.update((current) => (current?.id === record.id ? null : current));
       return { view: null };
     case 'openSurface':
-      // The notification sends a dedicated message so the browser API keeps the click's gesture.
+      // The dedicated message opens the surface first, then runs this undo with the click's gesture
+      // already used; an action message here would wait and lose that gesture.
       return { view: null };
     case 'undo':
     case 'move': {
@@ -1128,6 +1131,16 @@ export function registerQuickSave(): void {
         void openNotificationSurface(parsed.data.surface, sender.tab).catch((error) => {
           bookmarkLogger.error({ error }, 'Failed to open the quick save surface');
         });
+        if (parsed.data.undo && parsed.data.id) {
+          void handleQuickSaveAction(
+            { type: QUICK_SAVE_MESSAGE.action, id: parsed.data.id, action: 'undo' },
+            sender,
+          ).then(
+            (response) => sendResponse(response ?? { view: null }),
+            () => sendResponse({ view: null }),
+          );
+          return true;
+        }
       }
       return undefined;
     }

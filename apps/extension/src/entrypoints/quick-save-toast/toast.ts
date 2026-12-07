@@ -117,7 +117,13 @@ const cssFamily = (family: string) => (/^[a-z-]+$/.test(family) ? family : `"${f
 
 /** Light values first, dark in the `[data-theme=dark]` rule. */
 const STYLES = `
-:host { all: initial; }
+:host {
+  all: initial;
+  ${themeProperties('light')}
+}
+:host([data-theme="dark"]) {
+  ${themeProperties('dark')}
+}
 .toast {
   ${themeProperties('light')}
   box-sizing: border-box; position: relative; width: 100%; margin: 0; padding: 12px 12px 14px;
@@ -171,6 +177,14 @@ button:disabled { cursor: default; opacity: 0.6; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .chip:hover { background: var(--teal-wash); }
+.tooltip {
+  position: absolute; z-index: 1; max-width: min(320px, calc(100% - 8px));
+  padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+  font: 400 12px/1.4 ${TOAST_FONT_FAMILIES.map(cssFamily).join(', ')};
+  overflow-wrap: anywhere; pointer-events: none;
+}
+.tooltip[hidden] { display: none; }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
 .progress span {
   display: block; height: 100%; background: var(--teal); transform-origin: left;
@@ -325,8 +339,10 @@ function measure(host: HTMLElement): ToastPlacement {
 type Mounted = {
   host: HTMLElement;
   toast: HTMLElement;
+  tooltip: HTMLElement;
   view?: QuickSaveToastView;
   timer?: ReturnType<typeof setTimeout>;
+  tooltipTimer?: ReturnType<typeof setTimeout>;
   /** Milliseconds left on the countdown, and when it last resumed. */
   remaining?: number;
   resumedAt?: number;
@@ -370,11 +386,35 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     if (event.key === 'Escape' && !event.isComposing) dismiss(true);
   };
 
+  const hideTooltip = (state: Mounted) => {
+    if (state.tooltipTimer !== undefined) clearTimeout(state.tooltipTimer);
+    state.tooltipTimer = undefined;
+    state.tooltip.hidden = true;
+  };
+
+  const showTooltip = (state: Mounted, chip: HTMLElement, text: string) => {
+    hideTooltip(state);
+    const place = () => {
+      state.tooltip.textContent = text;
+      state.tooltip.hidden = false;
+      const width = state.tooltip.offsetWidth;
+      const height = state.tooltip.offsetHeight;
+      const top = chip.offsetTop + state.toast.offsetTop;
+      const centre = chip.offsetLeft + state.toast.offsetLeft + chip.offsetWidth / 2;
+      state.tooltip.style.left = `${Math.max(4, Math.min(centre - width / 2, state.host.clientWidth - width - 4))}px`;
+      state.tooltip.style.top = `${top - height - 6 >= 4 ? top - height - 6 : top + chip.offsetHeight + 6}px`;
+    };
+    const delay = Math.max(0, state.view?.tooltipDelayMs ?? 0);
+    if (delay === 0) place();
+    else state.tooltipTimer = setTimeout(place, delay);
+  };
+
   function dismiss(notify: boolean) {
     const state = mounted;
     if (!state) return;
     mounted = undefined;
     stopTimer(state);
+    hideTooltip(state);
     document.removeEventListener('keydown', onKeyDown, true);
     state.host.remove();
     if (notify && state.view)
@@ -400,20 +440,31 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     }
   };
 
-  /** Opens a surface without a background round trip that would wait before the browser API. */
-  const openSurface = async (surface: 'popup' | 'sidePanel', event: Event) => {
+  /** Opens a surface, undoing the save first when this notification offered Undo. */
+  const openSurface = async (
+    surface: 'popup' | 'sidePanel',
+    event: Event,
+    view: QuickSaveToastView,
+  ) => {
     if (!event.isTrusted || !mounted) return;
     const state = mounted;
     for (const button of state.toast.querySelectorAll('button')) button.disabled = true;
+    // The background opens the surface synchronously, then answers with the undone view.
+    const undo = view.status === 'saved' && view.actions.some(({ id }) => id === 'undo');
     try {
-      await send({ type: QUICK_SAVE_MESSAGE.openSurface, surface });
+      const response = await send({
+        type: QUICK_SAVE_MESSAGE.openSurface,
+        surface,
+        ...(undo ? { id: view.id, undo: true as const } : {}),
+      });
+      if (mounted !== state) return;
+      if (response?.view) render(response.view);
+      else dismiss(false);
     } catch {
       if (mounted === state) {
         for (const button of state.toast.querySelectorAll('button')) button.disabled = false;
       }
-      return;
     }
-    if (mounted === state) dismiss(false);
   };
 
   function mount(): Mounted {
@@ -430,8 +481,11 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     const toast = element('section', 'toast');
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
-    root.append(toast);
-    const state: Mounted = { host, toast, hovered: false, focused: false };
+    const tooltip = element('div', 'tooltip');
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.hidden = true;
+    root.append(tooltip, toast);
+    const state: Mounted = { host, toast, tooltip, hovered: false, focused: false };
     toast.addEventListener('pointerenter', () => {
       state.hovered = true;
       syncTimer(state);
@@ -479,8 +533,11 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     const state = mounted ?? mount();
     mounted = state;
     stopTimer(state);
+    hideTooltip(state);
     state.view = view;
     const { host, toast } = state;
+    const theme = resolveTheme(view.theme);
+    host.dataset.theme = theme;
     host.style.setProperty('direction', view.dir, 'important');
     host.style.setProperty(
       'zoom',
@@ -488,7 +545,7 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
       'important',
     );
     toast.dataset.status = view.status;
-    toast.dataset.theme = resolveTheme(view.theme);
+    toast.dataset.theme = theme;
     toast.setAttribute('lang', view.lang);
     toast.setAttribute('dir', view.dir);
     toast.setAttribute('aria-label', view.label);
@@ -521,7 +578,7 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
         if (action.primary) button.toggleAttribute('data-primary', true);
         button.addEventListener('click', (event) =>
           action.id === 'openSurface' && action.surface
-            ? openSurface(action.surface, event)
+            ? openSurface(action.surface, event, view)
             : act({ type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id }, event),
         );
         actions.append(button);
@@ -539,9 +596,14 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
       for (const alternative of view.alternatives) {
         const chip = element('button', 'chip', alternative.label);
         chip.type = 'button';
-        chip.title = alternative.title;
+        chip.setAttribute('aria-label', alternative.title);
         chip.dataset.alternative = String(alternative.index);
-        chip.addEventListener('click', (event) =>
+        chip.addEventListener('pointerenter', () => showTooltip(state, chip, alternative.title));
+        chip.addEventListener('pointerleave', () => hideTooltip(state));
+        chip.addEventListener('focus', () => showTooltip(state, chip, alternative.title));
+        chip.addEventListener('blur', () => hideTooltip(state));
+        chip.addEventListener('click', (event) => {
+          hideTooltip(state);
           act(
             {
               type: QUICK_SAVE_MESSAGE.action,
@@ -550,8 +612,8 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
               index: alternative.index,
             },
             event,
-          ),
-        );
+          );
+        });
         group.append(chip);
       }
       parts.push(group);

@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Wie lange der Zeiger auf einem Bedienelement ruht, bevor die Erklärung erscheint; gemeint sind die ?-Schaltfläche am Ende des Suchfelds im Manager und der Tooltip mit dem vollständigen Pfad auf einem Chip „Kürzlich verwendete Ordner“ im Popup/Seitenbereich; native Browser-Tooltips und Lesezeichen-Detailkarten bleiben unberührt.",
+        "message": "Wie lange der Zeiger auf einem Bedienelement ruht, bevor die Erklärung erscheint; gemeint sind die ?-Schaltfläche am Ende des Suchfelds im Manager, der Tooltip mit dem vollständigen Pfad auf einem Chip „Kürzlich verwendete Ordner“ im Popup/Seitenbereich und der Tooltip mit dem vollständigen Pfad auf einem Ordner-Chip in der Schnellspeichern-Benachrichtigung; native Browser-Tooltips und Lesezeichen-Detailkarten bleiben unberührt.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

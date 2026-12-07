@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Cuánto tiempo descansa el puntero sobre un control antes de que aparezca su explicación; concretamente el botón ? al final del cuadro de búsqueda del administrador y la descripción con la ruta completa de una ficha de carpetas recientes en la ventana emergente/panel lateral; no afecta a las descripciones nativas del navegador ni a las tarjetas de detalles de marcadores.",
+        "message": "Cuánto tiempo descansa el puntero sobre un control antes de que aparezca su explicación; concretamente el botón ? al final del cuadro de búsqueda del administrador, la descripción con la ruta completa de una ficha de carpetas recientes en la ventana emergente/panel lateral y la descripción con la ruta completa de una ficha de carpeta en la notificación de guardado rápido; no afecta a las descripciones nativas del navegador ni a las tarjetas de detalles de marcadores.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

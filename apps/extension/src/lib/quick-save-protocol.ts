@@ -10,7 +10,8 @@ export const QUICK_SAVE_MESSAGE = {
   action: 'quick-save/action',
   /**
    * The notification asks the background to open the configured surface. Separate from `action`
-   * so it runs synchronously on the click and keeps the browser's user gesture.
+   * so it runs synchronously on the click and keeps the browser's user gesture; with `undo`, the
+   * save this notification shows is undone as the surface opens.
    */
   openSurface: 'quick-save/open-surface',
   /**
@@ -86,6 +87,8 @@ export type QuickSaveToastView = {
   /** "Move to", over the alternatives. */
   alternativesLabel: string;
   alternatives: { index: number; label: string; title: string }[];
+  /** Milliseconds a pointer rests on an alternative before its full path is shown. */
+  tooltipDelayMs: number;
   dismissLabel: string;
   /** Milliseconds before it closes on its own, paused on hover and focus; null stays open. */
   autoDismissMs: number | null;
@@ -127,6 +130,9 @@ export type QuickSaveOpenSurfaceMessage = {
   type: typeof QUICK_SAVE_MESSAGE.openSurface;
   /** Taken from the setting when the notification view was built. */
   surface: 'popup' | 'sidePanel';
+  /** Set when opening the surface is also an Undo of this quick save. */
+  id?: string;
+  undo?: true;
 };
 
 /** The background's answer to an action: the notification's next state, or null to close it. */

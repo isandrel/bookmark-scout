@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Per quanto tempo il puntatore deve restare su un controllo prima che compaia la sua spiegazione; nello specifico il pulsante ? alla fine del campo di ricerca del gestore e la descrizione con il percorso completo di un chip delle cartelle recenti nel popup/nel pannello laterale; le descrizioni native del browser e le schede dettagli dei segnalibri non sono interessate.",
+        "message": "Per quanto tempo il puntatore deve restare su un controllo prima che compaia la sua spiegazione; nello specifico il pulsante ? alla fine del campo di ricerca del gestore, la descrizione con il percorso completo di un chip delle cartelle recenti nel popup/nel pannello laterale e la descrizione con il percorso completo di un chip di cartella nella notifica di salvataggio rapido; le descrizioni native del browser e le schede dettagli dei segnalibri non sono interessate.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

@@ -9574,7 +9574,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Quanto tempo o ponteiro fica sobre um controle antes de a explicação aparecer; especificamente o botão ? no fim da caixa de pesquisa do gerenciador e o tooltip com o caminho completo de um chip de pastas recentes no popup/painel lateral; tooltips nativos do navegador e cartões de detalhes dos favoritos não são afetados.",
+        "message": "Quanto tempo o ponteiro fica sobre um controle antes de a explicação aparecer; especificamente o botão ? no fim da caixa de pesquisa do gerenciador, o tooltip com o caminho completo de um chip de pastas recentes no popup/painel lateral e o tooltip com o caminho completo de um chip de pasta na notificação de salvamento rápido; tooltips nativos do navegador e cartões de detalhes dos favoritos não são afetados.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {

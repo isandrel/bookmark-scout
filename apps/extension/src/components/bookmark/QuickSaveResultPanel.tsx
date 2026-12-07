@@ -122,7 +122,13 @@ export function QuickSaveResultPanel() {
               onClick={() =>
                 void send(
                   action.id === 'openSurface' && action.surface
-                    ? { type: QUICK_SAVE_MESSAGE.openSurface, surface: action.surface }
+                    ? {
+                        type: QUICK_SAVE_MESSAGE.openSurface,
+                        surface: action.surface,
+                        ...(view.actions.some(({ id }) => id === 'undo')
+                          ? { id: view.id, undo: true as const }
+                          : {}),
+                      }
                     : { type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id },
                 )
               }

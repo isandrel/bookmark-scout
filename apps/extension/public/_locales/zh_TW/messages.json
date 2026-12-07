@@ -9288,7 +9288,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "指標停留在控制項上多久後顯示說明；具體指書籤管理器搜尋框末尾的 ? 幫助按鈕，以及彈出視窗/側邊欄「最近」資料夾的完整路徑提示；不影響瀏覽器原生提示與書籤詳情卡片。",
+        "message": "指標停留在控制項上多久後顯示說明；具體指書籤管理器搜尋框末尾的 ? 幫助按鈕、彈出視窗/側邊欄「最近」資料夾的完整路徑提示，以及快速儲存通知中候選資料夾的完整路徑提示；不影響瀏覽器原生提示與書籤詳情卡片。",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
