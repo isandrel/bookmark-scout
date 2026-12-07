@@ -1139,6 +1139,22 @@
         "message": "新文件夹的默认名称",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "保存书签位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新书签在文件夹中的位置：第一个或最底部。仅影响弹窗/侧边栏保存、快捷保存和右键菜单保存；AI 写入和 HTML 导入不受影响。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "第一个",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "最底部",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "弹出窗口宽度",
         "description": "Popup width setting label"

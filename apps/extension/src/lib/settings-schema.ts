@@ -431,6 +431,7 @@ const toolScopeSchema = z.enum(['folder', 'all']);
 const contextMenuNamingSchema = z.enum(['link_text', 'page_title', 'link_url']);
 export const quickSaveFolderStrategySchema = z.enum(['best_match', 'last_used', 'fixed']);
 export type QuickSaveFolderStrategy = z.infer<typeof quickSaveFolderStrategySchema>;
+const savedBookmarkPositionSchema = z.enum(['top', 'bottom']);
 /** When the Bookmark Already Has a Cover, for Save a Cover With Quick Save. */
 export const quickSaveCoverExistingSchema = z.enum(['keep', 'replace']);
 export type QuickSaveCoverExisting = z.infer<typeof quickSaveCoverExistingSchema>;
@@ -1132,6 +1133,15 @@ const fields = {
   defaultNewFolderName: textField('search.saving.default_new_folder_name', 'defaultFolderName'),
   recentFoldersMax: numberField('search.saving.recent_folders_max', 'recentFoldersMax'),
   recentFoldersEnabled: switchField('search.saving.recent_folders_enabled', 'recentFoldersEnabled'),
+  savedBookmarkPosition: enumField(
+    'search.saving.saved_bookmark_position',
+    'savedBookmarkPosition',
+    savedBookmarkPositionSchema,
+    (value) =>
+      value === 'top'
+        ? t('settings_savedBookmarkPositionTop')
+        : t('settings_savedBookmarkPositionBottom'),
+  ),
 
   popupWidth: numberField('appearance.popup.width', 'popupWidth', { unit: 'px' }),
   popupHeight: numberField('appearance.popup.height', 'popupHeight', { unit: 'px' }),
@@ -2046,7 +2056,12 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'saving',
         labelKey: 'settings_sectionSaving',
-        fields: ['recentFoldersEnabled', 'recentFoldersMax', 'defaultNewFolderName'],
+        fields: [
+          'recentFoldersEnabled',
+          'recentFoldersMax',
+          'savedBookmarkPosition',
+          'defaultNewFolderName',
+        ],
       },
       {
         id: 'quickSave',

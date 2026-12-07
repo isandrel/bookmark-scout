@@ -1147,6 +1147,22 @@
         "message": "Nome predefinito per le nuove cartelle",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Posizione dei segnalibri salvati",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Dove vengono inseriti i nuovi segnalibri nella cartella: all’inizio o in fondo. Si applica solo al salvataggio da popup/pannello laterale, Salvataggio rapido e menu contestuale; le scritture IA e le importazioni HTML restano invariate.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "All’inizio",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "In fondo",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Larghezza del popup",
         "description": "Popup width setting label"

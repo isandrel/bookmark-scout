@@ -1163,6 +1163,22 @@
         "message": "Название новых папок по умолчанию",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Положение сохранённой закладки",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Куда добавлять новые закладки в папке: в начало или в конец. Действует только для сохранения из всплывающего окна/боковой панели, быстрого сохранения и контекстного меню; запись через ИИ и импорт HTML не меняются.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "В начало",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "В конец",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Ширина всплывающего окна",
         "description": "Popup width setting label"

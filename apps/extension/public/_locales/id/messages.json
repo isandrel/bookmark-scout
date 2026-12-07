@@ -1139,6 +1139,22 @@
         "message": "Nama default untuk folder baru",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Posisi Bookmark Tersimpan",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Tempat bookmark baru disimpan dalam folder: paling atas atau paling bawah. Hanya berlaku untuk penyimpanan lewat popup/panel samping, Simpan Cepat, dan menu klik kanan; penulisan AI dan impor HTML tidak berubah.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Paling atas",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Paling bawah",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Lebar Popup",
         "description": "Popup width setting label"

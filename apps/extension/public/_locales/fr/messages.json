@@ -1147,6 +1147,22 @@
         "message": "Nom par défaut des nouveaux dossiers",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Position des favoris enregistrés",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Où placer les nouveaux favoris dans le dossier : en premier ou en fin. S’applique uniquement aux enregistrements depuis le popup/le panneau latéral, à l’enregistrement rapide et au menu contextuel ; les écritures IA et les imports HTML ne changent pas.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Premier",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Dernier",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Largeur de la fenêtre pop-up",
         "description": "Popup width setting label"

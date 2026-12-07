@@ -1147,6 +1147,22 @@
         "message": "Standardname für neue Ordner",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Position gespeicherter Lesezeichen",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Wo neue Lesezeichen im Ordner landen: oben oder unten. Gilt nur für Speichern über Popup/Seitenleiste, Schnellspeichern und Kontextmenü; KI-Schreibvorgänge und HTML-Importe bleiben unverändert.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Oben",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Unten",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Pop-up-Breite",
         "description": "Popup width setting label"

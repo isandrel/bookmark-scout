@@ -5,6 +5,7 @@
 
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
+import { getSettings } from '@/lib/settings-storage';
 import type { BookmarkTreeNode, DragOperation } from '@/types';
 
 /** Outcome of a bookmark operation, with a localized description for the toast. */
@@ -307,9 +308,16 @@ export const useBookmarkStore = create<BookmarkState>()(
               : undefined;
 
             // Recorded like every other change, so the manager's undo can take it back.
+            const { savedBookmarkPosition } = await getSettings();
             const { result: created } = await recordBookmarkWrites(
               { action: 'add', title },
-              (writer) => writer.create({ parentId: folderId, title, url: tab.url || '' }),
+              (writer) =>
+                writer.create({
+                  parentId: folderId,
+                  title,
+                  url: tab.url || '',
+                  ...(savedBookmarkPosition === 'top' ? { index: 0 } : {}),
+                }),
             );
             // Shown right away; its event arrives later and finds it already there.
             await treeSync.applyChanges([{ type: 'created', node: created }]);

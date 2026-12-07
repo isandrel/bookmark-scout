@@ -57,6 +57,10 @@ recent_folders_enabled = true
 recent_folders_max = { default = 5, min = 1, max = 20, step = 1 }
 # Default name for newly created folders
 default_new_folder_name = { default = "New Folder", min_length = 1, max_length = 100 }
+# Where a bookmark saved from the popup/side panel, Quick Save, or the right-click menu goes in
+# its folder: "top" inserts it first, "bottom" appends it at the end. AI writes and HTML imports
+# keep their current bottom insertion.
+saved_bookmark_position = "bottom"
 
 [context_menu]
 # Enable right-click context menu for quick bookmark saving. Off by default: Chrome and Edge

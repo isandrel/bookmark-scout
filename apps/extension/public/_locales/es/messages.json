@@ -1147,6 +1147,22 @@
         "message": "Nombre predeterminado para las carpetas nuevas",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Posición del marcador guardado",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Dónde se colocan los marcadores nuevos en la carpeta: primero o al final. Solo afecta a guardados desde la ventana emergente/panel lateral, Guardado rápido y menú contextual; la escritura por IA y la importación HTML no cambian.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Primero",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Al final",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Ancho de la ventana emergente",
         "description": "Popup width setting label"

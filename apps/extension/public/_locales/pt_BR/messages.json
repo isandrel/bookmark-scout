@@ -1147,6 +1147,22 @@
         "message": "Nome padrão para novas pastas",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Posição do marcador salvo",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Onde os novos marcadores entram na pasta: no início ou no fim. Vale apenas para salvamentos pelo popup/painel lateral, Salvamento rápido e menu de contexto; gravações por IA e importações HTML não mudam.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Início",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Fim",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Largura do pop-up",
         "description": "Popup width setting label"

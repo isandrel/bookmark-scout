@@ -1147,6 +1147,22 @@
         "message": "Default name for new folders",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "Saved Bookmark Position",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Where new bookmarks go in the folder. Applies only to popup/side panel saves, Quick Save, and right-click menu saves; AI writes and HTML imports are unchanged.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "First",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Bottom",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "Popup Width",
         "description": "Popup width setting label"

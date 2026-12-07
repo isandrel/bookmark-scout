@@ -1119,6 +1119,22 @@
         "message": "新規フォルダのデフォルト名",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "保存したブックマークの位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新しいブックマークをフォルダーの先頭または末尾に追加します。ポップアップ/サイドパネルからの保存、クイック保存、右クリックメニューの保存にのみ適用されます。AI による書き込みと HTML インポートは変更されません。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "先頭",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "末尾",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "ポップアップ幅",
         "description": "Popup width setting label"

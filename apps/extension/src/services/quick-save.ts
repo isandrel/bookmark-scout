@@ -544,7 +544,13 @@ async function saveLocally(
 
   const { result: bookmark } = await recordBookmarkWrites(
     { action: 'add', title: page.title },
-    (writer) => writer.create({ parentId: target.folder.id, title: page.title, url: page.url }),
+    (writer) =>
+      writer.create({
+        parentId: target.folder.id,
+        title: page.title,
+        url: page.url,
+        ...(settings.savedBookmarkPosition === 'top' ? { index: 0 } : {}),
+      }),
     { source: 'quick_save' },
   );
   await trackRecentFolder(target.folder.id, target.folder.path);

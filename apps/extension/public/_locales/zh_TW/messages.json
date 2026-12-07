@@ -1139,6 +1139,22 @@
         "message": "新資料夾的預設名稱",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "儲存書籤位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新書籤在資料夾中的位置：第一個或最底部。僅影響彈出視窗/側邊欄儲存、快速儲存和右鍵選單儲存；AI 寫入與 HTML 匯入不受影響。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "第一個",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "最底部",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "彈出式視窗寬度",
         "description": "Popup width setting label"

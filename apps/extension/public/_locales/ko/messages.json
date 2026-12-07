@@ -1139,6 +1139,22 @@
         "message": "새 폴더의 기본 이름",
         "description": "Default folder name setting description"
     },
+    "settings_savedBookmarkPosition": {
+        "message": "저장된 북마크 위치",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "새 북마크를 폴더에서 첫 번째 또는 마지막에 넣습니다. 팝업/사이드 패널 저장, 빠른 저장, 오른쪽 클릭 메뉴 저장에만 적용됩니다. AI 기록 및 HTML 가져오기는 변경되지 않습니다.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "첫 번째",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "마지막",
+        "description": "Saved bookmark position option label"
+    },
     "settings_popupWidth": {
         "message": "팝업 너비",
         "description": "Popup width setting label"
