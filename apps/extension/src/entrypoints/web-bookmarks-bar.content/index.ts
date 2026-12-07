@@ -125,10 +125,11 @@ const STYLES = `
 .menu {
   position: absolute;
   top: var(--bar-height, 32px);
-  min-width: var(--menu-column-width, 229px);
-  max-width: calc(100vw - 16px);
+  min-width: 0;
+  width: var(--menu-column-width, 229px);
+  max-width: none;
   max-height: calc(var(--menu-max-rows, 30) * var(--item-height, 24px) + 8px);
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
   scrollbar-width: none;
   padding: 4px;
@@ -473,14 +474,32 @@ function applyMenuColumns(menu: HTMLElement): void {
   if (menu.children.length > barSettings.menuMaxRows) menu.classList.add('multi-column');
 }
 
-/** Hide a menu shortly after the pointer leaves it; entering a child menu cancels the timer. */
-function enableMenuDismiss(menu: HTMLElement, onLeave: () => void): void {
+function isNodeWithinMenu(target: EventTarget | null, menu: HTMLElement): boolean {
+  return target instanceof Node && menu.contains(target);
+}
+
+function pointerEnteredSubmenu(event: MouseEvent): boolean {
+  const target = event.relatedTarget;
+  return submenuPanels.some((panel) => !panel.hidden && isNodeWithinMenu(target, panel));
+}
+
+function pointerEnteredDescendantSubmenu(event: MouseEvent, parent: HTMLElement): boolean {
+  const target = event.relatedTarget;
+  const index = submenuPanels.indexOf(parent);
+  if (index < 0) return false;
+  return submenuPanels
+    .slice(index + 1)
+    .some((panel) => !panel.hidden && isNodeWithinMenu(target, panel));
+}
+
+/** Hide a menu as soon as the pointer leaves it, unless it moved into one of its submenus. */
+function enableMenuDismiss(menu: HTMLElement, onLeave: (event: MouseEvent) => void): void {
   if (menu.dataset.dismissReady === '1') return;
   menu.dataset.dismissReady = '1';
   menu.addEventListener('mouseenter', () => clearTimeout(menuLeaveTimer));
-  menu.addEventListener('mouseleave', () => {
+  menu.addEventListener('mouseleave', (event) => {
     clearTimeout(menuLeaveTimer);
-    menuLeaveTimer = window.setTimeout(onLeave, 120);
+    onLeave(event);
   });
 }
 
@@ -497,7 +516,10 @@ function showSubmenu(
   panel.dataset.slot = 'submenu';
   currentRoot?.append(panel);
   enableMenuWheel(panel);
-  enableMenuDismiss(panel, () => closeSubmenuFrom(panel));
+  enableMenuDismiss(panel, (event) => {
+    if (pointerEnteredDescendantSubmenu(event, panel)) return;
+    closeSubmenuFrom(panel);
+  });
   if (item.children?.length) {
     renderMenuItems(item.children, panel, panel, favicon);
   } else {
@@ -508,8 +530,8 @@ function showSubmenu(
   panel.hidden = false;
   applyMenuColumns(panel);
   const rect = trigger.getBoundingClientRect();
-  const { width, height } = panel.getBoundingClientRect();
-  panel.style.left = `${Math.max(8, Math.min(rect.right + 4, window.innerWidth - width - 8))}px`;
+  const { height } = panel.getBoundingClientRect();
+  panel.style.left = `${rect.right}px`;
   panel.style.top = `${Math.max(8, Math.min(rect.top - 4, window.innerHeight - height - 8))}px`;
   submenuPanels.push(panel);
   requestIcons(iconLinks(item.children ?? [], true));
@@ -782,7 +804,10 @@ function mount(): void {
   menu.hidden = true;
   menu.dataset.slot = 'menu';
   enableMenuWheel(menu);
-  enableMenuDismiss(menu, hideMenu);
+  enableMenuDismiss(menu, (event) => {
+    if (pointerEnteredSubmenu(event)) return;
+    hideMenu();
+  });
   root.append(bar, menu);
   if (document.body) document.body.prepend(host);
   else document.documentElement.append(host);
