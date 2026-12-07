@@ -511,6 +511,11 @@ function pointerEnteredSubmenu(event: MouseEvent): boolean {
   return submenuPanels.some((panel) => !panel.hidden && isNodeWithinMenu(target, panel));
 }
 
+function pointerEnteredTopBarFolder(event: MouseEvent): boolean {
+  const target = event.relatedTarget;
+  return target instanceof Element && target.closest('.bar .item.folder') !== null;
+}
+
 function pointerEnteredDescendantSubmenu(event: MouseEvent, parent: HTMLElement): boolean {
   const target = event.relatedTarget;
   const index = submenuPanels.indexOf(parent);
@@ -545,6 +550,7 @@ function showSubmenu(
   currentRoot?.append(panel);
   enableMenuWheel(panel);
   enableMenuDismiss(panel, (event) => {
+    if (clickedBookmarkId !== undefined) return;
     if (pointerEnteredDescendantSubmenu(event, panel)) return;
     closeSubmenuFrom(panel);
   });
@@ -674,7 +680,7 @@ function createItemNode(
     button.append(label);
     button.addEventListener('mouseenter', () => {
       hoverClickedBookmark(item.id, button);
-      if (menu.hidden) return;
+      if (menu.hidden && clickedBookmarkId === undefined) return;
       clearTimeout(menuLeaveTimer);
       showFolderMenu(button, item, menu, favicon);
     });
@@ -845,7 +851,15 @@ function mount(): void {
   menu.dataset.slot = 'menu';
   enableMenuWheel(menu);
   enableMenuDismiss(menu, (event) => {
+    if (clickedBookmarkId !== undefined) {
+      if (pointerEnteredTopBarFolder(event)) closeSubmenus();
+      return;
+    }
     if (pointerEnteredSubmenu(event)) return;
+    if (pointerEnteredTopBarFolder(event)) {
+      closeSubmenus();
+      return;
+    }
     hideMenu();
   });
   root.append(bar, menu);
