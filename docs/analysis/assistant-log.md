@@ -407,3 +407,39 @@
 - 内置 SVG：蓝色圆角底加链接图案的链接图标、金黄色文件夹图标，替代第一版较朴素的两个线框图标；选择“弹窗站点图标”时仍走原有渐进图标通道，选择内置 SVG 时完全不打开图标端口。
 - 行为：后台把整组横条设置随书签树一次返回；内容脚本据此设置 CSS 变量和 class，控制宽度、多列、仅图标和悬停显示。新书签置前在每一级反转树顺序；左边缘悬停会在延迟后展示整条书签的菜单，移出关闭距离后收起；中键点文件夹会打开其下所有链接。
 - 测试：`web-bookmarks-bar.spec.ts` 增加内置图标、仅图标、最大宽度、顺序、悬停模式和单列菜单断言；`settings-config.test.ts` 的 `webBar` → `web-bar.toml` 映射由新分类和配置文件自动满足。新标签页选项控制显示模式下的新标签页可见性；浏览器原生 NTP 是否允许内容脚本注入仍由浏览器决定，未额外声明 `chrome://newtab/*` 以免破坏现有清单。
+
+## 优化：已保存页面的顶部标题失焦即改名
+
+- 用户要求：弹窗打开时若当前页已保存，顶部两行继续显示已保存的书签名称和文件夹路径；标题框仍可手动编辑，但改完后只要移开焦点/点击别处就自动更新，未改动则不写回。
+- 现状与根因：顶部标题已经默认使用已保存书签名称，但编辑值只存在 `customPageTitle` 草稿里，必须再点文件夹保存才会通过 `addBookmarkToFolder` 的重复分支改名；页面一失焦草稿就没有提交入口，用户感知为“改了不生效”。
+- 实现：
+  - `CurrentPageLine.tsx` 新增 `onTitleCommit`，标题输入框 `onBlur` 把当前文本和组件内按当前 URL 找到的已保存书签一起交给上层，复用现有的 `findSavedBookmarks` 结果。
+  - `PopupPage.tsx` 只在存在已保存书签、裁剪后的标题非空且与原标题不同时调用 store 的新动作 `renameBookmark(id, title)`，成功后清掉草稿；未改动、空标题或未保存页面都直接返回，不写浏览器书签。
+  - `bookmark-store.ts` 新增 `renameBookmark`：按书签 id 精确更新，复用 `recordBookmarkWrites` 的撤销/审计记录和 `treeSync.applyChanges`；不按文件夹重新查找，避免失焦时书签刚好被删又意外新建副本。
+- 测试调整：
+  - `bookmark-store.test.ts` 新增按 id 改名只影响目标书签、进入 undo 历史，以及裁剪后同名不调用 `bookmarks.update` 的用例。
+  - `journey-popup-save.spec.ts` 的已保存改名用例改为“失焦即改名”，不再依赖第二次点击保存；`newcomer-copy.spec.ts` 增加未改动失焦后书签数量和标题均不变。
+  - `DESIGN.md` 同步说明已保存页面的失焦改名语义。
+- 验证：按用户要求未编译、未运行测试。
+
+## 优化：标题行右侧增加定位目录树按钮
+
+- 用户要求：截图里顶部“要保存的页面”标题行右侧只有铅笔图标；在该行右侧再加一个按钮，点击后定位到下方目录树中的对应文件夹。
+- 实现：
+  - `CurrentPageLine.tsx` 从 `lucide-react` 引入 `FolderTree`，在标题输入框和铅笔之间新增 ghost icon 按钮 `current-page-locate-folder`。按钮的 `aria-label` / `title` 用新增文案 `popup_locateInTree`。
+  - 目标文件夹沿用同一行已有的路径信息：已保存页面取第一条保存记录路径的最后一段；未保存页面取当前选中的文件夹。按钮直接调用组件已有的 `onSelectFolder`，由 `PopupPage` 的 `selectFolderFromBreadcrumb` 清除搜索、展开祖先、滚动并聚焦树行，和点击面包屑段落的行为完全一致。
+  - 按钮在 `locateFolderId` 存在时才渲染，避免完全没有可用文件夹时出现空操作。
+- 文案：只改源码，12 种 `apps/extension/public/_locales/*/messages.json` 新增 `popup_locateInTree`，中文为“在目录树中定位/在目錄樹中定位”，其它语言也写实际文字而不是 Unicode 转义。原构建目录 `bookmark-scout-chrome/_locales` 的临时写入已全部撤销，构建目录保持原样。
+- 测试：
+  - `newcomer-copy.spec.ts` 的已保存页面用例点击新按钮，断言保存文件夹树行获得焦点并处于选中态。
+  - `folder-match-save.spec.ts` 的未保存页面用例先把焦点移到搜索框，再点击新按钮，断言当前选中的 Dev 文件夹树行重新获得焦点并选中。
+  - `DESIGN.md` 同步说明标题行新增的定位按钮。
+- 验证：按用户要求未编译、未运行测试；`git diff --check` 通过，12 个源码 locale JSON 均可解析、无 BOM、保持 CRLF。
+
+## 回归修复：关闭书签栏后仍显示
+
+- 用户反馈：之前修复过“关闭书签栏后新页面先闪白条”的问题，现在关闭设置后书签栏仍然显示。
+- 根因：上次为了避免先绘制默认开启的白条，把 host 初始隐藏改成了 `host.hidden = true`，`setBarEnabled()` 也只切换 `hidden`。但 `HOST_STYLES` 给 host 写了 `display:block !important`，而 shadow root 内的 `[hidden] { display:none !important }` 不能命中宿主元素，所以 `hidden` 属性被内联样式覆盖，关闭设置后依旧可见。
+- 修复：初始隐藏与 `setBarEnabled()` 都改回内联 `display:none/block !important`，保留“先隐藏，读取设置后再显示”的顺序，因此既不会闪白条，关闭后也能完全不显示。
+- 测试：`web-bookmarks-bar.spec.ts` 的关闭断言改为检查 host 的 computed `display === 'none'`，避免再依赖 `hidden` 属性。
+- 验证：按用户要求只改源码、未编译、未运行测试；`git diff --check` 通过。

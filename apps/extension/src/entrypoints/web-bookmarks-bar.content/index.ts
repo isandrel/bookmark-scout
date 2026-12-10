@@ -462,6 +462,10 @@ function applyBarSettings(host: HTMLElement, favicon: WebBookmarksBarFaviconDisp
 }
 
 function setBarEnabled(host: HTMLElement, enabled: boolean): void {
+  // Start hidden and only show after the persisted setting is loaded. Otherwise the
+  // default-enabled bar is painted for a moment while the async message round-trip waits
+  // on the bookmark tree, producing a white flash when the bar is actually disabled.
+  // Use inline display: the host has display:block !important, which overrides `hidden`.
   host.style.setProperty('display', enabled ? 'block' : 'none', 'important');
   if (!enabled && currentMenu) {
     currentMenu.hidden = true;
@@ -866,6 +870,8 @@ function mount(): void {
   for (const [name, value] of Object.entries(HOST_STYLES)) {
     host.style.setProperty(name, value, 'important');
   }
+  // HOST_STYLES is display:block !important, so start hidden with the same specificity.
+  host.style.setProperty('display', 'none', 'important');
   const root = host.attachShadow({ mode: 'open' });
   applyStyles(root);
   const bar = element('div', 'bar');

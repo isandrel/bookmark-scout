@@ -174,7 +174,13 @@ test.describe('web bar appearance settings', () => {
 
     await setSettings(extensionWorker, { webBarEnabled: false });
     await page.reload();
+    // The bar must never paint when disabled; waiting only for the final hidden state
+    // would miss the async-settings flash that used to show a white strip first.
     await expect(bar).toBeHidden();
+    await expect(page.evaluate(() => {
+      const host = document.querySelector('[data-bookmark-scout-web-bar]');
+      return host instanceof HTMLElement ? getComputedStyle(host).display : '';
+    })).resolves.toBe('none');
   });
 
   test('hover menu opens from the left edge and closes after moving away', async ({
