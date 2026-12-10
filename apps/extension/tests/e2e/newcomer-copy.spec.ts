@@ -4,6 +4,7 @@
  */
 import { expect, test } from './fixtures';
 import { openPopup, seedFolder } from './popup-helpers';
+import { bookmarksWithUrl } from './quick-save-helpers';
 import { setSettings } from './storage';
 
 test('the popup names the page it saves', async ({ extensionId, page }) => {
@@ -50,7 +51,15 @@ test('a saved page uses its bookmark name in the top line', async ({
   await openPopup(page, extensionId);
 
   await expect(page.getByTestId('current-page-saved-in')).toContainText('E2E Saved Page');
-  await expect(page.getByTestId('current-page-title-input')).toHaveValue('Name given when saved');
+  const titleInput = page.getByTestId('current-page-title-input');
+  await expect(titleInput).toHaveValue('Name given when saved');
+
+  const url = 'https://e2e.invalid/banana-bread';
+  const before = await bookmarksWithUrl(extensionWorker, url);
+  await titleInput.click();
+  await page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' }).click();
+  await expect.poll(() => bookmarksWithUrl(extensionWorker, url)).toEqual(before);
+  await expect(titleInput).toHaveValue('Name given when saved');
 });
 
 test('with AI off, AI settings are greyed out under one notice and keep their values', async ({

@@ -16,6 +16,8 @@ type CurrentPageLineProps = {
   /** The editable first line: the saved bookmark's title when there is one, else the page's. */
   title: string;
   onTitleChange: (title: string) => void;
+  /** Called when the field loses focus, so an edited title of a saved page can be written back. */
+  onTitleCommit?: (title: string, savedBookmarks: readonly CurrentPageBookmark[]) => void;
   /** The folder later saves start from when the page is not saved yet. */
   selectedFolderId: string | null;
   onSelectFolder: (folderId: string) => void;
@@ -156,6 +158,7 @@ export function CurrentPageLine({
   page,
   title,
   onTitleChange,
+  onTitleCommit,
   selectedFolderId,
   onSelectFolder,
   selectedFolderFallback,
@@ -192,6 +195,7 @@ export function CurrentPageLine({
           aria-label={t('newcomer_pageToSaveLabel')}
           value={title}
           onChange={(event) => onTitleChange(event.target.value)}
+          onBlur={(event) => onTitleCommit?.(event.target.value, savedBookmarks)}
           onKeyDown={(event) => event.stopPropagation()}
           className={cn(
             'min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none',

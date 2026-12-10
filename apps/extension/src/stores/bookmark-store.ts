@@ -111,6 +111,8 @@ interface BookmarkState {
     folderId: string,
     titleOverride?: string,
   ) => Promise<BookmarkOperationResult>;
+  /** Renames one existing bookmark, used when the popup's saved-page title loses focus. */
+  renameBookmark: (id: string, titleOverride: string) => Promise<BookmarkOperationResult>;
   createFolder: (parentId: string, name: string) => Promise<BookmarkOperationResult>;
   handleDrop: (operation: DragOperation) => Promise<BookmarkOperationResult>;
 
@@ -337,6 +339,31 @@ export const useBookmarkStore = create<BookmarkState>()(
             set((state) => ({
               addingToFolderIds: state.addingToFolderIds.filter((id) => id !== folderId),
             }));
+          }
+        });
+      },
+
+      renameBookmark: async (id, titleOverride) => {
+        const title = titleOverride.trim();
+        if (!title) return SILENT_RESULT;
+        return runOnce(`rename\n${id}\n${title}`, async () => {
+          try {
+            const bookmark = await getBookmark(id);
+            if (bookmark.title === title) return SILENT_RESULT;
+            await recordBookmarkWrites(
+              { action: 'edit', title: bookmark.title },
+              (writer) => writer.update(id, { title }),
+            );
+            await treeSync.applyChanges([{ type: 'changed', id, title }]);
+            return {
+              success: true,
+              titleUpdated: true,
+              bookmarkId: id,
+              message: t('toast_bookmarkTitleUpdated'),
+            };
+          } catch (error) {
+            bookmarkLogger.error({ error }, 'Failed to rename bookmark');
+            return { success: false, message: '' };
           }
         });
       },

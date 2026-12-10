@@ -64,7 +64,7 @@ test('a popup save by folder name appears at its path in the manager', async ({
   expect(await childTitles(extensionWorker, notesId)).toEqual([customTitle]);
 });
 
-test('renaming an already saved page from the popup updates its bookmark title', async ({
+test('renaming an already saved page from the popup writes the title on blur', async ({
   extensionId,
   extensionWorker,
   page,
@@ -82,15 +82,11 @@ test('renaming an already saved page from the popup updates its bookmark title',
     .poll(() => bookmarksWithUrl(extensionWorker, url))
     .toEqual([expect.objectContaining({ parentId: notesId, title: originalTitle })]);
 
-  await page.getByTestId('current-page-title-input').fill('Renamed from the popup');
-  await saveFromPopupByFolderName(
-    page,
-    'typescript notes',
-    'Typescript Notes',
-    /Bookmark renamed$/,
-  );
-
-  // One bookmark, with the new title: the second save did not create a copy or say "Already saved".
+  const titleInput = page.getByTestId('current-page-title-input');
+  await titleInput.fill('Renamed from the popup');
+  // Clicking the search box moves focus away; that alone writes the edited title back.
+  await page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' }).click();
+  await expect(titleInput).toHaveValue('Renamed from the popup');
   await expect
     .poll(() => bookmarksWithUrl(extensionWorker, url))
     .toEqual([expect.objectContaining({ parentId: notesId, title: 'Renamed from the popup' })]);

@@ -14,7 +14,11 @@ import {
   useRef,
   useState,
 } from 'react';
-import { findSavedTitle, savedTitleBeforeTree } from '@/components/bookmark/CurrentPageLine';
+import {
+  type CurrentPageBookmark,
+  findSavedTitle,
+  savedTitleBeforeTree,
+} from '@/components/bookmark/CurrentPageLine';
 import type { BookmarkEditTarget } from '@/components/bookmarks/BookmarkEditDialog';
 import { deleteBookmarksWithUndo } from '@/hooks/use-bookmark-deletion';
 import type { BookmarkTreeNode, DragOperation, FaviconDisplay } from '@/types';
@@ -112,6 +116,7 @@ function PopupPage() {
     setCreatingFolderId,
     setNewFolderName,
     addBookmarkToFolder,
+    renameBookmark,
     createFolder,
     handleDrop,
     toggleExpandAllChildren,
@@ -499,6 +504,25 @@ function PopupPage() {
       setQuery,
       withToast,
     ],
+  );
+
+  /** Writing an edited title back needs no save click: leaving the field commits it. */
+  const handleTitleCommit = useCallback(
+    async (nextTitle: string, savedBookmarks: readonly CurrentPageBookmark[]) => {
+      const saved = savedBookmarks[0];
+      const title = nextTitle.trim();
+      if (!title) {
+        setCustomPageTitle(null);
+        return;
+      }
+      if (!saved || title === saved.title) {
+        if (saved) setCustomPageTitle(null);
+        return;
+      }
+      const result = await renameBookmark(saved.id, title);
+      if (result.success) setCustomPageTitle(null);
+    },
+    [renameBookmark],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -998,6 +1022,7 @@ function PopupPage() {
         page={currentPage}
         title={saveTitle}
         onTitleChange={setCustomPageTitle}
+        onTitleCommit={handleTitleCommit}
         selectedFolderId={activeFolderId}
         onSelectFolder={selectFolderFromBreadcrumb}
         selectedFolderFallback={selectedFolderFallback}

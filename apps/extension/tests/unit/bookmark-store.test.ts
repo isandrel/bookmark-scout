@@ -186,6 +186,40 @@ describe('addBookmarkToFolder', () => {
   });
 });
 
+describe('renameBookmark', () => {
+  it('renames only the bookmark with the given id', async () => {
+    const other = addNode(bar.id, 'Later', PAGE.url);
+    const { addBookmarkToFolder, renameBookmark } = useBookmarkStore.getState();
+    await addBookmarkToFolder(folder.id);
+    const saved = findNode(folder.id).children?.[0];
+    if (!saved) throw new Error('The page was not saved');
+
+    const renamed = await renameBookmark(saved.id, '  Renamed on blur  ');
+
+    expect(renamed).toMatchObject({ success: true, titleUpdated: true, bookmarkId: saved.id });
+    expect(childTitles(folder.id)).toEqual(['Renamed on blur']);
+    expect(childTitles(other.id)).toEqual([PAGE.title]);
+    expect((await bookmarkHistoryValue.get()).undo.at(-1)?.label).toEqual({
+      action: 'edit',
+      title: PAGE.title,
+    });
+  });
+
+  it('does not write when the trimmed title is unchanged', async () => {
+    const { addBookmarkToFolder, renameBookmark } = useBookmarkStore.getState();
+    await addBookmarkToFolder(folder.id);
+    const saved = findNode(folder.id).children?.[0];
+    if (!saved) throw new Error('The page was not saved');
+    vi.mocked(fakeBrowser.bookmarks.update).mockClear();
+
+    const unchanged = await renameBookmark(saved.id, `  ${PAGE.title}  `);
+
+    expect(unchanged).toMatchObject({ success: false, skipped: true, silent: true });
+    expect(fakeBrowser.bookmarks.update).not.toHaveBeenCalled();
+    expect(childTitles(folder.id)).toEqual([PAGE.title]);
+  });
+});
+
 describe('createFolder', () => {
   it('creates one folder when the same name is submitted twice while saving', async () => {
     const gate = deferred();
