@@ -279,7 +279,7 @@ function PopupPage() {
     }
     const tree = treeRef.current;
     if (!tree) return;
-    tree.focusRow(reveal.bookmarkId);
+    tree.focusRow(reveal.bookmarkId, 'center');
     reveal.done = true;
   }, [
     activeQuery,
@@ -649,6 +649,31 @@ function PopupPage() {
     },
     [activeQuery, folders, setDebouncedQuery, setExpandedFolders, setQuery],
   );
+
+  /** Reveals the saved page's own row, opening every folder in its path first. */
+  const locateBookmark = useCallback(
+    (bookmark: CurrentPageBookmark) => {
+      const folderId = bookmark.path.at(-1)?.id;
+      if (folderId) setSelectedFolderId(folderId);
+      // A search filters the row away; leave it before asking the tree to focus the bookmark.
+      if (activeQuery) {
+        setQuery('');
+        setDebouncedQuery('');
+      }
+      const path = bookmark.path.map((segment) => segment.id);
+      if (path.length > 0) {
+        setExpandedFolders((prev) => [...new Set([...prev, ...path])]);
+      }
+      savedBookmarkRevealRef.current = {
+        bookmarkId: bookmark.id,
+        folderId: folderId ?? '',
+        done: false,
+      };
+      setSavedBookmarkRevealRequest((request) => request + 1);
+    },
+    [activeQuery, setDebouncedQuery, setExpandedFolders, setQuery],
+  );
+
   const handleTreeKeyDown = usePopupTreeKeys({
     searchInputRef: inputRef,
     treeRef,
@@ -1025,6 +1050,7 @@ function PopupPage() {
         onTitleCommit={handleTitleCommit}
         selectedFolderId={activeFolderId}
         onSelectFolder={selectFolderFromBreadcrumb}
+        onLocateBookmark={locateBookmark}
         selectedFolderFallback={selectedFolderFallback}
         onRemoveBookmark={(bookmark) => {
           rememberFocus(bookmark.path.at(-1)?.id);

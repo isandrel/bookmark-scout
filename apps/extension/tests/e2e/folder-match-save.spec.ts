@@ -290,6 +290,10 @@ test('an unsaved page shows the recent folder breadcrumb, which follows the tree
   await expect(path).toContainText('Dev');
   await expect(path).not.toContainText('Reading');
 
+  await page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' }).click();
+  // The page is not saved yet, so there is no bookmark row to locate.
+  await expect(page.getByTestId('current-page-locate-bookmark')).toHaveCount(0);
+
   const libraryCrumb = page.locator(
     `[data-testid="current-page-breadcrumb-segment"][data-folder-id="${libraryId}"]`,
   );

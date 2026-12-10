@@ -1,4 +1,4 @@
-import { BookmarkCheck, FilePlus, Folder, Pencil, Trash2 } from 'lucide-react';
+import { BookmarkCheck, FilePlus, Folder, FolderTree, Pencil, Trash2 } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
 import type { BookmarkFolderSegment } from '@/lib/bookmark-tree';
 import type { BookmarkTreeNode } from '@/types';
@@ -21,6 +21,8 @@ type CurrentPageLineProps = {
   /** The folder later saves start from when the page is not saved yet. */
   selectedFolderId: string | null;
   onSelectFolder: (folderId: string) => void;
+  /** Reveals the bookmark row itself, centered in the tree's scroll area. */
+  onLocateBookmark: (bookmark: CurrentPageBookmark) => void;
   /** Recent folder's own name, for the first frame before the tree arrives. */
   selectedFolderFallback?: { id: string; path: readonly BookmarkFolderSegment[] };
   /** Deletes one saved location with an undo toast, without a confirmation dialog. */
@@ -161,6 +163,7 @@ export function CurrentPageLine({
   onTitleCommit,
   selectedFolderId,
   onSelectFolder,
+  onLocateBookmark,
   selectedFolderFallback,
   onRemoveBookmark,
 }: CurrentPageLineProps) {
@@ -175,6 +178,7 @@ export function CurrentPageLine({
     () => savedBookmarks.map((bookmark) => bookmark.path),
     [savedBookmarks],
   );
+  const savedBookmark = savedBookmarks[0];
   const selectedPath = useMemo(() => {
     if (!selectedFolderId) return [];
     const inTree = findFolderPath(folders, selectedFolderId);
@@ -202,6 +206,20 @@ export function CurrentPageLine({
             'placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring',
           )}
         />
+        {savedBookmark && (
+          <Button
+            variant="ghost"
+            size="icon"
+            data-testid="current-page-locate-bookmark"
+            data-bookmark-id={savedBookmark.id}
+            className="size-5 shrink-0 text-muted-foreground"
+            aria-label={t('popup_locateInTree')}
+            title={t('popup_locateInTree')}
+            onClick={() => onLocateBookmark(savedBookmark)}
+          >
+            <FolderTree aria-hidden="true" className="size-3" />
+          </Button>
+        )}
         <Pencil
           aria-hidden="true"
           className={cn(

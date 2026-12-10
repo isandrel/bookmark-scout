@@ -436,6 +436,19 @@
   - `DESIGN.md` 同步说明标题行新增的定位按钮。
 - 验证：按用户要求未编译、未运行测试；`git diff --check` 通过，12 个源码 locale JSON 均可解析、无 BOM、保持 CRLF。
 
+## 更正：定位按钮改为定位网页书签行并居中
+
+- 用户更正：上一版按钮只定位到书签所在文件夹；实际要定位到当前页面对应的具体网页行，并尽量滚到已打开弹窗的目录树中部。
+- 实现：
+  - `CurrentPageLine.tsx` 的 `onLocateBookmark` 接收具体 `CurrentPageBookmark`（含书签 id 与父目录路径）；按钮改为 `current-page-locate-bookmark`，只在页面已保存时渲染，不再对未保存页面定位到选中文件夹。
+  - `PopupPage.tsx` 新增 `locateBookmark`：清除搜索、展开书签路径上的全部目录、写入 `savedBookmarkRevealRef` 并触发复用已久的定位 effect；保存成功后的同一 effect 也一起改为居中聚焦。
+  - `PopupTree.tsx` 的 `focusRow` 增加可选 `align` 参数，默认仍是 `auto`，不影响键盘导航；定位书签行传 `center`，虚拟列表按中心对齐滚动。
+- 测试：
+  - `newcomer-copy.spec.ts` 的已保存用例改为断言网页书签行获得焦点；新增长列表用例断言目标行中心与树滚动容器中心的像素差小于 24px。
+  - `folder-match-save.spec.ts` 的未保存用例改为断言不存在定位按钮，保留面包屑同步与搜索清理的验证。
+  - `apps/extension/DESIGN.md` 同步更新按钮语义。
+- 验证：按用户要求只改源码、未编译、未运行测试；`git diff --check` 通过，改动的 5 个 TS/TSX 文件无 lint 诊断，文件仍为无 BOM UTF-8 且保持 CRLF，构建目录未改动。
+
 ## 回归修复：关闭书签栏后仍显示
 
 - 用户反馈：之前修复过“关闭书签栏后新页面先闪白条”的问题，现在关闭设置后书签栏仍然显示。
