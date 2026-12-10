@@ -4,12 +4,9 @@
  */
 
 import { create } from 'zustand';
+import type { SiteIconLookup } from '@/lib/site-icon-storage';
 
-type SiteIconState = {
-  /** Data URL by origin. */
-  byOrigin: Record<string, string>;
-  /** Data URL by hostname, for bookmarks on the same host under another scheme. */
-  byHost: Record<string, string>;
+type SiteIconState = SiteIconLookup & {
   count: number;
   /** Stored size in bytes (data URL characters). */
   bytes: number;
@@ -25,22 +22,10 @@ export const useSiteIconStore = create<SiteIconState>(() => ({
 }));
 
 function applySiteIconCache(cache: SiteIconCache) {
-  const byOrigin: Record<string, string> = {};
-  const byHost: Record<string, string> = {};
-  // Oldest first, https last, so the newest https icon wins for a hostname.
-  const entries = Object.entries(cache).sort(
-    ([leftOrigin, left], [rightOrigin, right]) =>
-      Number(leftOrigin.startsWith('https:')) - Number(rightOrigin.startsWith('https:')) ||
-      left.fetchedAt - right.fetchedAt,
-  );
-  for (const [origin, entry] of entries) {
-    byOrigin[origin] = entry.icon;
-    byHost[new URL(origin).hostname] = entry.icon;
-  }
+  const lookup = buildSiteIconLookup(cache);
   useSiteIconStore.setState({
-    byOrigin,
-    byHost,
-    count: entries.length,
+    ...lookup,
+    count: Object.keys(cache).length,
     bytes: siteIconCacheBytes(cache),
     loaded: true,
   });
@@ -59,15 +44,6 @@ export function ensureSiteIconsLoaded(): void {
  * The saved icon for a page: its exact origin, then the same host under the other scheme, then
  * the host with or without `www.`.
  */
-export function lookupSiteIcon(
-  state: Pick<SiteIconState, 'byOrigin' | 'byHost'>,
-  pageUrl: string,
-): string | undefined {
-  const origin = getSiteIconOrigin(pageUrl);
-  if (!origin) return undefined;
-  const exact = state.byOrigin[origin];
-  if (exact) return exact;
-  const host = new URL(origin).hostname;
-  const alternateHost = otherWwwHost(host);
-  return state.byHost[host] ?? state.byHost[alternateHost];
+export function lookupSiteIcon(state: SiteIconLookup, pageUrl: string): string | undefined {
+  return lookupSiteIconFromLookup(state, pageUrl);
 }

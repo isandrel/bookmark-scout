@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Check Dead Links, Metadata Fetcher, Refresh Site Icons, Index Page Text, or Fetch Covers did not scan anything",
                         "a": [
-                            "These tools need access to websites, which Bookmark Scout does not get at install. The browser asks the first time you run them, and if you decline, nothing is scanned.",
-                            "Run the tool again and allow access when the browser asks."
+                            "These tools use the all-site access Bookmark Scout already asks for at install to draw the fixed bookmarks bar, so running them adds no new access prompt; they still follow their own scope, cookie, and private-window rules. If nothing was scanned, check that you have not revoked all-site access in the browser's extension settings and that the sites are in the tool's scope.",
+                            "Run the tool again after restoring all-site access in the browser's extension settings if you revoked it."
                         ]
                     },
                     "aiSetup": {
                         "q": "AI features are missing or do not respond",
                         "a": [
                             "AI is optional and off by default. To use it, turn it on in Settings under AI, choose your AI company, and paste the key from your account there; the AI guide in the docs shows where to find it. A free AI program on your own computer, such as Ollama, needs no key.",
-                            "Click Verify Service to test the connection. The first time, the browser asks for access to that provider's site; allow it so the extension can reach the provider."
+                            "Click Verify Service to test the connection. It uses the all-site access already granted at install for the fixed bookmarks bar, so no new site-access prompt appears; the request still goes only to that provider."
                         ]
                     }
                 }

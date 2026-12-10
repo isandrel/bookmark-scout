@@ -11,6 +11,10 @@
         "message": "Digite uma pasta para salvar esta página…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Redimensionar o popup",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Nome da pasta…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Página a salvar: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Página a salvar:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Mais opções de pesquisa",
@@ -431,6 +439,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Localizar na árvore de favoritos",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Favoritos",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -455,9 +467,41 @@
         "message": "Recolher tudo",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostrar apenas pastas",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Mostrar todos os marcadores",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Apenas pastas",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Mostrar apenas pastas na árvore do pop-up e do painel lateral, ocultando os marcadores da web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Abrir gerenciador de favoritos",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Abrir painel lateral",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Não foi possível abrir o painel lateral.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Abrir popup",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Não foi possível abrir o popup.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Não foi possível abrir o gerenciador de favoritos",
@@ -750,6 +794,22 @@
     "settings_sectionPopup": {
         "message": "Pop-up",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Abrir ao clicar no ícone",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Escolha se o ícone da extensão abre o popup ou o painel lateral. A troca feita no popup também salva a escolha.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Painel lateral",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Notificações",
@@ -1090,6 +1150,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Nome padrão para novas pastas",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Posição do marcador salvo",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Onde os novos marcadores entram na pasta: no início ou no fim. Vale apenas para salvamentos pelo popup/painel lateral, Salvamento rápido e menu de contexto; gravações por IA e importações HTML não mudam.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Início",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Fim",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Largura do pop-up",
@@ -9518,7 +9594,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Quanto tempo o ponteiro fica sobre um controle antes de a explicação aparecer",
+        "message": "Quanto tempo o ponteiro fica sobre um controle antes de a explicação aparecer; especificamente o botão ? no fim da caixa de pesquisa do gerenciador, o tooltip com o caminho completo de um chip de pastas recentes no popup/painel lateral e o tooltip com o caminho completo de um chip de pasta na notificação de salvamento rápido; tooltips nativos do navegador e cartões de detalhes dos favoritos não são afetados.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11406,7 +11482,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo.",
+        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo; Como da última vez que salvou abre a pasta do último salvamento de marcador e suas pastas superiores, ou nenhuma se essa pasta não existir mais.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11496,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Como da última vez",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Como da última vez que salvou",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Ações de favoritos no pop-up",
@@ -11444,5 +11524,175 @@
     "settings_popupMenusKeep": {
         "message": "Pelo menos um destes comandos continua visível: $1.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Marcador renomeado",
+        "description": "A página já estava salva na pasta, então o título do marcador foi atualizado."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "O marcador em \"$folder$\" agora se chama \"$title$\".",
+        "description": "Aviso ao renomear um marcador já salvo. folder é a pasta e title o novo título.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Barra de favoritos da web",
+            "description": "Rótulo da configuração: Barra de favoritos da web"
+        },
+        "settings_webBarDesc": {
+            "message": "Mostra a barra de favoritos em todas as páginas e escolhe a aparência dos botões",
+            "description": "Descrição da configuração: Mostra a barra de favoritos em todas as páginas e escolhe a aparência dos botões"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barra de favoritos da web",
+            "description": "Rótulo da configuração: Barra de favoritos da web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Mostrar barra horizontal de favoritos",
+            "description": "Rótulo da configuração: Mostrar barra horizontal de favoritos"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Fixar uma barra horizontal de favoritos no topo das páginas web",
+            "description": "Descrição da configuração: Fixar uma barra horizontal de favoritos no topo das páginas web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Estilo de ícones",
+            "description": "Rótulo da configuração: Estilo de ícones"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Ícones SVG integrados ou os mesmos ícones de site do popup",
+            "description": "Descrição da configuração: Ícones SVG integrados ou os mesmos ícones de site do popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG integrado",
+            "description": "Rótulo da opção: SVG integrado"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Ícones de site do popup",
+            "description": "Rótulo da opção: Ícones de site do popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Largura máxima do botão de favorito",
+            "description": "Rótulo da configuração: Largura máxima do botão de favorito"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Títulos longos são reduzidos a essa largura",
+            "description": "Descrição da configuração: Títulos longos são reduzidos a essa largura"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Rótulo da opção: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Mostrar menu de favoritos em colunas",
+            "description": "Rótulo da configuração: Mostrar menu de favoritos em colunas"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Distribuir as entradas do menu em várias colunas",
+            "description": "Descrição da configuração: Distribuir as entradas do menu em várias colunas"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Largura da coluna do menu",
+            "description": "Rótulo da configuração: Largura da coluna do menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Largura de cada coluna no menu de favoritos",
+            "description": "Descrição da configuração: Largura de cada coluna no menu de favoritos"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Linhas antes de dividir em colunas",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Um menu de pasta usa uma coluna até ultrapassar este número de linhas; a altura do menu segue o mesmo número de linhas.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Abrir o menu de favoritos pela borda esquerda",
+            "description": "Rótulo da configuração: Abrir o menu de favoritos pela borda esquerda"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Posicionar o ponteiro perto da borda esquerda para abrir o menu",
+            "description": "Descrição da configuração: Posicionar o ponteiro perto da borda esquerda para abrir o menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona sensível da borda esquerda",
+            "description": "Rótulo da configuração: Zona sensível da borda esquerda"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Quão perto da borda esquerda o ponteiro deve estar",
+            "description": "Descrição da configuração: Quão perto da borda esquerda o ponteiro deve estar"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Abrir o menu após",
+            "description": "Rótulo da configuração: Abrir o menu após"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Quanto tempo o ponteiro permanece na zona antes de abrir",
+            "description": "Descrição da configuração: Quanto tempo o ponteiro permanece na zona antes de abrir"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Fechar o menu após mover",
+            "description": "Rótulo da configuração: Fechar o menu após mover"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Quanto o ponteiro deve se afastar da borda esquerda para fechar",
+            "description": "Descrição da configuração: Quanto o ponteiro deve se afastar da borda esquerda para fechar"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Mostrar favoritos adicionados recentemente primeiro",
+            "description": "Rótulo da configuração: Mostrar favoritos adicionados recentemente primeiro"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Inverter a ordem para colocar o favorito mais recente primeiro",
+            "description": "Descrição da configuração: Inverter a ordem para colocar o favorito mais recente primeiro"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Mostrar apenas ícones na barra de favoritos",
+            "description": "Rótulo da configuração: Mostrar apenas ícones na barra de favoritos"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Ocultar títulos na barra horizontal; os menus mantêm os seus",
+            "description": "Descrição da configuração: Ocultar títulos na barra horizontal; os menus mantêm os seus"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Sempre mostrar a barra em uma nova aba",
+            "description": "Rótulo da configuração: Sempre mostrar a barra em uma nova aba"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Manter a barra visível em uma nova aba mesmo no modo hover",
+            "description": "Descrição da configuração: Manter a barra visível em uma nova aba mesmo no modo hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clique do meio em uma pasta abre todos os favoritos",
+            "description": "Rótulo da configuração: Clique do meio em uma pasta abre todos os favoritos"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Abrir todos os favoritos de uma pasta em novas abas com o botão do meio",
+            "description": "Descrição da configuração: Abrir todos os favoritos de uma pasta em novas abas com o botão do meio"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Modo de exibição da barra de favoritos",
+            "description": "Rótulo da configuração: Modo de exibição da barra de favoritos"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Sempre visível ou mostrado ao passar o mouse",
+            "description": "Descrição da configuração: Sempre visível ou mostrado ao passar o mouse"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Sempre mostrar",
+            "description": "Rótulo da opção: Sempre mostrar"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Mostrar ao passar o mouse",
+            "description": "Rótulo da opção: Mostrar ao passar o mouse"
+        }
 }

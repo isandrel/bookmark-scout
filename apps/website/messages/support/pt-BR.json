@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Verificar links quebrados, Buscador de metadados, Atualizar ícones dos sites, Indexar texto das páginas ou Buscar capas não verificou nada",
                         "a": [
-                            "Essas ferramentas precisam de acesso aos sites, que o Bookmark Scout não recebe na instalação. O navegador pede permissão na primeira vez que você as executa e, se você recusar, nada é verificado.",
-                            "Execute a ferramenta novamente e permita o acesso quando o navegador pedir."
+                            "Essas ferramentas usam o acesso a todos os sites que o Bookmark Scout já pede na instalação para mostrar a barra de favoritos fixa, então executá-las não adiciona nenhum novo aviso de acesso; elas ainda seguem suas próprias regras de escopo, cookies e janelas privadas. Se nada foi verificado, confira se você não revogou o acesso a todos os sites nas configurações de extensões e se os sites estão no escopo da ferramenta.",
+                            "Execute a ferramenta novamente depois de restaurar o acesso a todos os sites nas configurações de extensões, caso o tenha revogado."
                         ]
                     },
                     "aiSetup": {
                         "q": "Os recursos de IA não aparecem ou não respondem",
                         "a": [
                             "A IA é opcional e vem desativada por padrão. Para usá-la, ative-a nas Configurações, em IA, escolha sua empresa de IA e cole ali a chave da sua conta; o guia de IA na documentação mostra onde encontrá-la. Um programa de IA gratuito no seu próprio computador, como o Ollama, não precisa de chave.",
-                            "Clique em Verificar serviço para testar a conexão. Na primeira vez, o navegador pede acesso ao site desse provedor; permita para que a extensão consiga se conectar ao provedor."
+                            "Clique em Verificar serviço para testar a conexão. Isso usa o acesso a todos os sites concedido na instalação para a barra de favoritos fixa, então nenhum novo aviso de acesso ao site aparece; a solicitação continua indo apenas a esse provedor."
                         ]
                     }
                 }

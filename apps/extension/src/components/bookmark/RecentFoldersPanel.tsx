@@ -58,30 +58,37 @@ export function RecentFoldersPanel({
         );
         const fullPath = folder.path.map(getBookmarkDisplayTitle).join(FOLDER_PATH_SEPARATOR);
         return (
-          <Button
-            key={folder.id}
-            variant="outline"
-            size="sm"
-            data-slot="recent-folder"
-            className="h-6 min-w-0 max-w-full shrink-0 gap-1.5 rounded-full px-2.5 text-xs font-normal hover:bg-accent aria-disabled:pointer-events-none aria-disabled:opacity-50"
-            onClick={() => {
-              if (!isPending) onAddToFolder(folder.id);
-            }}
-            aria-disabled={isPending || undefined}
-            title={t('popup_addToFolderTitle', fullPath)}
-            aria-label={addLabel}
-          >
-            <Folder className="h-3 w-3 shrink-0 text-muted-foreground" />
-            <span className="max-w-chip-title truncate">{title}</span>
-            {context && (
-              <span
-                data-slot="recent-folder-context"
-                className="max-w-chip-context truncate text-muted-foreground"
-              >
-                {context}
-              </span>
-            )}
-          </Button>
+          <Tooltip key={folder.id}>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  data-slot="recent-folder"
+                  className="h-6 min-w-0 max-w-full shrink-0 gap-1.5 rounded-full px-2.5 text-xs font-normal hover:bg-accent aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                  onClick={() => {
+                    if (!isPending) onAddToFolder(folder.id);
+                  }}
+                  aria-disabled={isPending || undefined}
+                  aria-label={addLabel}
+                />
+              }
+            >
+              <Folder className="h-3 w-3 shrink-0 text-muted-foreground" />
+              <span className="max-w-chip-title truncate">{title}</span>
+              {context && (
+                <span
+                  data-slot="recent-folder-context"
+                  className="max-w-chip-context truncate text-muted-foreground"
+                >
+                  {context}
+                </span>
+              )}
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-xs text-xs">
+              {t('popup_addToFolderTitle', fullPath)}
+            </TooltipContent>
+          </Tooltip>
         );
       })}
     </div>

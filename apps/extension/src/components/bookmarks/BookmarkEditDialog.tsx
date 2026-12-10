@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FocusEvent, type FormEvent, useRef, useState } from 'react';
 
 /** Whether `url` is a complete URL with a scheme, such as `https://example.com/`. */
 function isAbsoluteUrl(url: string): boolean {
@@ -19,6 +19,8 @@ type BookmarkEditDialogProps = {
   target: BookmarkEditTarget | null;
   onClose: () => void;
   onSaved: () => void | Promise<void>;
+  /** Lets the popup use a dialog that fits a 300–800px toolbar popup. */
+  contentClassName?: string;
 };
 
 const isFolderTarget = (target: BookmarkEditTarget) =>
@@ -40,6 +42,14 @@ function BookmarkEditForm({
   const [titleError, setTitleError] = useState('');
   const [urlError, setUrlError] = useState('');
   const [saving, setSaving] = useState(false);
+  // The dialog focuses this input on open; without this, a long title is scrolled to its end.
+  const initialTitleFocus = useRef(true);
+  const showTitleStart = (event: FocusEvent<HTMLInputElement>) => {
+    if (!initialTitleFocus.current) return;
+    initialTitleFocus.current = false;
+    event.currentTarget.setSelectionRange(0, 0);
+    event.currentTarget.scrollLeft = 0;
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -114,6 +124,7 @@ function BookmarkEditForm({
           value={title}
           aria-invalid={titleError ? true : undefined}
           aria-describedby={titleError ? 'bookmark-edit-title-error' : undefined}
+          onFocus={showTitleStart}
           onChange={(event) => {
             setTitle(event.target.value);
             setTitleError('');
@@ -171,7 +182,12 @@ const DIALOG_TEXT = {
 } as const satisfies Record<string, Record<string, readonly [MessageKey, MessageKey]>>;
 
 /** Edits a bookmark's title and URL or a folder's title, or adds a bookmark or folder. */
-export function BookmarkEditDialog({ target, onClose, onSaved }: BookmarkEditDialogProps) {
+export function BookmarkEditDialog({
+  target,
+  onClose,
+  onSaved,
+  contentClassName,
+}: BookmarkEditDialogProps) {
   const [titleKey, descriptionKey] = target
     ? DIALOG_TEXT[target.mode][isFolderTarget(target) ? 'folder' : 'bookmark']
     : DIALOG_TEXT.edit.bookmark;
@@ -182,7 +198,7 @@ export function BookmarkEditDialog({ target, onClose, onSaved }: BookmarkEditDia
         if (!open) onClose();
       }}
     >
-      <DialogContent>
+      <DialogContent className={contentClassName}>
         <DialogHeader>
           <DialogTitle>{t(titleKey)}</DialogTitle>
           <DialogDescription>{t(descriptionKey)}</DialogDescription>

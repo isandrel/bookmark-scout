@@ -10,9 +10,9 @@
 # The first actions of the user's menu (Options > Behavior > Popup menus) are buttons over the
 # row's end while it is hovered or focused, the rest are in its ⋯ menu, and right-clicking the row
 # lists them all.
-bookmark = [["delete"], ["openInNewTab", "openInNewWindow", "openInPrivateWindow"]]
+bookmark = [["delete", "edit"], ["openInNewTab", "openInNewWindow", "openInPrivateWindow"]]
 folder = [
-  ["expandSubfolders", "addBookmark", "addFolder", "delete"],
+  ["expandSubfolders", "addBookmark", "addFolder", "edit", "delete"],
   ["openInNewTab", "openInNewWindow", "openInPrivateWindow"],
 ]
 
@@ -20,8 +20,8 @@ folder = [
 # How many of a row's first actions, as the user arranged the menu, are buttons on the row; an
 # action that does not apply to the row is left out, not replaced by a later one, so the same
 # command never turns up as a button on one row and in ⋯ on another
-bookmark = { value = 1, min = 0, max = 8 }
-folder = { value = 4, min = 0, max = 8 }
+bookmark = { value = 2, min = 0, max = 8 }
+folder = { value = 5, min = 0, max = 8 }
 
 [keep_one_of]
 # Options keeps at least one of these shown in each menu, so a row has a command left

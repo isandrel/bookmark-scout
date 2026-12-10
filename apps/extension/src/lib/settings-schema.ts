@@ -42,6 +42,8 @@ export type SettingsFieldMeta = {
   maxLength?: number;
   /** Numbers use a stepper; a slider suits only fractional values such as a confidence. */
   control?: 'slider';
+  /** Show a slider beside the number stepper for quick adjustment. */
+  slider?: boolean;
   /**
    * Shown divided by this, in `unit`: a value stored in milliseconds can be edited in seconds.
    * The stored value and its bounds stay in the stored unit.
@@ -299,6 +301,14 @@ export const managerSidebarsStartSchema = z.enum(['default', 'remember']);
 export const managerCardSizeSchema = z.enum(['small', 'medium', 'large']);
 export type ManagerCardSize = z.infer<typeof managerCardSizeSchema>;
 
+/** Icon set used by the fixed web bookmarks bar. */
+export const webBarIconStyleSchema = z.enum(['builtin', 'popup']);
+export type WebBarIconStyle = z.infer<typeof webBarIconStyleSchema>;
+
+/** Whether the fixed web bookmarks bar stays visible or appears on hover. */
+export const webBarDisplayModeSchema = z.enum(['always', 'hover']);
+export type WebBarDisplayMode = z.infer<typeof webBarDisplayModeSchema>;
+
 /** What a card of the manager's cards view can show below its title (`managerCardFields`). */
 export const MANAGER_CARD_FIELDS = ['cover', 'url', 'folder', 'tags', 'summary'] as const;
 export type ManagerCardField = (typeof MANAGER_CARD_FIELDS)[number];
@@ -389,12 +399,16 @@ export function getManagerFieldLabel(field: ManagerCardField | PreviewField): st
     coverSource: t('settings_previewFieldCoverSource'),
   }[field];
 }
+/** Which surface the extension action icon opens; the toolbar switch writes this. */
+export const defaultSurfaceSchema = z.enum(['popup', 'sidePanel']);
+export type DefaultSurface = z.infer<typeof defaultSurfaceSchema>;
+
 /** How tall the popup and side panel tree's rows are (`config/ui/popup-tree-view.toml`). */
 export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
 /** Which folders are open when the popup or side panel opens. */
-export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last']);
+export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last', 'last_saved']);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
 export const linkOpenTargetSchema = z.enum(['new_tab', 'background_tab', 'current_tab']);
@@ -417,6 +431,7 @@ const toolScopeSchema = z.enum(['folder', 'all']);
 const contextMenuNamingSchema = z.enum(['link_text', 'page_title', 'link_url']);
 export const quickSaveFolderStrategySchema = z.enum(['best_match', 'last_used', 'fixed']);
 export type QuickSaveFolderStrategy = z.infer<typeof quickSaveFolderStrategySchema>;
+const savedBookmarkPositionSchema = z.enum(['top', 'bottom']);
 /** When the Bookmark Already Has a Cover, for Save a Cover With Quick Save. */
 export const quickSaveCoverExistingSchema = z.enum(['keep', 'replace']);
 export type QuickSaveCoverExisting = z.infer<typeof quickSaveCoverExistingSchema>;
@@ -494,7 +509,7 @@ const UNIT_MESSAGE_KEYS = {
 
 type SettingUnit = keyof typeof UNIT_MESSAGE_KEYS;
 
-type FieldExtras = Pick<SettingsFieldMeta, 'control' | 'percent'> & {
+type FieldExtras = Pick<SettingsFieldMeta, 'control' | 'percent' | 'slider'> & {
   unit?: SettingUnit;
   /** Edit in a friendlier unit: `{ unit: 's', scale: 1000 }` for a value stored in ms. */
   display?: { unit: SettingUnit; scale: number };
@@ -981,6 +996,56 @@ const fields = {
   showFavicons: switchField('appearance.theme_icons.show_favicons', 'showFavicons'),
   browserIconCache: switchField('appearance.theme_icons.browser_icon_cache', 'browserIconCache'),
   faviconSize: numberChoiceField('appearance.theme_icons.favicon_size', 'faviconSize'),
+  webBarEnabled: switchField('web_bar.enabled', 'webBarEnabled'),
+  webBarIconStyle: enumField(
+    'web_bar.icon_style',
+    'webBarIconStyle',
+    webBarIconStyleSchema,
+    (value) =>
+      value === 'builtin'
+        ? t('settings_webBarIconStyleBuiltin')
+        : t('settings_webBarIconStylePopup'),
+  ),
+  webBarItemMaxWidth: numberChoiceField('web_bar.item_max_width', 'webBarItemMaxWidth'),
+  webBarMenuMultiColumn: switchField('web_bar.menu_multi_column', 'webBarMenuMultiColumn'),
+  webBarMenuColumnWidth: numberField('web_bar.menu_column_width', 'webBarMenuColumnWidth', {
+    unit: 'px',
+    slider: true,
+  }),
+  webBarMenuMaxRows: numberField('web_bar.menu_max_rows', 'webBarMenuMaxRows', {
+    slider: true,
+  }),
+  webBarHoverMenu: switchField('web_bar.hover_menu', 'webBarHoverMenu'),
+  webBarHoverEdgePx: numberField('web_bar.hover_edge_px', 'webBarHoverEdgePx', {
+    unit: 'px',
+    slider: true,
+  }),
+  webBarHoverOpenDelayMs: numberField(
+    'web_bar.hover_open_delay_ms',
+    'webBarHoverOpenDelayMs',
+    { unit: 'ms', slider: true },
+  ),
+  webBarHoverCloseDistancePx: numberField(
+    'web_bar.hover_close_distance_px',
+    'webBarHoverCloseDistancePx',
+    { unit: 'px', slider: true },
+  ),
+  webBarNewestFirst: switchField('web_bar.newest_first', 'webBarNewestFirst'),
+  webBarIconsOnly: switchField('web_bar.icons_only', 'webBarIconsOnly'),
+  webBarNewTabAlways: switchField('web_bar.new_tab_always', 'webBarNewTabAlways'),
+  webBarMiddleClickFolder: switchField(
+    'web_bar.middle_click_folder',
+    'webBarMiddleClickFolder',
+  ),
+  webBarDisplayMode: enumField(
+    'web_bar.display_mode',
+    'webBarDisplayMode',
+    webBarDisplayModeSchema,
+    (value) =>
+      value === 'hover'
+        ? t('settings_webBarDisplayHover')
+        : t('settings_webBarDisplayAlways'),
+  ),
   showTrailingSlash: switchField('appearance.addresses.show_trailing_slash', 'showTrailingSlash'),
 
   searchDebounceMs: numberField('search.search.debounce_ms', 'searchDelay', { unit: 'ms' }),
@@ -1045,6 +1110,7 @@ const fields = {
         none: t('settings_popupExpandOnOpenNone'),
         bookmarks_bar: t('settings_popupExpandOnOpenBar'),
         last: t('settings_popupExpandOnOpenLast'),
+        last_saved: t('settings_popupExpandOnOpenSaved'),
       })[value],
   ),
   linkOpenTarget: enumField(
@@ -1067,6 +1133,15 @@ const fields = {
   defaultNewFolderName: textField('search.saving.default_new_folder_name', 'defaultFolderName'),
   recentFoldersMax: numberField('search.saving.recent_folders_max', 'recentFoldersMax'),
   recentFoldersEnabled: switchField('search.saving.recent_folders_enabled', 'recentFoldersEnabled'),
+  savedBookmarkPosition: enumField(
+    'search.saving.saved_bookmark_position',
+    'savedBookmarkPosition',
+    savedBookmarkPositionSchema,
+    (value) =>
+      value === 'top'
+        ? t('settings_savedBookmarkPositionTop')
+        : t('settings_savedBookmarkPositionBottom'),
+  ),
 
   popupWidth: numberField('appearance.popup.width', 'popupWidth', { unit: 'px' }),
   popupHeight: numberField('appearance.popup.height', 'popupHeight', { unit: 'px' }),
@@ -1079,6 +1154,14 @@ const fields = {
     'hoverCardFields',
     SHOWN_ID_PATTERN,
   ),
+  defaultSurface: enumField(
+    'appearance.popup.default_surface',
+    'defaultSurface',
+    defaultSurfaceSchema,
+    (value) =>
+      value === 'popup' ? t('settings_defaultSurfacePopup') : t('settings_defaultSurfaceSidePanel'),
+  ),
+  popupFoldersOnly: switchField('appearance.popup.folders_only', 'popupFoldersOnly'),
   treeDensity: enumField(
     'appearance.popup.tree_density',
     'treeDensity',
@@ -1973,7 +2056,12 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'saving',
         labelKey: 'settings_sectionSaving',
-        fields: ['recentFoldersEnabled', 'recentFoldersMax', 'defaultNewFolderName'],
+        fields: [
+          'recentFoldersEnabled',
+          'recentFoldersMax',
+          'savedBookmarkPosition',
+          'defaultNewFolderName',
+        ],
       },
       {
         id: 'quickSave',
@@ -2025,13 +2113,44 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'popup',
         labelKey: 'settings_sectionPopup',
-        fields: ['popupWidth', 'popupHeight', 'truncateLength', 'treeDensity', 'showHoverDetails'],
+        fields: [
+          'defaultSurface',
+          'popupFoldersOnly',
+          'popupWidth',
+          'popupHeight',
+          'truncateLength',
+          'treeDensity',
+          'showHoverDetails',
+        ],
         panel: 'popupLayout',
       },
       {
         id: 'notifications',
         labelKey: 'settings_sectionNotifications',
         fields: ['toastDurationMs', 'tooltipDelayMs', 'hoverCardOpenDelayMs', 'toastPosition'],
+      },
+    ]),
+    webBar: category('settings_webBar', 'settings_webBarDesc', [
+      {
+        id: 'webBar',
+        labelKey: 'settings_sectionWebBar',
+        toggle: 'webBarEnabled',
+        fields: [
+          'webBarIconStyle',
+          'webBarItemMaxWidth',
+          'webBarIconsOnly',
+          'webBarDisplayMode',
+          'webBarNewestFirst',
+          'webBarNewTabAlways',
+          'webBarMiddleClickFolder',
+          'webBarMenuMultiColumn',
+          'webBarMenuColumnWidth',
+          'webBarMenuMaxRows',
+          'webBarHoverMenu',
+          'webBarHoverEdgePx',
+          'webBarHoverOpenDelayMs',
+          'webBarHoverCloseDistancePx',
+        ],
       },
     ]),
     behavior: category('settings_behavior', 'settings_behaviorDesc', [

@@ -3,8 +3,9 @@
  * page (`lib/command-catalog.ts`). Quick save puts the page where the Quick save setting says
  * (`quick-save-target.ts`); AI quick save puts it in the first AI suggestion
  * (`quick-save-ai-host.ts`). A notification in the page (`entrypoints/quick-save-toast`) says
- * where it went and offers Undo and other folders; on pages the extension cannot draw in, the
- * toolbar badge shows the result and the popup shows the notification instead.
+ * where it went and offers Undo, other folders, and a button that opens the configured surface to
+ * change the folder; on pages the extension cannot draw in, the toolbar badge shows the result and
+ * the popup shows the notification instead.
  * With Save a Cover With Quick Save and Fetch Covers on, the saved bookmark also gets a cover
  * (`quick-save-cover.ts`) after the save, and the notification offers Remove cover, which puts
  * back the cover it replaced (kept on the record, at most `replaced_cover_max_kb`).
@@ -40,6 +41,29 @@ const REPLACED_COVER_MAX_BYTES = quickSaveConfig.replaced_cover_max_kb * BYTES_P
 export const QUICK_SAVE_POPUP_MAX_AGE_MS = quickSaveConfig.popup_result_max_age_ms;
 
 const QUICK_SAVE_TOAST_SCRIPT = '/quick-save-toast.js';
+
+type SidePanelOpen = (options: { windowId?: number; tabId?: number }) => Promise<void>;
+
+/**
+ * Opens the surface the action icon uses. Called directly from the message listener: awaiting
+ * anything before the browser API drops the notification click's user gesture.
+ */
+function openNotificationSurface(
+  surface: 'popup' | 'sidePanel',
+  tab?: Browser.tabs.Tab,
+): Promise<void> {
+  if (surface === 'sidePanel') {
+    const open = (browser.sidePanel as unknown as { open?: SidePanelOpen } | undefined)?.open;
+    if (open) {
+      return open({
+        windowId: tab?.windowId ?? browser.windows.WINDOW_ID_CURRENT,
+      });
+    }
+  }
+  const openPopup = (browser.action as unknown as { openPopup?: () => Promise<void> } | undefined)
+    ?.openPopup;
+  return openPopup?.() ?? Promise.resolve();
+}
 
 const recommendationSchema = z.strictObject({
   type: z.enum(['existing', 'new']),
@@ -179,17 +203,39 @@ const FAILURE_TITLES: Record<z.infer<typeof failureSchema>, MessageKey> = {
 };
 
 /**
- * The buttons for `record`: Undo after a save, and Remove cover once quick save stored a cover;
+ * The buttons for `record`: Undo after a save, Open popup/side panel which undoes that save before
+ * opening the surface to change where it goes, and Remove cover once quick save stored a cover;
  * after a failed AI quick save of a page, Retry (or Open AI settings when AI is not set up) and
  * Save without AI, which uses the Quick save setting.
  */
-export function quickSaveActions(record: QuickSaveRecord): QuickSaveToastView['actions'] {
+export function quickSaveActions(
+  record: QuickSaveRecord,
+  settings: Settings,
+): QuickSaveToastView['actions'] {
   const removeCover: QuickSaveToastView['actions'] =
     record.cover && record.bookmarkId ? [{ id: 'removeCover', label: t('menu_removeCover') }] : [];
+  const openSurface: QuickSaveToastView['actions'] =
+    record.delivery === 'page' && record.path.length > 0
+      ? [
+          {
+            id: 'openSurface',
+            label: t(
+              settings.defaultSurface === 'sidePanel'
+                ? 'popup_openSidePanel'
+                : 'popup_openPopup',
+            ),
+            surface: settings.defaultSurface,
+          },
+        ]
+      : [];
   if (record.status === 'saved' && record.bookmarkId) {
-    return [{ id: 'undo', label: t('action_undo') }, ...removeCover];
+    return [
+      { id: 'undo', label: t('action_undo') },
+      ...openSurface,
+      ...removeCover,
+    ];
   }
-  if (record.status === 'duplicate') return removeCover;
+  if (record.status === 'duplicate') return [...openSurface, ...removeCover];
   if (record.status !== 'failed' || record.mode !== 'ai' || !record.page.url) return [];
   return [
     record.failure === 'aiUnavailable'
@@ -209,6 +255,7 @@ function viewFrame(settings: Settings) {
     label: t('extName'),
     alternativesLabel: t('quickSave_moveTo'),
     dismissLabel: t('action_dismiss'),
+    tooltipDelayMs: settings.tooltipDelayMs,
     visibleTolerancePx: quickSaveConfig.visible_tolerance_px,
     documentTokenBytes: INPUT_LIMITS.ids.document_token_bytes,
   } satisfies Partial<QuickSaveToastView>;
@@ -267,7 +314,7 @@ export function buildQuickSaveView(
     title,
     ...(hasFolder ? { detail: pathText(record.path) } : {}),
     ...(note ? { note } : {}),
-    actions: quickSaveActions(record),
+    actions: quickSaveActions(record, settings),
     alternatives: hasFolder
       ? record.alternatives.map((alternative, index) => ({
           index,
@@ -497,7 +544,13 @@ async function saveLocally(
 
   const { result: bookmark } = await recordBookmarkWrites(
     { action: 'add', title: page.title },
-    (writer) => writer.create({ parentId: target.folder.id, title: page.title, url: page.url }),
+    (writer) =>
+      writer.create({
+        parentId: target.folder.id,
+        title: page.title,
+        url: page.url,
+        ...(settings.savedBookmarkPosition === 'top' ? { index: 0 } : {}),
+      }),
     { source: 'quick_save' },
   );
   await trackRecentFolder(target.folder.id, target.folder.path);
@@ -1011,6 +1064,10 @@ export async function handleQuickSaveAction(
       await openAISettings('quickSave');
       await quickSaveRecordValue.update((current) => (current?.id === record.id ? null : current));
       return { view: null };
+    case 'openSurface':
+      // The dedicated message opens the surface first, then runs this undo with the click's gesture
+      // already used; an action message here would wait and lose that gesture.
+      return { view: null };
     case 'undo':
     case 'move': {
       let next: QuickSaveRecord;
@@ -1073,6 +1130,26 @@ export function registerQuickSave(): void {
 
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (!isPlainObject(message)) return undefined;
+    if (message.type === QUICK_SAVE_MESSAGE.openSurface) {
+      const parsed = quickSaveOpenSurfaceSchema.safeParse(message);
+      if (parsed.success) {
+        // No await before this call: the notification click is the user gesture the API needs.
+        void openNotificationSurface(parsed.data.surface, sender.tab).catch((error) => {
+          bookmarkLogger.error({ error }, 'Failed to open the quick save surface');
+        });
+        if (parsed.data.undo && parsed.data.id) {
+          void handleQuickSaveAction(
+            { type: QUICK_SAVE_MESSAGE.action, id: parsed.data.id, action: 'undo' },
+            sender,
+          ).then(
+            (response) => sendResponse(response ?? { view: null }),
+            () => sendResponse({ view: null }),
+          );
+          return true;
+        }
+      }
+      return undefined;
+    }
     if (message.type === QUICK_SAVE_MESSAGE.action) {
       void handleQuickSaveAction(message, sender).then(
         (response) => sendResponse(response ?? { view: null }),

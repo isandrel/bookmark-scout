@@ -65,8 +65,8 @@ O {{ site.name }} não tem conta nem servidor, então o desenvolvedor nunca rece
 
 O que o navegador vai pedir:
 
-- **Na instalação:** *“Ler e alterar seus favoritos”*. É a única coisa de que o {{ site.name }} precisa para começar.
-- **Só quando você usa um recurso que precisa de mais**, depois de uma breve explicação do {{ site.name }}. Por exemplo, a verificação de links quebrados pede para acessar esses sites, e salvar pelo painel lateral pede para ver qual guia está aberta. Se você disser não, só esse recurso fica desativado.
+- **Na instalação:** *“Ler e alterar seus favoritos”* e *“Ler e alterar todos os seus dados em todos os sites”*. O acesso a todos os sites é para a barra fixa de favoritos que o {{ site.name }} mostra no topo de cada página web comum; a barra apenas exibe favoritos e não lê a página.
+- **Só quando você usa um recurso que precisa de mais**, depois de uma breve explicação do {{ site.name }}. Por exemplo, salvar pelo painel lateral pede para ver qual guia está aberta, e usar o cache de ícones do navegador pede para ler os ícones que o navegador já salvou. Se você disser não, só esse recurso fica desativado. As ferramentas de sites, **Ler conteúdo da página** e **Capturar capas ao navegar**, não acrescentam nenhuma nova solicitação de acesso: usam o acesso a todos os sites já concedido na instalação para a barra fixa.
 
 Veja [cada permissão e por que ela é necessária]({{ docs_url }}/permissions).
 

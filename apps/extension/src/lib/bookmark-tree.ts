@@ -24,6 +24,32 @@ export function findNode<T extends { id: string; children?: readonly T[] }>(
   return undefined;
 }
 
+/** One clickable folder in a breadcrumb path, with the tree id it points to. */
+export type BookmarkFolderSegment = {
+  id: string;
+  title: string;
+};
+
+/**
+ * The folder `folderId` as a path from the first permanent folder down, root left out.
+ * Returns undefined when the id is not a folder in `nodes`; a root's own path is empty.
+ */
+export function findFolderPath(
+  nodes: readonly BookmarkTreeNode[],
+  folderId: string,
+): BookmarkFolderSegment[] | undefined {
+  for (const node of nodes) {
+    if (node.children === undefined) continue;
+    const prefix: BookmarkFolderSegment[] = isBookmarkTreeRoot(node)
+      ? []
+      : [{ id: node.id, title: node.title }];
+    if (node.id === folderId) return prefix;
+    const found = findFolderPath(node.children, folderId);
+    if (found) return [...prefix, ...found];
+  }
+  return undefined;
+}
+
 /** Ids of `node` and every node below it, parents before children. */
 export function subtreeIds(node: Pick<BookmarkTreeNode, 'id' | 'children'>): string[] {
   return [node.id, ...(node.children ?? []).flatMap(subtreeIds)];
@@ -32,6 +58,18 @@ export function subtreeIds(node: Pick<BookmarkTreeNode, 'id' | 'children'>): str
 /** Ids of every folder (a node with `children`) in `nodes` and below, parents first. */
 export function folderIds(nodes: readonly Pick<BookmarkTreeNode, 'id' | 'children'>[]): string[] {
   return nodes.flatMap((node) => (node.children ? [node.id, ...folderIds(node.children)] : []));
+}
+
+/**
+ * A copy of `nodes` with bookmarks removed, keeping every folder and its folder descendants.
+ * A folder that holds only bookmarks stays as an empty folder, so its place in the path remains.
+ */
+export function foldersOnlyTree(nodes: readonly BookmarkTreeNode[]): BookmarkTreeNode[] {
+  return nodes.flatMap((node) =>
+    node.children === undefined
+      ? []
+      : [{ ...node, children: foldersOnlyTree(node.children) }],
+  );
 }
 
 /** The browser's invisible root is the only node without a parent, in every browser. */

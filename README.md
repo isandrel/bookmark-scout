@@ -79,8 +79,8 @@ Bookmark Scout has no account and no server, so the developer never receives you
 
 What your browser will ask:
 
-- **When you install:** *"Read and change your bookmarks."* That is the only thing Bookmark Scout needs to start.
-- **Only when you use a feature that needs more**, after a short explanation from Bookmark Scout. For example, checking for broken links asks to visit those websites, and saving from the side panel asks to see which tab is open. If you say no, only that feature stays off.
+- **When you install:** *"Read and change your bookmarks"* and *"Read and change all your data on all websites"*. The all-site access is for the fixed bookmarks bar Bookmark Scout shows at the top of every ordinary web page; the bar only displays bookmarks and does not read the page.
+- **Only when you use a feature that needs more**, after a short explanation from Bookmark Scout. For example, saving from the side panel asks to see which tab is open, and using the browser's icon cache asks for that cache. Website tools, **Read page content**, and **Capture Covers While Browsing** use the all-site access already granted at install, so they add no new site-access prompt. If you say no, only that feature stays off.
 
 See [every permission and why it is needed](https://docs.bookmark-scout.com/permissions).
 

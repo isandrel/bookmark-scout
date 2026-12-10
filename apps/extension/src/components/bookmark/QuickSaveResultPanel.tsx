@@ -38,7 +38,7 @@ export function QuickSaveResultPanel() {
 
   const view = buildQuickSaveView(record, settings);
   const Icon = STATUS_ICONS[view.status];
-  const send = async (message: QuickSaveActionMessage) => {
+  const send = async (message: QuickSaveActionMessage | QuickSaveOpenSurfaceMessage) => {
     setBusy(true);
     try {
       // The background updates the stored quick save, which re-renders this panel.
@@ -120,7 +120,17 @@ export function QuickSaveResultPanel() {
               size="sm"
               disabled={busy}
               onClick={() =>
-                void send({ type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id })
+                void send(
+                  action.id === 'openSurface' && action.surface
+                    ? {
+                        type: QUICK_SAVE_MESSAGE.openSurface,
+                        surface: action.surface,
+                        ...(view.actions.some(({ id }) => id === 'undo')
+                          ? { id: view.id, undo: true as const }
+                          : {}),
+                      }
+                    : { type: QUICK_SAVE_MESSAGE.action, id: view.id, action: action.id },
+                )
               }
             >
               {action.label}

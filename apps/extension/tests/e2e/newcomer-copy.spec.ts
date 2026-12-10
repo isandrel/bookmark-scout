@@ -3,7 +3,8 @@
  * settings, and the Options button that leads to the bookmark export.
  */
 import { expect, test } from './fixtures';
-import { openPopup } from './popup-helpers';
+import { openPopup, seedFolder } from './popup-helpers';
+import { bookmarksWithUrl } from './quick-save-helpers';
 import { setSettings } from './storage';
 
 test('the popup names the page it saves', async ({ extensionId, page }) => {
@@ -21,9 +22,98 @@ test('the popup names the page it saves', async ({ extensionId, page }) => {
     ]) as unknown as typeof chrome.tabs.query;
   });
   await openPopup(page, extensionId);
-  await expect(page.getByTestId('current-page-line')).toHaveText(
-    'Page to save: E2E Banana bread recipe',
+  await expect(page.getByTestId('current-page-line')).toContainText('Page to save:');
+  await expect(page.getByTestId('current-page-title-input')).toHaveValue(
+    'E2E Banana bread recipe',
   );
+});
+
+test('a saved page uses its bookmark name in the top line', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    chrome.tabs.query = (async () => [
+      {
+        id: 99,
+        index: 0,
+        windowId: 1,
+        active: true,
+        title: 'E2E Banana bread recipe',
+        url: 'https://e2e.invalid/banana-bread',
+      },
+    ]) as unknown as typeof chrome.tabs.query;
+  });
+  const { ids } = await seedFolder(extensionWorker, 'E2E Saved Page', [
+    { title: 'Name given when saved', url: 'https://e2e.invalid/banana-bread' },
+  ]);
+  await openPopup(page, extensionId);
+
+  await expect(page.getByTestId('current-page-saved-in')).toContainText('E2E Saved Page');
+  const titleInput = page.getByTestId('current-page-title-input');
+  await expect(titleInput).toHaveValue('Name given when saved');
+
+  const url = 'https://e2e.invalid/banana-bread';
+  const before = await bookmarksWithUrl(extensionWorker, url);
+  await titleInput.click();
+  await page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' }).click();
+  await expect.poll(() => bookmarksWithUrl(extensionWorker, url)).toEqual(before);
+  await expect(titleInput).toHaveValue('Name given when saved');
+
+  await page.getByTestId('current-page-locate-bookmark').click();
+  const bookmarkId = ids['Name given when saved'];
+  const bookmarkLink = page.locator(`[data-tree-row-id="${bookmarkId}"]`);
+  await expect(bookmarkLink).toBeFocused();
+  await expect(page.getByTestId('current-page-folder-path')).toContainText('E2E Saved Page');
+});
+
+test('the locate button centers the saved page row in the tree', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const url = 'https://e2e.invalid/centered';
+  const title = 'Needle bookmark';
+  const items = Array.from({ length: 60 }, (_, index) => ({
+    title: `Filler ${String(index).padStart(2, '0')}`,
+    url: `https://e2e.invalid/filler-${index}`,
+  }));
+  items.splice(30, 0, { title, url });
+  await page.addInitScript((pageUrl) => {
+    chrome.tabs.query = (async () => [
+      {
+        id: 99,
+        index: 0,
+        windowId: 1,
+        active: true,
+        title: 'Centered page',
+        url: pageUrl,
+      },
+    ]) as unknown as typeof chrome.tabs.query;
+  }, url);
+  const { ids } = await seedFolder(extensionWorker, 'E2E Centered Page', items);
+  await openPopup(page, extensionId);
+
+  await page.getByTestId('current-page-locate-bookmark').click();
+  const bookmarkId = ids[title];
+  await expect(page.locator(`[data-tree-row-id="${bookmarkId}"]`)).toBeFocused();
+  await expect
+    .poll(() =>
+      page.evaluate((id) => {
+        const row = [...document.querySelectorAll('[data-tree-row-id]')].find(
+          (node) => node.getAttribute('data-tree-row-id') === id,
+        );
+        const scroll = document.querySelector('[data-slot="popup-tree-scroll"]');
+        if (!row || !scroll) return Number.POSITIVE_INFINITY;
+        const rowRect = row.getBoundingClientRect();
+        const scrollRect = scroll.getBoundingClientRect();
+        return Math.abs(
+          (rowRect.top + rowRect.bottom) / 2 - (scrollRect.top + scrollRect.bottom) / 2,
+        );
+      }, bookmarkId),
+    )
+    .toBeLessThan(24);
 });
 
 test('with AI off, AI settings are greyed out under one notice and keep their values', async ({

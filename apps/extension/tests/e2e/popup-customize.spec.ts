@@ -7,8 +7,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { openOptionsTab } from './options-helpers';
-import { bookmarkRow, folderRow, openPopup, seedFolder } from './popup-helpers';
-import { readSettings, STORAGE_ITEMS, setSettings, writeStored } from './storage';
+import { bookmarkRow, childTitles, folderRow, openPopup, seedFolder } from './popup-helpers';
+import { readSettings, readStored, STORAGE_ITEMS, setSettings, writeStored } from './storage';
 
 const searchBox = (page: Page) =>
   page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
@@ -35,9 +35,10 @@ test('a popup row ⋯ menu lists the configured actions and hiding one in Option
   const row = bookmarkRow(page, 'Row Menu Link');
   await expect(row).toBeVisible();
 
-  // Delete stays the row's button; the open commands are in ⋯.
+  // Delete and Rename stay the row's buttons; the open commands are in ⋯.
   await row.hover();
   await expect(row.getByRole('button', { name: 'Delete bookmark' })).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Rename' })).toBeVisible();
   const menuButton = row.getByRole('button', { name: 'Open menu' });
   await menuButton.click();
   expect(await menuItemNames(page)).toEqual(
@@ -78,12 +79,13 @@ test('a popup row ⋯ menu lists the configured actions and hiding one in Option
   expect(names).not.toContain('Open in new window');
   await page.keyboard.press('Escape');
 
-  // Hiding Delete makes the next command the row's button.
+  // Hiding Delete leaves Rename as the row's first button, then the next command.
   await panel.getByRole('checkbox', { name: 'Delete' }).click();
   await page.reload();
   await searchBox(page).fill('Row Menu Link');
   await row.hover();
   await expect(row.getByRole('button', { name: 'Delete bookmark' })).toHaveCount(0);
+  await expect(row.getByRole('button', { name: 'Rename' })).toBeVisible();
   await expect(row.getByRole('button', { name: 'Open in new tab' })).toBeVisible();
 });
 
@@ -152,6 +154,51 @@ test('a toolbar button hidden in Options leaves the popup', async ({
   await expect(page.getByRole('button', { name: 'Dark mode' })).toHaveCount(0);
 });
 
+test('Folders only hides web bookmarks and keeps the folder path', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const seeded = await seedFolder(extensionWorker, 'E2E Folders Only', [
+    {
+      title: 'Nested Folder',
+      children: [{ title: 'Nested Link', url: 'https://nested.e2e.invalid/' }],
+    },
+    { title: 'Top Link', url: 'https://top.e2e.invalid/' },
+  ]);
+  await setSettings(extensionWorker, { language: 'en' });
+  await openPopup(page, extensionId);
+
+  const bar = folderRow(page, seeded.barTitle);
+  await bar.click();
+  await folderRow(page, 'E2E Folders Only').click();
+  await folderRow(page, 'Nested Folder').click();
+  await expect(bookmarkRow(page, 'Top Link')).toBeVisible();
+  await expect(bookmarkRow(page, 'Nested Link')).toBeVisible();
+
+  const toggle = page.getByTestId('popup-folders-only');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(async () => (await readSettings(extensionWorker)).popupFoldersOnly).toBe(true);
+  await expect(bookmarkRow(page, 'Top Link')).toHaveCount(0);
+  await expect(bookmarkRow(page, 'Nested Link')).toHaveCount(0);
+  await expect(folderRow(page, 'Nested Folder')).toBeVisible();
+
+  // It stays on across opens; turning it off brings the bookmarks back in the same place.
+  await page.reload();
+  const restored = page.getByTestId('popup-folders-only');
+  await expect(restored).toHaveAttribute('aria-pressed', 'true');
+  await folderRow(page, seeded.barTitle).click();
+  await folderRow(page, 'E2E Folders Only').click();
+  await folderRow(page, 'Nested Folder').click();
+  await expect(bookmarkRow(page, 'Top Link')).toHaveCount(0);
+  await expect(bookmarkRow(page, 'Nested Link')).toHaveCount(0);
+  await restored.click();
+  await expect(bookmarkRow(page, 'Top Link')).toBeVisible();
+  await expect(bookmarkRow(page, 'Nested Link')).toBeVisible();
+});
+
 test('Expand on Open opens the bookmarks bar, or the folders left open last time', async ({
   extensionId,
   extensionWorker,
@@ -188,6 +235,61 @@ test('Expand on Open opens the bookmarks bar, or the folders left open last time
   await expect.poll(expandedFolders).toContain(seeded.ids['Expand Inner'] as string);
   await page.reload();
   await expect(bookmarkRow(page, 'Expand Deep Link')).toBeVisible();
+});
+
+test('Expand on Open opens the saved folder path, and opens nothing when that folder is gone', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  // Enough siblings that the saved folder starts well below the tree's visible area.
+  const filler = Array.from({ length: 30 }, (_, index) => ({
+    title: `Filler ${String(index).padStart(2, '0')}`,
+  }));
+  const seeded = await seedFolder(extensionWorker, 'E2E Saved Path', [
+    ...filler,
+    { title: 'Saved Inner' },
+  ]);
+  const innerId = seeded.ids['Saved Inner'] as string;
+
+  await setSettings(extensionWorker, { language: 'en', popupExpandOnOpen: 'last_saved' });
+  await openPopup(page, extensionId);
+  await expect
+    .poll(() => readStored(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBeFalsy();
+
+  await folderRow(page, seeded.barTitle).click();
+  await folderRow(page, 'E2E Saved Path').click();
+  const inner = folderRow(page, 'Saved Inner');
+  await expect(inner).toBeVisible();
+  await inner.hover();
+  await inner.getByRole('button', { name: 'Add current page' }).click();
+  await expect.poll(() => childTitles(extensionWorker, innerId)).toHaveLength(1);
+
+  // Only the target folder is kept: its path is found again from the current tree on open.
+  await expect
+    .poll(() => readStored<string>(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBe(innerId);
+
+  // Later expansion changes do not overwrite what the successful save recorded.
+  await folderRow(page, seeded.barTitle).click();
+  await expect(folderRow(page, 'Saved Inner')).toHaveCount(0);
+  await expect
+    .poll(() => readStored<string>(extensionWorker, STORAGE_ITEMS.popupLastSavedFolder))
+    .toBe(innerId);
+
+  await page.reload();
+  await expect(folderRow(page, 'E2E Saved Path')).toBeVisible();
+  await expect(folderRow(page, 'Saved Inner')).toBeInViewport();
+  const scroll = page.locator('[data-slot="popup-tree-scroll"]');
+  await expect.poll(() => scroll.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+
+  // With the saved folder gone, fall back to the original behavior: open no folders.
+  await extensionWorker.evaluate((id) => chrome.bookmarks.removeTree(id), innerId);
+  await page.reload();
+  await expect(folderRow(page, seeded.barTitle)).toBeVisible();
+  await expect(folderRow(page, 'E2E Saved Path')).toHaveCount(0);
+  await expect(folderRow(page, 'Saved Inner')).toHaveCount(0);
 });
 
 test('compact tree density makes popup rows shorter', async ({

@@ -11,6 +11,10 @@
         "message": "Escribe una carpeta para guardar esta página…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Redimensionar la ventana emergente",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Nombre de carpeta…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Página para guardar: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Página para guardar:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Más opciones de búsqueda",
@@ -431,6 +439,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Localizar en el árbol de marcadores",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Marcadores",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -455,9 +467,41 @@
         "message": "Contraer todo",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostrar solo carpetas",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Mostrar todos los marcadores",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Solo carpetas",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Mostrar solo carpetas en el árbol de la ventana emergente y el panel lateral, ocultando los marcadores web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Abrir el administrador de marcadores",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Abrir el panel lateral",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "No se pudo abrir el panel lateral.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Abrir ventana emergente",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "No se pudo abrir la ventana emergente.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "No se pudo abrir el administrador de marcadores",
@@ -750,6 +794,22 @@
     "settings_sectionPopup": {
         "message": "Ventana emergente",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Abrir al pulsar el icono",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Elige si el icono de la extensión abre la ventana emergente o el panel lateral. Cambiar desde la ventana emergente también recuerda la elección.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Ventana emergente",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Panel lateral",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Notificaciones",
@@ -1090,6 +1150,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Nombre predeterminado para las carpetas nuevas",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Posición del marcador guardado",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Dónde se colocan los marcadores nuevos en la carpeta: primero o al final. Solo afecta a guardados desde la ventana emergente/panel lateral, Guardado rápido y menú contextual; la escritura por IA y la importación HTML no cambian.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Primero",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Al final",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Ancho de la ventana emergente",
@@ -9518,7 +9594,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Cuánto tiempo descansa el puntero sobre un control antes de que aparezca su explicación",
+        "message": "Cuánto tiempo descansa el puntero sobre un control antes de que aparezca su explicación; concretamente el botón ? al final del cuadro de búsqueda del administrador, la descripción con la ruta completa de una ficha de carpetas recientes en la ventana emergente/panel lateral y la descripción con la ruta completa de una ficha de carpeta en la notificación de guardado rápido; no afecta a las descripciones nativas del navegador ni a las tarjetas de detalles de marcadores.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11406,7 +11482,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Qué carpetas están abiertas al abrir la ventana emergente o el panel lateral. Como la última vez las recuerda en este dispositivo.",
+        "message": "Qué carpetas están abiertas al abrir la ventana emergente o el panel lateral. Como la última vez las recuerda en este dispositivo; Como la última vez que se guardó abre la carpeta del último guardado de marcadores y sus carpetas superiores, o ninguna si esa carpeta ya no existe.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11496,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Como la última vez",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Como la última vez que se guardó",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Acciones de marcadores en la ventana emergente",
@@ -11444,5 +11524,175 @@
     "settings_popupMenusKeep": {
         "message": "Al menos uno de estos comandos sigue visible: $1.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Marcador renombrado",
+        "description": "La página ya estaba guardada en la carpeta, así que se actualizó el título del marcador."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "El marcador en «$folder$» ahora se llama «$title$».",
+        "description": "Aviso al renombrar un marcador ya guardado. folder es la carpeta y title el título nuevo.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Barra de marcadores web",
+            "description": "Etiqueta de ajuste: Barra de marcadores web"
+        },
+        "settings_webBarDesc": {
+            "message": "Muestra la barra de marcadores en cada página y elige el aspecto de sus botones",
+            "description": "Descripción del ajuste: Muestra la barra de marcadores en cada página y elige el aspecto de sus botones"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barra de marcadores web",
+            "description": "Etiqueta de ajuste: Barra de marcadores web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Mostrar barra horizontal de marcadores",
+            "description": "Etiqueta de ajuste: Mostrar barra horizontal de marcadores"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Fijar una barra horizontal de marcadores arriba de las páginas web",
+            "description": "Descripción del ajuste: Fijar una barra horizontal de marcadores arriba de las páginas web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Estilo de iconos",
+            "description": "Etiqueta de ajuste: Estilo de iconos"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Iconos SVG integrados o los mismos iconos del sitio que en la ventana emergente",
+            "description": "Descripción del ajuste: Iconos SVG integrados o los mismos iconos del sitio que en la ventana emergente"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG integrado",
+            "description": "Etiqueta de opción: SVG integrado"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Iconos del sitio de la ventana emergente",
+            "description": "Etiqueta de opción: Iconos del sitio de la ventana emergente"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Ancho máximo del botón de marcador",
+            "description": "Etiqueta de ajuste: Ancho máximo del botón de marcador"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Los títulos largos se acortan a este ancho",
+            "description": "Descripción del ajuste: Los títulos largos se acortan a este ancho"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Etiqueta de opción: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Mostrar el menú de marcadores en columnas",
+            "description": "Etiqueta de ajuste: Mostrar el menú de marcadores en columnas"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Distribuir las entradas del menú en varias columnas",
+            "description": "Descripción del ajuste: Distribuir las entradas del menú en varias columnas"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Ancho de columna del menú",
+            "description": "Etiqueta de ajuste: Ancho de columna del menú"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Ancho de cada columna en el menú de marcadores",
+            "description": "Descripción del ajuste: Ancho de cada columna en el menú de marcadores"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Filas antes de dividir en columnas",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Un menú de carpeta usa una columna hasta superar este número de filas; la altura del menú se calcula con el mismo número de filas.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Abrir el menú de marcadores desde el borde izquierdo",
+            "description": "Etiqueta de ajuste: Abrir el menú de marcadores desde el borde izquierdo"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Colocar el puntero cerca del borde izquierdo para abrir el menú",
+            "description": "Descripción del ajuste: Colocar el puntero cerca del borde izquierdo para abrir el menú"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona del borde izquierdo",
+            "description": "Etiqueta de ajuste: Zona del borde izquierdo"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Qué cerca del borde izquierdo debe estar el puntero",
+            "description": "Descripción del ajuste: Qué cerca del borde izquierdo debe estar el puntero"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Abrir el menú después de",
+            "description": "Etiqueta de ajuste: Abrir el menú después de"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Cuánto tiempo permanece el puntero en la zona antes de abrir el menú",
+            "description": "Descripción del ajuste: Cuánto tiempo permanece el puntero en la zona antes de abrir el menú"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Cerrar el menú al alejarse",
+            "description": "Etiqueta de ajuste: Cerrar el menú al alejarse"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Qué lejos debe moverse el puntero del borde izquierdo para cerrar el menú",
+            "description": "Descripción del ajuste: Qué lejos debe moverse el puntero del borde izquierdo para cerrar el menú"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Mostrar primero los marcadores recién añadidos",
+            "description": "Etiqueta de ajuste: Mostrar primero los marcadores recién añadidos"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Invertir el orden para que el marcador más reciente aparezca primero",
+            "description": "Descripción del ajuste: Invertir el orden para que el marcador más reciente aparezca primero"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Mostrar solo iconos en la barra de marcadores",
+            "description": "Etiqueta de ajuste: Mostrar solo iconos en la barra de marcadores"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Ocultar títulos en la barra horizontal; los menús conservan los suyos",
+            "description": "Descripción del ajuste: Ocultar títulos en la barra horizontal; los menús conservan los suyos"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Mostrar siempre la barra en una pestaña nueva",
+            "description": "Etiqueta de ajuste: Mostrar siempre la barra en una pestaña nueva"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Mantener la barra visible en pestañas nuevas incluso en modo hover",
+            "description": "Descripción del ajuste: Mantener la barra visible en pestañas nuevas incluso en modo hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clic central en una carpeta para abrir todos sus marcadores",
+            "description": "Etiqueta de ajuste: Clic central en una carpeta para abrir todos sus marcadores"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Abrir todos los marcadores de una carpeta en pestañas nuevas con el botón central",
+            "description": "Descripción del ajuste: Abrir todos los marcadores de una carpeta en pestañas nuevas con el botón central"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Modo de visualización de la barra de marcadores",
+            "description": "Etiqueta de ajuste: Modo de visualización de la barra de marcadores"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Siempre visible o mostrada al pasar el puntero",
+            "description": "Descripción del ajuste: Siempre visible o mostrada al pasar el puntero"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Mostrar siempre",
+            "description": "Etiqueta de opción: Mostrar siempre"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Mostrar al pasar el puntero",
+            "description": "Etiqueta de opción: Mostrar al pasar el puntero"
+        }
 }

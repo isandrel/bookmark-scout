@@ -11,6 +11,10 @@
         "message": "输入文件夹名称来保存此页面…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "调整弹窗大小",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "文件夹名称…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "要保存的页面：$1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "要保存的页面：",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "更多搜索选项",
@@ -423,6 +431,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "在目录树中定位",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "书签",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -447,9 +459,41 @@
         "message": "全部收起",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "只显示文件夹",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "显示全部书签",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "仅显示文件夹",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "在弹出窗口和侧边栏的书签树中只显示文件夹，隐藏网页书签。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "打开书签管理器",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "打开侧边栏",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "无法打开侧边栏。",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "打开弹窗",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "无法打开弹窗。",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "无法打开书签管理器",
@@ -742,6 +786,22 @@
     "settings_sectionPopup": {
         "message": "弹出窗口",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "点击扩展图标时打开",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "选择点击扩展图标时显示弹窗还是侧边栏。在弹窗里切换也会记住你的选择。",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "弹窗",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "侧边栏",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "通知",
@@ -1082,6 +1142,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "新文件夹的默认名称",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "保存书签位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新书签在文件夹中的位置：第一个或最底部。仅影响弹窗/侧边栏保存、快捷保存和右键菜单保存；AI 写入和 HTML 导入不受影响。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "第一个",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "最底部",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "弹出窗口宽度",
@@ -9232,7 +9308,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "指针停留在控件上多久后显示说明",
+        "message": "指针停留在控件上多久后显示说明；具体指书签管理器搜索框末尾的 ? 帮助按钮、弹窗/侧边栏“最近”文件夹的完整路径提示，以及快速保存通知中候选文件夹的完整路径提示；不影响浏览器原生提示和书签详情卡片。",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -10920,7 +10996,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们。",
+        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们；“上次保存书签时”会展开上次保存书签的目标文件夹及其上级，若该文件夹已不存在则不展开。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10934,6 +11010,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "保持上次的状态",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "上次保存书签时",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "弹出窗口中的书签操作",
@@ -10958,5 +11038,175 @@
     "settings_popupMenusKeep": {
         "message": "“$1”中至少有一项始终显示。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "书签已重命名",
+        "description": "该页面已保存在文件夹中，因此更新了书签名称。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "“$folder$”中的书签已改名为“$title$”。",
+        "description": "在弹窗中修改已保存书签名称后的提示。folder 是文件夹，title 是新名称。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "网页书签栏",
+            "description": "设置名称：网页书签栏"
+        },
+        "settings_webBarDesc": {
+            "message": "在网页顶部显示书签栏，并设置按钮外观",
+            "description": "设置说明：在网页顶部显示书签栏，并设置按钮外观"
+        },
+        "settings_sectionWebBar": {
+            "message": "网页书签栏",
+            "description": "设置名称：网页书签栏"
+        },
+        "settings_webBarEnabled": {
+            "message": "显示横向书签栏",
+            "description": "设置名称：显示横向书签栏"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "在网页顶部固定显示一条横向书签栏",
+            "description": "设置说明：在网页顶部固定显示一条横向书签栏"
+        },
+        "settings_webBarIconStyle": {
+            "message": "图标样式",
+            "description": "设置名称：图标样式"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "内置 SVG 图标，或与弹窗相同的站点图标",
+            "description": "设置说明：内置 SVG 图标，或与弹窗相同的站点图标"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "内置 SVG",
+            "description": "选项名称：内置 SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "弹窗站点图标",
+            "description": "选项名称：弹窗站点图标"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "书签按钮最大宽度",
+            "description": "设置名称：书签按钮最大宽度"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "超过此宽度的标题会省略显示",
+            "description": "设置说明：超过此宽度的标题会省略显示"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 像素",
+            "description": "选项名称：$1 像素"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "文件夹菜单多列显示",
+            "description": "设置名称：文件夹菜单多列显示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "文件夹菜单中的项目分成多列显示",
+            "description": "设置说明：文件夹菜单中的项目分成多列显示"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "菜单列宽",
+            "description": "设置名称：菜单列宽"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "文件夹菜单中每列的宽度",
+            "description": "设置说明：文件夹菜单中每列的宽度"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "单列最多显示行数",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "文件夹菜单超过这个行数才分成多列；菜单高度也按行数计算。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "鼠标移到窗口左侧时打开书签菜单",
+            "description": "设置名称：鼠标移到窗口左侧时打开书签菜单"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "鼠标停在左边缘附近时自动打开菜单",
+            "description": "设置说明：鼠标停在左边缘附近时自动打开菜单"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左边缘感应范围",
+            "description": "设置名称：左边缘感应范围"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "鼠标距离左边缘多近才会触发菜单",
+            "description": "设置说明：鼠标距离左边缘多近才会触发菜单"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "菜单打开延迟",
+            "description": "设置名称：菜单打开延迟"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "鼠标停在感应区域多久后打开菜单",
+            "description": "设置说明：鼠标停在感应区域多久后打开菜单"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移动多远后关闭菜单",
+            "description": "设置名称：移动多远后关闭菜单"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "鼠标离开左边缘多远后自动关闭菜单",
+            "description": "设置说明：鼠标离开左边缘多远后自动关闭菜单"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "新加的书签显示在最前面",
+            "description": "设置名称：新加的书签显示在最前面"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "反转浏览器书签栏顺序，让最新书签排在最前",
+            "description": "设置说明：反转浏览器书签栏顺序，让最新书签排在最前"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "在书签栏只显示图标",
+            "description": "设置名称：在书签栏只显示图标"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "横向书签栏隐藏标题，文件夹菜单仍显示标题",
+            "description": "设置说明：横向书签栏隐藏标题，文件夹菜单仍显示标题"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "总是在新标签页显示书签栏",
+            "description": "设置名称：总是在新标签页显示书签栏"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "即使显示方式是悬停，新标签页也始终显示书签栏",
+            "description": "设置说明：即使显示方式是悬停，新标签页也始终显示书签栏"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "中键点击文件夹时打开全部书签",
+            "description": "设置名称：中键点击文件夹时打开全部书签"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "中键点击文件夹，在新标签页打开其中所有书签",
+            "description": "设置说明：中键点击文件夹，在新标签页打开其中所有书签"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "书签栏显示方式",
+            "description": "设置名称：书签栏显示方式"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "始终显示，或鼠标移到工具栏区域时显示",
+            "description": "设置说明：始终显示，或鼠标移到工具栏区域时显示"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "总是显示",
+            "description": "选项名称：总是显示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "鼠标在工具栏时显示",
+            "description": "选项名称：鼠标在工具栏时显示"
+        }
 }

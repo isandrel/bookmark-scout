@@ -11,6 +11,10 @@
         "message": "フォルダ名を入力してこのページを保存…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "ポップアップのサイズを変更",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "shortcuts_popupHint": {
         "message": "ショートカット: $1",
         "description": "Tooltip on the popup search box; $1 is the list of shortcut hints, each built from shortcuts_hintItem"
@@ -407,6 +411,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "ブックマークツリーで検索",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "ブックマーク",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -431,9 +439,41 @@
         "message": "すべて折りたたむ",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "フォルダーのみ表示",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "すべてのブックマークを表示",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "フォルダーのみ",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "ポップアップとサイドパネルのツリーでウェブブックマークを隠し、フォルダーのみ表示します。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "ブックマークマネージャーを開く",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "サイドパネルを開く",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "サイドパネルを開けませんでした。",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "ポップアップを開く",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "ポップアップを開けませんでした。",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "ブックマークマネージャーを開けませんでした",
@@ -726,6 +766,22 @@
     "settings_sectionPopup": {
         "message": "ポップアップ",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "拡張機能アイコンをクリックしたとき",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "拡張機能アイコンをクリックしたときにポップアップとサイドパネルのどちらを開くか選びます。ポップアップ内での切り替えも記憶されます。",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "ポップアップ",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "サイドパネル",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "通知",
@@ -1066,6 +1122,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "新規フォルダのデフォルト名",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "保存したブックマークの位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新しいブックマークをフォルダーの先頭または末尾に追加します。ポップアップ/サイドパネルからの保存、クイック保存、右クリックメニューの保存にのみ適用されます。AI による書き込みと HTML インポートは変更されません。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "先頭",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "末尾",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "ポップアップ幅",
@@ -6891,6 +6963,10 @@
         "message": "保存するページ: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
     },
+    "newcomer_pageToSaveLabel": {
+        "message": "保存するページ:",
+        "description": "Label before the editable title of the page the popup will save"
+    },
     "newcomer_searchOptions": {
         "message": "その他の検索オプション",
         "description": "Button in the popup search box that opens a menu with Match Case, Match Whole Word, and pattern search"
@@ -9470,7 +9546,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "ポインタを操作部品の上に置いてから説明が表示されるまでの時間",
+        "message": "ポインタを操作部品の上に置いてから説明が表示されるまでの時間。具体的には、マネージャーの検索ボックス末尾の ? ボタン、ポップアップ/サイドパネルの「最近使用したフォルダー」チップに表示される完全なパスのツールチップ、クイック保存通知のフォルダーチップに表示される完全なパスのツールチップです。ブラウザー標準のツールチップやブックマークの詳細カードには影響しません。",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11314,7 +11390,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶します。",
+        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶し、「前回保存時」はブックマークを最後に保存したフォルダとその上位フォルダを展開し、そのフォルダがなくなっていれば何も展開しません。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11328,6 +11404,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "前回のまま",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "前回保存時",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "ポップアップのブックマーク操作",
@@ -11352,5 +11432,175 @@
     "settings_popupMenusKeep": {
         "message": "「$1」のうち少なくとも 1 つは常に表示されます。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "ブックマーク名を変更しました",
+        "description": "このページはすでにフォルダーに保存されているため、ブックマーク名を更新しました。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "「$folder$」内のブックマーク名を「$title$」に変更しました。",
+        "description": "保存済みブックマークを改名したときの通知。folder はフォルダー、title は新しい名前です。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Web ブックマークバー",
+            "description": "設定ラベル: Web ブックマークバー"
+        },
+        "settings_webBarDesc": {
+            "message": "すべてのページにブックマークバーを表示し、ボタンの外観を選びます",
+            "description": "設定の説明: すべてのページにブックマークバーを表示し、ボタンの外観を選びます"
+        },
+        "settings_sectionWebBar": {
+            "message": "Web ブックマークバー",
+            "description": "設定ラベル: Web ブックマークバー"
+        },
+        "settings_webBarEnabled": {
+            "message": "横型ブックマークバーを表示",
+            "description": "設定ラベル: 横型ブックマークバーを表示"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Web ページの上部に横型ブックマークバーを固定します",
+            "description": "設定の説明: Web ページの上部に横型ブックマークバーを固定します"
+        },
+        "settings_webBarIconStyle": {
+            "message": "アイコンスタイル",
+            "description": "設定ラベル: アイコンスタイル"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "組み込み SVG アイコン、またはポップアップと同じサイトアイコン",
+            "description": "設定の説明: 組み込み SVG アイコン、またはポップアップと同じサイトアイコン"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "組み込み SVG",
+            "description": "オプションのラベル: 組み込み SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "ポップアップのサイトアイコン",
+            "description": "オプションのラベル: ポップアップのサイトアイコン"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "ブックマークボタンの最大幅",
+            "description": "設定ラベル: ブックマークボタンの最大幅"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "長いタイトルはこの幅で省略されます",
+            "description": "設定の説明: 長いタイトルはこの幅で省略されます"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "オプションのラベル: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "ブックマークメニューを複数列で表示",
+            "description": "設定ラベル: ブックマークメニューを複数列で表示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "メニューの項目を複数列に配置します",
+            "description": "設定の説明: メニューの項目を複数列に配置します"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "メニューの列幅",
+            "description": "設定ラベル: メニューの列幅"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "ブックマークメニューの各列の幅",
+            "description": "設定の説明: ブックマークメニューの各列の幅"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "列に分けるまでの行数",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "フォルダーメニューは、この行数を超えるまで1列で表示されます。メニューの高さも同じ行数で決まります。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "左端からブックマークメニューを開く",
+            "description": "設定ラベル: 左端からブックマークメニューを開く"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "ポインターを左端付近に置くとメニューが開きます",
+            "description": "設定の説明: ポインターを左端付近に置くとメニューが開きます"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左端の感応範囲",
+            "description": "設定ラベル: 左端の感応範囲"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "ポインターが左端からどれだけ近いかに設定します",
+            "description": "設定の説明: ポインターが左端からどれだけ近いかに設定します"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "メニューを開くまでの時間",
+            "description": "設定ラベル: メニューを開くまでの時間"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "メニューが開くまで感応範囲に留まる時間です",
+            "description": "設定の説明: メニューが開くまで感応範囲に留まる時間です"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移動後にメニューを閉じる",
+            "description": "設定ラベル: 移動後にメニューを閉じる"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "メニューを閉じるために左端から移動する距離です",
+            "description": "設定の説明: メニューを閉じるために左端から移動する距離です"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "追加したばかりのブックマークを先頭に表示",
+            "description": "設定ラベル: 追加したばかりのブックマークを先頭に表示"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "ブラウザーのブックマークバーの順序を逆にして最新を先頭にします",
+            "description": "設定の説明: ブラウザーのブックマークバーの順序を逆にして最新を先頭にします"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "ブックマークバーではアイコンのみ表示",
+            "description": "設定ラベル: ブックマークバーではアイコンのみ表示"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "横型バーではタイトルを隠します。フォルダーメニューはタイトルを保持します",
+            "description": "設定の説明: 横型バーではタイトルを隠します。フォルダーメニューはタイトルを保持します"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "新しいタブで常にバーを表示",
+            "description": "設定ラベル: 新しいタブで常にバーを表示"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "ホバー表示モードでも新しいタブではバーを表示し続けます",
+            "description": "設定の説明: ホバー表示モードでも新しいタブではバーを表示し続けます"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "フォルダーを中クリックですべてのブックマークを開く",
+            "description": "設定ラベル: フォルダーを中クリックですべてのブックマークを開く"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "フォルダー内のすべてのブックマークを新しいタブで開きます",
+            "description": "設定の説明: フォルダー内のすべてのブックマークを新しいタブで開きます"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "ブックマークバーの表示モード",
+            "description": "設定ラベル: ブックマークバーの表示モード"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "常に表示するか、ホバー時に表示するか",
+            "description": "設定の説明: 常に表示するか、ホバー時に表示するか"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "常に表示",
+            "description": "オプションのラベル: 常に表示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "ホバー時に表示",
+            "description": "オプションのラベル: ホバー時に表示"
+        }
 }

@@ -11,6 +11,10 @@
         "message": "Saisissez un dossier pour enregistrer cette page…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Redimensionner la fenêtre contextuelle",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Nom du dossier…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Page à enregistrer : $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Page à enregistrer :",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Plus d’options de recherche",
@@ -431,6 +439,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Localiser dans l'arborescence des favoris",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Favoris",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -455,9 +467,41 @@
         "message": "Tout réduire",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Afficher uniquement les dossiers",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Afficher tous les favoris",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Dossiers uniquement",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Afficher uniquement les dossiers dans l'arbre du pop-up et du panneau latéral, en masquant les favoris web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Ouvrir le gestionnaire de favoris",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Ouvrir le panneau latéral",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Impossible d'ouvrir le panneau latéral.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Ouvrir le popup",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Impossible d'ouvrir le popup.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Impossible d'ouvrir le gestionnaire de favoris",
@@ -750,6 +794,22 @@
     "settings_sectionPopup": {
         "message": "Fenêtre pop-up",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Ouvrir au clic sur l’icône",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Choisissez si l’icône de l’extension ouvre le popup ou le panneau latéral. Un changement depuis le popup mémorise aussi le choix.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Panneau latéral",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Notifications",
@@ -1090,6 +1150,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Nom par défaut des nouveaux dossiers",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Position des favoris enregistrés",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Où placer les nouveaux favoris dans le dossier : en premier ou en fin. S’applique uniquement aux enregistrements depuis le popup/le panneau latéral, à l’enregistrement rapide et au menu contextuel ; les écritures IA et les imports HTML ne changent pas.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Premier",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Dernier",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Largeur de la fenêtre pop-up",
@@ -9518,7 +9594,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Temps pendant lequel le pointeur reste sur une commande avant que son explication s'affiche",
+        "message": "Temps pendant lequel le pointeur reste sur une commande avant que son explication s'affiche ; plus précisément le bouton ? à la fin du champ de recherche du gestionnaire, l'infobulle avec le chemin complet d'une pastille « Dossiers récents » dans le popup/le panneau latéral et l'infobulle avec le chemin complet d'une pastille de dossier dans la notification d'enregistrement rapide ; les infobulles natives du navigateur et les cartes de détails des favoris ne sont pas concernées.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11406,7 +11482,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil.",
+        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil ; Comme au dernier enregistrement ouvre le dossier du dernier enregistrement de favori et ses dossiers parents, ou aucun si ce dossier n'existe plus.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11496,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Comme la dernière fois",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Comme au dernier enregistrement",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Actions des favoris dans la fenêtre contextuelle",
@@ -11444,5 +11524,175 @@
     "settings_popupMenusKeep": {
         "message": "Au moins une de ces commandes reste affichée : $1.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Favori renommé",
+        "description": "La page était déjà enregistrée dans le dossier, donc le titre du favori a été mis à jour."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Le favori dans « $folder $ » s’appelle désormais « $title $ ».",
+        "description": "Notification après le renommage d’un favori déjà enregistré. folder est le dossier, title le nouveau titre.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Barre de favoris web",
+            "description": "Libellé du paramètre : Barre de favoris web"
+        },
+        "settings_webBarDesc": {
+            "message": "Affiche la barre de favoris sur chaque page et choisit l’apparence de ses boutons",
+            "description": "Description du paramètre : Affiche la barre de favoris sur chaque page et choisit l’apparence de ses boutons"
+        },
+        "settings_sectionWebBar": {
+            "message": "Barre de favoris web",
+            "description": "Libellé du paramètre : Barre de favoris web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Afficher la barre de favoris horizontale",
+            "description": "Libellé du paramètre : Afficher la barre de favoris horizontale"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Épingler une barre de favoris horizontale en haut des pages web",
+            "description": "Description du paramètre : Épingler une barre de favoris horizontale en haut des pages web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Style d’icônes",
+            "description": "Libellé du paramètre : Style d’icônes"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Icônes SVG intégrées ou mêmes icônes de site que dans le popup",
+            "description": "Description du paramètre : Icônes SVG intégrées ou mêmes icônes de site que dans le popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG intégré",
+            "description": "Libellé d’option : SVG intégré"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Icônes de site du popup",
+            "description": "Libellé d’option : Icônes de site du popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Largeur maximale du bouton de favori",
+            "description": "Libellé du paramètre : Largeur maximale du bouton de favori"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Les titres longs sont raccourcis à cette largeur",
+            "description": "Description du paramètre : Les titres longs sont raccourcis à cette largeur"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Libellé d’option : $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Afficher le menu des favoris en colonnes",
+            "description": "Libellé du paramètre : Afficher le menu des favoris en colonnes"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Répartir les entrées du menu sur plusieurs colonnes",
+            "description": "Description du paramètre : Répartir les entrées du menu sur plusieurs colonnes"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Largeur des colonnes du menu",
+            "description": "Libellé du paramètre : Largeur des colonnes du menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Largeur de chaque colonne dans le menu des favoris",
+            "description": "Description du paramètre : Largeur de chaque colonne dans le menu des favoris"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Lignes avant passage en colonnes",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Un menu de dossier reste sur une colonne tant qu'il ne dépasse pas ce nombre de lignes ; la hauteur du menu suit le même nombre de lignes.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Ouvrir le menu des favoris depuis le bord gauche",
+            "description": "Libellé du paramètre : Ouvrir le menu des favoris depuis le bord gauche"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Poser le pointeur près du bord gauche pour ouvrir le menu",
+            "description": "Description du paramètre : Poser le pointeur près du bord gauche pour ouvrir le menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zone de déclenchement du bord gauche",
+            "description": "Libellé du paramètre : Zone de déclenchement du bord gauche"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Distance maximale au bord gauche pour déclencher le menu",
+            "description": "Description du paramètre : Distance maximale au bord gauche pour déclencher le menu"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Ouvrir le menu après",
+            "description": "Libellé du paramètre : Ouvrir le menu après"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Durée pendant laquelle le pointeur reste dans la zone avant l’ouverture",
+            "description": "Description du paramètre : Durée pendant laquelle le pointeur reste dans la zone avant l’ouverture"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Fermer le menu après déplacement",
+            "description": "Libellé du paramètre : Fermer le menu après déplacement"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Distance depuis le bord gauche avant la fermeture du menu",
+            "description": "Description du paramètre : Distance depuis le bord gauche avant la fermeture du menu"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Afficher d’abord les favoris ajoutés récemment",
+            "description": "Libellé du paramètre : Afficher d’abord les favoris ajoutés récemment"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Inverser l’ordre pour placer le favori le plus récent en premier",
+            "description": "Description du paramètre : Inverser l’ordre pour placer le favori le plus récent en premier"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Afficher uniquement les icônes dans la barre de favoris",
+            "description": "Libellé du paramètre : Afficher uniquement les icônes dans la barre de favoris"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Masquer les titres de la barre horizontale ; les menus gardent les leurs",
+            "description": "Description du paramètre : Masquer les titres de la barre horizontale ; les menus gardent les leurs"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Toujours afficher la barre dans un nouvel onglet",
+            "description": "Libellé du paramètre : Toujours afficher la barre dans un nouvel onglet"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Garder la barre visible dans un nouvel onglet même en mode survol",
+            "description": "Description du paramètre : Garder la barre visible dans un nouvel onglet même en mode survol"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Clic molette sur un dossier pour ouvrir tous ses favoris",
+            "description": "Libellé du paramètre : Clic molette sur un dossier pour ouvrir tous ses favoris"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Ouvrir tous les favoris d’un dossier dans de nouveaux onglets avec le bouton molette",
+            "description": "Description du paramètre : Ouvrir tous les favoris d’un dossier dans de nouveaux onglets avec le bouton molette"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Mode d’affichage de la barre de favoris",
+            "description": "Libellé du paramètre : Mode d’affichage de la barre de favoris"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Toujours visible ou affiché au survol",
+            "description": "Description du paramètre : Toujours visible ou affiché au survol"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Toujours afficher",
+            "description": "Libellé d’option : Toujours afficher"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Afficher au survol",
+            "description": "Libellé d’option : Afficher au survol"
+        }
 }

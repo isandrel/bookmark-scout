@@ -410,6 +410,7 @@ describe('undo and move', () => {
     expect(bookmarks.get('c1')?.parentId).toBe('reading');
     expect(buildQuickSaveView(moved, settings()).actions.map((action) => action.id)).toEqual([
       'undo',
+      'openSurface',
     ]);
     const back = await undoQuickSave(moved);
     expect(bookmarks.get('c1')?.parentId).toBe('cooking');
@@ -518,7 +519,7 @@ describe('a failed AI quick save', () => {
 
   it('offers Retry and Save without AI, and only for a page that failed with AI', () => {
     const labels = (record: QuickSaveRecord) =>
-      quickSaveActions(record).map(({ id, primary }) => (primary ? `${id}*` : id));
+      quickSaveActions(record, settings()).map(({ id, primary }) => (primary ? `${id}*` : id));
     expect(labels(failed())).toEqual(['retry*', 'saveWithoutAI']);
     expect(labels(failed({ failure: 'saveFailed' }))).toEqual(['retry*', 'saveWithoutAI']);
     expect(labels(failed({ failure: 'aiUnavailable' }))).toEqual([
@@ -596,6 +597,34 @@ describe('the notification view', () => {
       dir: 'ltr',
     });
   });
+
+  it('offers to open the surface the action icon uses, with its label and id', () => {
+    const record: QuickSaveRecord = {
+      id: 'q-surface',
+      mode: 'local',
+      status: 'saved',
+      bookmarkId: 'b1',
+      at: 0,
+      tabId: 7,
+      delivery: 'page',
+      page: { title: 'Quick Start', url: 'https://react.dev/learn' },
+      path: ['Bookmarks Bar', 'Dev'],
+      createdFolderIds: [],
+      origin: { kind: 'created' },
+      alternatives: [],
+    };
+    expect(buildQuickSaveView(record, settings()).actions).toContainEqual({
+      id: 'openSurface',
+      label: 'Open popup',
+      surface: 'popup',
+    });
+    const panel = buildQuickSaveView(record, settings({ defaultSurface: 'sidePanel' }));
+    expect(panel.actions).toContainEqual({
+      id: 'openSurface',
+      label: 'Open side panel',
+      surface: 'sidePanel',
+    });
+  });
 });
 
 describe('quick saves in the History', () => {
@@ -667,7 +696,7 @@ describe('Save a Cover With Quick Save', () => {
     const stored = await quickSaveRecordValue.get();
     expect(stored?.cover).toEqual({ source: 'quickSave' });
     expect(await coverIds()).toEqual([record.bookmarkId]);
-    expect(quickSaveActions(stored as QuickSaveRecord).map(({ id }) => id)).toEqual([
+    expect(quickSaveActions(stored as QuickSaveRecord, settings()).map(({ id }) => id)).toEqual([
       'undo',
       'removeCover',
     ]);

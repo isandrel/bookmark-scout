@@ -64,8 +64,8 @@ Next time, just press {{ shortcuts["commands.quick-save"].both }} on the page. T
 
 What your browser will ask:
 
-- **When you install:** *"Read and change your bookmarks."* That is the only thing {{ site.name }} needs to start.
-- **Only when you use a feature that needs more**, after a short explanation from {{ site.name }}. For example, checking for broken links asks to visit those websites, and saving from the side panel asks to see which tab is open. If you say no, only that feature stays off.
+- **When you install:** *"Read and change your bookmarks"* and *"Read and change all your data on all websites"*. The all-site access is for the fixed bookmarks bar {{ site.name }} shows at the top of every ordinary web page; the bar only displays bookmarks and does not read the page.
+- **Only when you use a feature that needs more**, after a short explanation from {{ site.name }}. For example, saving from the side panel asks to see which tab is open, and the browser's icon cache asks to read the icons the browser already saved; if you say no, only that feature stays off. Website tools, **Read page content**, and **Capture Covers While Browsing** raise no new site-access prompt because they use the all-site access already granted at install for the fixed bar.
 
 See [every permission and why it is needed]({{ docs_url }}/permissions).
 

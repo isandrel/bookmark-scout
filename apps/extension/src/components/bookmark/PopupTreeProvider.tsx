@@ -19,12 +19,15 @@ export type PopupTreeProps = {
   onAddFolder: (folderId: string) => void;
   onDeleteFolder: (node: BookmarkTreeNode) => void;
   onDeleteBookmark: (node: BookmarkTreeNode) => void;
+  onEdit: (node: BookmarkTreeNode) => void;
   onCreateFolder: () => void;
   onCancelCreateFolder: () => void;
   onNewFolderNameChange: (name: string) => void;
   onToggleExpandAllChildren: (node: BookmarkTreeNode) => void;
   /** Open folders, to tell whether every subfolder of a folder is open. */
   expandedIds: readonly string[];
+  /** Whether bookmark rows are hidden, so folder counts come from the whole tree. */
+  foldersOnly?: boolean;
   /** Opens bookmarks (asking first for many tabs). */
   onOpen: (urls: readonly string[], target: BookmarkOpenTarget) => void;
   /** Whether this browser lets the extension open private windows. */
@@ -106,8 +109,14 @@ export function PopupTreeProvider({
     index(folders);
     return (id: string) => byId.get(id);
   }, [folders]);
-  const { addingToFolderIds, onAddBookmark, onAddFolder, onDeleteBookmark, onDeleteFolder } =
-    actions;
+  const {
+    addingToFolderIds,
+    onAddBookmark,
+    onAddFolder,
+    onDeleteBookmark,
+    onDeleteFolder,
+    onEdit,
+  } = actions;
   const { onToggleExpandAllChildren } = actions;
   const actionHost = useMemo<ActionPopupHost>(() => {
     const expanded = new Set(expandedIds);
@@ -136,6 +145,7 @@ export function PopupTreeProvider({
       addBookmark: (folder) => onAddBookmark(folder.id),
       addFolder: (folder) => onAddFolder(folder.id),
       requestDeletion: (node) => (isFolder(node) ? onDeleteFolder(node) : onDeleteBookmark(node)),
+      edit: onEdit,
       openableUrls,
       open: (node, target) => onOpen(openableUrls(node), target),
       privateWindowsAllowed,
@@ -149,6 +159,7 @@ export function PopupTreeProvider({
     onAddFolder,
     onDeleteBookmark,
     onDeleteFolder,
+    onEdit,
     onOpen,
     onToggleExpandAllChildren,
     privateWindowsAllowed,

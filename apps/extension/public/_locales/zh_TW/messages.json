@@ -11,6 +11,10 @@
         "message": "輸入資料夾名稱來儲存此頁面…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "調整彈窗大小",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "資料夾名稱…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "要儲存的頁面：$1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "要儲存的頁面：",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "更多搜尋選項",
@@ -423,6 +431,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "在目錄樹中定位",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "書籤",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -447,9 +459,41 @@
         "message": "全部收合",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "只顯示資料夾",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "顯示所有書籤",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "僅顯示資料夾",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "在彈出視窗與側邊面板的書籤樹中只顯示資料夾，隱藏網頁書籤。",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "開啟書籤管理員",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "開啟側邊欄",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "無法開啟側邊欄。",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "開啟彈出式視窗",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "無法開啟彈出式視窗。",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "無法開啟書籤管理員",
@@ -742,6 +786,22 @@
     "settings_sectionPopup": {
         "message": "彈出式視窗",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "點擊擴充功能圖示時開啟",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "選擇點擊擴充功能圖示時顯示彈出式視窗或側邊欄。在彈出式視窗內切換也會記住你的選擇。",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "彈出式視窗",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "側邊欄",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "通知",
@@ -1082,6 +1142,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "新資料夾的預設名稱",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "儲存書籤位置",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "新書籤在資料夾中的位置：第一個或最底部。僅影響彈出視窗/側邊欄儲存、快速儲存和右鍵選單儲存；AI 寫入與 HTML 匯入不受影響。",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "第一個",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "最底部",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "彈出式視窗寬度",
@@ -9232,7 +9308,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "指標停留在控制項上多久後顯示說明",
+        "message": "指標停留在控制項上多久後顯示說明；具體指書籤管理器搜尋框末尾的 ? 幫助按鈕、彈出視窗/側邊欄「最近」資料夾的完整路徑提示，以及快速儲存通知中候選資料夾的完整路徑提示；不影響瀏覽器原生提示與書籤詳情卡片。",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -10920,7 +10996,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們。",
+        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們；「上次儲存書籤時」會展開上次儲存書籤的目標資料夾及其上層，若該資料夾已不存在則不展開。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10934,6 +11010,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "維持上次的狀態",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "上次儲存書籤時",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "彈出視窗中的書籤操作",
@@ -10958,5 +11038,175 @@
     "settings_popupMenusKeep": {
         "message": "「$1」中至少有一項會一直顯示。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "書籤已重新命名",
+        "description": "此頁面已儲存在資料夾中，因此更新了書籤名稱。"
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "「$folder$」中的書籤已改名為「$title$」。",
+        "description": "在彈窗中修改已儲存書籤名稱後的提示。folder 是資料夾，title 是新名稱。",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "網頁書籤列",
+            "description": "設定名稱：網頁書籤列"
+        },
+        "settings_webBarDesc": {
+            "message": "在每個網頁頂端顯示書籤列，並選擇按鈕外觀",
+            "description": "設定說明：在每個網頁頂端顯示書籤列，並選擇按鈕外觀"
+        },
+        "settings_sectionWebBar": {
+            "message": "網頁書籤列",
+            "description": "設定名稱：網頁書籤列"
+        },
+        "settings_webBarEnabled": {
+            "message": "顯示橫向書籤列",
+            "description": "設定名稱：顯示橫向書籤列"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "在網頁頂端固定顯示一條橫向書籤列",
+            "description": "設定說明：在網頁頂端固定顯示一條橫向書籤列"
+        },
+        "settings_webBarIconStyle": {
+            "message": "圖示樣式",
+            "description": "設定名稱：圖示樣式"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "內建 SVG 圖示，或與彈出視窗相同的網站圖示",
+            "description": "設定說明：內建 SVG 圖示，或與彈出視窗相同的網站圖示"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "內建 SVG",
+            "description": "選項名稱：內建 SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "彈出視窗的網站圖示",
+            "description": "選項名稱：彈出視窗的網站圖示"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "書籤按鈕最大寬度",
+            "description": "設定名稱：書籤按鈕最大寬度"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "超過此寬度的標題會省略顯示",
+            "description": "設定說明：超過此寬度的標題會省略顯示"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 像素",
+            "description": "選項名稱：$1 像素"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "資料夾選單多欄顯示",
+            "description": "設定名稱：資料夾選單多欄顯示"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "資料夾選單中的項目分成多欄顯示",
+            "description": "設定說明：資料夾選單中的項目分成多欄顯示"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "選單欄寬",
+            "description": "設定名稱：選單欄寬"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "資料夾選單中每欄的寬度",
+            "description": "設定說明：資料夾選單中每欄的寬度"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "單欄最多顯示行數",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "資料夾選單超過這個行數才分成多欄；選單高度也按行數計算。",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "滑鼠移到視窗左側時開啟書籤選單",
+            "description": "設定名稱：滑鼠移到視窗左側時開啟書籤選單"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "滑鼠停在左邊緣附近時自動開啟選單",
+            "description": "設定說明：滑鼠停在左邊緣附近時自動開啟選單"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "左邊緣感應範圍",
+            "description": "設定名稱：左邊緣感應範圍"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "滑鼠距離左邊緣多近才會觸發選單",
+            "description": "設定說明：滑鼠距離左邊緣多近才會觸發選單"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "選單開啟延遲",
+            "description": "設定名稱：選單開啟延遲"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "滑鼠停在感應區域多久後開啟選單",
+            "description": "設定說明：滑鼠停在感應區域多久後開啟選單"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "移動多遠後關閉選單",
+            "description": "設定名稱：移動多遠後關閉選單"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "滑鼠離開左邊緣多遠後自動關閉選單",
+            "description": "設定說明：滑鼠離開左邊緣多遠後自動關閉選單"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "新加入的書籤顯示在最前面",
+            "description": "設定名稱：新加入的書籤顯示在最前面"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "反轉瀏覽器書籤列順序，讓最新書籤排在最前",
+            "description": "設定說明：反轉瀏覽器書籤列順序，讓最新書籤排在最前"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "在書籤列只顯示圖示",
+            "description": "設定名稱：在書籤列只顯示圖示"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "橫向書籤列隱藏標題，資料夾選單仍顯示標題",
+            "description": "設定說明：橫向書籤列隱藏標題，資料夾選單仍顯示標題"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "總是在新分頁顯示書籤列",
+            "description": "設定名稱：總是在新分頁顯示書籤列"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "即使顯示方式是滑鼠懸停，新分頁也始終顯示書籤列",
+            "description": "設定說明：即使顯示方式是滑鼠懸停，新分頁也始終顯示書籤列"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "中鍵點擊資料夾時開啟全部書籤",
+            "description": "設定名稱：中鍵點擊資料夾時開啟全部書籤"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "中鍵點擊資料夾，在新分頁開啟其中所有書籤",
+            "description": "設定說明：中鍵點擊資料夾，在新分頁開啟其中所有書籤"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "書籤列顯示方式",
+            "description": "設定名稱：書籤列顯示方式"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "始終顯示，或滑鼠移到工具列區域時顯示",
+            "description": "設定說明：始終顯示，或滑鼠移到工具列區域時顯示"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "總是顯示",
+            "description": "選項名稱：總是顯示"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "滑鼠在工具列時顯示",
+            "description": "選項名稱：滑鼠在工具列時顯示"
+        }
 }

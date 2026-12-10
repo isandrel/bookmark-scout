@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Periksa Link Mati, Pengambil Metadata, Perbarui Ikon Situs, Indeks Teks Halaman, atau Ambil Sampul tidak memindai apa pun",
                         "a": [
-                            "Alat-alat ini memerlukan akses ke situs web, yang tidak diberikan kepada Bookmark Scout saat instalasi. Browser akan meminta izin saat pertama kali Anda menjalankannya, dan jika Anda menolak, tidak ada yang dipindai.",
-                            "Jalankan alat lagi dan izinkan akses saat browser meminta."
+                            "Alat-alat ini menggunakan akses semua situs yang sudah diminta Bookmark Scout saat instalasi untuk menampilkan bilah bookmark tetap, menjalankannya tidak menambah prompt akses baru; alat-alat itu tetap mengikuti aturan cakupan, cookie, dan jendela pribadi masing-masing. Jika tidak ada yang dipindai, periksa apakah Anda mencabut akses semua situs di setelan ekstensi dan apakah situs-situsnya termasuk cakupan alat.",
+                            "Jalankan alat itu lagi setelah memulihkan akses semua situs di setelan ekstensi, jika sebelumnya Anda mencabutnya."
                         ]
                     },
                     "aiSetup": {
                         "q": "Fitur AI tidak ada atau tidak merespons",
                         "a": [
                             "AI bersifat opsional dan nonaktif secara default. Untuk menggunakannya, aktifkan di Setelan pada bagian AI, pilih perusahaan AI Anda, lalu tempel kunci dari akun Anda di sana; panduan AI di dokumentasi menunjukkan tempat menemukannya. Program AI gratis di komputer Anda sendiri, seperti Ollama, tidak memerlukan kunci.",
-                            "Klik Verifikasi Layanan untuk menguji koneksi. Pertama kali, browser akan meminta akses ke situs penyedia tersebut; izinkan agar ekstensi dapat menjangkau penyedia."
+                            "Klik Verifikasi Layanan untuk menguji koneksi. Ini menggunakan akses semua situs yang diberikan saat instalasi untuk bilah bookmark tetap, jadi tidak ada prompt akses situs baru; permintaan tetap hanya dikirim ke penyedia itu."
                         ]
                     }
                 }

@@ -99,6 +99,12 @@ export const ITEM_ACTIONS = {
     targets: ['bookmark', 'folder'],
     labelKey: 'table_edit',
     icon: 'pencil',
+    popupMenu: {
+      labelKey: 'menu_rename',
+      label: () => t('menu_rename'),
+      available: (node, host) => !isSeparatorNode(node) && host.canModify(node),
+      run: (node, host) => host.edit(node),
+    },
     itemMenu: {
       label: (items) => (isFolderItem(single(items)) ? t('menu_rename') : t('table_edit')),
       // Firefox cannot rename a separator.

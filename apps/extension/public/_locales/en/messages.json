@@ -11,6 +11,10 @@
         "message": "Type a folder name to save this page…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Resize popup",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Folder name…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Page to save: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Page to save:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "More search options",
@@ -431,6 +439,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Locate in bookmark tree",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Bookmarks",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -455,9 +467,41 @@
         "message": "Collapse all",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Only show folders",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Show all bookmarks",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Folders only",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Show only folders in the popup and side panel tree, hiding web bookmarks.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Open bookmark manager",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Open side panel",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Could not open the side panel.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Open popup",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Could not open the popup.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Couldn't open the bookmark manager",
@@ -750,6 +794,22 @@
     "settings_sectionPopup": {
         "message": "Popup",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Open on action click",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Choose whether clicking the extension icon opens the popup or the side panel. Switching inside the popup also remembers your choice.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Side panel",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Notifications",
@@ -1090,6 +1150,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Default name for new folders",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Saved Bookmark Position",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Where new bookmarks go in the folder. Applies only to popup/side panel saves, Quick Save, and right-click menu saves; AI writes and HTML imports are unchanged.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "First",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Bottom",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Popup Width",
@@ -9518,7 +9594,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "How long the pointer rests on a control before its explanation appears",
+        "message": "How long the pointer rests on a control before its explanation appears — specifically the ? button at the end of the manager's search box, the full-path tooltip on a Recent folders chip in the popup/side panel, and the full-path tooltip on a folder chip in the quick save notification; native browser tooltips and bookmark detail cards are not affected.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11406,7 +11482,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Which folders are open when the popup or side panel opens. As last left remembers them on this device.",
+        "message": "Which folders are open when the popup or side panel opens. As last left remembers them on this device; As last saved opens the folder of the last bookmark save and its ancestors, or nothing if that folder is gone.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11496,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "As last left",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "As last saved",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Popup bookmark actions",
@@ -11444,5 +11524,175 @@
     "settings_popupMenusKeep": {
         "message": "At least one of $1 stays shown.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Bookmark renamed",
+        "description": "The page was already saved in the folder, so its bookmark title was updated."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "The bookmark in \"$folder$\" is now named \"$title$\".",
+        "description": "Toast after renaming an already saved bookmark from the Page to save title. folder is the folder, title the new title.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Web bookmarks bar",
+            "description": "Setting label: Web bookmarks bar"
+        },
+        "settings_webBarDesc": {
+            "message": "Show the browser bookmarks bar on every page and choose how its buttons look",
+            "description": "Setting description: Show the browser bookmarks bar on every page and choose how its buttons look"
+        },
+        "settings_sectionWebBar": {
+            "message": "Web bookmarks bar",
+            "description": "Setting label: Web bookmarks bar"
+        },
+        "settings_webBarEnabled": {
+            "message": "Show horizontal bookmarks bar",
+            "description": "Setting label: Show horizontal bookmarks bar"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Pin a horizontal bookmarks bar to the top of web pages",
+            "description": "Setting description: Pin a horizontal bookmarks bar to the top of web pages"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Icon style",
+            "description": "Setting label: Icon style"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Built-in SVG icons or the same site icons as the popup",
+            "description": "Setting description: Built-in SVG icons or the same site icons as the popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "Built-in SVG",
+            "description": "Option label: Built-in SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Popup site icons",
+            "description": "Option label: Popup site icons"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Bookmark button max width",
+            "description": "Setting label: Bookmark button max width"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Long titles are shortened to this width",
+            "description": "Setting description: Long titles are shortened to this width"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Option label: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Show folder menus in columns",
+            "description": "Setting label: Show folder menus in columns"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Flow folder menu items into several columns",
+            "description": "Setting description: Flow folder menu items into several columns"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Menu column width",
+            "description": "Setting label: Menu column width"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Width of each column in a folder menu",
+            "description": "Setting description: Width of each column in a folder menu"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Rows before menus split into columns",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "A folder menu uses one column until it has more rows than this; the menu height follows the same row count.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Open the bookmarks menu from the left edge",
+            "description": "Setting label: Open the bookmarks menu from the left edge"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Rest the pointer near the left edge to open the menu",
+            "description": "Setting description: Rest the pointer near the left edge to open the menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Left-edge hot zone",
+            "description": "Setting label: Left-edge hot zone"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "How close to the left edge the pointer must be",
+            "description": "Setting description: How close to the left edge the pointer must be"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Open the menu after",
+            "description": "Setting label: Open the menu after"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "How long the pointer rests in the hot zone before the menu opens",
+            "description": "Setting description: How long the pointer rests in the hot zone before the menu opens"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Close the menu after moving",
+            "description": "Setting label: Close the menu after moving"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "How far from the left edge the pointer must move to close the menu",
+            "description": "Setting description: How far from the left edge the pointer must move to close the menu"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Show newly added bookmarks first",
+            "description": "Setting label: Show newly added bookmarks first"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Reverse the browser bar order so the newest bookmark is first",
+            "description": "Setting description: Reverse the browser bar order so the newest bookmark is first"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Show icons only on the bookmarks bar",
+            "description": "Setting label: Show icons only on the bookmarks bar"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Hide bookmark labels from the horizontal bar; folder menus keep theirs",
+            "description": "Setting description: Hide bookmark labels from the horizontal bar; folder menus keep theirs"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Always show the bar on a new tab",
+            "description": "Setting label: Always show the bar on a new tab"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Keep the bar visible on a new tab even in hover display mode",
+            "description": "Setting description: Keep the bar visible on a new tab even in hover display mode"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Middle-click a folder to open every bookmark",
+            "description": "Setting label: Middle-click a folder to open every bookmark"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Open all bookmarks inside a folder in new tabs with a middle click",
+            "description": "Setting description: Open all bookmarks inside a folder in new tabs with a middle click"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Bookmarks bar display mode",
+            "description": "Setting label: Bookmarks bar display mode"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Always visible, or shown while the pointer is over the toolbar area",
+            "description": "Setting description: Always visible, or shown while the pointer is over the toolbar area"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Always show",
+            "description": "Option label: Always show"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Show on hover",
+            "description": "Option label: Show on hover"
+        }
 }

@@ -11,6 +11,10 @@
         "message": "Ketik nama folder untuk menyimpan halaman ini…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Ubah ukuran popup",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Nama folder…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Halaman yang akan disimpan: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Halaman yang akan disimpan:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Opsi penelusuran lainnya",
@@ -423,6 +431,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Temukan di pohon bookmark",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Bookmark",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -447,9 +459,41 @@
         "message": "Ciutkan semua",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Hanya tampilkan folder",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Tampilkan semua bookmark",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Hanya folder",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Hanya tampilkan folder di pohon popup dan panel samping, menyembunyikan bookmark web.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Buka pengelola bookmark",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Buka panel samping",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Tidak dapat membuka panel samping.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Buka popup",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Gagal membuka popup.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Tidak dapat membuka pengelola bookmark",
@@ -742,6 +786,22 @@
     "settings_sectionPopup": {
         "message": "Popup",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Buka saat ikon diklik",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Pilih apakah ikon ekstensi membuka popup atau panel samping. Berganti dari popup juga menyimpan pilihan Anda.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Panel samping",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Notifikasi",
@@ -1082,6 +1142,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Nama default untuk folder baru",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Posisi Bookmark Tersimpan",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Tempat bookmark baru disimpan dalam folder: paling atas atau paling bawah. Hanya berlaku untuk penyimpanan lewat popup/panel samping, Simpan Cepat, dan menu klik kanan; penulisan AI dan impor HTML tidak berubah.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Paling atas",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Paling bawah",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Lebar Popup",
@@ -9204,7 +9280,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Berapa lama kursor berada di atas kontrol sebelum penjelasannya muncul",
+        "message": "Berapa lama kursor berada di atas kontrol sebelum penjelasannya muncul; khususnya tombol ? di akhir kotak pencarian pengelola, tooltip jalur lengkap pada chip folder terbaru di popup/panel samping, dan tooltip jalur lengkap pada chip folder di notifikasi simpan cepat; tooltip asli browser dan kartu detail bookmark tidak terpengaruh.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -10892,7 +10968,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini.",
+        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini; Seperti saat terakhir disimpan membuka folder tujuan bookmark terakhir disimpan dan folder induknya, atau tidak membuka apa pun jika folder itu sudah tidak ada.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10906,6 +10982,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Seperti terakhir kali",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Seperti saat terakhir disimpan",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Tindakan bookmark di popup",
@@ -10930,5 +11010,175 @@
     "settings_popupMenusKeep": {
         "message": "Setidaknya salah satu dari $1 tetap ditampilkan.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Markah diganti nama",
+        "description": "Halaman sudah tersimpan di folder, jadi judul markahnya yang diperbarui."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Markah di \"$folder$\" sekarang bernama \"$title$\".",
+        "description": "Notifikasi setelah mengganti nama markah yang sudah tersimpan. folder adalah folder, title judul baru.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Bilah bookmark web",
+            "description": "Label pengaturan: Bilah bookmark web"
+        },
+        "settings_webBarDesc": {
+            "message": "Menampilkan bilah bookmark di setiap halaman dan memilih tampilan tombolnya",
+            "description": "Deskripsi pengaturan: Menampilkan bilah bookmark di setiap halaman dan memilih tampilan tombolnya"
+        },
+        "settings_sectionWebBar": {
+            "message": "Bilah bookmark web",
+            "description": "Label pengaturan: Bilah bookmark web"
+        },
+        "settings_webBarEnabled": {
+            "message": "Tampilkan bilah bookmark horizontal",
+            "description": "Label pengaturan: Tampilkan bilah bookmark horizontal"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Sematkan bilah bookmark horizontal di atas halaman web",
+            "description": "Deskripsi pengaturan: Sematkan bilah bookmark horizontal di atas halaman web"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Gaya ikon",
+            "description": "Label pengaturan: Gaya ikon"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Ikon SVG bawaan atau ikon situs yang sama seperti di popup",
+            "description": "Deskripsi pengaturan: Ikon SVG bawaan atau ikon situs yang sama seperti di popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "SVG bawaan",
+            "description": "Label opsi: SVG bawaan"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Ikon situs popup",
+            "description": "Label opsi: Ikon situs popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Lebar maksimum tombol bookmark",
+            "description": "Label pengaturan: Lebar maksimum tombol bookmark"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Judul panjang dipotong sesuai lebar ini",
+            "description": "Deskripsi pengaturan: Judul panjang dipotong sesuai lebar ini"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Label opsi: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Tampilkan menu bookmark dalam kolom",
+            "description": "Label pengaturan: Tampilkan menu bookmark dalam kolom"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Sebarkan entri menu ke beberapa kolom",
+            "description": "Deskripsi pengaturan: Sebarkan entri menu ke beberapa kolom"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Lebar kolom menu",
+            "description": "Label pengaturan: Lebar kolom menu"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Lebar setiap kolom di menu bookmark",
+            "description": "Deskripsi pengaturan: Lebar setiap kolom di menu bookmark"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Baris sebelum menu dibagi ke kolom",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Menu folder tetap satu kolom hingga jumlah barisnya melebihi nilai ini; tinggi menu mengikuti jumlah baris yang sama.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Buka menu bookmark dari tepi kiri",
+            "description": "Label pengaturan: Buka menu bookmark dari tepi kiri"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Arahkan kursor dekat tepi kiri untuk membuka menu",
+            "description": "Deskripsi pengaturan: Arahkan kursor dekat tepi kiri untuk membuka menu"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Zona tepi kiri",
+            "description": "Label pengaturan: Zona tepi kiri"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Seberapa dekat kursor ke tepi kiri untuk memicu menu",
+            "description": "Deskripsi pengaturan: Seberapa dekat kursor ke tepi kiri untuk memicu menu"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Buka menu setelah",
+            "description": "Label pengaturan: Buka menu setelah"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Berapa lama kursor berada di zona sebelum menu terbuka",
+            "description": "Deskripsi pengaturan: Berapa lama kursor berada di zona sebelum menu terbuka"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Tutup menu setelah menjauh",
+            "description": "Label pengaturan: Tutup menu setelah menjauh"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Seberapa jauh kursor bergerak dari tepi kiri untuk menutup menu",
+            "description": "Deskripsi pengaturan: Seberapa jauh kursor bergerak dari tepi kiri untuk menutup menu"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Tampilkan bookmark yang baru ditambahkan lebih dulu",
+            "description": "Label pengaturan: Tampilkan bookmark yang baru ditambahkan lebih dulu"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Balik urutan agar bookmark terbaru berada di depan",
+            "description": "Deskripsi pengaturan: Balik urutan agar bookmark terbaru berada di depan"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Tampilkan hanya ikon di bilah bookmark",
+            "description": "Label pengaturan: Tampilkan hanya ikon di bilah bookmark"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Sembunyikan judul di bilah horizontal; menu tetap menyimpan judulnya",
+            "description": "Deskripsi pengaturan: Sembunyikan judul di bilah horizontal; menu tetap menyimpan judulnya"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Selalu tampilkan bilah di tab baru",
+            "description": "Label pengaturan: Selalu tampilkan bilah di tab baru"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Pertahankan bilah tetap terlihat di tab baru meski dalam mode hover",
+            "description": "Deskripsi pengaturan: Pertahankan bilah tetap terlihat di tab baru meski dalam mode hover"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Klik tengah pada folder untuk membuka semua bookmark",
+            "description": "Label pengaturan: Klik tengah pada folder untuk membuka semua bookmark"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Buka semua bookmark dalam folder di tab baru dengan klik tengah",
+            "description": "Deskripsi pengaturan: Buka semua bookmark dalam folder di tab baru dengan klik tengah"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Mode tampilan bilah bookmark",
+            "description": "Label pengaturan: Mode tampilan bilah bookmark"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Selalu terlihat atau muncul saat hover",
+            "description": "Deskripsi pengaturan: Selalu terlihat atau muncul saat hover"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Selalu tampilkan",
+            "description": "Label opsi: Selalu tampilkan"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Tampilkan saat hover",
+            "description": "Label opsi: Tampilkan saat hover"
+        }
 }

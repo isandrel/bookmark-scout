@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Comprobar enlaces rotos, Extractor de metadatos, Actualizar iconos de sitios, Indexar texto de páginas u Obtener portadas no analizó nada",
                         "a": [
-                            "Estas herramientas necesitan acceso a los sitios web, que Bookmark Scout no recibe al instalarse. El navegador lo pide la primera vez que las ejecutas y, si lo rechazas, no se analiza nada.",
-                            "Vuelve a ejecutar la herramienta y permite el acceso cuando el navegador lo pida."
+                            "Estas herramientas usan el acceso a todos los sitios que Bookmark Scout ya pide al instalar para dibujar la barra de marcadores fija, así que ejecutarlas no añade ninguna petición de acceso; siguen respetando sus reglas de ámbito, cookies y ventanas privadas. Si no se analizó nada, comprueba que no hayas revocado el acceso a todos los sitios en la configuración de extensiones y que los sitios estén dentro del ámbito de la herramienta.",
+                            "Vuelve a ejecutar la herramienta tras restaurar el acceso a todos los sitios en la configuración de extensiones, si lo habías revocado."
                         ]
                     },
                     "aiSetup": {
                         "q": "Las funciones de IA no aparecen o no responden",
                         "a": [
                             "La IA es opcional y está desactivada de forma predeterminada. Para usarla, actívala en Configuración, en IA, elige tu empresa de IA y pega ahí la clave de tu cuenta; la guía de IA de la documentación muestra dónde encontrarla. Un programa de IA gratuito en tu propio equipo, como Ollama, no necesita clave.",
-                            "Haz clic en Verificar servicio para probar la conexión. La primera vez, el navegador pide acceso al sitio de ese proveedor; permítelo para que la extensión pueda comunicarse con el proveedor."
+                            "Haz clic en Verificar servicio para probar la conexión. Usa el acceso a todos los sitios concedido al instalar para la barra de marcadores fija, así que no aparece ninguna nueva petición de acceso al sitio; la solicitud sigue yendo solo a ese proveedor."
                         ]
                     }
                 }

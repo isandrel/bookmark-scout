@@ -1,7 +1,7 @@
 import type { Page, Worker } from '@playwright/test';
 import { expect, test, toastRegion } from './fixtures';
 import { openPopup, seedFolder, setSettings } from './popup-helpers';
-import { readStored, STORAGE_ITEMS } from './storage';
+import { readStored, STORAGE_ITEMS, writeStored } from './storage';
 
 // The harness opens the popup as a tab, which gets no activeTab (the toolbar button grants it),
 // so these tests grant the optional tabs permission to read the current page.
@@ -235,7 +235,7 @@ test('a page saved elsewhere says where, and a save into another folder says it 
   await search.fill('hooks');
   await search.press('Enter');
   await expect.poll(() => childCount(extensionWorker, reading)).toBe(1);
-  await expect(savedIn).toHaveText(`Already saved in ${barTitle} / ${ROOT} / Reading / Hooks`);
+  await expect(savedIn).toHaveText([`${barTitle} › ${ROOT} › Reading › Hooks`]);
   await expect(toastRegion(page).getByText(/another copy/)).toHaveCount(0);
 
   // Saving it in another folder is allowed, and says so.
@@ -245,6 +245,65 @@ test('a page saved elsewhere says where, and a save into another folder says it 
   await expect(
     toastRegion(page).getByText('This is another copy: the page is also in "Hooks".'),
   ).toBeVisible();
-  await expect(savedIn).toContainText('Reading / Hooks');
-  await expect(savedIn).toContainText('Frontend / React / Hooks');
+  await expect(savedIn.nth(0)).toContainText('Reading › Hooks');
+  await expect(savedIn.nth(1)).toContainText('Frontend › React › Hooks');
+});
+
+test('an unsaved page shows the recent folder breadcrumb, which follows the tree and reveals rows', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  const { folderId: libraryId, barTitle } = await seedLibrary(extensionWorker);
+  const { reading } = await hooksFolders(extensionWorker);
+  await writeStored(extensionWorker, STORAGE_ITEMS.recentFolders, [
+    { id: reading, title: 'Hooks', lastUsed: 3 },
+  ]);
+  const url = 'https://e2e.invalid/breadcrumb-sync';
+  await page.addInitScript((pageUrl) => {
+    chrome.tabs.query = (async () => [
+      {
+        id: 99,
+        index: 0,
+        windowId: 1,
+        active: true,
+        title: 'Breadcrumb sync',
+        url: pageUrl,
+      },
+    ]) as unknown as typeof chrome.tabs.query;
+  }, url);
+  await openPopup(page, extensionId);
+
+  const path = page.getByTestId('current-page-folder-path');
+  await expect(page.getByTestId('current-page-saved-in')).toHaveCount(0);
+  await expect(path).toContainText(barTitle);
+  await expect(path).toContainText('Reading');
+  await expect(path).toContainText('Hooks');
+
+  const devId = await extensionWorker.evaluate(
+    async () => (await chrome.bookmarks.search({ title: 'Dev' }))[0].id,
+  );
+  const devRow = page.locator(`[data-folder-trigger="${devId}"]`);
+  await devRow.click();
+  await expect(devRow).toHaveAttribute('aria-selected', 'true');
+  await expect(path).toContainText('Dev');
+  await expect(path).not.toContainText('Reading');
+
+  await page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' }).click();
+  // The page is not saved yet, so there is no bookmark row to locate.
+  await expect(page.getByTestId('current-page-locate-bookmark')).toHaveCount(0);
+
+  const libraryCrumb = page.locator(
+    `[data-testid="current-page-breadcrumb-segment"][data-folder-id="${libraryId}"]`,
+  );
+  await libraryCrumb.click();
+  const libraryRow = page.locator(`[data-folder-trigger="${libraryId}"]`);
+  await expect(libraryRow).toBeFocused();
+  await expect(libraryRow).toHaveAttribute('aria-selected', 'true');
+  await expect(path).toContainText(ROOT);
+
+  // Revealing a crumb keeps the existing shortcut: Enter saves into the focused folder.
+  await page.keyboard.press('Enter');
+  await expect.poll(() => childCount(extensionWorker, libraryId)).toBe(1);
 });

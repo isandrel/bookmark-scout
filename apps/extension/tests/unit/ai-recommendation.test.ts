@@ -68,6 +68,15 @@ beforeEach(() => {
   vi.spyOn(fakeBrowser.bookmarks, 'removeTree').mockImplementation((id) =>
     vi.mocked(deleteBookmark)(id),
   );
+  vi.spyOn(fakeBrowser.bookmarks, 'get').mockImplementation((async (id) => [
+    { id, parentId: 'agents', title: 'Already saved', url: bookmark.url },
+  ]) as typeof fakeBrowser.bookmarks.get);
+  vi.spyOn(fakeBrowser.bookmarks, 'update').mockImplementation((async (id, changes) => ({
+    id,
+    parentId: 'agents',
+    title: changes.title ?? 'Already saved',
+    url: bookmark.url,
+  })) as typeof fakeBrowser.bookmarks.update);
 });
 
 describe('[mocked provider contract] folder recommendations', () => {
@@ -329,6 +338,29 @@ describe('recommended folder bookmark creation', () => {
 
     expect(result.status).toBe('duplicate');
     expect(result.bookmarkId).toBe('saved');
+    expect(result.titleUpdated).toBeUndefined();
+    expect(createBookmark).not.toHaveBeenCalled();
+  });
+
+  it('renames the existing bookmark when the popup title changed', async () => {
+    vi.mocked(getBookmarkChildren).mockResolvedValue([
+      { id: 'saved', parentId: 'agents', title: 'Already saved', url: bookmark.url },
+    ]);
+
+    const result = await createRecommendedFolderBookmark(
+      recommendation('E2E Parent/Agents'),
+      { ...bookmark, title: 'Renamed page' },
+      folderTree([
+        {
+          id: 'parent',
+          title: 'E2E Parent',
+          children: [{ id: 'agents', parentId: 'parent', title: 'Agents', children: [] }],
+        },
+      ]),
+    );
+
+    expect(result).toMatchObject({ status: 'duplicate', bookmarkId: 'saved', titleUpdated: true });
+    expect(fakeBrowser.bookmarks.update).toHaveBeenCalledWith('saved', { title: 'Renamed page' });
     expect(createBookmark).not.toHaveBeenCalled();
   });
 

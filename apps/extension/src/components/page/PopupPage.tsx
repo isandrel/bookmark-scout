@@ -14,11 +14,39 @@ import {
   useRef,
   useState,
 } from 'react';
+import {
+  type CurrentPageBookmark,
+  findSavedTitle,
+  savedTitleBeforeTree,
+} from '@/components/bookmark/CurrentPageLine';
+import type { BookmarkEditTarget } from '@/components/bookmarks/BookmarkEditDialog';
+import { deleteBookmarksWithUndo } from '@/hooks/use-bookmark-deletion';
 import type { BookmarkTreeNode, DragOperation, FaviconDisplay } from '@/types';
 import '@/styles/popup.scss';
 
 /** Id of the placeholder row that holds the new-folder input. */
 const NEW_FOLDER_PLACEHOLDER_ID = 'temp-folder';
+
+/** `sidePanel.close()` landed after the browser typings WXT ships with. */
+type SidePanelClose = (options: { tabId: number }) => Promise<void>;
+
+function getSidePanelClose(): SidePanelClose | undefined {
+  return (browser.sidePanel as unknown as { close?: SidePanelClose } | undefined)?.close;
+}
+
+/** `action.openPopup()` is present in Chromium and Firefox, but not in every WXT typing. */
+type ActionOpenPopup = () => Promise<void>;
+
+function getActionOpenPopup(): ActionOpenPopup | undefined {
+  return (browser.action as unknown as { openPopup?: ActionOpenPopup } | undefined)?.openPopup;
+}
+
+/** An empty popup sends the extension icon click to the background's side panel router. */
+type ActionSetPopup = (options: { popup: string }) => Promise<void>;
+
+function getActionSetPopup(): ActionSetPopup | undefined {
+  return (browser.action as unknown as { setPopup?: ActionSetPopup } | undefined)?.setPopup;
+}
 
 function focusFolderRow(folderId: string | undefined): void {
   if (!folderId) return;
@@ -50,6 +78,19 @@ function PopupPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const treeRef = useRef<PopupTreeHandle>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);
+  // "As last saved" reveals its folder once the tree renders it, before the user touches scroll.
+  const lastSavedRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
+  // A breadcrumb click reveals the same row later, but focuses it so Enter saves into that folder.
+  const breadcrumbRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
+  const [breadcrumbRevealRequest, setBreadcrumbRevealRequest] = useState(0);
+  // Saving in this page reveals the bookmark itself, not just the folder it went into.
+  const savedBookmarkRevealRef = useRef<{
+    bookmarkId: string;
+    folderId: string;
+    done: boolean;
+  } | null>(null);
+  const [savedBookmarkRevealRequest, setSavedBookmarkRevealRequest] = useState(0);
+  const isSidePanel = window.location.pathname.endsWith('/sidepanel.html');
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
   const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
 
@@ -75,6 +116,7 @@ function PopupPage() {
     setCreatingFolderId,
     setNewFolderName,
     addBookmarkToFolder,
+    renameBookmark,
     createFolder,
     handleDrop,
     toggleExpandAllChildren,
@@ -85,6 +127,7 @@ function PopupPage() {
   const setSearchOptions = useBookmarkStore((state) => state.setSearchOptions);
 
   // Get configurable settings
+  const { setValue: setDefaultSurface } = useSetting('defaultSurface');
   const { value: searchDebounceMs } = useSetting('searchDebounceMs');
   // Off while the setting is off or, in Firefox, while data sharing for AI is not allowed.
   const aiEnabled = useEffectiveSetting('aiEnabled');
@@ -119,12 +162,35 @@ function PopupPage() {
   const folderMatchWeights = useFolderMatchWeights();
   const { value: recentFolders } = useStoredValue(recentFoldersValue);
   const recentFolderIds = useMemo(() => recentFolders.map((folder) => folder.id), [recentFolders]);
+  // The breadcrumb starts at the most recently used folder, which is the same state the recent
+  // chips show after a quick save. Clicks in the tree or a breadcrumb take over from it.
+  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(
+    () => recentFolders[0]?.id ?? null,
+  );
+  useEffect(() => {
+    setSelectedFolderId((current) => current ?? recentFolders[0]?.id ?? null);
+  }, [recentFolders]);
   const setExpandFoldersOnSearch = useBookmarkStore((state) => state.setExpandFoldersOnSearch);
   const { value: aiAutoTriggerOnOpen, isLoading: aiAutoTriggerLoading } =
     useSetting('aiAutoTriggerOnOpen');
   const [aiLoading, setAILoading] = useState(false);
   const [aiRecommendations, setAIRecommendations] = useState<FolderRecommendation[]>([]);
   const [currentTabInfo, setCurrentTabInfo] = useState<{ title: string; url: string } | null>(null);
+  const currentPage = useCurrentPage();
+  const [customPageTitle, setCustomPageTitle] = useState<string | null>(null);
+  // An already saved page keeps the name it was saved under, not the tab's current title. The
+  // tree is empty on the first frame, so that name comes from the preload until it arrives.
+  const savedTitle = useMemo(() => {
+    const url = currentPage?.url;
+    if (!url) return undefined;
+    return folders.length === 0 ? savedTitleBeforeTree(url) : findSavedTitle(folders, url);
+  }, [currentPage?.url, folders]);
+  const defaultSaveTitle = savedTitle || currentPage?.title || '';
+  // A different page or a different saved name gets its own default; an edit lasts for this one.
+  useEffect(() => {
+    setCustomPageTitle(null);
+  }, [currentPage?.title, currentPage?.url, defaultSaveTitle]);
+  const saveTitle = customPageTitle ?? defaultSaveTitle;
   const [pendingNewFolder, setPendingNewFolder] = useState<FolderRecommendation | null>(null);
   const [newFolderSaving, setNewFolderSaving] = useState(false);
   const [newFolderError, setNewFolderError] = useState<string | null>(null);
@@ -146,6 +212,7 @@ function PopupPage() {
   const { value: storedSections } = useSetting('popupSections');
   const sections = useMemo(() => getPopupSections(storedSections), [storedSections]);
   const { value: expandOnOpen } = useSetting('popupExpandOnOpen');
+  const { value: foldersOnly, setValue: setFoldersOnly } = useSetting('popupFoldersOnly');
 
   // Debounce search query using configurable delay
   const debouncedQuery = useDebounce(query, searchDebounceMs);
@@ -161,9 +228,67 @@ function PopupPage() {
   // and the remembered folders are read before the first render (`preloadPopupPage`).
   // biome-ignore lint/correctness/useExhaustiveDependencies: only the first load expands folders.
   useEffect(() => {
+    if (expandOnOpen === 'last_saved') {
+      const folderId = getStoredValueStore(popupLastSavedFolderValue).getSnapshot().value;
+      lastSavedRevealRef.current = folderId ? { folderId, done: false } : null;
+      fetchFolders((tree) => lastSavedFolderExpandedIds(tree, folderId));
+      return;
+    }
+    lastSavedRevealRef.current = null;
     const remembered = getStoredValueStore(popupExpandedFoldersValue).getSnapshot().value;
     fetchFolders((tree) => initialExpandedFolders(expandOnOpen, tree, remembered));
   }, [fetchFolders]);
+
+  // The saved folder's path is open in the first tree render; scroll to that row without moving
+  // focus out of the search box. Later refreshes and searches leave the user's scroll alone.
+  useEffect(() => {
+    const reveal = lastSavedRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    if (!expandedFolders.includes(reveal.folderId)) return;
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.scrollToRow(reveal.folderId);
+    reveal.done = true;
+  }, [activeQuery, expandedFolders, isLoading]);
+
+  // A breadcrumb segment only needs its ancestors open to be a visible row; focusing it keeps the
+  // existing shortcut rule ("Enter saves into the focused folder") true after the jump.
+  useEffect(() => {
+    const reveal = breadcrumbRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    const ancestors = (findFolderPath(folders, reveal.folderId) ?? [])
+      .slice(0, -1)
+      .map((segment) => segment.id);
+    if (!ancestors.every((id) => expandedFolders.includes(id))) return;
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.focusRow(reveal.folderId);
+    reveal.done = true;
+  }, [activeQuery, breadcrumbRevealRequest, expandedFolders, folders, isLoading]);
+
+  // A save made here focuses its bookmark row once the tree shows it, expanding the whole path
+  // first; unlike the breadcrumb's folder row, a bookmark needs its own folder open too.
+  useEffect(() => {
+    const reveal = savedBookmarkRevealRef.current;
+    if (!reveal || reveal.done || isLoading || activeQuery) return;
+    if (!findNode(folders, reveal.bookmarkId)) return;
+    const path = (findFolderPath(folders, reveal.folderId) ?? []).map((segment) => segment.id);
+    if (!path.every((id) => expandedFolders.includes(id))) {
+      setExpandedFolders((prev) => [...new Set([...prev, ...path])]);
+      return;
+    }
+    const tree = treeRef.current;
+    if (!tree) return;
+    tree.focusRow(reveal.bookmarkId, 'center');
+    reveal.done = true;
+  }, [
+    activeQuery,
+    expandedFolders,
+    folders,
+    isLoading,
+    savedBookmarkRevealRequest,
+    setExpandedFolders,
+  ]);
 
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {
@@ -179,6 +304,23 @@ function PopupPage() {
 
   // Its title differs per browser and language, so it is read from the tree.
   const barTitle = useMemo(() => findBookmarksBarFolder(folders)?.title, [folders]);
+
+  // A stale recent id (the folder was deleted elsewhere) falls back to the bookmarks bar, or the
+  // first permanent folder in browsers without one, so there is always a path to show.
+  const defaultFolderId = useMemo(
+    () => findBookmarksBarFolder(folders)?.id ?? getTopLevelBookmarkNodes(folders)[0]?.id ?? null,
+    [folders],
+  );
+  const activeFolderId = useMemo(
+    () =>
+      selectedFolderId && findNode(folders, selectedFolderId) ? selectedFolderId : defaultFolderId,
+    [defaultFolderId, folders, selectedFolderId],
+  );
+  const selectedFolderFallback = useMemo(() => {
+    const recent = recentFolders.find((folder) => folder.id === activeFolderId);
+    if (!recent) return undefined;
+    return { id: recent.id, path: [{ id: recent.id, title: recent.title }] };
+  }, [activeFolderId, recentFolders]);
 
   const favicon = useMemo<FaviconDisplay>(
     () => ({ show: showFavicons, size: faviconSize }),
@@ -260,7 +402,7 @@ function PopupPage() {
   const withToast = useCallback(
     async (
       operation: () => Promise<BookmarkOperationResult>,
-      successTitle: string,
+      successTitle: string | ((result: BookmarkOperationResult) => string),
       errorTitle: string,
       successNote?: (result: BookmarkOperationResult) => string | undefined,
     ) => {
@@ -276,7 +418,7 @@ function PopupPage() {
       }
       const note = successNote?.(result);
       toast.success({
-        title: successTitle,
+        title: typeof successTitle === 'function' ? successTitle(result) : successTitle,
         description: note ? `${result.message} ${note}` : result.message,
       });
       return true;
@@ -284,14 +426,62 @@ function PopupPage() {
     [],
   );
 
+  /** Closes this side panel after a save; the toolbar popup has no window to close. */
+  const closeThisSidePanel = useCallback(async () => {
+    if (!isSidePanel) return;
+    const close = getSidePanelClose();
+    if (close) {
+      try {
+        const tab = await getCurrentTab();
+        if (tab.id !== undefined) {
+          await close({ tabId: tab.id });
+          return;
+        }
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to close the side panel');
+      }
+    }
+    window.close();
+  }, [isSidePanel]);
+
+  /** "As last saved": remember only the folder a successful save targeted. */
+  const rememberLastSavedFolderOnSave = useCallback(
+    async (folderId: string) => {
+      if (expandOnOpen !== 'last_saved') return;
+      try {
+        await rememberLastSavedFolder(folderId);
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to remember the last saved folder');
+      }
+    },
+    [expandOnOpen],
+  );
+
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
-    async (folderId: string) => {
+    async (folderId: string, titleOverride = saveTitle) => {
+      let result: BookmarkOperationResult | undefined;
       const success = await withToast(
-        () => addBookmarkToFolder(folderId),
-        t('toast_bookmarkAdded'),
+        async () => {
+          result = await addBookmarkToFolder(folderId, titleOverride);
+          return result;
+        },
+        (operation) => t(operation.titleUpdated ? 'toast_bookmarkTitleUpdated' : 'toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
+      if (result?.bookmarkId) {
+        // A search filters the row away; leave it before asking the tree to focus the bookmark.
+        if (activeQuery) {
+          setQuery('');
+          setDebouncedQuery('');
+        }
+        savedBookmarkRevealRef.current = {
+          bookmarkId: result.bookmarkId,
+          folderId,
+          done: false,
+        };
+        setSavedBookmarkRevealRequest((request) => request + 1);
+      }
       if (success) {
         try {
           const folder = await getBookmark(folderId);
@@ -299,10 +489,40 @@ function PopupPage() {
         } catch (error) {
           bookmarkLogger.error({ error }, 'Failed to track recent folder');
         }
+        await rememberLastSavedFolderOnSave(folderId);
+        void closeThisSidePanel();
       }
       return success;
     },
-    [addBookmarkToFolder, withToast],
+    [
+      activeQuery,
+      addBookmarkToFolder,
+      closeThisSidePanel,
+      rememberLastSavedFolderOnSave,
+      saveTitle,
+      setDebouncedQuery,
+      setQuery,
+      withToast,
+    ],
+  );
+
+  /** Writing an edited title back needs no save click: leaving the field commits it. */
+  const handleTitleCommit = useCallback(
+    async (nextTitle: string, savedBookmarks: readonly CurrentPageBookmark[]) => {
+      const saved = savedBookmarks[0];
+      const title = nextTitle.trim();
+      if (!title) {
+        setCustomPageTitle(null);
+        return;
+      }
+      if (!saved || title === saved.title) {
+        if (saved) setCustomPageTitle(null);
+        return;
+      }
+      const result = await renameBookmark(saved.id, title);
+      if (result.success) setCustomPageTitle(null);
+    },
+    [renameBookmark],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -311,9 +531,71 @@ function PopupPage() {
     });
   }, []);
 
+  const handleOpenSidePanel = useCallback(async () => {
+    if (!browser.sidePanel?.open) return;
+    try {
+      const tab = await getCurrentTab();
+      if (tab.id === undefined) throw new Error(t('popup_openSidePanelFailed'));
+      await browser.sidePanel.open({ tabId: tab.id });
+      const setPopup = getActionSetPopup();
+      if (setPopup) {
+        try {
+          await setPopup({ popup: '' });
+        } catch (error) {
+          bookmarkLogger.error({ error }, 'Failed to disable the action popup');
+        }
+      }
+      try {
+        await setDefaultSurface('sidePanel');
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to remember the side panel surface');
+      }
+      window.close();
+    } catch (error) {
+      toast.error({
+        title: t('popup_openSidePanelFailed'),
+        description: getErrorMessage(error),
+      });
+    }
+  }, [setDefaultSurface]);
+
+  const handleOpenPopup = useCallback(async () => {
+    const openPopup = getActionOpenPopup();
+    if (!openPopup) {
+      toast.error({
+        title: t('popup_openPopupFailed'),
+        description: t('popup_openPopupFailed'),
+      });
+      return;
+    }
+    try {
+      const setPopup = getActionSetPopup();
+      if (setPopup) {
+        try {
+          await setPopup({ popup: 'popup.html' });
+        } catch (error) {
+          bookmarkLogger.error({ error }, 'Failed to restore the action popup');
+        }
+      }
+      await openPopup();
+      try {
+        await setDefaultSurface('popup');
+      } catch (error) {
+        bookmarkLogger.error({ error }, 'Failed to remember the popup surface');
+      }
+      await closeThisSidePanel();
+    } catch (error) {
+      toast.error({
+        title: t('popup_openPopupFailed'),
+        description: getErrorMessage(error),
+      });
+    }
+  }, [closeThisSidePanel, setDefaultSurface]);
+
   /** Saves the current page into a folder, asking for tab access first where the page lacks it. */
   const saveCurrentPage = useCallback(
     async (folderId: string): Promise<boolean> => {
+      setSelectedFolderId(folderId);
       try {
         const saved = await runWithCurrentTab(async () => {
           await getCurrentTab();
@@ -348,6 +630,50 @@ function PopupPage() {
       ),
     [setExpandedFolders],
   );
+  const selectFolderFromBreadcrumb = useCallback(
+    (folderId: string) => {
+      setSelectedFolderId(folderId);
+      // A search filters the tree, so leave it before revealing the row the crumb points at.
+      if (activeQuery) {
+        setQuery('');
+        setDebouncedQuery('');
+      }
+      const ancestors = (findFolderPath(folders, folderId) ?? [])
+        .slice(0, -1)
+        .map((segment) => segment.id);
+      if (ancestors.length > 0) {
+        setExpandedFolders((prev) => [...new Set([...prev, ...ancestors])]);
+      }
+      breadcrumbRevealRef.current = { folderId, done: false };
+      setBreadcrumbRevealRequest((request) => request + 1);
+    },
+    [activeQuery, folders, setDebouncedQuery, setExpandedFolders, setQuery],
+  );
+
+  /** Reveals the saved page's own row, opening every folder in its path first. */
+  const locateBookmark = useCallback(
+    (bookmark: CurrentPageBookmark) => {
+      const folderId = bookmark.path.at(-1)?.id;
+      if (folderId) setSelectedFolderId(folderId);
+      // A search filters the row away; leave it before asking the tree to focus the bookmark.
+      if (activeQuery) {
+        setQuery('');
+        setDebouncedQuery('');
+      }
+      const path = bookmark.path.map((segment) => segment.id);
+      if (path.length > 0) {
+        setExpandedFolders((prev) => [...new Set([...prev, ...path])]);
+      }
+      savedBookmarkRevealRef.current = {
+        bookmarkId: bookmark.id,
+        folderId: folderId ?? '',
+        done: false,
+      };
+      setSavedBookmarkRevealRequest((request) => request + 1);
+    },
+    [activeQuery, setDebouncedQuery, setExpandedFolders, setQuery],
+  );
+
   const handleTreeKeyDown = usePopupTreeKeys({
     searchInputRef: inputRef,
     treeRef,
@@ -391,7 +717,7 @@ function PopupPage() {
     try {
       const result = await createRecommendedFolderBookmark(
         pendingNewFolder,
-        currentTabInfo,
+        { ...currentTabInfo, title: saveTitle || currentTabInfo.title },
         folders,
       );
       await fetchFolders();
@@ -405,11 +731,19 @@ function PopupPage() {
       const path = result.folderTitles
         .map((title) => truncateText(getBookmarkDisplayTitle(title), truncateLength))
         .join(FOLDER_PATH_SEPARATOR);
-      if (result.status === 'duplicate') {
+      if (result.status === 'duplicate' && !result.titleUpdated) {
         // Nothing changed, like saving a page into a folder that already has it.
         toast({
           title: t('ai_newFolderDuplicate'),
           description: t('ai_newFolderDuplicateDesc', path),
+        });
+      } else if (result.titleUpdated) {
+        toast.success({
+          title: t('toast_bookmarkTitleUpdated'),
+          description: t('toast_bookmarkTitleUpdatedDesc', [
+            path,
+            saveTitle || currentTabInfo?.title || '',
+          ]),
         });
       } else {
         toast.success({
@@ -420,12 +754,21 @@ function PopupPage() {
       setPendingNewFolder(null);
       setAIRecommendations([]);
       setCurrentTabInfo(null);
+      void closeThisSidePanel();
     } catch (error) {
       setNewFolderError(describeRecommendedFolderError(error));
     } finally {
       setNewFolderSaving(false);
     }
-  }, [currentTabInfo, fetchFolders, folders, pendingNewFolder, truncateLength]);
+  }, [
+    closeThisSidePanel,
+    currentTabInfo,
+    fetchFolders,
+    folders,
+    pendingNewFolder,
+    saveTitle,
+    truncateLength,
+  ]);
 
   // Add temporary folder to tree
   const addTemporaryFolder = useCallback(
@@ -484,6 +827,30 @@ function PopupPage() {
   const restoreFocusAfterRender = useCallback(() => {
     requestAnimationFrame(() => restoreFocus());
   }, [restoreFocus]);
+
+  /** The pencil on a tree row edits the same fields as the manager's Edit dialog. */
+  const [editTarget, setEditTarget] = useState<BookmarkEditTarget | null>(null);
+  const handleEditNode = useCallback(
+    (node: BookmarkTreeNode) => {
+      rememberFocus(node.parentId);
+      setEditTarget({
+        mode: 'edit',
+        bookmark: {
+          type: node.children !== undefined ? ItemTypeEnum.Folder : ItemTypeEnum.Link,
+          id: node.id,
+          parentId: node.parentId,
+          title: node.title,
+          url: node.url,
+          folderPath: '',
+        },
+      });
+    },
+    [rememberFocus],
+  );
+  const handleEditClose = useCallback(() => {
+    setEditTarget(null);
+    restoreFocusAfterRender();
+  }, [restoreFocusAfterRender]);
 
   const handleAddFolder = useCallback(
     (folderId: string) => {
@@ -583,15 +950,28 @@ function PopupPage() {
     [rememberFocus, requestDeletion, restoreFocusAfterRender],
   );
 
+  // The folders-only button hides bookmark rows after search filtering, so folder matches stay
+  // searchable while the tree itself only shows the path to each folder.
+  const visibleFilteredFolders = useMemo(
+    () => (foldersOnly ? foldersOnlyTree(filteredFolders) : filteredFolders),
+    [filteredFolders, foldersOnly],
+  );
   const sortedFolders = useMemo(() => {
     const visibleFolders = creatingFolderId
-      ? addTemporaryFolder(filteredFolders, creatingFolderId)
-      : filteredFolders;
+      ? addTemporaryFolder(visibleFilteredFolders, creatingFolderId)
+      : visibleFilteredFolders;
 
     return sortBookmarkTree(getTopLevelBookmarkNodes(visibleFolders), sortOrder, folders, {
       groupFolders: groupByFolders,
     });
-  }, [addTemporaryFolder, creatingFolderId, filteredFolders, folders, groupByFolders, sortOrder]);
+  }, [
+    addTemporaryFolder,
+    creatingFolderId,
+    folders,
+    groupByFolders,
+    sortOrder,
+    visibleFilteredFolders,
+  ]);
 
   const totalSearchMatches = useMemo(
     () => (activeQuery ? countSearchMatches(sortedFolders) : 0),
@@ -661,7 +1041,34 @@ function PopupPage() {
 
   /** Each part below the search row, drawn in the order of `sections`. */
   const sectionContent: Record<PopupSection, ReactNode> = {
-    currentPage: <CurrentPageLine folders={folders} />,
+    currentPage: (
+      <CurrentPageLine
+        folders={folders}
+        page={currentPage}
+        title={saveTitle}
+        onTitleChange={setCustomPageTitle}
+        onTitleCommit={handleTitleCommit}
+        selectedFolderId={activeFolderId}
+        onSelectFolder={selectFolderFromBreadcrumb}
+        onLocateBookmark={locateBookmark}
+        selectedFolderFallback={selectedFolderFallback}
+        onRemoveBookmark={(bookmark) => {
+          rememberFocus(bookmark.path.at(-1)?.id);
+          // The Undo toast is the confirmation here; skip the extra dialog.
+          void deleteBookmarksWithUndo(
+            [
+              {
+                id: bookmark.id,
+                title: bookmark.title,
+                type: 'bookmark',
+                ...(currentPage?.url ? { url: currentPage.url } : {}),
+              },
+            ],
+            { onChanged: refreshFolders, recordHistory: true },
+          ).then(restoreFocusAfterRender);
+        }}
+      />
+    ),
     activeJobs: <ActiveJobsLine />,
     // A quick save made on a page that could not show its notification.
     quickSaveResult: <QuickSaveResultPanel />,
@@ -678,7 +1085,7 @@ function PopupPage() {
       aiRecommendations.length > 0 ? (
         <AISuggestionsPanel
           recommendations={aiRecommendations}
-          pageTitle={currentTabInfo?.title ?? ''}
+          pageTitle={saveTitle || currentTabInfo?.title || ''}
           barTitle={barTitle}
           truncateLength={truncateLength}
           onSelect={handleAddToFolder}
@@ -765,11 +1172,13 @@ function PopupPage() {
                 onAddFolder={handleAddFolder}
                 onDeleteFolder={(node) => handleDeleteRequest(node, 'folder')}
                 onDeleteBookmark={(node) => handleDeleteRequest(node, 'bookmark')}
+                onEdit={handleEditNode}
                 onCreateFolder={handleCreateFolder}
                 onCancelCreateFolder={handleCancelCreateFolder}
                 onNewFolderNameChange={setNewFolderName}
                 onToggleExpandAllChildren={toggleExpandAllChildren}
                 expandedIds={expandedFolders}
+                foldersOnly={foldersOnly}
                 onOpen={opener.open}
                 privateWindowsAllowed={privateWindowsAllowed}
                 canReorder={canReorder}
@@ -781,6 +1190,8 @@ function PopupPage() {
                   roots={displayFolders}
                   expandedIds={expandedFolders}
                   setFolderExpanded={setFolderExpanded}
+                  selectedFolderId={activeFolderId}
+                  onSelectFolder={setSelectedFolderId}
                   scrollRef={treeScrollRef}
                   onKeyDown={handleTreeKeyDown}
                   handleRef={treeRef}
@@ -834,8 +1245,8 @@ function PopupPage() {
   }
 
   return (
-    <div className="flex flex-col h-full w-full min-h-0 overflow-hidden">
-      <div className="flex flex-col h-full overflow-hidden">
+    <div className="relative flex h-full w-full min-h-0 flex-col overflow-hidden">
+      <div className="flex h-full flex-col overflow-hidden">
         <BookmarkSearch
           query={query}
           onQueryChange={setQuery}
@@ -847,6 +1258,10 @@ function PopupPage() {
           onAIRecommend={aiReady ? recommendForCurrentPage : undefined}
           onAskAI={askAIReady ? () => setAskAIOpen(true) : undefined}
           onOpenManager={handleOpenManager}
+          onToggleSurface={isSidePanel ? handleOpenPopup : handleOpenSidePanel}
+          isSidePanel={isSidePanel}
+          foldersOnly={foldersOnly}
+          onToggleFoldersOnly={() => void setFoldersOnly(!foldersOnly)}
           searchOptions={searchOptions}
           onSearchOptionsChange={setSearchOptions}
           searchHistory={searchHistory.history}
@@ -859,6 +1274,7 @@ function PopupPage() {
           <Fragment key={section}>{sectionContent[section]}</Fragment>
         ))}
       </div>
+      <PopupResizeHandle />
       <BookmarkDeleteDialog
         deletion={deletion}
         finalFocus={() => {
@@ -868,10 +1284,18 @@ function PopupPage() {
         }}
       />
       <BookmarkOpenDialog opener={opener} />
+      <BookmarkEditDialog
+        target={editTarget}
+        onClose={handleEditClose}
+        onSaved={refreshFolders}
+        contentClassName="w-11/12 max-w-sm p-4"
+      />
       <RecommendedFolderDialog
         recommendation={pendingNewFolder}
         path={pendingFolderPath}
-        bookmark={currentTabInfo}
+        bookmark={
+          currentTabInfo ? { ...currentTabInfo, title: saveTitle || currentTabInfo.title } : null
+        }
         isSaving={newFolderSaving}
         error={newFolderError}
         onOpenChange={(open) => {

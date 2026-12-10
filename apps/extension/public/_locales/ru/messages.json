@@ -11,6 +11,10 @@
         "message": "Введите название папки, чтобы сохранить страницу…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Изменить размер всплывающего окна",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Название папки…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Сохраняемая страница: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Сохраняемая страница:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Другие параметры поиска",
@@ -447,6 +455,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Найти в дереве закладок",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Закладки",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -471,9 +483,41 @@
         "message": "Свернуть все",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Показывать только папки",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Показать все закладки",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Только папки",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Показывать только папки в дереве всплывающего окна и боковой панели, скрывая веб-закладки.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Открыть диспетчер закладок",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Открыть боковую панель",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Не удалось открыть боковую панель.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Открыть всплывающее окно",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Не удалось открыть всплывающее окно.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Не удалось открыть диспетчер закладок",
@@ -766,6 +810,22 @@
     "settings_sectionPopup": {
         "message": "Всплывающее окно",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Открыть по нажатию значка",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Выберите, что открывать по нажатию значка расширения: всплывающее окно или боковую панель. Переключение из всплывающего окна также запоминается.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Всплывающее окно",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Боковая панель",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Уведомления",
@@ -1106,6 +1166,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Название новых папок по умолчанию",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Положение сохранённой закладки",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Куда добавлять новые закладки в папке: в начало или в конец. Действует только для сохранения из всплывающего окна/боковой панели, быстрого сохранения и контекстного меню; запись через ИИ и импорт HTML не меняются.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "В начало",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "В конец",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Ширина всплывающего окна",
@@ -10146,7 +10222,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Сколько указатель должен задержаться на элементе управления, прежде чем появится пояснение",
+        "message": "Сколько указатель должен задержаться на элементе управления, прежде чем появится пояснение; речь идет о кнопке ? в конце поля поиска менеджера, подсказке с полным путем на плашке недавних папок во всплывающем окне/боковой панели и подсказке с полным путем на плашке папки в уведомлении быстрого сохранения; нативную подсказку браузера и карточки сведений о закладках это не затрагивает.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -12454,7 +12530,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве.",
+        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве; «Как при последнем сохранении» раскрывает папку последнего сохранения закладки и её родительские папки, или не раскрывает ничего, если эта папка больше не существует.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -12468,6 +12544,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Как в прошлый раз",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Как при последнем сохранении",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Действия с закладками во всплывающем окне",
@@ -12492,5 +12572,175 @@
     "settings_popupMenusKeep": {
         "message": "Хотя бы одна из команд $1 остаётся видимой.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Закладка переименована",
+        "description": "Страница уже сохранена в папке, поэтому обновлён заголовок закладки."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Закладка в «$folder$» теперь называется «$title$».",
+        "description": "Уведомление после переименования уже сохранённой закладки. folder — папка, title — новое название.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Веб-панель закладок",
+            "description": "Название настройки: Веб-панель закладок"
+        },
+        "settings_webBarDesc": {
+            "message": "Показывает панель закладок на каждой странице и задаёт вид её кнопок",
+            "description": "Описание настройки: Показывает панель закладок на каждой странице и задаёт вид её кнопок"
+        },
+        "settings_sectionWebBar": {
+            "message": "Веб-панель закладок",
+            "description": "Название настройки: Веб-панель закладок"
+        },
+        "settings_webBarEnabled": {
+            "message": "Показывать горизонтальную панель закладок",
+            "description": "Название настройки: Показывать горизонтальную панель закладок"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Закрепить горизонтальную панель закладок вверху веб-страниц",
+            "description": "Описание настройки: Закрепить горизонтальную панель закладок вверху веб-страниц"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Стиль значков",
+            "description": "Название настройки: Стиль значков"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Встроенные SVG-значки или те же значки сайтов, что во всплывающем окне",
+            "description": "Описание настройки: Встроенные SVG-значки или те же значки сайтов, что во всплывающем окне"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "Встроенный SVG",
+            "description": "Название варианта: Встроенный SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Значки сайтов из всплывающего окна",
+            "description": "Название варианта: Значки сайтов из всплывающего окна"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Максимальная ширина кнопки закладки",
+            "description": "Название настройки: Максимальная ширина кнопки закладки"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Длинные заголовки сокращаются до этой ширины",
+            "description": "Описание настройки: Длинные заголовки сокращаются до этой ширины"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 пикс.",
+            "description": "Название варианта: $1 пикс."
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Показывать меню закладок в столбцах",
+            "description": "Название настройки: Показывать меню закладок в столбцах"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Размещать пункты меню в несколько столбцов",
+            "description": "Описание настройки: Размещать пункты меню в несколько столбцов"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Ширина столбца меню",
+            "description": "Название настройки: Ширина столбца меню"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Ширина каждого столбца в меню закладок",
+            "description": "Описание настройки: Ширина каждого столбца в меню закладок"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Строк до разделения на столбцы",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Меню папки остаётся в одном столбце, пока число строк не превысит это значение; высота меню рассчитывается по тому же числу строк.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Открывать меню закладок от левого края",
+            "description": "Название настройки: Открывать меню закладок от левого края"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Наведите указатель рядом с левым краем, чтобы открыть меню",
+            "description": "Описание настройки: Наведите указатель рядом с левым краем, чтобы открыть меню"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Зона у левого края",
+            "description": "Название настройки: Зона у левого края"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Насколько близко к левому краю должен быть указатель",
+            "description": "Описание настройки: Насколько близко к левому краю должен быть указатель"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Открывать меню через",
+            "description": "Название настройки: Открывать меню через"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Как долго указатель должен оставаться в зоне перед открытием",
+            "description": "Описание настройки: Как долго указатель должен оставаться в зоне перед открытием"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Закрывать меню после перемещения",
+            "description": "Название настройки: Закрывать меню после перемещения"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Насколько далеко от левого края нужно отвести указатель для закрытия",
+            "description": "Описание настройки: Насколько далеко от левого края нужно отвести указатель для закрытия"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Показывать новые закладки первыми",
+            "description": "Название настройки: Показывать новые закладки первыми"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Обратить порядок, чтобы самая новая закладка была первой",
+            "description": "Описание настройки: Обратить порядок, чтобы самая новая закладка была первой"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Показывать только значки на панели закладок",
+            "description": "Название настройки: Показывать только значки на панели закладок"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Скрыть заголовки на горизонтальной панели; в меню они остаются",
+            "description": "Описание настройки: Скрыть заголовки на горизонтальной панели; в меню они остаются"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Всегда показывать панель на новой вкладке",
+            "description": "Название настройки: Всегда показывать панель на новой вкладке"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Оставлять панель видимой на новой вкладке даже в режиме наведения",
+            "description": "Описание настройки: Оставлять панель видимой на новой вкладке даже в режиме наведения"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Средний щелчок по папке открывает все закладки",
+            "description": "Название настройки: Средний щелчок по папке открывает все закладки"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Открыть все закладки в папке в новых вкладках средним щелчком",
+            "description": "Описание настройки: Открыть все закладки в папке в новых вкладках средним щелчком"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Режим отображения панели закладок",
+            "description": "Название настройки: Режим отображения панели закладок"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Всегда видна или показывается при наведении",
+            "description": "Описание настройки: Всегда видна или показывается при наведении"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Всегда показывать",
+            "description": "Название варианта: Всегда показывать"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Показывать при наведении",
+            "description": "Название варианта: Показывать при наведении"
+        }
 }

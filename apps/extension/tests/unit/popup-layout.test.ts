@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { initialExpandedFolders } from '@/lib/popup-expansion-storage';
+import { foldersOnlyTree } from '@/lib/bookmark-tree';
+import {
+  initialExpandedFolders,
+  lastSavedFolderExpandedIds,
+} from '@/lib/popup-expansion-storage';
 import {
   getPopupSections,
   getPopupToolbarButtons,
@@ -77,6 +81,52 @@ describe('popup toolbar buttons', () => {
   });
 });
 
+describe('folders only tree view', () => {
+  it('keeps every folder and drops bookmarks, including from a folder with no subfolders', () => {
+    const tree: BookmarkTreeNode[] = [
+      {
+        id: 'root',
+        title: '',
+        children: [
+          {
+            id: 'bar',
+            parentId: 'root',
+            title: 'Bookmarks bar',
+            children: [
+              {
+                id: 'work',
+                parentId: 'bar',
+                title: 'Work',
+                children: [
+                  { id: 'link', parentId: 'work', title: 'A link', url: 'https://a.invalid/' },
+                ],
+              },
+              { id: 'top', parentId: 'bar', title: 'Top link', url: 'https://b.invalid/' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    expect(foldersOnlyTree(tree)).toEqual([
+      {
+        ...tree[0],
+        children: [
+          {
+            ...(tree[0]?.children?.[0] as BookmarkTreeNode),
+            children: [{ id: 'work', parentId: 'bar', title: 'Work', children: [] }],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('is a device setting, off by default', () => {
+    expect(defaultSettings.popupFoldersOnly).toBe(false);
+    expect(getSettingScope('popupFoldersOnly')).toBe('device');
+  });
+});
+
 describe('tree density', () => {
   it('defaults to comfortable rows and reads each density’s metrics from config', () => {
     expect(defaultSettings.treeDensity).toBe('comfortable');
@@ -115,14 +165,32 @@ describe('expand on open', () => {
     },
   ];
 
+  it('offers every Expand on Open choice in English', () => {
+    expect(getSettingsFieldMeta().popupExpandOnOpen.options?.map((option) => option.value)).toEqual([
+      'none',
+      'bookmarks_bar',
+      'last',
+      'last_saved',
+    ]);
+    expect('settings_popupExpandOnOpenSaved' in enMessages).toBe(true);
+  });
+
   it('opens nothing by default', () => {
     expect(defaultSettings.popupExpandOnOpen).toBe('none');
     expect(initialExpandedFolders('none', tree, ['1'])).toEqual([]);
   });
 
-  it('opens the bookmarks bar, or the remembered folders that still exist', () => {
+  it('opens the bookmarks bar, the folders left open last time, or the saved folder path', () => {
     expect(initialExpandedFolders('bookmarks_bar', tree, [])).toEqual(['1']);
     expect(initialExpandedFolders('last', tree, ['10', 'gone', '2'])).toEqual(['10', '2']);
+
+    // "As last saved" resolves one folder id against the current tree and opens its ancestors.
+    expect(initialExpandedFolders('last_saved', tree, ['10'])).toEqual([]);
+    expect(lastSavedFolderExpandedIds(tree, '10')).toEqual(['1', '10']);
+    expect(lastSavedFolderExpandedIds(tree, '2')).toEqual(['2']);
+    // A folder that was deleted or moved out of the tree falls back to opening nothing.
+    expect(lastSavedFolderExpandedIds(tree, 'gone')).toEqual([]);
+    expect(lastSavedFolderExpandedIds(tree, '')).toEqual([]);
   });
 });
 

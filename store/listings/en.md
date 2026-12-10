@@ -101,9 +101,9 @@ CLEAN UP YEARS OF BOOKMARKS
 • Export to HTML, JSON, Markdown, or CSV, with an optional privacy review that can hide private details
 
 WHAT YOUR BROWSER WILL ASK, AND WHY
-At install, the browser asks for one thing: "Read and change your bookmarks", so Bookmark Scout can save, search, and organize them. Anything else is asked for only when you use the feature that needs it, after a short explanation. If you say no, only that feature stays off.
+At install, the browser asks for two things: "Read and change your bookmarks", so Bookmark Scout can save, search, and organize them, and "Read and change all your data on all websites" for the fixed bookmarks bar at the top of web pages. The bar only displays bookmarks supplied by Bookmark Scout; it does not read page text or send page data. Anything else is asked for only when you use the feature that needs it, after a short explanation. If you say no, only that feature stays off.
 • "Read the icons of the websites you visit": when you click Show browser icons on Refresh Site Icons, or turn on Use the browser's icon cache, to show the icons your browser already saved next to your bookmarks
-• "Read and change your data on all example.com sites" (or "on a number of websites"): when you run the Dead Link Checker, Metadata Fetcher, Refresh Site Icons, Index Page Text, or Fetch Covers, for only the sites in that run. A run over more than 20 sites, the Read page content AI setting, and Capture Covers While Browsing ask for "Read and change all your data on all websites"; the pictures Capture Covers While Browsing takes stay on this device. Requests are sent without cookies. Once all websites are allowed, Ask AI can also check whether bookmarked links still work
+• "Read and change your data on all example.com sites" (or "on a number of websites"): when you run the Dead Link Checker, Metadata Fetcher, Refresh Site Icons, Index Page Text, or Fetch Covers, for only the sites in that run. "Read and change all your data on all websites" is already granted at install for the fixed bookmarks bar, so a run over more than 20 sites, the Read page content AI setting, and Capture Covers While Browsing add no new site-access prompt; the pictures Capture Covers While Browsing takes stay on this device. Requests are sent without cookies. Since all websites are already allowed at install for the fixed bookmarks bar, Ask AI can also check whether bookmarked links still work
 • "Read your browsing history": only to save the current page or get folder suggestions from the side panel. The toolbar button and the quick save shortcut need no permission, and Bookmark Scout reads only the open tab's title and address
 • "Communicate with cooperating native applications": only when you turn on Local AI agents (see For developers below)
 The right-click menu is optional too, but has no warning, so the browser adds it without asking.
@@ -182,12 +182,12 @@ Open bookmark manager in the toolbar popup or the sidebar opens a full manager i
 • Select several rows with Cmd+click and Shift+click, copy, cut, and paste with the usual keys, and undo and redo your changes with ⌘Z and ⇧⌘Z on Mac (Ctrl+click, Ctrl+Z, and Ctrl+Shift+Z on Windows and Linux)
 
 WHAT FIREFOX WILL ASK, AND WHY
-At install, Firefox asks for one thing: "Read and modify bookmarks". Anything else is asked for only when you use the feature that needs it, after a short explanation. If you say no, only that feature stays off.
+At install, Firefox asks for two things: "Read and modify bookmarks" and access to all websites for the fixed bookmarks bar at the top of web pages. The bar only displays bookmarks supplied by Bookmark Scout; it does not read page text or send page data. Anything else is asked for only when you use the feature that needs it, after a short explanation. If you say no, only that feature stays off.
 • "Access browser tabs": only to save the current page or get folder suggestions from the sidebar. The toolbar button and the quick save shortcut need no permission
 • Turning on AI: Firefox asks to share "authentication information, bookmarks, browsing activity" (your API key, your bookmarks and folders, and the current page's title and address). Its prompt says the developer wants to collect them; here that means the AI service you chose, which receives them straight from your browser. Nothing reaches Bookmark Scout
-• Read page content: "Access your data for all websites", and sharing "website content" with your AI service
-• Capture Covers While Browsing (off by default), which keeps pictures of the bookmarked pages you open on this device: "Access your data for all websites", with nothing shared
-• Verify Service: access to your AI service's address, and sharing "authentication information" (your API key) with it
+• Read page content: uses the all-site access already granted at install for the fixed bookmarks bar, so no new site-access prompt; still shares "website content" with your AI service
+• Capture Covers While Browsing (off by default), which keeps pictures of the bookmarked pages you open on this device: uses the all-site access already granted at install for the fixed bookmarks bar, so no new site-access prompt, with nothing shared
+• Verify Service: uses the all-site access already granted at install for the fixed bookmarks bar, so no new site-access prompt; still shares "authentication information" (your API key) with it
 
 PRIVACY
 • No account, no analytics, no tracking, no ads

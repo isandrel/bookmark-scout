@@ -21,14 +21,14 @@ Follow the "Release" section of `.agents/skills/extension-store-release/SKILL.md
 
 Automated Chromium tests cover most flows, but test the uploaded artifact once in a fresh Chrome profile with synthetic bookmarks:
 
-- [ ] Install shows only "Read and change your bookmarks".
+- [ ] Install shows "Read and change your bookmarks" and "Read and change all your data on all websites" (for the fixed bookmarks bar at the top of web pages).
 - [ ] Popup: search, folder tree, save the current page (no prompt: the toolbar button grants `activeTab`), delete and Undo.
 - [ ] Side panel opens from Chrome's side panel menu. Saving the current page there explains tab access, then Chrome asks "Read your browsing history"; declining saves nothing.
 - [ ] `chrome://bookmarks` opens the Bookmark Scout manager; the Tools sidebar opens.
-- [ ] Check Dead Links asks for website access on first run, and declining scans nothing.
+- [ ] Check Dead Links uses the all-site access granted at install for the fixed bookmarks bar, with no new prompt; it is still scoped to the sites of the bookmarks in that run.
 - [ ] Right-click a link: no save menu until Right-Click Menu is turned on in Settings; turning it on adds the menu without a prompt.
 - [ ] Turning on Use the browser's icon cache asks to read site icons; icons from the cache appear only after allowing it.
-- [ ] Turning on Capture Covers While Browsing (Settings > Page Details, with Fetch Covers on) explains it first, then asks to "Read and change all your data on all websites"; declining leaves it off.
+- [ ] Turning on Capture Covers While Browsing (Settings > Page Details, with Fetch Covers on) explains it first and uses the all-site access already granted at install for the fixed bookmarks bar, with no new prompt; pictures stay on the device, and turning it off stops capture.
 - [ ] Options: AI is off by default; AI tools in the Tools sidebar say to turn on AI.
 
 ## 3. Store listing tab
@@ -55,10 +55,10 @@ All answers are in [`../privacy-disclosures.md`](../privacy-disclosures.md) and 
 
 ## 5. Reviewer notes ("Test instructions")
 
-No test account or login is needed. The dashboard field (Additional instructions) takes at most 500 characters, so this is the short form; the permission details are in [`../permissions.md`](../permissions.md). In the dashboard since 2026-10-28 (469 characters), with the 0.3.5 package; it replaced the text entered on 2026-10-18, which did not name `<all_urls>`. The Privacy tab justifications from `../permissions.md` (including the new `alarms` one) were pasted the same day:
+No test account or login is needed. The dashboard field (Additional instructions) takes at most 500 characters, so this is the short form; the permission details are in [`../permissions.md`](../permissions.md). In the dashboard since 2026-10-28 (469 characters), with the 0.3.5 package; it replaced the text entered on 2026-10-18, which did not name `<all_urls>`. The text below (493 characters) updates it for the fixed bookmarks bar's install-time all-site access. The Privacy tab justifications from `../permissions.md` (including the new `alarms` one) were pasted the same day:
 
 ```text
-No login needed. Popup: toolbar icon. Manager: chrome://bookmarks (Tools, top right). Alt+Shift+S quick-saves the page. AI is off by default; test it free with Chrome's built-in AI (Settings > AI), Ollama, or your own key. Nothing goes to the developer; with AI on, titles and URLs go straight to the user's provider. Optional permissions are asked only when used; <all_urls> only for opt-in Capture Covers While Browsing (pictures of bookmarked pages, kept on device).
+No login needed. Popup: toolbar icon. Manager: chrome://bookmarks (Tools, top right). Alt+Shift+S quick-saves the page. AI is off by default; test with Chrome's built-in AI (Settings > AI), Ollama, or your own key. Nothing goes to the developer; with AI on, titles and URLs go straight to the provider. Optional permissions are asked only when used; <all_urls> is granted at install for the fixed bookmarks bar, so website tools and Capture Covers While Browsing add no new site-access prompt.
 ```
 
 ## 6. Account and distribution

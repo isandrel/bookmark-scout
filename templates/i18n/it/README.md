@@ -65,8 +65,8 @@ La prossima volta, premi semplicemente {{ shortcuts["commands.quick-save"].both 
 
 Cosa ti chiederà il browser:
 
-- **All'installazione:** *"Leggere e modificare i preferiti".* È l'unica cosa di cui {{ site.name }} ha bisogno per iniziare.
-- **Solo quando usi una funzione che richiede di più**, dopo una breve spiegazione di {{ site.name }}. Ad esempio, il controllo dei link non funzionanti chiede di visitare quei siti web, e il salvataggio dal riquadro laterale chiede di vedere quale scheda è aperta. Se rifiuti, resta disattivata solo quella funzione.
+- **All'installazione:** *"Leggere e modificare i preferiti"* e *"Leggere e modificare tutti i tuoi dati su tutti i siti web".* L'accesso a tutti i siti serve per la barra fissa dei preferiti che {{ site.name }} mostra in alto su ogni pagina web normale; la barra mostra solo i preferiti e non legge la pagina.
+- **Solo quando usi una funzione che richiede di più**, dopo una breve spiegazione di {{ site.name }}. Ad esempio, il salvataggio dal riquadro laterale chiede di vedere quale scheda è aperta, e l'uso della cache delle icone del browser chiede di leggere le icone che il browser ha già salvato. Se rifiuti, resta disattivata solo quella funzione. Gli strumenti per i siti web, **Leggi il contenuto delle pagine** e **Cattura copertine durante la navigazione** non aggiungono nuove richieste: usano l'accesso a tutti i siti già concesso all'installazione per la barra fissa.
 
 Consulta [ogni autorizzazione e il motivo per cui serve]({{ docs_url }}/permissions).
 

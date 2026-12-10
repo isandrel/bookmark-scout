@@ -181,6 +181,17 @@ export const STORAGE_ITEMS = {
     v: 1,
     backup: 'exclude',
   },
+  /**
+   * Local: the folder the last bookmark was saved into from the popup or side panel, for
+   * Expand on Open's "As last saved". Only the id is kept; the path is resolved against the
+   * current tree on open, as with `managerLastFolder`. Folder ids belong to this browser.
+   */
+  popupLastSavedFolder: {
+    area: 'local',
+    name: 'ui.popup-last-saved-folder',
+    v: 1,
+    backup: 'exclude',
+  },
   /** Session: the last quick save, for Undo and Move; gone when the browser closes. */
   quickSave: { area: 'session', name: 'quick-save.last', v: 1, backup: 'exclude' },
   /**
@@ -289,6 +300,8 @@ export const DEVICE_SETTING_KEYS = [
    * The popup and side panel's layout suits one screen as well: their parts and toolbar buttons,
    * row height, and the hover card's details. (Their row menus, like every menu, sync.)
    */
+  'defaultSurface',
+  'popupFoldersOnly',
   'popupSections',
   'popupToolbarButtons',
   'treeDensity',

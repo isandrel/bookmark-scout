@@ -38,6 +38,7 @@ function createPopupHost(overrides: Partial<ActionPopupHost> = {}): ActionPopupH
     addBookmark: vi.fn(),
     addFolder: vi.fn(),
     requestDeletion: vi.fn(),
+    edit: vi.fn(),
     openableUrls: (node) =>
       node.children
         ? node.children.flatMap((child) => (child.url ? [child.url] : []))
@@ -88,18 +89,19 @@ describe('popup row actions', () => {
     expect(getSettingScope('popupFolderMenu')).toBe('lists');
   });
 
-  it('show today’s buttons by default: Delete on a bookmark, four on a folder, the rest in ⋯', () => {
+  it('show today’s buttons by default: Delete and Rename on a row, the rest in ⋯', () => {
     const host = createPopupHost();
     expect(getPopupRowActions('bookmark', [], bookmark, host)).toEqual({
-      buttons: ['delete'],
+      buttons: ['delete', 'edit'],
       more: [['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
-      all: [['delete'], ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
+      all: [['delete', 'edit'], ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
     });
     const folderActions = getPopupRowActions('folder', [], folder, host);
     expect(folderActions.buttons).toEqual([
       'expandSubfolders',
       'addBookmark',
       'addFolder',
+      'edit',
       'delete',
     ]);
     expect(folderActions.more).toEqual([
@@ -129,18 +131,18 @@ describe('popup row actions', () => {
       host,
     );
     // Order within a group follows the setting; groups keep their configured order.
-    expect(actions.all).toEqual([['delete'], ['openInNewWindow', 'openInNewTab']]);
-    expect(actions.buttons).toEqual(['delete']);
-    // Hiding Delete makes the next action the button.
+    expect(actions.all).toEqual([['delete', 'edit'], ['openInNewWindow', 'openInNewTab']]);
+    expect(actions.buttons).toEqual(['delete', 'edit']);
+    // Hiding Delete leaves Rename as the first button, then the next action in the row's menu.
     const onlyNewTab = ['openInNewTab', '!delete', '!openInNewWindow', '!openInPrivateWindow'];
     expect(getPopupRowActions('bookmark', onlyNewTab, bookmark, host)).toEqual({
-      buttons: ['openInNewTab'],
+      buttons: ['edit', 'openInNewTab'],
       more: [],
-      all: [['openInNewTab']],
+      all: [['edit'], ['openInNewTab']],
     });
     // An action the setting does not name was added since it was saved: it shows, in its place.
     expect(getPopupRowActions('bookmark', ['openInNewTab', '!delete'], bookmark, host).all).toEqual(
-      [['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
+      [['edit'], ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
     );
   });
 
@@ -151,6 +153,8 @@ describe('popup row actions', () => {
     expect(getAction('expandSubfolders').popupMenu?.pressed?.(folder, host)).toBe(true);
     expect(getPopupMenuLabel('delete', folder, host)).toBe('Delete folder');
     expect(getPopupMenuLabel('delete', bookmark, host)).toBe('Delete bookmark');
+    expect(getPopupMenuLabel('edit', bookmark, host)).toBe('Rename');
+    expect(getPopupMenuLabel('edit', folder, host)).toBe('Rename');
     expect(getPopupMenuLabel('openInNewTab', folder, host)).toBe('Open all (1)');
     expect(getPopupActionName('addBookmark')).toBe('Add current page');
 
@@ -160,6 +164,8 @@ describe('popup row actions', () => {
     expect(host.open).toHaveBeenLastCalledWith(bookmark, 'tabs');
     getAction('delete').popupMenu?.run(bookmark, host);
     expect(host.requestDeletion).toHaveBeenCalledWith(bookmark);
+    getAction('edit').popupMenu?.run(folder, host);
+    expect(host.edit).toHaveBeenCalledWith(folder);
     getAction('addFolder').popupMenu?.run(folder, host);
     expect(host.addFolder).toHaveBeenCalledWith(folder);
     getAction('expandSubfolders').popupMenu?.run(folder, host);

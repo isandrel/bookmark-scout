@@ -7,11 +7,14 @@ import {
   CaseSensitive,
   ChevronDown,
   ChevronUp,
+  FolderTree,
   History,
   LibraryBig,
   type LucideIcon,
   MessageCircle,
   Moon,
+  PanelLeft,
+  PanelRight,
   Regex,
   Search,
   Settings,
@@ -193,6 +196,14 @@ interface BookmarkSearchProps {
   onAskAI?: () => void;
   /** Opens the bookmark manager in a new tab. */
   onOpenManager?: () => void;
+  /** Switches between the toolbar popup and the side panel. */
+  onToggleSurface?: () => void;
+  /** True when this UI is the side panel, so the button offers to open the popup. */
+  isSidePanel?: boolean;
+  /** Whether the tree currently hides web bookmarks and shows folders only. */
+  foldersOnly: boolean;
+  /** Turns the folders-only tree view on or off. */
+  onToggleFoldersOnly: () => void;
   isAIEnabled?: boolean;
   isAILoading?: boolean;
   searchOptions: SearchOptions;
@@ -215,6 +226,10 @@ export function BookmarkSearch({
   onAIRecommend,
   onAskAI,
   onOpenManager,
+  onToggleSurface,
+  isSidePanel = false,
+  foldersOnly,
+  onToggleFoldersOnly,
   isAIEnabled = false,
   isAILoading = false,
   searchOptions,
@@ -369,6 +384,40 @@ export function BookmarkSearch({
         <LibraryBig className="h-4 w-4" />
       </Button>
     ) : null,
+    openSidePanel:
+      onToggleSurface && (isSidePanel || browser.sidePanel?.open) ? (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="shrink-0"
+          {...sample}
+          data-testid={isSidePanel ? 'popup-open-popup' : 'popup-open-side-panel'}
+          onClick={onToggleSurface}
+          title={t(isSidePanel ? 'popup_openPopup' : 'popup_openSidePanel')}
+          aria-label={t(isSidePanel ? 'popup_openPopup' : 'popup_openSidePanel')}
+        >
+          {isSidePanel ? (
+            <PanelLeft className="h-4 w-4" />
+          ) : (
+            <PanelRight className="h-4 w-4" />
+          )}
+        </Button>
+      ) : null,
+    foldersOnly: (
+      <Button
+        variant="ghost"
+        size="icon"
+        className={cn('shrink-0', foldersOnly && 'bg-accent text-primary')}
+        {...sample}
+        data-testid="popup-folders-only"
+        aria-pressed={foldersOnly}
+        onClick={onToggleFoldersOnly}
+        title={t(foldersOnly ? 'popup_showAllBookmarks' : 'popup_foldersOnly')}
+        aria-label={t(foldersOnly ? 'popup_showAllBookmarks' : 'popup_foldersOnly')}
+      >
+        <FolderTree className="h-4 w-4" />
+      </Button>
+    ),
     openSettings: (
       <Button
         variant="ghost"

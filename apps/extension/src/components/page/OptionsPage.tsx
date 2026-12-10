@@ -54,6 +54,7 @@ function initialCategory(): string {
 const tabIcons: Record<string, React.ReactNode> = {
   essentials: <Star className="h-4 w-4" />,
   appearance: <Palette className="h-4 w-4" />,
+  webBar: <BookMarked className="h-4 w-4" />,
   search: <Search className="h-4 w-4" />,
   behavior: <Settings2 className="h-4 w-4" />,
   ai: <Sparkles className="h-4 w-4" />,

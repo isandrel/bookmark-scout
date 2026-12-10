@@ -239,7 +239,7 @@
       "lede": "Die Erweiterung ist kostenlos, und Sie müssen kein Konto anlegen.",
       "desktopOnly": "Bookmark Scout funktioniert in einem Browser auf dem Computer, nicht auf Smartphones oder Tablets.",
       "add": "Zu {browser} hinzufügen – kostenlos",
-      "permissions": "{browser} fragt bei der Installation nur nach einer Sache: „Deine Lesezeichen lesen und ändern“. Andere Funktionen fragen erst, wenn Sie sie zum ersten Mal verwenden. <docs>Was abgefragt wird und warum</docs>",
+      "permissions": "{browser} fragt bei der Installation nach zwei Dingen: „Deine Lesezeichen lesen und ändern“ und „Alle deine Daten auf allen Websites lesen und ändern“ für die feste Lesezeichenleiste. Andere Funktionen fragen erst, wenn Sie sie zum ersten Mal verwenden. <docs>Was abgefragt wird und warum</docs>",
       "comingSoon": "<b>{browser}</b>: demnächst bei {store}.",
       "advanced": "Für Fortgeschrittene: manuell installieren",
       "advancedLede": "Nutzen Sie dies nur, um Bookmark Scout in einem Browser auszuprobieren, in dessen Store die Erweiterung noch nicht verfügbar ist. Sie laden sie von GitHub herunter, und eine so installierte Kopie aktualisiert sich nicht von selbst.",

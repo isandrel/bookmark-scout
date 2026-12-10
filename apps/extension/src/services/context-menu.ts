@@ -20,6 +20,7 @@ type ContextMenuSettings = {
   entries: Settings['contextMenuEntries'];
   recentMax: number;
   language: Settings['language'];
+  savedBookmarkPosition: Settings['savedBookmarkPosition'];
 };
 
 function toContextMenuSettings(stored: unknown): ContextMenuSettings {
@@ -31,6 +32,7 @@ function toContextMenuSettings(stored: unknown): ContextMenuSettings {
     entries: settings.contextMenuEntries,
     recentMax: settings.contextMenuRecentMax,
     language: settings.language,
+    savedBookmarkPosition: settings.savedBookmarkPosition,
   };
 }
 
@@ -314,7 +316,13 @@ class ContextMenuManager {
       // Create the bookmark, recorded in the History (and undoable with Ctrl+Z in the manager)
       const { result: bookmark } = await recordBookmarkWrites(
         { action: 'add', title: bookmarkTitle },
-        (writer) => writer.create({ parentId: folderId, title: bookmarkTitle, url: saved.url }),
+        (writer) =>
+          writer.create({
+            parentId: folderId,
+            title: bookmarkTitle,
+            url: saved.url,
+            ...(settings.savedBookmarkPosition === 'top' ? { index: 0 } : {}),
+          }),
         { source: 'context_menu' },
       );
 

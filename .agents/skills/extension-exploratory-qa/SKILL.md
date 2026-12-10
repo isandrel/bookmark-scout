@@ -37,7 +37,7 @@ Extension pages: `popup.html` (420×600), `sidepanel.html` (400×900), `bookmark
 - **Harness artifact:** pages open as tabs, so the popup's "current tab" is the extension page itself. Do not report that.
 - **Confirm every bug** through ground truth (`chrome.bookmarks`, `chrome.storage`, downloaded files) or a screenshot you have read.
 - **Read the screenshots.** Layout, clipping, raw message keys, missing numbers in templated text, and untranslated strings only show visually.
-- **Network:** route mocks bypass CORS. For Dead Links and Metadata Fetcher also test against a local HTTP server without CORS headers. Website access is an optional host permission requested on click; headless runs cannot answer the prompt.
+- **Network:** route mocks bypass CORS. For Dead Links and Metadata Fetcher also test against a local HTTP server without CORS headers. Website access is granted at install for the fixed bar's `<all_urls>` content script, so website-tool requests are prompt-free; stub `permissions.request` to exercise the declined path, since headless runs cannot answer a live prompt.
 - **Languages and themes:** repeat key screens in `ja` and `ko` and in dark mode.
 - **Accessibility:** tab through each screen; check focus visibility, labels, and nested buttons.
 - **Downloads:** use a fresh `RUN` (fresh profile) for each download test. Reusing a profile across download steps has crashed Chromium on the download click.

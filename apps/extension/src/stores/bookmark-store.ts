@@ -5,6 +5,7 @@
 
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
+import { getSettings } from '@/lib/settings-storage';
 import type { BookmarkTreeNode, DragOperation } from '@/types';
 
 /** Outcome of a bookmark operation, with a localized description for the toast. */
@@ -15,6 +16,10 @@ export type BookmarkOperationResult = {
   skipped?: boolean;
   /** Nothing happened and nothing needs to be said: a repeated click or a drop in place. */
   silent?: boolean;
+  /** The page was already saved in the folder, and its bookmark title was updated. */
+  titleUpdated?: boolean;
+  /** The bookmark the operation created, kept, or renamed, for callers that reveal its row. */
+  bookmarkId?: string;
 };
 
 /** `expand`/`collapse` open or close every folder of the search results; `null` is automatic. */
@@ -102,7 +107,12 @@ interface BookmarkState {
   setNewFolderName: (name: string) => void;
 
   // Bookmark operations
-  addBookmarkToFolder: (folderId: string) => Promise<BookmarkOperationResult>;
+  addBookmarkToFolder: (
+    folderId: string,
+    titleOverride?: string,
+  ) => Promise<BookmarkOperationResult>;
+  /** Renames one existing bookmark, used when the popup's saved-page title loses focus. */
+  renameBookmark: (id: string, titleOverride: string) => Promise<BookmarkOperationResult>;
   createFolder: (parentId: string, name: string) => Promise<BookmarkOperationResult>;
   handleDrop: (operation: DragOperation) => Promise<BookmarkOperationResult>;
 
@@ -245,7 +255,7 @@ export const useBookmarkStore = create<BookmarkState>()(
       setNewFolderName: (newFolderName) => set({ newFolderName }),
 
       // Bookmark operations
-      addBookmarkToFolder: async (folderId) => {
+      addBookmarkToFolder: async (folderId, titleOverride) => {
         let tab: Browser.tabs.Tab;
         try {
           tab = await getCurrentTab();
@@ -255,20 +265,38 @@ export const useBookmarkStore = create<BookmarkState>()(
         }
 
         // The duplicate check below cannot see a save that has not finished yet, so a double
-        // click, or two clicks before the first save lands, must not start a second save.
-        return runOnce(`add\n${folderId}\n${tab.url ?? ''}`, async () => {
+        // click, or two clicks before the first save lands, must not start a second save. The title
+        // is part of the key: renaming the page and saving again is a different operation.
+        const title = titleOverride?.trim() || tab.title || t('popup_untitled');
+        return runOnce(`add\n${folderId}\n${tab.url ?? ''}\n${title}`, async () => {
           set((state) => ({ addingToFolderIds: [...state.addingToFolderIds, folderId] }));
           try {
             const parentFolder = await getBookmark(folderId);
-            const truncatedTitle = await quoteToastItemTitle(tab.title);
+            const truncatedTitle = await quoteToastItemTitle(title);
             const folderTitle = await quoteToastItemTitle(parentFolder.title);
 
-            // Saving the same page into the same folder twice only creates a duplicate.
+            // Saving the same page into the same folder twice does not create a second bookmark.
+            // A changed title at the top of the popup renames the one that is already there.
             const siblings = tab.url ? await getBookmarkChildren(folderId) : [];
-            if (siblings.some((child) => child.url === tab.url)) {
+            const existing = tab.url ? siblings.find((child) => child.url === tab.url) : undefined;
+            if (existing) {
+              if (title !== existing.title) {
+                await recordBookmarkWrites(
+                  { action: 'edit', title: existing.title },
+                  (writer) => writer.update(existing.id, { title }),
+                );
+                await treeSync.applyChanges([{ type: 'changed', id: existing.id, title }]);
+                return {
+                  success: true,
+                  titleUpdated: true,
+                  bookmarkId: existing.id,
+                  message: t('toast_bookmarkTitleUpdatedDesc', [folderTitle, truncatedTitle]),
+                };
+              }
               return {
                 success: false,
                 skipped: true,
+                bookmarkId: existing.id,
                 message: t('toast_bookmarkAlreadyInFolderDesc', [truncatedTitle, folderTitle]),
               };
             }
@@ -282,10 +310,16 @@ export const useBookmarkStore = create<BookmarkState>()(
               : undefined;
 
             // Recorded like every other change, so the manager's undo can take it back.
-            const title = tab.title || t('popup_untitled');
+            const { savedBookmarkPosition } = await getSettings();
             const { result: created } = await recordBookmarkWrites(
               { action: 'add', title },
-              (writer) => writer.create({ parentId: folderId, title, url: tab.url || '' }),
+              (writer) =>
+                writer.create({
+                  parentId: folderId,
+                  title,
+                  url: tab.url || '',
+                  ...(savedBookmarkPosition === 'top' ? { index: 0 } : {}),
+                }),
             );
             // Shown right away; its event arrives later and finds it already there.
             await treeSync.applyChanges([{ type: 'created', node: created }]);
@@ -293,6 +327,7 @@ export const useBookmarkStore = create<BookmarkState>()(
             const added = t('toast_bookmarkAddedDesc', [truncatedTitle, folderTitle]);
             return {
               success: true,
+              bookmarkId: created.id,
               message: otherFolderTitle
                 ? `${added} ${t('qaPopup_secondCopyNote', otherFolderTitle)}`
                 : added,
@@ -304,6 +339,31 @@ export const useBookmarkStore = create<BookmarkState>()(
             set((state) => ({
               addingToFolderIds: state.addingToFolderIds.filter((id) => id !== folderId),
             }));
+          }
+        });
+      },
+
+      renameBookmark: async (id, titleOverride) => {
+        const title = titleOverride.trim();
+        if (!title) return SILENT_RESULT;
+        return runOnce(`rename\n${id}\n${title}`, async () => {
+          try {
+            const bookmark = await getBookmark(id);
+            if (bookmark.title === title) return SILENT_RESULT;
+            await recordBookmarkWrites(
+              { action: 'edit', title: bookmark.title },
+              (writer) => writer.update(id, { title }),
+            );
+            await treeSync.applyChanges([{ type: 'changed', id, title }]);
+            return {
+              success: true,
+              titleUpdated: true,
+              bookmarkId: id,
+              message: t('toast_bookmarkTitleUpdated'),
+            };
+          } catch (error) {
+            bookmarkLogger.error({ error }, 'Failed to rename bookmark');
+            return { success: false, message: '' };
           }
         });
       },

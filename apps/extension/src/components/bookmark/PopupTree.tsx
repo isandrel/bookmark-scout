@@ -21,10 +21,14 @@ import {
 } from 'react';
 import type { BookmarkTreeNode } from '@/types';
 
-/** Moves focus through rows by id, rendered or not. */
+type RowScrollAlignment = 'auto' | 'start' | 'center' | 'end';
+
+/** Moves focus through rows by id, rendered or not, and reveals rows without taking focus. */
 export type PopupTreeHandle = {
-  /** Scrolls the row into view and focuses it once it is rendered. */
-  focusRow: (id: string) => void;
+  /** Scrolls the row into view with `align` and focuses it once it is rendered. */
+  focusRow: (id: string, align?: RowScrollAlignment) => void;
+  /** Scrolls the row into view without changing focus, for the folder opened on load. */
+  scrollToRow: (id: string) => void;
   /** The row `offset` rows away from `id`, in display order; undefined past either end. */
   rowIdAt: (id: string, offset: number) => string | undefined;
   firstRowId: () => string | undefined;
@@ -55,6 +59,9 @@ type PopupTreeProps = {
   roots: readonly BookmarkTreeNode[];
   expandedIds: readonly string[];
   setFolderExpanded: (folderId: string, expanded: boolean) => void;
+  /** The folder the breadcrumb shows as selected. */
+  selectedFolderId: string | null;
+  onSelectFolder: (folderId: string) => void;
   /** The element that scrolls the tree. */
   scrollRef: RefObject<HTMLElement | null>;
   onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => void;
@@ -65,6 +72,8 @@ export function PopupTree({
   roots,
   expandedIds,
   setFolderExpanded,
+  selectedFolderId,
+  onSelectFolder,
   scrollRef,
   onKeyDown,
   handleRef,
@@ -146,12 +155,17 @@ export function PopupTree({
   useImperativeHandle(
     handleRef,
     () => ({
-      focusRow: (id) => {
+      focusRow: (id, align = 'auto') => {
         const index = indexById.get(id);
         if (index === undefined) return;
         focusedIndexRef.current = index;
-        virtualizer.scrollToIndex(index, { align: 'auto' });
+        virtualizer.scrollToIndex(index, { align });
         setPendingFocusId(id);
+      },
+      scrollToRow: (id) => {
+        const index = indexById.get(id);
+        if (index === undefined) return;
+        virtualizer.scrollToIndex(index, { align: 'center' });
       },
       rowIdAt: (id, offset) => {
         const index = indexById.get(id);
@@ -218,6 +232,8 @@ export function PopupTree({
               {row.kind === 'folder' ? (
                 <FolderRow
                   row={row}
+                  selected={row.node.id === selectedFolderId}
+                  onSelect={() => onSelectFolder(row.node.id)}
                   onToggle={() => setFolderExpanded(row.node.id, !row.expanded)}
                 />
               ) : row.kind === 'bookmark' ? (

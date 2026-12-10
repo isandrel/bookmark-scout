@@ -61,15 +61,15 @@
                     "websiteAccess": {
                         "q": "Controlla link non funzionanti, Recupero metadati, Aggiorna icone dei siti, Indicizza il testo delle pagine o Recupera copertine non hanno analizzato nulla",
                         "a": [
-                            "Questi strumenti richiedono l'accesso ai siti web, che Bookmark Scout non ottiene all'installazione. Il browser lo chiede la prima volta che li esegui e, se rifiuti, non viene analizzato nulla.",
-                            "Esegui di nuovo lo strumento e consenti l'accesso quando il browser lo chiede."
+                            "Questi strumenti usano l'accesso a tutti i siti che Bookmark Scout chiede già all'installazione per la barra dei preferiti fissa, quindi eseguirli non aggiunge nuove richieste di accesso; continuano a rispettare le proprie regole su ambito, cookie e finestre private. Se non è stato analizzato nulla, controlla di non aver revocato l'accesso a tutti i siti nelle impostazioni delle estensioni e che i siti rientrino nell'ambito dello strumento.",
+                            "Esegui di nuovo lo strumento dopo aver ripristinato l'accesso a tutti i siti nelle impostazioni delle estensioni, se lo avevi revocato."
                         ]
                     },
                     "aiSetup": {
                         "q": "Le funzioni IA mancano o non rispondono",
                         "a": [
                             "L'IA è facoltativa e disattivata per impostazione predefinita. Per usarla, attivala nelle Impostazioni alla voce IA, scegli la tua azienda di IA e incolla lì la chiave del tuo account; la guida all'IA nella documentazione spiega dove trovarla. Un programma di IA gratuito sul tuo computer, come Ollama, non richiede alcuna chiave.",
-                            "Fai clic su Verifica servizio per provare la connessione. La prima volta, il browser chiede l'accesso al sito di quel provider; consentilo, così l'estensione può raggiungere il provider."
+                            "Fai clic su Verifica servizio per provare la connessione. Usa l'accesso a tutti i siti concesso all'installazione per la barra dei preferiti fissa, quindi non appare alcuna nuova richiesta di accesso al sito; la richiesta va ancora solo a quel provider."
                         ]
                     }
                 }

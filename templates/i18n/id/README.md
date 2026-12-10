@@ -65,8 +65,8 @@ Lain kali, cukup tekan {{ shortcuts["commands.quick-save"].both }} di halaman te
 
 Yang akan diminta browser Anda:
 
-- **Saat menginstal:** *"Membaca dan mengubah bookmark Anda."* Hanya itu yang dibutuhkan {{ site.name }} untuk mulai bekerja.
-- **Hanya saat Anda memakai fitur yang memerlukan lebih**, setelah penjelasan singkat dari {{ site.name }}. Misalnya, memeriksa link mati meminta izin untuk mengunjungi situs-situs tersebut, dan menyimpan dari panel samping meminta izin untuk melihat tab mana yang sedang terbuka. Jika Anda menolak, hanya fitur itu yang tetap nonaktif.
+- **Saat menginstal:** *"Membaca dan mengubah bookmark Anda"* dan *"Membaca dan mengubah semua data Anda di semua situs web."* Akses ke semua situs itu untuk bilah bookmark tetap yang ditampilkan {{ site.name }} di bagian atas setiap halaman web biasa; bilah ini hanya menampilkan bookmark dan tidak membaca halaman.
+- **Hanya saat Anda memakai fitur yang memerlukan lebih**, setelah penjelasan singkat dari {{ site.name }}. Misalnya, menyimpan dari panel samping meminta izin untuk melihat tab mana yang sedang terbuka, dan cache ikon browser meminta izin untuk membaca ikon yang sudah disimpan browser. Jika Anda menolak, hanya fitur itu yang tetap nonaktif. Alat situs web, **Baca konten halaman**, dan **Tangkap Sampul Saat Menjelajah** tidak menambah permintaan akses baru: semuanya menggunakan akses ke semua situs yang sudah diberikan saat instalasi untuk bilah tetap.
 
 Lihat [setiap izin dan alasan diperlukannya]({{ docs_url }}/permissions).
 

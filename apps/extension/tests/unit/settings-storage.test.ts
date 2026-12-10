@@ -94,7 +94,7 @@ describe('settings validation', () => {
       deadLinksSuccessStatuses: ['200'],
       defaultNewFolderName: '',
     });
-    expect(errors.recentFoldersMax).toBe('Choose a value from 1 to 10.');
+    expect(errors.recentFoldersMax).toBe('Choose a value from 1 to 20.');
     expect(errors.deadLinksSuccessStatuses).toBe(
       'Enter HTTP status codes from 100 to 599, separated by commas.',
     );
@@ -102,7 +102,7 @@ describe('settings validation', () => {
 
     setLanguage('ja');
     const ja = validateSettingsUpdate(defaultSettings, { recentFoldersMax: 0 });
-    expect(ja.errors.recentFoldersMax).toBe('1〜10 の値を選んでください。');
+    expect(ja.errors.recentFoldersMax).toBe('1〜20 の値を選んでください。');
   });
 
   it('reports cross-field errors on the field that changed', () => {

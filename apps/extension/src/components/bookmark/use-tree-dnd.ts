@@ -11,7 +11,14 @@ import {
 } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { dropTargetForExternal } from '@atlaskit/pragmatic-drag-and-drop/external/adapter';
 import { containsURLs } from '@atlaskit/pragmatic-drag-and-drop/utils/contains-ur-ls';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { BookmarkTreeNode, DragData, DragOperation } from '@/types';
 
 /** Classes that `popup.scss` styles while a row is hovered as a drop target. */
@@ -20,6 +27,57 @@ const DROP_CLASSES = {
   intoFolder: 'drop-into-folder',
   indicator: 'drop-indicator',
 } as const;
+
+/** Delay before a stationary press shows the drag cursor. */
+const DRAG_CURSOR_HOLD_MS = 100;
+/** Pointer travel that shows the drag cursor before the hold delay elapses. */
+const DRAG_CURSOR_MOVE_PX = 3;
+
+/**
+ * Keeps the drag cursor off a plain click: `pointerdown` alone changes nothing, and grabbing
+ * starts only after a short hold or once the pointer actually moves. The drag library still
+ * owns the drag itself; this only controls the cursor.
+ */
+export function useDragHandleCursor<T extends HTMLElement>() {
+  const [grabbing, setGrabbing] = useState(false);
+  const stopRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => stopRef.current?.(), []);
+
+  const onPointerDown = useCallback((event: ReactPointerEvent<T>) => {
+    if (event.button !== 0) return;
+    stopRef.current?.();
+
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const timer = window.setTimeout(() => setGrabbing(true), DRAG_CURSOR_HOLD_MS);
+    const onMove = (moveEvent: PointerEvent) => {
+      if (
+        Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) >= DRAG_CURSOR_MOVE_PX
+      ) {
+        window.clearTimeout(timer);
+        setGrabbing(true);
+      }
+    };
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', stop);
+      window.removeEventListener('pointercancel', stop);
+      window.removeEventListener('blur', stop);
+      stopRef.current = null;
+      setGrabbing(false);
+    };
+
+    stopRef.current = stop;
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+    window.addEventListener('blur', stop);
+  }, []);
+
+  return { grabbing, onPointerDown };
+}
 
 type RowRef = (element: HTMLElement | null) => (() => void) | undefined;
 

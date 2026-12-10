@@ -47,6 +47,7 @@ const MENUS_NOTE =
 const POPUP_CUSTOMIZE = 'popup-customize.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
+const WEB_BAR = 'entrypoints/web-bookmarks-bar.content/index.ts';
 
 // Shared test references.
 const CUSTOMIZE_UNIT = 'manager-customize.test.ts';
@@ -273,6 +274,100 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     'Chrome and Edge only; Options hides it in Firefox, which has no icon cache.',
   ),
   faviconSize: tested(POPUP, [popupDisplay]),
+  webBarEnabled: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarIconStyle: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'links use the popup icon source and size, and Hide favicons hides only site icons',
+    ),
+  ]),
+  webBarItemMaxWidth: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarMenuMultiColumn: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarMenuColumnWidth: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarMenuMaxRows: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarHoverMenu: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'hover menu opens from the left edge and closes after moving away',
+    ),
+  ]),
+  webBarHoverEdgePx: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'hover menu opens from the left edge and closes after moving away',
+    ),
+  ]),
+  webBarHoverOpenDelayMs: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'hover menu opens from the left edge and closes after moving away',
+    ),
+  ]),
+  webBarHoverCloseDistancePx: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'hover menu opens from the left edge and closes after moving away',
+    ),
+  ]),
+  webBarNewestFirst: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarIconsOnly: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
+  webBarNewTabAlways: {
+    status: 'unsupported',
+    consumer: WEB_BAR,
+    reason:
+      'Chrome and Edge may not expose their native New Tab Page to content scripts; this keeps the bar visible on new-tab surfaces where it can inject.',
+  },
+  webBarMiddleClickFolder: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'middle-clicking a folder opens its bookmarks in new tabs',
+    ),
+  ]),
+  webBarDisplayMode: tested(WEB_BAR, [
+    e2e(
+      'web-bookmarks-bar.spec.ts',
+      'built-in icons, icons-only, width, ordering, hover mode, and menu columns follow settings',
+    ),
+  ]),
 
   // Search
   searchDebounceMs: tested(POPUP, [
@@ -481,6 +576,10 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     [e2e(POPUP_CUSTOMIZE, 'compact tree density makes popup rows shorter')],
     'Kept on this device.',
   ),
+  popupFoldersOnly: tested('components/bookmark/BookmarkSearch.tsx', [
+    unit('popup-layout.test.ts', 'is a device setting, off by default'),
+    e2e(POPUP_CUSTOMIZE, 'Folders only hides web bookmarks and keeps the folder path'),
+  ]),
   popupSections: tested(
     POPUP,
     [
@@ -768,11 +867,11 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
   popupExpandOnOpen: tested(POPUP, [
     unit(
       'popup-layout.test.ts',
-      'opens the bookmarks bar, or the remembered folders that still exist',
+      'opens the bookmarks bar, the folders left open last time, or the saved folder path',
     ),
     e2e(
       POPUP_CUSTOMIZE,
-      'Expand on Open opens the bookmarks bar, or the folders left open last time',
+      'Expand on Open opens the saved folder path, and opens nothing when that folder is gone',
     ),
   ]),
   pageShortcutOverrides: tested(

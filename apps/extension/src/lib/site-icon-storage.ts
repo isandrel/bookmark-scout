@@ -3,6 +3,7 @@
  * (`https://www.example.com`). They stay in local storage on this device and are never synced.
  * The total size is capped by the `siteIconsMaxCacheKb` setting; the oldest icons go first.
  */
+import { otherWwwHost } from './url-domain';
 
 export type SiteIconEntry = {
   /** A base64 `data:image/...` URL. */
@@ -12,6 +13,51 @@ export type SiteIconEntry = {
 };
 
 export type SiteIconCache = Record<string, SiteIconEntry>;
+
+/** The cache flattened into the two lookups the popup tree and the web bar share. */
+export type SiteIconLookup = {
+  /** Data URL by origin. */
+  byOrigin: Record<string, string>;
+  /** Data URL by hostname, for bookmarks on the same host under another scheme. */
+  byHost: Record<string, string>;
+};
+
+/**
+ * Builds the same lookup the popup store keeps in memory, so the background can resolve icons
+ * for the fixed web bar without loading a React store.
+ */
+export function buildSiteIconLookup(cache: SiteIconCache): SiteIconLookup {
+  const byOrigin: Record<string, string> = {};
+  const byHost: Record<string, string> = {};
+  // Oldest first, https last, so the newest https icon wins for a hostname.
+  const entries = Object.entries(cache).sort(
+    ([leftOrigin, left], [rightOrigin, right]) =>
+      Number(leftOrigin.startsWith('https:')) - Number(rightOrigin.startsWith('https:')) ||
+      left.fetchedAt - right.fetchedAt,
+  );
+  for (const [origin, entry] of entries) {
+    byOrigin[origin] = entry.icon;
+    byHost[new URL(origin).hostname] = entry.icon;
+  }
+  return { byOrigin, byHost };
+}
+
+/**
+ * The saved icon for a page: its exact origin, then the same host under the other scheme, then
+ * the host with or without `www.`.
+ */
+export function lookupSiteIconFromLookup(
+  lookup: SiteIconLookup,
+  pageUrl: string,
+): string | undefined {
+  const origin = getSiteIconOrigin(pageUrl);
+  if (!origin) return undefined;
+  const exact = lookup.byOrigin[origin];
+  if (exact) return exact;
+  const host = new URL(origin).hostname;
+  const alternateHost = otherWwwHost(host);
+  return lookup.byHost[host] ?? lookup.byHost[alternateHost];
+}
 
 /** Raster and SVG icon types the refresh stores; anything else in storage is dropped on read. */
 const SITE_ICON_DATA_URL_PATTERN =

@@ -11,6 +11,10 @@
         "message": "Ordnernamen eingeben, um diese Seite zu speichern…",
         "description": "Popup and side panel search box placeholder: typing a folder name lists folders to save the current page in; the box also searches bookmarks"
     },
+    "popup_resizeHandle": {
+        "message": "Popup-Größe ändern",
+        "description": "Accessible name of the corner handle that resizes the popup by dragging or with the arrow keys"
+    },
     "search_placeholderShort": {
         "message": "Ordnername…",
         "description": "Shorter search box placeholder, used when the popup is too narrow for the full one (popup_searchPlaceholder)"
@@ -22,6 +26,10 @@
     "newcomer_pageToSave": {
         "message": "Zu speichernde Seite: $1",
         "description": "Line under the popup and side panel search box naming the page a folder click saves; $1 is the page title"
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Zu speichernde Seite:",
+        "description": "Label before the editable title of the page the popup will save"
     },
     "newcomer_searchOptions": {
         "message": "Weitere Suchoptionen",
@@ -431,6 +439,10 @@
         "message": "($1)",
         "description": "Number of items in a folder, shown after its name in the popup tree"
     },
+    "popup_locateInTree": {
+        "message": "Im Lesezeichenbaum suchen",
+        "description": "Popup and side panel: button beside the page title that reveals the saved folder, or the selected folder before saving, in the bookmark tree"
+    },
     "popup_bookmarkTree": {
         "message": "Lesezeichen",
         "description": "Popup and side panel: accessible name of the bookmark tree, read by screen readers"
@@ -455,9 +467,41 @@
         "message": "Alle einklappen",
         "description": "Collapse all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Nur Ordner anzeigen",
+        "description": "Toolbar button and accessible label: hide web bookmarks and show only folders in the popup tree"
+    },
+    "popup_showAllBookmarks": {
+        "message": "Alle Lesezeichen anzeigen",
+        "description": "Accessible label for the folders-only button while it is on, offering to show web bookmarks again"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Nur Ordner",
+        "description": "Options > Appearance > Popup: label for the folders-only tree view"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Im Baum des Pop-ups und der Seitenleiste nur Ordner anzeigen und Web-Lesezeichen ausblenden.",
+        "description": "Description of the folders-only popup tree setting"
+    },
     "popup_openManager": {
         "message": "Lesezeichen-Manager öffnen",
         "description": "Popup and side panel button that opens the bookmark manager in a new tab"
+    },
+    "popup_openSidePanel": {
+        "message": "Seitenleiste öffnen",
+        "description": "Popup button that opens the same UI in the browser side panel"
+    },
+    "popup_openSidePanelFailed": {
+        "message": "Seitenleiste konnte nicht geöffnet werden.",
+        "description": "Toast title when the side panel could not be opened"
+    },
+    "popup_openPopup": {
+        "message": "Popup öffnen",
+        "description": "Toolbar button that opens the toolbar popup from the side panel"
+    },
+    "popup_openPopupFailed": {
+        "message": "Popup konnte nicht geöffnet werden.",
+        "description": "Toast title when the toolbar popup could not be opened"
     },
     "popup_openManagerFailed": {
         "message": "Lesezeichen-Manager konnte nicht geöffnet werden",
@@ -750,6 +794,22 @@
     "settings_sectionPopup": {
         "message": "Pop-up",
         "description": "Settings section heading: popup size and how long titles may be"
+    },
+    "settings_defaultSurface": {
+        "message": "Beim Klick auf das Symbol öffnen",
+        "description": "Options label: which surface the action icon opens"
+    },
+    "settings_defaultSurfaceDesc": {
+        "message": "Legt fest, ob das Erweiterungssymbol das Popup oder die Seitenleiste öffnet. Ein Wechsel im Popup merkt sich die Auswahl ebenfalls.",
+        "description": "Description of the default surface setting"
+    },
+    "settings_defaultSurfacePopup": {
+        "message": "Popup",
+        "description": "Default surface option: the toolbar popup"
+    },
+    "settings_defaultSurfaceSidePanel": {
+        "message": "Seitenleiste",
+        "description": "Default surface option: the browser side panel"
     },
     "settings_sectionNotifications": {
         "message": "Benachrichtigungen",
@@ -1090,6 +1150,22 @@
     "settings_defaultFolderNameDesc": {
         "message": "Standardname für neue Ordner",
         "description": "Default folder name setting description"
+    },
+    "settings_savedBookmarkPosition": {
+        "message": "Position gespeicherter Lesezeichen",
+        "description": "Saved bookmark position setting label"
+    },
+    "settings_savedBookmarkPositionDesc": {
+        "message": "Wo neue Lesezeichen im Ordner landen: oben oder unten. Gilt nur für Speichern über Popup/Seitenleiste, Schnellspeichern und Kontextmenü; KI-Schreibvorgänge und HTML-Importe bleiben unverändert.",
+        "description": "Saved bookmark position setting description"
+    },
+    "settings_savedBookmarkPositionTop": {
+        "message": "Oben",
+        "description": "Saved bookmark position option label"
+    },
+    "settings_savedBookmarkPositionBottom": {
+        "message": "Unten",
+        "description": "Saved bookmark position option label"
     },
     "settings_popupWidth": {
         "message": "Pop-up-Breite",
@@ -9518,7 +9594,7 @@
         "description": "Setting label: tooltipDelay"
     },
     "settings_tooltipDelayDesc": {
-        "message": "Wie lange der Zeiger auf einem Bedienelement ruht, bevor die Erklärung erscheint",
+        "message": "Wie lange der Zeiger auf einem Bedienelement ruht, bevor die Erklärung erscheint; gemeint sind die ?-Schaltfläche am Ende des Suchfelds im Manager, der Tooltip mit dem vollständigen Pfad auf einem Chip „Kürzlich verwendete Ordner“ im Popup/Seitenbereich und der Tooltip mit dem vollständigen Pfad auf einem Ordner-Chip in der Schnellspeichern-Benachrichtigung; native Browser-Tooltips und Lesezeichen-Detailkarten bleiben unberührt.",
         "description": "Setting description: tooltipDelay"
     },
     "settings_toastPosition": {
@@ -11406,7 +11482,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät.",
+        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät; „Wie beim letzten Speichern“ öffnet den Ordner der letzten Lesezeichen-Speicherung und seine übergeordneten Ordner, oder keinen, wenn dieser Ordner nicht mehr existiert.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11496,10 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Wie zuletzt",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenSaved": {
+        "message": "Wie beim letzten Speichern",
+        "description": "Expand on Open option: the folder a bookmark was last saved into from the popup or side panel."
     },
     "settings_popupBookmarkMenu": {
         "message": "Lesezeichenaktionen im Pop-up",
@@ -11444,5 +11524,175 @@
     "settings_popupMenusKeep": {
         "message": "Mindestens einer der Befehle $1 bleibt sichtbar.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
-    }
+    },
+    "toast_bookmarkTitleUpdated": {
+        "message": "Lesezeichen umbenannt",
+        "description": "Die Seite war bereits im Ordner gespeichert, daher wurde der Titel des Lesezeichens aktualisiert."
+    },
+    "toast_bookmarkTitleUpdatedDesc":     {
+        "message": "Das Lesezeichen in „$folder$“ heißt jetzt „$title$“.",
+        "description": "Meldung nach dem Umbenennen eines bereits gespeicherten Lesezeichens. folder ist der Ordner, title der neue Titel.",
+        "placeholders": {
+            "folder": {
+                "content": "$1",
+                "example": "Recipes"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Example Domain"
+            }
+        }
+    },
+        "settings_webBar": {
+            "message": "Web-Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Web-Lesezeichenleiste"
+        },
+        "settings_webBarDesc": {
+            "message": "Zeigt die Lesezeichenleiste auf jeder Seite an und legt das Aussehen der Schaltflächen fest",
+            "description": "Einstellungsbeschreibung: Zeigt die Lesezeichenleiste auf jeder Seite an und legt das Aussehen der Schaltflächen fest"
+        },
+        "settings_sectionWebBar": {
+            "message": "Web-Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Web-Lesezeichenleiste"
+        },
+        "settings_webBarEnabled": {
+            "message": "Horizontale Lesezeichenleiste anzeigen",
+            "description": "Einstellungsbezeichnung: Horizontale Lesezeichenleiste anzeigen"
+        },
+        "settings_webBarEnabledDesc": {
+            "message": "Eine horizontale Lesezeichenleiste oben auf Webseiten anheften",
+            "description": "Einstellungsbeschreibung: Eine horizontale Lesezeichenleiste oben auf Webseiten anheften"
+        },
+        "settings_webBarIconStyle": {
+            "message": "Symbolstil",
+            "description": "Einstellungsbezeichnung: Symbolstil"
+        },
+        "settings_webBarIconStyleDesc": {
+            "message": "Integrierte SVG-Symbole oder dieselben Website-Symbole wie im Popup",
+            "description": "Einstellungsbeschreibung: Integrierte SVG-Symbole oder dieselben Website-Symbole wie im Popup"
+        },
+        "settings_webBarIconStyleBuiltin": {
+            "message": "Integriertes SVG",
+            "description": "Optionsbezeichnung: Integriertes SVG"
+        },
+        "settings_webBarIconStylePopup": {
+            "message": "Website-Symbole aus dem Popup",
+            "description": "Optionsbezeichnung: Website-Symbole aus dem Popup"
+        },
+        "settings_webBarItemMaxWidth": {
+            "message": "Maximale Breite der Lesezeichen-Schaltfläche",
+            "description": "Einstellungsbezeichnung: Maximale Breite der Lesezeichen-Schaltfläche"
+        },
+        "settings_webBarItemMaxWidthDesc": {
+            "message": "Lange Titel werden auf diese Breite gekürzt",
+            "description": "Einstellungsbeschreibung: Lange Titel werden auf diese Breite gekürzt"
+        },
+        "settings_webBarWidthPx": {
+            "message": "$1 px",
+            "description": "Optionsbezeichnung: $1 px"
+        },
+        "settings_webBarMenuMultiColumn": {
+            "message": "Lesezeichenmenü in Spalten anzeigen",
+            "description": "Einstellungsbezeichnung: Lesezeichenmenü in Spalten anzeigen"
+        },
+        "settings_webBarMenuMultiColumnDesc": {
+            "message": "Menüeinträge auf mehrere Spalten verteilen",
+            "description": "Einstellungsbeschreibung: Menüeinträge auf mehrere Spalten verteilen"
+        },
+        "settings_webBarMenuColumnWidth": {
+            "message": "Menüspaltenbreite",
+            "description": "Einstellungsbezeichnung: Menüspaltenbreite"
+        },
+        "settings_webBarMenuColumnWidthDesc": {
+            "message": "Breite jeder Spalte im Lesezeichenmenü",
+            "description": "Einstellungsbeschreibung: Breite jeder Spalte im Lesezeichenmenü"
+        },
+        "settings_webBarMenuMaxRows": {
+            "message": "Zeilen bis zum Spaltenumbruch",
+            "description": "Setting label: Rows before menus split into columns"
+        },
+        "settings_webBarMenuMaxRowsDesc": {
+            "message": "Ein Ordnermenü bleibt einspaltig, bis es mehr Zeilen als dieser Wert hat; die Menühöhe richtet sich nach derselben Zeilenzahl.",
+            "description": "Setting description: Folder menu row limit and menu height"
+        },
+        "settings_webBarHoverMenu": {
+            "message": "Lesezeichenmenü vom linken Rand öffnen",
+            "description": "Einstellungsbezeichnung: Lesezeichenmenü vom linken Rand öffnen"
+        },
+        "settings_webBarHoverMenuDesc": {
+            "message": "Zeiger in die Nähe des linken Rands bewegen, um das Menü zu öffnen",
+            "description": "Einstellungsbeschreibung: Zeiger in die Nähe des linken Rands bewegen, um das Menü zu öffnen"
+        },
+        "settings_webBarHoverEdgePx": {
+            "message": "Hotzone am linken Rand",
+            "description": "Einstellungsbezeichnung: Hotzone am linken Rand"
+        },
+        "settings_webBarHoverEdgePxDesc": {
+            "message": "Wie nahe am linken Rand der Zeiger sein muss",
+            "description": "Einstellungsbeschreibung: Wie nahe am linken Rand der Zeiger sein muss"
+        },
+        "settings_webBarHoverOpenDelayMs": {
+            "message": "Menü öffnen nach",
+            "description": "Einstellungsbezeichnung: Menü öffnen nach"
+        },
+        "settings_webBarHoverOpenDelayMsDesc": {
+            "message": "Wie lange der Zeiger in der Zone verweilt, bevor das Menü aufgeht",
+            "description": "Einstellungsbeschreibung: Wie lange der Zeiger in der Zone verweilt, bevor das Menü aufgeht"
+        },
+        "settings_webBarHoverCloseDistancePx": {
+            "message": "Menü nach Bewegung schließen",
+            "description": "Einstellungsbezeichnung: Menü nach Bewegung schließen"
+        },
+        "settings_webBarHoverCloseDistancePxDesc": {
+            "message": "Wie weit der Zeiger sich vom linken Rand entfernen muss, damit das Menü schließt",
+            "description": "Einstellungsbeschreibung: Wie weit der Zeiger sich vom linken Rand entfernen muss, damit das Menü schließt"
+        },
+        "settings_webBarNewestFirst": {
+            "message": "Neu hinzugefügte Lesezeichen zuerst anzeigen",
+            "description": "Einstellungsbezeichnung: Neu hinzugefügte Lesezeichen zuerst anzeigen"
+        },
+        "settings_webBarNewestFirstDesc": {
+            "message": "Reihenfolge umkehren, damit das neueste Lesezeichen zuerst steht",
+            "description": "Einstellungsbeschreibung: Reihenfolge umkehren, damit das neueste Lesezeichen zuerst steht"
+        },
+        "settings_webBarIconsOnly": {
+            "message": "Nur Symbole in der Lesezeichenleiste anzeigen",
+            "description": "Einstellungsbezeichnung: Nur Symbole in der Lesezeichenleiste anzeigen"
+        },
+        "settings_webBarIconsOnlyDesc": {
+            "message": "Titel in der horizontalen Leiste ausblenden; Menüs behalten ihre Titel",
+            "description": "Einstellungsbeschreibung: Titel in der horizontalen Leiste ausblenden; Menüs behalten ihre Titel"
+        },
+        "settings_webBarNewTabAlways": {
+            "message": "Leiste immer auf einem neuen Tab anzeigen",
+            "description": "Einstellungsbezeichnung: Leiste immer auf einem neuen Tab anzeigen"
+        },
+        "settings_webBarNewTabAlwaysDesc": {
+            "message": "Leiste auch im Hover-Modus auf neuen Tabs sichtbar halten",
+            "description": "Einstellungsbeschreibung: Leiste auch im Hover-Modus auf neuen Tabs sichtbar halten"
+        },
+        "settings_webBarMiddleClickFolder": {
+            "message": "Mittelsklick auf einen Ordner öffnet alle Lesezeichen",
+            "description": "Einstellungsbezeichnung: Mittelsklick auf einen Ordner öffnet alle Lesezeichen"
+        },
+        "settings_webBarMiddleClickFolderDesc": {
+            "message": "Alle Lesezeichen eines Ordners per Mittelsklick in neuen Tabs öffnen",
+            "description": "Einstellungsbeschreibung: Alle Lesezeichen eines Ordners per Mittelsklick in neuen Tabs öffnen"
+        },
+        "settings_webBarDisplayMode": {
+            "message": "Anzeigemodus der Lesezeichenleiste",
+            "description": "Einstellungsbezeichnung: Anzeigemodus der Lesezeichenleiste"
+        },
+        "settings_webBarDisplayModeDesc": {
+            "message": "Immer sichtbar oder nur beim Hover anzeigen",
+            "description": "Einstellungsbeschreibung: Immer sichtbar oder nur beim Hover anzeigen"
+        },
+        "settings_webBarDisplayAlways": {
+            "message": "Immer anzeigen",
+            "description": "Optionsbezeichnung: Immer anzeigen"
+        },
+        "settings_webBarDisplayHover": {
+            "message": "Bei Hover anzeigen",
+            "description": "Optionsbezeichnung: Bei Hover anzeigen"
+        }
 }

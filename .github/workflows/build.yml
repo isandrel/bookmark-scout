@@ -1,0 +1,55 @@
+name: Build
+
+# CI builds main and pull requests when the extension is in scope, and Release builds tagged
+# versions. This workflow builds every branch push and can be run on demand without a version,
+# always leaving the packaged extensions as downloadable artifacts.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Extension (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [chrome, firefox, edge]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
+
+      - name: Build and zip for ${{ matrix.target }}
+        run: bunx nx run extension:zip:${{ matrix.target }}
+
+      - name: Check distribution size for ${{ matrix.target }}
+        run: bun run --cwd apps/extension size:check ${{ matrix.target }}
+
+      # A WXT auto-import the bundle left unresolved passes lint and tsc but fails at runtime,
+      # so check the names in the built output as CI does.
+      - name: Check auto-imports for ${{ matrix.target }}
+        run: |
+          output=$(cd apps/extension/dist && ls -d ${{ matrix.target }}-mv*)
+          bun .agents/skills/extension-feature-test/scripts/scan-unresolved-imports.ts apps/extension "dist/$output"
+
+      - name: Upload ${{ matrix.target }} build
+        uses: actions/upload-artifact@v7
+        with:
+          name: extension-${{ matrix.target }}
+          path: |
+            apps/extension/dist/${{ matrix.target }}-mv*/**
+            apps/extension/dist/*-${{ matrix.target }}.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -165,6 +165,55 @@ test('popup follows bookmark changes made elsewhere and keeps expanded folders',
   await expect(page.locator('[data-slot="skeleton"]')).toHaveCount(0);
 });
 
+test('the pencil on a tree row renames folders and bookmarks', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  const seeded = await seedFolder(extensionWorker, 'E2E Rename Row', [
+    { title: 'Rename Link', url: 'https://e2e.invalid/rename' },
+  ]);
+  const search = page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
+  await openPopup(page, extensionId);
+
+  await search.fill('E2E Rename Row');
+  const folder = folderRow(page, 'E2E Rename Row');
+  await expect(folder).toBeVisible();
+  await folder.hover();
+  await folder.getByRole('button', { name: 'Rename' }).click();
+  const folderDialog = page.getByRole('dialog', { name: 'Edit folder' });
+  await expect(folderDialog).toBeVisible();
+  expect(
+    await folderDialog
+      .getByLabel('Name')
+      .evaluate((input) => (input as HTMLInputElement).selectionStart),
+  ).toBe(0);
+  await folderDialog.getByLabel('Name').fill('E2E Renamed Folder');
+  await folderDialog.getByRole('button', { name: 'Save' }).click();
+
+  await search.fill('E2E Renamed Folder');
+  await expect(folderRow(page, 'E2E Renamed Folder')).toBeVisible();
+
+  await search.fill('Rename Link');
+  const bookmark = bookmarkRow(page, 'Rename Link');
+  await bookmark.hover();
+  await bookmark.getByRole('button', { name: 'Rename' }).click();
+  const bookmarkDialog = page.getByRole('dialog', { name: 'Edit bookmark' });
+  await expect(bookmarkDialog).toBeVisible();
+  expect(
+    await bookmarkDialog
+      .getByLabel('Name')
+      .evaluate((input) => (input as HTMLInputElement).selectionStart),
+  ).toBe(0);
+  await bookmarkDialog.getByLabel('Name').fill('Renamed Link');
+  await bookmarkDialog.getByRole('button', { name: 'Save' }).click();
+
+  await search.fill('Renamed Link');
+  await expect(bookmarkRow(page, 'Renamed Link')).toBeVisible();
+  expect(await childTitles(extensionWorker, seeded.folderId)).toEqual(['Renamed Link']);
+});
+
 test('an undo toast paused by hover closes when the undo window expires', async ({
   extensionId,
   extensionWorker,

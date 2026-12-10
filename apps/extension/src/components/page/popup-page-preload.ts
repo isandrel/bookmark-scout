@@ -29,11 +29,12 @@ async function preloadAISetup(): Promise<void> {
   if (usesBuiltin) await getBuiltinAIStatus();
 }
 
-/** The folders "As last left" opens, read only while Expand on Open is set to it. */
+/** The remembered position Expand on Open reads, only while a remembered mode is on. */
 async function preloadExpandedFolders(): Promise<void> {
   await preloadStoredValue(settingsValue);
   const { popupExpandOnOpen } = getStoredValueStore(settingsValue).getSnapshot().value;
   if (popupExpandOnOpen === 'last') await preloadStoredValue(popupExpandedFoldersValue);
+  if (popupExpandOnOpen === 'last_saved') await preloadStoredValue(popupLastSavedFolderValue);
 }
 
 export function preloadPopupPage(): Promise<unknown> {

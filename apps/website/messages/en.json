@@ -239,7 +239,7 @@
       "lede": "It's free, and there is no account to create.",
       "desktopOnly": "Bookmark Scout works in a browser on a computer, not on phones or tablets.",
       "add": "Add to {browser} — free",
-      "permissions": "{browser} asks for just one thing at install: “Read and change your bookmarks.” Other features ask only when you first use them. <docs>What it asks and why</docs>",
+      "permissions": "{browser} asks for two things at install: “Read and change your bookmarks” and “Read and change all your data on all websites” for the fixed bookmarks bar. Other features ask only when you first use them. <docs>What it asks and why</docs>",
       "comingSoon": "<b>{browser}</b>: coming soon to {store}.",
       "advanced": "Advanced: install by hand",
       "advancedLede": "Use this only to try Bookmark Scout in a browser whose store does not list it yet. You download it from GitHub, and a copy installed this way does not update on its own.",

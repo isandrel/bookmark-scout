@@ -5,6 +5,7 @@
  */
 
 import { ChevronRight, Folder } from 'lucide-react';
+import { useDragHandleCursor } from './use-tree-dnd';
 
 /** The new-folder input shown in place of a temporary node. */
 export function NewFolderRow() {
@@ -21,13 +22,28 @@ export function NewFolderRow() {
 }
 
 /** One folder row; render it inside a `PopupTreeProvider`. */
-export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () => void }) {
-  const { rowRef, draggingId, actionHost } = usePopupTree();
+export function FolderRow({
+  row,
+  selected,
+  onSelect,
+  onToggle,
+}: {
+  row: PopupTreeRow;
+  selected: boolean;
+  onSelect: () => void;
+  onToggle: () => void;
+}) {
+  const { rowRef, draggingId, actionHost, foldersOnly, fullNode } = usePopupTree();
   const { node } = row;
+  const { grabbing, onPointerDown: onDragPointerDown } = useDragHandleCursor<HTMLSpanElement>();
 
   const canAddChildren = actionHost.canAddTo(node);
-  // Count total items in folder (folders + bookmarks)
-  const itemCount = node.children?.length ?? 0;
+  // Only folders may be rows in folders-only mode, but the count still tells how many items the
+  // folder holds. Expansion follows the rows that are actually shown.
+  const visibleChildCount = node.children?.length ?? 0;
+  const itemCount = foldersOnly
+    ? (fullNode(node.id)?.children?.length ?? visibleChildCount)
+    : visibleChildCount;
 
   return (
     // Actions sit beside the row, not inside it, so no button is nested in the tree item.
@@ -40,8 +56,10 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         aria-posinset={row.posInSet}
         aria-setsize={row.setSize}
         // An empty folder has nothing to expand, so it is a leaf.
-        aria-expanded={itemCount > 0 ? row.expanded : undefined}
+        aria-expanded={visibleChildCount > 0 ? row.expanded : undefined}
+        aria-selected={selected}
         data-panel-open={row.expanded || undefined}
+        data-selected={selected ? 'true' : undefined}
         {...{
           [POPUP_TREE_ROW_ID_ATTRIBUTE]: node.id,
           [POPUP_TREE_FOLDER_ATTRIBUTE]: node.id,
@@ -50,15 +68,21 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         }}
         // Long names are cut off, so hovering shows the whole name.
         title={getBookmarkDisplayTitle(node.title)}
-        onClick={onToggle}
-        className="group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-pointer items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none"
+        onClick={() => {
+          onSelect();
+          onToggle();
+        }}
+        className={cn(
+          'group/trigger flex h-(--popup-tree-row) min-w-0 flex-1 cursor-default items-center gap-1 rounded-md px-2 py-(--popup-tree-row-pad) text-sm font-medium focus-visible:outline-none',
+          selected && 'bg-accent/60',
+        )}
       >
         <span
           data-slot="tree-indicator"
           aria-hidden="true"
           className={cn(
             'flex size-4 shrink-0 items-center justify-center transition-transform duration-200 group-data-[panel-open]/trigger:rotate-90 motion-reduce:transition-none',
-            itemCount === 0 && 'invisible',
+            visibleChildCount === 0 && 'invisible',
           )}
         >
           <ChevronRight data-slot="tree-chevron" className="size-4 text-muted-foreground" />
@@ -66,8 +90,10 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         <span
           ref={rowRef(node, 'folder')}
           data-slot="drag-handle"
+          onPointerDown={onDragPointerDown}
+          style={grabbing ? { cursor: 'grabbing' } : undefined}
           className={cn(
-            'relative flex min-w-0 flex-1 cursor-grab items-center active:cursor-grabbing',
+            'relative flex min-w-0 flex-1 cursor-default items-center',
             draggingId === node.id && 'dragging',
           )}
         >

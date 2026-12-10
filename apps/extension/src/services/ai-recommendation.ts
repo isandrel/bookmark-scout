@@ -29,6 +29,8 @@ export type RecommendedFolderBookmarkResult = {
   folderTitles: string[];
   bookmarkId?: string;
   createdFolderIds: string[];
+  /** The page was already there, so only its title was updated to the one typed in the popup. */
+  titleUpdated?: boolean;
 };
 
 export class RecommendedFolderError extends Error {
@@ -364,12 +366,17 @@ async function saveIntoRecommendedFolder(
       (child) => child.url && comparableUrl(child.url) === comparableUrl(bookmark.url),
     );
     if (duplicate) {
+      const title = bookmark.title.trim() || t('popup_newBookmark');
+      // Same rule as the row's Add button: an edited title renames the saved bookmark.
+      const titleUpdated = title !== duplicate.title;
+      if (titleUpdated) await writer.update(duplicate.id, { title });
       return {
         status: 'duplicate',
         folderId,
         folderTitles,
         bookmarkId: duplicate.id,
         createdFolderIds,
+        ...(titleUpdated ? { titleUpdated: true } : {}),
       };
     }
 
