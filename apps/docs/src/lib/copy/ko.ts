@@ -93,9 +93,8 @@ export const ko: DocsCopy = {
   ui: {
     displayName: "한국어",
     "Ask AI(AI chat button)": "AI에게 묻기",
-    "Back to Home(404 page)": "홈으로 돌아가기",
+    "Back to Home(404 not found page)": "홈으로 돌아가기",
     "Choose a language(language switcher)": "언어 선택",
-    "Choose a language(language switcher)(aria-label)": "언어 선택",
     "Close Banner(banner)(aria-label)": "배너 닫기",
     "Close Search(search dialog)(aria-label)": "검색 닫기",
     "Close Sidebar(aria-label)": "사이드바 닫기",
@@ -129,7 +128,7 @@ export const ko: DocsCopy = {
     "Open in GitHub(page actions)": "GitHub에서 열기",
     "Open in Scira AI(page actions)": "Scira AI에서 열기",
     "Open(page actions)": "열기",
-    "Page Not Found(404 page)": "페이지를 찾을 수 없습니다",
+    "Page Not Found(404 not found page)": "페이지를 찾을 수 없습니다",
     "Parameters(type table)": "매개변수",
     "Previous Page(pagination)": "이전",
     "Prop(type table)": "속성",
@@ -141,9 +140,9 @@ export const ko: DocsCopy = {
     "Show Sidebar(sidebar)": "사이드바 표시",
     "System(theme switcher)(aria-label)": "시스템",
     "Table of Contents(inline table of contents)": "목차",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "찾으시는 페이지가 삭제되었거나, 이름이 바뀌었거나, 일시적으로 사용할 수 없는 상태일 수 있습니다.",
-    "Toggle Menu(mobile menu)(aria-label)": "메뉴 열기/닫기",
+    "Toggle Menu(home layout header)(aria-label)": "메뉴 열기/닫기",
     "Toggle Theme(theme switcher)(aria-label)": "테마 전환",
     "Type(type table)": "유형",
     "View as Markdown(page actions)": "Markdown으로 보기",

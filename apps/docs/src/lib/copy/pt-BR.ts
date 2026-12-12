@@ -99,9 +99,8 @@ export const ptBR: DocsCopy = {
   ui: {
     displayName: "Português (Brasil)",
     "Ask AI(AI chat button)": "Perguntar à IA",
-    "Back to Home(404 page)": "Voltar para o início",
+    "Back to Home(404 not found page)": "Voltar para o início",
     "Choose a language(language switcher)": "Escolha um idioma",
-    "Choose a language(language switcher)(aria-label)": "Escolha um idioma",
     "Close Banner(banner)(aria-label)": "Fechar aviso",
     "Close Search(search dialog)(aria-label)": "Fechar pesquisa",
     "Close Sidebar(aria-label)": "Fechar barra lateral",
@@ -134,7 +133,7 @@ export const ptBR: DocsCopy = {
     "Open in GitHub(page actions)": "Abrir no GitHub",
     "Open in Scira AI(page actions)": "Abrir no Scira AI",
     "Open(page actions)": "Abrir",
-    "Page Not Found(404 page)": "Página não encontrada",
+    "Page Not Found(404 not found page)": "Página não encontrada",
     "Parameters(type table)": "Parâmetros",
     "Previous Page(pagination)": "Página anterior",
     "Prop(type table)": "Prop",
@@ -146,9 +145,9 @@ export const ptBR: DocsCopy = {
     "Show Sidebar(sidebar)": "Mostrar barra lateral",
     "System(theme switcher)(aria-label)": "Sistema",
     "Table of Contents(inline table of contents)": "Índice",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "A página que você está procurando pode ter sido removida, ter mudado de nome ou estar temporariamente indisponível.",
-    "Toggle Menu(mobile menu)(aria-label)": "Abrir ou fechar menu",
+    "Toggle Menu(home layout header)(aria-label)": "Abrir ou fechar menu",
     "Toggle Theme(theme switcher)(aria-label)": "Alternar tema",
     "Type(type table)": "Tipo",
     "View as Markdown(page actions)": "Ver como Markdown",

@@ -93,9 +93,8 @@ export const id: DocsCopy = {
   ui: {
     displayName: "Bahasa Indonesia",
     "Ask AI(AI chat button)": "Tanya AI",
-    "Back to Home(404 page)": "Kembali ke beranda",
+    "Back to Home(404 not found page)": "Kembali ke beranda",
     "Choose a language(language switcher)": "Pilih bahasa",
-    "Choose a language(language switcher)(aria-label)": "Pilih bahasa",
     "Close Banner(banner)(aria-label)": "Tutup banner",
     "Close Search(search dialog)(aria-label)": "Tutup penelusuran",
     "Close Sidebar(aria-label)": "Tutup bilah samping",
@@ -132,7 +131,7 @@ export const id: DocsCopy = {
     "Open in GitHub(page actions)": "Buka di GitHub",
     "Open in Scira AI(page actions)": "Buka di Scira AI",
     "Open(page actions)": "Buka",
-    "Page Not Found(404 page)": "Halaman tidak ditemukan",
+    "Page Not Found(404 not found page)": "Halaman tidak ditemukan",
     "Parameters(type table)": "Parameter",
     "Previous Image(image zoom)(aria-label)": "Gambar sebelumnya",
     "Previous Page(pagination)": "Sebelumnya",
@@ -148,9 +147,10 @@ export const id: DocsCopy = {
     "Show Sidebar(sidebar)": "Tampilkan bilah samping",
     "System(theme switcher)(aria-label)": "Sistem",
     "Table of Contents(inline table of contents)": "Daftar isi",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "Halaman yang Anda cari mungkin telah dihapus, diganti namanya, atau untuk sementara tidak tersedia.",
-    "Toggle Menu(mobile menu)(aria-label)": "Tampilkan atau sembunyikan menu",
+    "Toggle Menu(home layout header)(aria-label)":
+      "Tampilkan atau sembunyikan menu",
     "Toggle Theme(theme switcher)(aria-label)": "Ganti tema",
     "Type(type table)": "Tipe",
     "View as Markdown(page actions)": "Lihat sebagai Markdown",

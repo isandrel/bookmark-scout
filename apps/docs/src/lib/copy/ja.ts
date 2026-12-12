@@ -101,9 +101,8 @@ export const ja: DocsCopy = {
   ui: {
     displayName: "日本語",
     "Ask AI(AI chat button)": "AI に質問",
-    "Back to Home(404 page)": "ホームに戻る",
+    "Back to Home(404 not found page)": "ホームに戻る",
     "Choose a language(language switcher)": "言語を選択",
-    "Choose a language(language switcher)(aria-label)": "言語を選択",
     "Close Banner(banner)(aria-label)": "お知らせを閉じる",
     "Close Search(search dialog)(aria-label)": "検索を閉じる",
     "Close Sidebar(aria-label)": "サイドバーを閉じる",
@@ -137,7 +136,7 @@ export const ja: DocsCopy = {
     "Open in GitHub(page actions)": "GitHub で開く",
     "Open in Scira AI(page actions)": "Scira AI で開く",
     "Open(page actions)": "開く",
-    "Page Not Found(404 page)": "ページが見つかりません",
+    "Page Not Found(404 not found page)": "ページが見つかりません",
     "Parameters(type table)": "パラメーター",
     "Previous Page(pagination)": "前へ",
     "Prop(type table)": "プロパティ",
@@ -149,9 +148,9 @@ export const ja: DocsCopy = {
     "Show Sidebar(sidebar)": "サイドバーを表示",
     "System(theme switcher)(aria-label)": "システム",
     "Table of Contents(inline table of contents)": "目次",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "お探しのページは削除されたか、名前が変更されたか、一時的に利用できない可能性があります。",
-    "Toggle Menu(mobile menu)(aria-label)": "メニューを開閉",
+    "Toggle Menu(home layout header)(aria-label)": "メニューを開閉",
     "Toggle Theme(theme switcher)(aria-label)": "テーマを切り替え",
     "Type(type table)": "型",
     "View as Markdown(page actions)": "Markdown で表示",

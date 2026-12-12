@@ -99,9 +99,8 @@ export const ru: DocsCopy = {
   ui: {
     displayName: "Русский",
     "Ask AI(AI chat button)": "Спросить ИИ",
-    "Back to Home(404 page)": "Вернуться на главную",
+    "Back to Home(404 not found page)": "Вернуться на главную",
     "Choose a language(language switcher)": "Выберите язык",
-    "Choose a language(language switcher)(aria-label)": "Выберите язык",
     "Close Banner(banner)(aria-label)": "Закрыть баннер",
     "Close Search(search dialog)(aria-label)": "Закрыть поиск",
     "Close Sidebar(aria-label)": "Закрыть боковую панель",
@@ -139,7 +138,7 @@ export const ru: DocsCopy = {
     "Open in GitHub(page actions)": "Открыть на GitHub",
     "Open in Scira AI(page actions)": "Открыть в Scira AI",
     "Open(page actions)": "Открыть",
-    "Page Not Found(404 page)": "Страница не найдена",
+    "Page Not Found(404 not found page)": "Страница не найдена",
     "Parameters(type table)": "Параметры",
     "Previous Image(image zoom)(aria-label)": "Предыдущее изображение",
     "Previous Page(pagination)": "Предыдущая страница",
@@ -155,9 +154,9 @@ export const ru: DocsCopy = {
     "Show Sidebar(sidebar)": "Показать боковую панель",
     "System(theme switcher)(aria-label)": "Системная",
     "Table of Contents(inline table of contents)": "Содержание",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "Страница, которую вы ищете, могла быть удалена или переименована либо временно недоступна.",
-    "Toggle Menu(mobile menu)(aria-label)": "Показать или скрыть меню",
+    "Toggle Menu(home layout header)(aria-label)": "Показать или скрыть меню",
     "Toggle Theme(theme switcher)(aria-label)": "Сменить тему",
     "Type(type table)": "Тип",
     "View as Markdown(page actions)": "Открыть как Markdown",
