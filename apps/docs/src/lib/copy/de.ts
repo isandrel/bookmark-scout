@@ -99,9 +99,8 @@ export const de: DocsCopy = {
   ui: {
     displayName: "Deutsch",
     "Ask AI(AI chat button)": "KI fragen",
-    "Back to Home(404 page)": "Zurück zur Startseite",
+    "Back to Home(404 not found page)": "Zurück zur Startseite",
     "Choose a language(language switcher)": "Sprache wählen",
-    "Choose a language(language switcher)(aria-label)": "Sprache wählen",
     "Close Banner(banner)(aria-label)": "Banner schließen",
     "Close Search(search dialog)(aria-label)": "Suche schließen",
     "Close Sidebar(aria-label)": "Seitenleiste schließen",
@@ -134,7 +133,7 @@ export const de: DocsCopy = {
     "Open in GitHub(page actions)": "Auf GitHub öffnen",
     "Open in Scira AI(page actions)": "In Scira AI öffnen",
     "Open(page actions)": "Öffnen",
-    "Page Not Found(404 page)": "Seite nicht gefunden",
+    "Page Not Found(404 not found page)": "Seite nicht gefunden",
     "Parameters(type table)": "Parameter",
     "Previous Page(pagination)": "Vorherige Seite",
     "Prop(type table)": "Prop",
@@ -146,9 +145,9 @@ export const de: DocsCopy = {
     "Show Sidebar(sidebar)": "Seitenleiste einblenden",
     "System(theme switcher)(aria-label)": "System",
     "Table of Contents(inline table of contents)": "Inhaltsverzeichnis",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "Die gesuchte Seite wurde möglicherweise entfernt, umbenannt oder ist vorübergehend nicht verfügbar.",
-    "Toggle Menu(mobile menu)(aria-label)": "Menü umschalten",
+    "Toggle Menu(home layout header)(aria-label)": "Menü umschalten",
     "Toggle Theme(theme switcher)(aria-label)": "Design umschalten",
     "Type(type table)": "Typ",
     "View as Markdown(page actions)": "Als Markdown anzeigen",

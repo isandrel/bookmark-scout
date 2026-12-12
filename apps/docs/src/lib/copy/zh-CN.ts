@@ -87,9 +87,8 @@ export const zhCN: DocsCopy = {
   ui: {
     displayName: "简体中文",
     "Ask AI(AI chat button)": "询问 AI",
-    "Back to Home(404 page)": "返回首页",
+    "Back to Home(404 not found page)": "返回首页",
     "Choose a language(language switcher)": "选择语言",
-    "Choose a language(language switcher)(aria-label)": "选择语言",
     "Close Banner(banner)(aria-label)": "关闭横幅",
     "Close Search(search dialog)(aria-label)": "关闭搜索",
     "Close Sidebar(aria-label)": "关闭侧栏",
@@ -122,7 +121,7 @@ export const zhCN: DocsCopy = {
     "Open in GitHub(page actions)": "在 GitHub 中打开",
     "Open in Scira AI(page actions)": "在 Scira AI 中打开",
     "Open(page actions)": "打开",
-    "Page Not Found(404 page)": "找不到页面",
+    "Page Not Found(404 not found page)": "找不到页面",
     "Parameters(type table)": "参数",
     "Previous Page(pagination)": "上一页",
     "Prop(type table)": "属性",
@@ -134,9 +133,9 @@ export const zhCN: DocsCopy = {
     "Show Sidebar(sidebar)": "显示侧栏",
     "System(theme switcher)(aria-label)": "跟随系统",
     "Table of Contents(inline table of contents)": "目录",
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 page)":
+    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)":
       "你要查找的页面可能已被移除、已更改名称，或暂时无法访问。",
-    "Toggle Menu(mobile menu)(aria-label)": "切换菜单",
+    "Toggle Menu(home layout header)(aria-label)": "切换菜单",
     "Toggle Theme(theme switcher)(aria-label)": "切换主题",
     "Type(type table)": "类型",
     "View as Markdown(page actions)": "以 Markdown 格式查看",
