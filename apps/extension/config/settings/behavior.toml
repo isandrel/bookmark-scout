@@ -14,6 +14,26 @@ drag_and_drop = true
 # remembered on this device)
 expand_on_open = "none"
 
+[save_title]
+# The name a popup or side panel save uses, on the line naming the page under the search box.
+# Click it, or press the popup's edit_save_title shortcut (config/ui/shortcuts.toml), to edit it.
+# Off shows the page's title as plain text again, and every save uses it. Quick Save and the
+# right-click menu have no such line and always use the page's title.
+editable = true
+# What that line shows once the page is saved: "bookmark" (the saved bookmark's name, so editing
+# it renames the bookmark) or "page" (the page's title, as for a page not saved yet)
+saved_title_source = "bookmark"
+# When an edited name of a saved page renames its bookmark: "explicit" (Enter or the check
+# button only; clicking elsewhere puts the name back) or "blur" (also when the field loses focus).
+# Every rename shows a toast with Undo.
+rename_commit = "explicit"
+# Saving the page into a folder that already has it: "rename" (when the name differs, the
+# bookmark there takes the new name, with Undo) or "skip" (nothing changes; says it is saved)
+duplicate_save = "rename"
+# Which bookmark a rename changes when the page is saved in several folders: "shown" (the first
+# folder the line lists) or "all" (every bookmark of the page)
+multi_saved_target = "shown"
+
 [links]
 # Where a clicked link opens: "new_tab" (switch to it), "background_tab" (stay here), or
 # "current_tab" (replace the page). Middle-click and Ctrl/Cmd-click keep the browser's behavior.

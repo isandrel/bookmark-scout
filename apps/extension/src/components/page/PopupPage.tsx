@@ -146,6 +146,10 @@ function PopupPage() {
   const { value: storedSections } = useSetting('popupSections');
   const sections = useMemo(() => getPopupSections(storedSections), [storedSections]);
   const { value: expandOnOpen } = useSetting('popupExpandOnOpen');
+  const { value: duplicateSave } = useSetting('saveTitleDuplicateSave');
+  // The name every save of the current page uses, edited on the line naming the page.
+  const saveTitle = useSaveTitle(folders);
+  const saveTitleValue = saveTitle.saveTitle;
 
   // Debounce search query using configurable delay
   const debouncedQuery = useDebounce(query, searchDebounceMs);
@@ -275,6 +279,14 @@ function PopupPage() {
         return false;
       }
       const note = successNote?.(result);
+      if (result.undo) {
+        toastWithChangeUndo(
+          result.renamed ? t('toast_bookmarkRenamed') : successTitle,
+          note ? `${result.message} ${note}` : result.message,
+          result.undo,
+        );
+        return true;
+      }
       toast.success({
         title: successTitle,
         description: note ? `${result.message} ${note}` : result.message,
@@ -288,7 +300,7 @@ function PopupPage() {
   const handleSaveToFolder = useCallback(
     async (folderId: string) => {
       const success = await withToast(
-        () => addBookmarkToFolder(folderId),
+        () => addBookmarkToFolder(folderId, { title: saveTitleValue, onDuplicate: duplicateSave }),
         t('toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
@@ -302,7 +314,7 @@ function PopupPage() {
       }
       return success;
     },
-    [addBookmarkToFolder, withToast],
+    [addBookmarkToFolder, duplicateSave, saveTitleValue, withToast],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -340,6 +352,7 @@ function PopupPage() {
     onClearQuery: clearQuery,
     onApplyQuery: applyQuery,
     onSaveToFolder: saveCurrentPage,
+    onEditSaveTitle: saveTitle.startEditing,
   });
   const setFolderExpanded = useCallback(
     (folderId: string, expanded: boolean) =>
@@ -389,11 +402,17 @@ function PopupPage() {
     setNewFolderSaving(true);
     setNewFolderError(null);
     try {
+      const title = saveTitleValue?.trim() || currentTabInfo.title;
       const result = await createRecommendedFolderBookmark(
         pendingNewFolder,
-        currentTabInfo,
+        { ...currentTabInfo, title },
         folders,
       );
+      // Saved there already under another name: it takes the new one, as a folder click does.
+      const renamed =
+        result.status === 'duplicate' && result.bookmarkId && duplicateSave === 'rename'
+          ? await renameBookmarkIfDifferent(result.bookmarkId, title)
+          : null;
       await fetchFolders();
 
       try {
@@ -405,7 +424,16 @@ function PopupPage() {
       const path = result.folderTitles
         .map((title) => truncateText(getBookmarkDisplayTitle(title), truncateLength))
         .join(FOLDER_PATH_SEPARATOR);
-      if (result.status === 'duplicate') {
+      if (renamed) {
+        toastWithChangeUndo(
+          t('toast_bookmarkRenamed'),
+          t('toast_bookmarkRenamedDesc', [
+            await quoteToastItemTitle(title),
+            await quoteToastItemTitle(path),
+          ]),
+          renamed.undo,
+        );
+      } else if (result.status === 'duplicate') {
         // Nothing changed, like saving a page into a folder that already has it.
         toast({
           title: t('ai_newFolderDuplicate'),
@@ -425,7 +453,15 @@ function PopupPage() {
     } finally {
       setNewFolderSaving(false);
     }
-  }, [currentTabInfo, fetchFolders, folders, pendingNewFolder, truncateLength]);
+  }, [
+    currentTabInfo,
+    duplicateSave,
+    fetchFolders,
+    folders,
+    pendingNewFolder,
+    saveTitleValue,
+    truncateLength,
+  ]);
 
   // Add temporary folder to tree
   const addTemporaryFolder = useCallback(
@@ -661,7 +697,7 @@ function PopupPage() {
 
   /** Each part below the search row, drawn in the order of `sections`. */
   const sectionContent: Record<PopupSection, ReactNode> = {
-    currentPage: <CurrentPageLine folders={folders} />,
+    currentPage: <CurrentPageLine saveTitle={saveTitle} />,
     activeJobs: <ActiveJobsLine />,
     // A quick save made on a page that could not show its notification.
     quickSaveResult: <QuickSaveResultPanel />,
@@ -678,7 +714,7 @@ function PopupPage() {
       aiRecommendations.length > 0 ? (
         <AISuggestionsPanel
           recommendations={aiRecommendations}
-          pageTitle={currentTabInfo?.title ?? ''}
+          pageTitle={saveTitleValue ?? currentTabInfo?.title ?? ''}
           barTitle={barTitle}
           truncateLength={truncateLength}
           onSelect={handleAddToFolder}

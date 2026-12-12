@@ -45,6 +45,7 @@ const TABLE_DEFAULTS = 'hooks/use-bookmark-table-view-defaults.ts';
 const MENUS_NOTE =
   'Edited in Options > Behavior > Bookmark manager menus (ManagerMenusPanel); each menu syncs.';
 const POPUP_CUSTOMIZE = 'popup-customize.spec.ts';
+const SAVE_TITLE = 'popup-save-title.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
 
@@ -476,6 +477,44 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     ],
     'Edited in Options > Appearance > Popup (PopupLayoutPanel); kept on this device.',
   ),
+  saveTitleEditable: tested('hooks/use-save-title.ts', [
+    e2e(SAVE_TITLE, 'a save uses the edited name, and Escape puts the page title back'),
+    e2e(SAVE_TITLE, 'with editing off, the page name is plain text and F2 does nothing'),
+  ]),
+  saveTitleSavedSource: tested('hooks/use-save-title.ts', [
+    e2e(
+      SAVE_TITLE,
+      'a saved page is renamed on Enter with Undo, F2 opens the field, and clicking away keeps the name',
+    ),
+    e2e(
+      SAVE_TITLE,
+      'saving again into the same folder renames the bookmark there, or leaves it when set to skip',
+    ),
+  ]),
+  saveTitleRenameCommit: tested('hooks/use-save-title.ts', [
+    e2e(
+      SAVE_TITLE,
+      'a saved page is renamed on Enter with Undo, F2 opens the field, and clicking away keeps the name',
+    ),
+    e2e(SAVE_TITLE, 'set to rename on blur, clicking away renames the saved page'),
+  ]),
+  saveTitleDuplicateSave: tested(POPUP, [
+    unit(
+      'bookmark-store.test.ts',
+      'renames the bookmark already in the folder when set to rename, and Undo restores it',
+    ),
+    unit(
+      'bookmark-store.test.ts',
+      'leaves the bookmark already in the folder alone when set to skip, or when the name is the same',
+    ),
+    e2e(
+      SAVE_TITLE,
+      'saving again into the same folder renames the bookmark there, or leaves it when set to skip',
+    ),
+  ]),
+  saveTitleMultiSavedTarget: tested('hooks/use-save-title.ts', [
+    e2e(SAVE_TITLE, 'set to rename every folder, a page saved twice takes the new name in both'),
+  ]),
   treeDensity: tested(
     'components/bookmark/PopupTree.tsx',
     [e2e(POPUP_CUSTOMIZE, 'compact tree density makes popup rows shorter')],

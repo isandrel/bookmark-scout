@@ -15,6 +15,18 @@ export type BookmarkOperationResult = {
   skipped?: boolean;
   /** Nothing happened and nothing needs to be said: a repeated click or a drop in place. */
   silent?: boolean;
+  /** The page was in the folder already, and its bookmark there took the new name. */
+  renamed?: boolean;
+  /** Takes the change back, for a toast's Undo; only on changes that offer one. */
+  undo?: () => Promise<BookmarkChangesUndoResult>;
+};
+
+/** How a popup or side panel save names the page, and what a save into a folder that has it does. */
+export type AddBookmarkOptions = {
+  /** The name to save under; the page's title when absent or blank. */
+  title?: string;
+  /** `rename`: the bookmark already there takes `title` when it differs; `skip`: nothing changes. */
+  onDuplicate?: SaveTitleDuplicateSave;
 };
 
 /** `expand`/`collapse` open or close every folder of the search results; `null` is automatic. */
@@ -102,7 +114,10 @@ interface BookmarkState {
   setNewFolderName: (name: string) => void;
 
   // Bookmark operations
-  addBookmarkToFolder: (folderId: string) => Promise<BookmarkOperationResult>;
+  addBookmarkToFolder: (
+    folderId: string,
+    options?: AddBookmarkOptions,
+  ) => Promise<BookmarkOperationResult>;
   createFolder: (parentId: string, name: string) => Promise<BookmarkOperationResult>;
   handleDrop: (operation: DragOperation) => Promise<BookmarkOperationResult>;
 
@@ -245,7 +260,10 @@ export const useBookmarkStore = create<BookmarkState>()(
       setNewFolderName: (newFolderName) => set({ newFolderName }),
 
       // Bookmark operations
-      addBookmarkToFolder: async (folderId) => {
+      addBookmarkToFolder: async (
+        folderId,
+        { title: titleOverride, onDuplicate = 'skip' } = {},
+      ) => {
         let tab: Browser.tabs.Tab;
         try {
           tab = await getCurrentTab();
@@ -256,16 +274,31 @@ export const useBookmarkStore = create<BookmarkState>()(
 
         // The duplicate check below cannot see a save that has not finished yet, so a double
         // click, or two clicks before the first save lands, must not start a second save.
-        return runOnce(`add\n${folderId}\n${tab.url ?? ''}`, async () => {
+        const title = titleOverride?.trim() || tab.title || t('popup_untitled');
+        // The name is part of the key: a save under another name right after is a rename.
+        return runOnce(`add\n${folderId}\n${tab.url ?? ''}\n${title}`, async () => {
           set((state) => ({ addingToFolderIds: [...state.addingToFolderIds, folderId] }));
           try {
             const parentFolder = await getBookmark(folderId);
-            const truncatedTitle = await quoteToastItemTitle(tab.title);
+            const truncatedTitle = await quoteToastItemTitle(title);
             const folderTitle = await quoteToastItemTitle(parentFolder.title);
 
             // Saving the same page into the same folder twice only creates a duplicate.
             const siblings = tab.url ? await getBookmarkChildren(folderId) : [];
-            if (siblings.some((child) => child.url === tab.url)) {
+            const existing = siblings.find((child) => child.url === tab.url);
+            if (existing) {
+              // Saved under another name on purpose: the bookmark there takes it, with Undo.
+              if (onDuplicate === 'rename' && existing.title !== title) {
+                const renamed = await renameBookmarks([existing], title);
+                if (renamed.applied > 0) {
+                  return {
+                    success: true,
+                    renamed: true,
+                    message: t('toast_bookmarkRenamedDesc', [truncatedTitle, folderTitle]),
+                    undo: renamed.undo,
+                  };
+                }
+              }
               return {
                 success: false,
                 skipped: true,
@@ -282,7 +315,6 @@ export const useBookmarkStore = create<BookmarkState>()(
               : undefined;
 
             // Recorded like every other change, so the manager's undo can take it back.
-            const title = tab.title || t('popup_untitled');
             const { result: created } = await recordBookmarkWrites(
               { action: 'add', title },
               (writer) => writer.create({ parentId: folderId, title, url: tab.url || '' }),

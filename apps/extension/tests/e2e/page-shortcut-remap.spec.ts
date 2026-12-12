@@ -126,8 +126,8 @@ test.describe('changing in-page shortcuts in Options', () => {
 
     // Reset all brings every shortcut back at once.
     await changeShortcut(page, 'manager.show_help', 'h');
-    await changeShortcut(page, 'popup.focus_search', 'F2');
-    await expect(keysOf(page, 'popup.focus_search')).toHaveText('F2');
+    await changeShortcut(page, 'popup.focus_search', 'F8');
+    await expect(keysOf(page, 'popup.focus_search')).toHaveText('F8');
     await resetAll.click();
     await expect(keysOf(page, 'manager.show_help')).toHaveText('?');
     await expect(keysOf(page, 'popup.focus_search')).toHaveText('/');
@@ -145,23 +145,23 @@ test.describe('changing in-page shortcuts in Options', () => {
     await expect(shortcutRow(page, 'popup.focus_search').getByRole('alert')).toContainText(
       'shortcuts to the browser',
     );
-    await page.keyboard.press('F2');
-    await expect(keysOf(page, 'popup.focus_search')).toHaveText('F2');
+    await page.keyboard.press('F8');
+    await expect(keysOf(page, 'popup.focus_search')).toHaveText('F8');
     await expect
       .poll(() => storedOverrides(extensionWorker))
-      .toEqual({ 'popup.focus_search': [{ key: 'F2' }] });
+      .toEqual({ 'popup.focus_search': [{ key: 'F8' }] });
 
     await openPopup(page, extensionId);
     const search = page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
-    await expect(search).toHaveAttribute('aria-keyshortcuts', 'F2');
-    await expect(search).toHaveAttribute('title', /F2 search/);
-    await expect(page.getByTestId('popup-hint-bar')).toContainText('F2');
+    await expect(search).toHaveAttribute('aria-keyshortcuts', 'F8');
+    await expect(search).toHaveAttribute('title', /F8 search/);
+    await expect(page.getByTestId('popup-hint-bar')).toContainText('F8');
     await expect(search).toBeFocused();
     await search.press('Escape');
     await expect(search).not.toBeFocused();
     await page.keyboard.press('/');
     await expect(search).not.toBeFocused();
-    await page.keyboard.press('F2');
+    await page.keyboard.press('F8');
     await expect(search).toBeFocused();
   });
 });

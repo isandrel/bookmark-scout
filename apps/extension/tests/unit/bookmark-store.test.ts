@@ -104,6 +104,15 @@ beforeEach(async () => {
     node.parentId = target.id;
     return toApi(node);
   });
+  vi.spyOn(fakeBrowser.bookmarks, 'getSubTree').mockImplementation(async (id: string) => [
+    toApi(findNode(id)),
+  ]);
+  vi.spyOn(fakeBrowser.bookmarks, 'update').mockImplementation(async (id, changes) => {
+    const node = findNode(id);
+    if (changes.title !== undefined) node.title = changes.title;
+    if (changes.url !== undefined) node.url = changes.url;
+    return toApi(node);
+  });
   vi.spyOn(fakeBrowser.tabs, 'query').mockImplementation(async () => [
     { ...PAGE, id: 1, index: 0, active: true } as Browser.tabs.Tab,
   ]);
@@ -160,6 +169,51 @@ describe('addBookmarkToFolder', () => {
 
     expect(childTitles(folder.id)).toEqual([PAGE.title]);
     expect(childTitles(other.id)).toEqual([PAGE.title]);
+  });
+});
+
+describe('addBookmarkToFolder with a title', () => {
+  it('saves under the edited name, and under the page title when the name is blank', async () => {
+    const other = addNode(bar.id, 'Later');
+    const { addBookmarkToFolder } = useBookmarkStore.getState();
+
+    const saved = await addBookmarkToFolder(folder.id, { title: '  Edited name  ' });
+    expect(saved.message).toBe('"Edited name" added to "Reading"');
+    await addBookmarkToFolder(other.id, { title: '   ' });
+
+    expect(childTitles(folder.id)).toEqual(['Edited name']);
+    expect(childTitles(other.id)).toEqual([PAGE.title]);
+  });
+
+  it('renames the bookmark already in the folder when set to rename, and Undo restores it', async () => {
+    const { addBookmarkToFolder } = useBookmarkStore.getState();
+    await addBookmarkToFolder(folder.id);
+
+    const renamed = await addBookmarkToFolder(folder.id, {
+      title: 'Better name',
+      onDuplicate: 'rename',
+    });
+    expect(renamed).toMatchObject({ success: true, renamed: true });
+    expect(renamed.message).toBe('Now "Better name" in "Reading"');
+    expect(childTitles(folder.id)).toEqual(['Better name']);
+
+    await renamed.undo?.();
+    expect(childTitles(folder.id)).toEqual([PAGE.title]);
+  });
+
+  it('leaves the bookmark already in the folder alone when set to skip, or when the name is the same', async () => {
+    const { addBookmarkToFolder } = useBookmarkStore.getState();
+    await addBookmarkToFolder(folder.id);
+
+    const skipped = await addBookmarkToFolder(folder.id, { title: 'Better name' });
+    expect(skipped).toMatchObject({ success: false, skipped: true });
+    const same = await addBookmarkToFolder(folder.id, {
+      title: PAGE.title,
+      onDuplicate: 'rename',
+    });
+    expect(same).toMatchObject({ success: false, skipped: true });
+    expect(same.undo).toBeUndefined();
+    expect(childTitles(folder.id)).toEqual([PAGE.title]);
   });
 });
 

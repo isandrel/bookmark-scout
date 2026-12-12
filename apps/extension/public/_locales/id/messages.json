@@ -10930,5 +10930,133 @@
     "settings_popupMenusKeep": {
         "message": "Setidaknya salah satu dari $1 tetap ditampilkan.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Halaman yang disimpan:",
+        "description": "Label before the editable name on the line under the popup and side panel search box, while the page is not saved yet"
+    },
+    "popup_savedTitleLabel": {
+        "message": "Disimpan sebagai:",
+        "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_confirmSaveTitle": {
+        "message": "Pakai nama ini",
+        "description": "Button next to the save name field in the popup: keeps the typed name (Enter does the same)"
+    },
+    "toast_bookmarkRenamed": {
+        "message": "Bookmark diganti namanya",
+        "description": "Toast title after a bookmark was renamed from the popup or side panel"
+    },
+    "toast_bookmarkRenamedDesc": {
+        "message": "Sekarang \"$title$\" di \"$folder$\"",
+        "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
+        "placeholders": {
+            "title": {
+                "content": "$1",
+                "example": "Banana bread"
+            },
+            "folder": {
+                "content": "$2",
+                "example": "Recipes"
+            }
+        }
+    },
+    "toast_bookmarksRenamedDesc": {
+        "message": "$count$ bookmark halaman ini sekarang bernama \"$title$\"",
+        "description": "Toast description after renaming every bookmark of the current page at once; $1 is how many, $2 the new name",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Banana bread"
+            }
+        }
+    },
+    "toast_errorRenamingBookmark": {
+        "message": "Tidak dapat mengganti nama bookmark",
+        "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "shortcuts_editSaveTitle": {
+        "message": "Ubah nama halaman yang disimpan",
+        "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "settings_sectionSaveTitle": {
+        "message": "Nama halaman saat menyimpan",
+        "description": "Settings section heading: the editable name on the popup line naming the page to save"
+    },
+    "settings_saveTitleEditable": {
+        "message": "Ubah nama sebelum menyimpan",
+        "description": "Options > Behavior > Page name when saving: switch for editing the name on the popup line naming the page"
+    },
+    "settings_saveTitleEditableDesc": {
+        "message": "Klik nama halaman di bawah kotak pencarian popup dan panel samping untuk mengubah nama yang dipakai saat menyimpan. Mati menampilkan judul halaman sebagai teks biasa.",
+        "description": "Description of the Edit the Name Before Saving setting"
+    },
+    "settings_saveTitleSavedSource": {
+        "message": "Nama yang ditampilkan untuk halaman tersimpan",
+        "description": "Options > Behavior > Page name when saving: which name the line shows once the page is saved"
+    },
+    "settings_saveTitleSavedSourceDesc": {
+        "message": "Dengan nama bookmark, mengubahnya mengganti nama bookmark tersimpan. Dengan judul halaman, nama itu dipakai untuk simpanan berikutnya, seperti halaman yang belum disimpan.",
+        "description": "Description of the Name Shown for a Saved Page setting"
+    },
+    "settings_saveTitleSavedSourceBookmark": {
+        "message": "Nama bookmark",
+        "description": "Name Shown for a Saved Page option: the saved bookmark's name"
+    },
+    "settings_saveTitleSavedSourcePage": {
+        "message": "Judul halaman",
+        "description": "Name Shown for a Saved Page option: the page's own title"
+    },
+    "settings_saveTitleRenameCommit": {
+        "message": "Ganti nama halaman tersimpan",
+        "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
+    },
+    "settings_saveTitleRenameCommitDesc": {
+        "message": "Kapan nama yang diubah mengganti nama bookmark. Setiap penggantian nama menampilkan Urungkan.",
+        "description": "Description of the Rename a Saved Page setting"
+    },
+    "settings_saveTitleRenameCommitExplicit": {
+        "message": "Hanya dengan Enter",
+        "description": "Rename a Saved Page option: only Enter or the check button renames; clicking elsewhere puts the name back"
+    },
+    "settings_saveTitleRenameCommitBlur": {
+        "message": "Juga saat mengeklik di tempat lain",
+        "description": "Rename a Saved Page option: clicking elsewhere also renames"
+    },
+    "settings_saveTitleDuplicateSave": {
+        "message": "Menyimpan lagi ke folder yang sama",
+        "description": "Options > Behavior > Page name when saving: what saving the page into a folder that already has it does"
+    },
+    "settings_saveTitleDuplicateSaveDesc": {
+        "message": "Saat folder sudah berisi halaman ini dan namanya berbeda.",
+        "description": "Description of the Saving Again into the Same Folder setting"
+    },
+    "settings_saveTitleDuplicateSaveRename": {
+        "message": "Ganti nama bookmark",
+        "description": "Saving Again into the Same Folder option: the bookmark there takes the new name, with Undo"
+    },
+    "settings_saveTitleDuplicateSaveSkip": {
+        "message": "Biarkan apa adanya",
+        "description": "Saving Again into the Same Folder option: nothing changes and the toast says it is saved already"
+    },
+    "settings_saveTitleMultiSavedTarget": {
+        "message": "Halaman tersimpan di beberapa folder",
+        "description": "Options > Behavior > Page name when saving: which bookmarks a rename changes when the page is saved in several folders"
+    },
+    "settings_saveTitleMultiSavedTargetDesc": {
+        "message": "Bookmark mana dari halaman ini yang diganti namanya.",
+        "description": "Description of the Page Saved in Several Folders setting"
+    },
+    "settings_saveTitleMultiSavedTargetShown": {
+        "message": "Folder pertama yang tercantum",
+        "description": "Page Saved in Several Folders option: only the bookmark in the first folder the line lists"
+    },
+    "settings_saveTitleMultiSavedTargetAll": {
+        "message": "Semua folder",
+        "description": "Page Saved in Several Folders option: every bookmark of the page"
     }
 }

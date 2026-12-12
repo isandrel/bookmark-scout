@@ -107,3 +107,6 @@ focus_search = [{ key = "/" }]
 # Show recent searches from the empty search box (the combobox pattern's Alt+ArrowDown), so a
 # plain ArrowDown always reaches the tree
 recent_searches = [{ key = "ArrowDown", alt = true }]
+# Edit the name the next save uses, on the line naming the page under the search box (F2 renames
+# in the system file managers too); Enter keeps the name and Escape puts it back
+edit_save_title = [{ key = "F2" }]

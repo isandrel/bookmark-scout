@@ -21,9 +21,8 @@ test('the popup names the page it saves', async ({ extensionId, page }) => {
     ]) as unknown as typeof chrome.tabs.query;
   });
   await openPopup(page, extensionId);
-  await expect(page.getByTestId('current-page-line')).toHaveText(
-    'Page to save: E2E Banana bread recipe',
-  );
+  await expect(page.getByTestId('current-page-line')).toContainText('Page to save:');
+  await expect(page.getByTestId('save-title')).toHaveText('E2E Banana bread recipe');
 });
 
 test('with AI off, AI settings are greyed out under one notice and keep their values', async ({
