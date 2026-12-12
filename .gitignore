@@ -52,8 +52,10 @@ test-results
 # TypeScript incremental build info
 *.tsbuildinfo
 
-# Agent tool state and local-only files (Claude Code, Codex, Cursor, etc.), and agent worktrees
-.claude/
+# Agent tool state and local-only files (Claude Code, Codex, Cursor, etc.), and agent worktrees.
+# The shared Claude Code settings file is the one exception (no AI attribution on commits and PRs).
+.claude/*
+!.claude/settings.json
 .worktrees/
 .codex/
 .cursor/
