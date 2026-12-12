@@ -10920,7 +10920,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们。",
+        "message": "打开弹出窗口或侧边栏时展开哪些文件夹。“保持上次的状态”会在此设备上记住它们。后三项只展开通往一个文件夹的路径并滚动到它；找不到时所有文件夹保持折叠。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10934,6 +10934,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "保持上次的状态",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "上次保存的文件夹",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "当前页面所在的文件夹",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "我选择的文件夹",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "要展开的文件夹",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "展开到此文件夹并滚动到它。如果它被删除，所有文件夹都保持折叠。",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "弹出窗口中的书签操作",

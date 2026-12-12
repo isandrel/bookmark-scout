@@ -45,6 +45,7 @@ const TABLE_DEFAULTS = 'hooks/use-bookmark-table-view-defaults.ts';
 const MENUS_NOTE =
   'Edited in Options > Behavior > Bookmark manager menus (ManagerMenusPanel); each menu syncs.';
 const POPUP_CUSTOMIZE = 'popup-customize.spec.ts';
+const EXPAND_TARGET = 'popup-expand-target.spec.ts';
 const SAVE_TITLE = 'popup-save-title.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
@@ -813,6 +814,29 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       POPUP_CUSTOMIZE,
       'Expand on Open opens the bookmarks bar, or the folders left open last time',
     ),
+    unit(
+      'popup-layout.test.ts',
+      'opens the path to the last saved or chosen folder, and scrolls to it',
+    ),
+    unit(
+      'popup-layout.test.ts',
+      "opens the folders around the current page's bookmark, and scrolls to it",
+    ),
+    unit(
+      'popup-layout.test.ts',
+      'opens nothing when the folder is gone, is a bookmark, or the page is not saved',
+    ),
+    e2e(
+      EXPAND_TARGET,
+      'Expand on Open opens to the folder of the last save, wherever it was saved from',
+    ),
+    e2e(
+      EXPAND_TARGET,
+      "Expand on Open opens to the current page's bookmark, and to nothing for a page not saved",
+    ),
+  ]),
+  popupExpandFolderId: tested(POPUP, [
+    e2e(EXPAND_TARGET, 'Expand on Open opens to a folder chosen in Options, kept on this device'),
   ]),
   pageShortcutOverrides: tested(
     'hooks/use-page-shortcuts.ts',

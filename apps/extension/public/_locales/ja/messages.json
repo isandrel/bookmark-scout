@@ -11314,7 +11314,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶します。",
+        "message": "ポップアップやサイドパネルを開いたときに展開しておくフォルダ。「前回のまま」はこのデバイスに記憶します。後の 3 つは 1 つのフォルダまでの道筋だけを展開してスクロールします。見つからないときは、すべて閉じたままです。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11328,6 +11328,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "前回のまま",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "最後に保存したフォルダ",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "現在のページのフォルダ",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "選んだフォルダ",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "展開するフォルダ",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "このフォルダまでを展開してスクロールします。削除された場合は、すべてのフォルダを閉じたまま開きます。",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "ポップアップのブックマーク操作",

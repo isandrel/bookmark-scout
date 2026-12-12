@@ -10892,7 +10892,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini.",
+        "message": "Folder mana yang terbuka saat popup atau panel samping dibuka. Seperti terakhir kali mengingatnya di perangkat ini. Tiga opsi terakhir hanya membuka jalur ke satu folder dan menggulir ke sana; jika folder sudah tidak ada, semua folder tetap tertutup.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10906,6 +10906,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Seperti terakhir kali",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "Folder simpanan terakhir",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "Folder halaman saat ini",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "Folder yang saya pilih",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "Folder yang Dibuka",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "Membuka jalur ke folder ini dan menggulir ke sana. Jika folder dihapus, semua folder tetap tertutup.",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "Tindakan bookmark di popup",
