@@ -11444,5 +11444,133 @@
     "settings_popupMenusKeep": {
         "message": "At least one of $1 stays shown.",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "Page to save:",
+        "description": "Label before the editable name on the line under the popup and side panel search box, while the page is not saved yet"
+    },
+    "popup_savedTitleLabel": {
+        "message": "Saved as:",
+        "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_confirmSaveTitle": {
+        "message": "Keep this name",
+        "description": "Button next to the save name field in the popup: keeps the typed name (Enter does the same)"
+    },
+    "toast_bookmarkRenamed": {
+        "message": "Bookmark Renamed",
+        "description": "Toast title after a bookmark was renamed from the popup or side panel"
+    },
+    "toast_bookmarkRenamedDesc": {
+        "message": "Now \"$title$\" in \"$folder$\"",
+        "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
+        "placeholders": {
+            "title": {
+                "content": "$1",
+                "example": "Banana bread"
+            },
+            "folder": {
+                "content": "$2",
+                "example": "Recipes"
+            }
+        }
+    },
+    "toast_bookmarksRenamedDesc": {
+        "message": "$count$ bookmarks of this page are now \"$title$\"",
+        "description": "Toast description after renaming every bookmark of the current page at once; $1 is how many, $2 the new name",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Banana bread"
+            }
+        }
+    },
+    "toast_errorRenamingBookmark": {
+        "message": "Couldn't Rename the Bookmark",
+        "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "shortcuts_editSaveTitle": {
+        "message": "Edit the name of the page to save",
+        "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "settings_sectionSaveTitle": {
+        "message": "Page name when saving",
+        "description": "Settings section heading: the editable name on the popup line naming the page to save"
+    },
+    "settings_saveTitleEditable": {
+        "message": "Edit the Name Before Saving",
+        "description": "Options > Behavior > Page name when saving: switch for editing the name on the popup line naming the page"
+    },
+    "settings_saveTitleEditableDesc": {
+        "message": "Click the page name under the popup and side panel search box to change the name a save uses. Off shows the page title as plain text.",
+        "description": "Description of the Edit the Name Before Saving setting"
+    },
+    "settings_saveTitleSavedSource": {
+        "message": "Name Shown for a Saved Page",
+        "description": "Options > Behavior > Page name when saving: which name the line shows once the page is saved"
+    },
+    "settings_saveTitleSavedSourceDesc": {
+        "message": "With the bookmark name, editing it renames the saved bookmark. With the page title, it names the next save, as for a page not saved yet.",
+        "description": "Description of the Name Shown for a Saved Page setting"
+    },
+    "settings_saveTitleSavedSourceBookmark": {
+        "message": "Bookmark name",
+        "description": "Name Shown for a Saved Page option: the saved bookmark's name"
+    },
+    "settings_saveTitleSavedSourcePage": {
+        "message": "Page title",
+        "description": "Name Shown for a Saved Page option: the page's own title"
+    },
+    "settings_saveTitleRenameCommit": {
+        "message": "Rename a Saved Page",
+        "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
+    },
+    "settings_saveTitleRenameCommitDesc": {
+        "message": "When the edited name renames the bookmark. Every rename shows Undo.",
+        "description": "Description of the Rename a Saved Page setting"
+    },
+    "settings_saveTitleRenameCommitExplicit": {
+        "message": "On Enter only",
+        "description": "Rename a Saved Page option: only Enter or the check button renames; clicking elsewhere puts the name back"
+    },
+    "settings_saveTitleRenameCommitBlur": {
+        "message": "Also when clicking elsewhere",
+        "description": "Rename a Saved Page option: clicking elsewhere also renames"
+    },
+    "settings_saveTitleDuplicateSave": {
+        "message": "Saving Again into the Same Folder",
+        "description": "Options > Behavior > Page name when saving: what saving the page into a folder that already has it does"
+    },
+    "settings_saveTitleDuplicateSaveDesc": {
+        "message": "When the folder already has this page and the name differs.",
+        "description": "Description of the Saving Again into the Same Folder setting"
+    },
+    "settings_saveTitleDuplicateSaveRename": {
+        "message": "Rename the bookmark",
+        "description": "Saving Again into the Same Folder option: the bookmark there takes the new name, with Undo"
+    },
+    "settings_saveTitleDuplicateSaveSkip": {
+        "message": "Leave it as it is",
+        "description": "Saving Again into the Same Folder option: nothing changes and the toast says it is saved already"
+    },
+    "settings_saveTitleMultiSavedTarget": {
+        "message": "Page Saved in Several Folders",
+        "description": "Options > Behavior > Page name when saving: which bookmarks a rename changes when the page is saved in several folders"
+    },
+    "settings_saveTitleMultiSavedTargetDesc": {
+        "message": "Which bookmarks of the page a rename changes.",
+        "description": "Description of the Page Saved in Several Folders setting"
+    },
+    "settings_saveTitleMultiSavedTargetShown": {
+        "message": "The first folder listed",
+        "description": "Page Saved in Several Folders option: only the bookmark in the first folder the line lists"
+    },
+    "settings_saveTitleMultiSavedTargetAll": {
+        "message": "Every folder",
+        "description": "Page Saved in Several Folders option: every bookmark of the page"
     }
 }

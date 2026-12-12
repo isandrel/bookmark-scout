@@ -397,6 +397,22 @@ export type TreeDensity = z.infer<typeof treeDensitySchema>;
 export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last']);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
+/** Which name the popup line naming the page shows once the page is saved. */
+export const saveTitleSavedSourceSchema = z.enum(['bookmark', 'page']);
+export type SaveTitleSavedSource = z.infer<typeof saveTitleSavedSourceSchema>;
+
+/** When an edited name of a saved page renames its bookmark. */
+export const saveTitleRenameCommitSchema = z.enum(['explicit', 'blur']);
+export type SaveTitleRenameCommit = z.infer<typeof saveTitleRenameCommitSchema>;
+
+/** What saving the page into a folder that already has it does. */
+export const saveTitleDuplicateSaveSchema = z.enum(['rename', 'skip']);
+export type SaveTitleDuplicateSave = z.infer<typeof saveTitleDuplicateSaveSchema>;
+
+/** Which bookmarks of a page saved in several folders a rename changes. */
+export const saveTitleMultiSavedTargetSchema = z.enum(['shown', 'all']);
+export type SaveTitleMultiSavedTarget = z.infer<typeof saveTitleMultiSavedTargetSchema>;
+
 export const linkOpenTargetSchema = z.enum(['new_tab', 'background_tab', 'current_tab']);
 export type LinkOpenTarget = z.infer<typeof linkOpenTargetSchema>;
 
@@ -1045,6 +1061,47 @@ const fields = {
         none: t('settings_popupExpandOnOpenNone'),
         bookmarks_bar: t('settings_popupExpandOnOpenBar'),
         last: t('settings_popupExpandOnOpenLast'),
+      })[value],
+  ),
+  saveTitleEditable: switchField('behavior.save_title.editable', 'saveTitleEditable'),
+  saveTitleSavedSource: enumField(
+    'behavior.save_title.saved_title_source',
+    'saveTitleSavedSource',
+    saveTitleSavedSourceSchema,
+    (value) =>
+      ({
+        bookmark: t('settings_saveTitleSavedSourceBookmark'),
+        page: t('settings_saveTitleSavedSourcePage'),
+      })[value],
+  ),
+  saveTitleRenameCommit: enumField(
+    'behavior.save_title.rename_commit',
+    'saveTitleRenameCommit',
+    saveTitleRenameCommitSchema,
+    (value) =>
+      ({
+        explicit: t('settings_saveTitleRenameCommitExplicit'),
+        blur: t('settings_saveTitleRenameCommitBlur'),
+      })[value],
+  ),
+  saveTitleDuplicateSave: enumField(
+    'behavior.save_title.duplicate_save',
+    'saveTitleDuplicateSave',
+    saveTitleDuplicateSaveSchema,
+    (value) =>
+      ({
+        rename: t('settings_saveTitleDuplicateSaveRename'),
+        skip: t('settings_saveTitleDuplicateSaveSkip'),
+      })[value],
+  ),
+  saveTitleMultiSavedTarget: enumField(
+    'behavior.save_title.multi_saved_target',
+    'saveTitleMultiSavedTarget',
+    saveTitleMultiSavedTargetSchema,
+    (value) =>
+      ({
+        shown: t('settings_saveTitleMultiSavedTargetShown'),
+        all: t('settings_saveTitleMultiSavedTargetAll'),
       })[value],
   ),
   linkOpenTarget: enumField(
@@ -2039,6 +2096,17 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         id: 'tree',
         labelKey: 'settings_sectionTree',
         fields: ['sortOrder', 'groupByFolders', 'treeDragAndDrop', 'popupExpandOnOpen'],
+      },
+      {
+        id: 'saveTitle',
+        labelKey: 'settings_sectionSaveTitle',
+        fields: [
+          'saveTitleEditable',
+          'saveTitleSavedSource',
+          'saveTitleRenameCommit',
+          'saveTitleDuplicateSave',
+          'saveTitleMultiSavedTarget',
+        ],
       },
       {
         id: 'links',

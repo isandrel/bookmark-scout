@@ -11352,5 +11352,133 @@
     "settings_popupMenusKeep": {
         "message": "「$1」のうち少なくとも 1 つは常に表示されます。",
         "description": "Popup actions lists: the commands of which one always stays. $1 lists them."
+    },
+    "newcomer_pageToSaveLabel": {
+        "message": "保存するページ:",
+        "description": "Label before the editable name on the line under the popup and side panel search box, while the page is not saved yet"
+    },
+    "popup_savedTitleLabel": {
+        "message": "保存名:",
+        "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_confirmSaveTitle": {
+        "message": "この名前にする",
+        "description": "Button next to the save name field in the popup: keeps the typed name (Enter does the same)"
+    },
+    "toast_bookmarkRenamed": {
+        "message": "ブックマークの名前を変更しました",
+        "description": "Toast title after a bookmark was renamed from the popup or side panel"
+    },
+    "toast_bookmarkRenamedDesc": {
+        "message": "「$folder$」内の名前を「$title$」にしました",
+        "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
+        "placeholders": {
+            "title": {
+                "content": "$1",
+                "example": "Banana bread"
+            },
+            "folder": {
+                "content": "$2",
+                "example": "Recipes"
+            }
+        }
+    },
+    "toast_bookmarksRenamedDesc": {
+        "message": "このページのブックマーク $count$ 件の名前を「$title$」にしました",
+        "description": "Toast description after renaming every bookmark of the current page at once; $1 is how many, $2 the new name",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "title": {
+                "content": "$2",
+                "example": "Banana bread"
+            }
+        }
+    },
+    "toast_errorRenamingBookmark": {
+        "message": "ブックマークの名前を変更できませんでした",
+        "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "shortcuts_editSaveTitle": {
+        "message": "保存するページの名前を編集",
+        "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "settings_sectionSaveTitle": {
+        "message": "保存時のページ名",
+        "description": "Settings section heading: the editable name on the popup line naming the page to save"
+    },
+    "settings_saveTitleEditable": {
+        "message": "保存前に名前を編集",
+        "description": "Options > Behavior > Page name when saving: switch for editing the name on the popup line naming the page"
+    },
+    "settings_saveTitleEditableDesc": {
+        "message": "ポップアップとサイドパネルの検索ボックスの下にあるページ名をクリックすると、保存時の名前を変えられます。オフにするとページのタイトルを文字のまま表示します。",
+        "description": "Description of the Edit the Name Before Saving setting"
+    },
+    "settings_saveTitleSavedSource": {
+        "message": "保存済みページに表示する名前",
+        "description": "Options > Behavior > Page name when saving: which name the line shows once the page is saved"
+    },
+    "settings_saveTitleSavedSourceDesc": {
+        "message": "ブックマーク名の場合、編集すると保存済みのブックマークの名前が変わります。ページのタイトルの場合は、未保存のページと同じく次に保存するときの名前になります。",
+        "description": "Description of the Name Shown for a Saved Page setting"
+    },
+    "settings_saveTitleSavedSourceBookmark": {
+        "message": "ブックマーク名",
+        "description": "Name Shown for a Saved Page option: the saved bookmark's name"
+    },
+    "settings_saveTitleSavedSourcePage": {
+        "message": "ページのタイトル",
+        "description": "Name Shown for a Saved Page option: the page's own title"
+    },
+    "settings_saveTitleRenameCommit": {
+        "message": "保存済みページの名前の変更",
+        "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
+    },
+    "settings_saveTitleRenameCommitDesc": {
+        "message": "編集した名前でブックマークの名前を変えるタイミング。名前を変えるたびに「元に戻す」が表示されます。",
+        "description": "Description of the Rename a Saved Page setting"
+    },
+    "settings_saveTitleRenameCommitExplicit": {
+        "message": "Enter キーのみ",
+        "description": "Rename a Saved Page option: only Enter or the check button renames; clicking elsewhere puts the name back"
+    },
+    "settings_saveTitleRenameCommitBlur": {
+        "message": "ほかの場所をクリックしたときも",
+        "description": "Rename a Saved Page option: clicking elsewhere also renames"
+    },
+    "settings_saveTitleDuplicateSave": {
+        "message": "同じフォルダーにもう一度保存",
+        "description": "Options > Behavior > Page name when saving: what saving the page into a folder that already has it does"
+    },
+    "settings_saveTitleDuplicateSaveDesc": {
+        "message": "フォルダーにこのページがすでにあり、名前が違うとき。",
+        "description": "Description of the Saving Again into the Same Folder setting"
+    },
+    "settings_saveTitleDuplicateSaveRename": {
+        "message": "ブックマークの名前を変更",
+        "description": "Saving Again into the Same Folder option: the bookmark there takes the new name, with Undo"
+    },
+    "settings_saveTitleDuplicateSaveSkip": {
+        "message": "そのままにする",
+        "description": "Saving Again into the Same Folder option: nothing changes and the toast says it is saved already"
+    },
+    "settings_saveTitleMultiSavedTarget": {
+        "message": "複数のフォルダーに保存されたページ",
+        "description": "Options > Behavior > Page name when saving: which bookmarks a rename changes when the page is saved in several folders"
+    },
+    "settings_saveTitleMultiSavedTargetDesc": {
+        "message": "名前の変更をこのページのどのブックマークに適用するか。",
+        "description": "Description of the Page Saved in Several Folders setting"
+    },
+    "settings_saveTitleMultiSavedTargetShown": {
+        "message": "最初に表示されたフォルダー",
+        "description": "Page Saved in Several Folders option: only the bookmark in the first folder the line lists"
+    },
+    "settings_saveTitleMultiSavedTargetAll": {
+        "message": "すべてのフォルダー",
+        "description": "Page Saved in Several Folders option: every bookmark of the page"
     }
 }

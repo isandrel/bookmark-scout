@@ -873,6 +873,36 @@ export async function applyBookmarkChanges(
 }
 
 /**
+ * Renames `targets` to `title` as one undo history entry. A bookmark renamed elsewhere since it
+ * was read is left alone (`expect`), and `undo` takes back what was applied.
+ */
+export function renameBookmarks(
+  targets: readonly { id: string; title: string }[],
+  title: string,
+): Promise<BookmarkChangesResult> {
+  return applyBookmarkChanges(
+    targets.map((target) => ({
+      kind: 'update' as const,
+      id: target.id,
+      title: target.title,
+      expect: { title: target.title },
+      set: { title },
+    })),
+  );
+}
+
+/** Renames bookmark `id` to `title` when its name differs; the result, or null when unchanged. */
+export async function renameBookmarkIfDifferent(
+  id: string,
+  title: string,
+): Promise<BookmarkChangesResult | null> {
+  const current = await getBookmark(id);
+  if (current.title === title) return null;
+  const result = await renameBookmarks([{ id, title: current.title }], title);
+  return result.applied > 0 ? result : null;
+}
+
+/**
  * Opens a bookmark URL in a new foreground tab.
  */
 export async function openBookmarkInNewTab(url: string): Promise<void> {

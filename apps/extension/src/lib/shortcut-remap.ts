@@ -63,6 +63,7 @@ export const PAGE_SHORTCUT_LABEL_KEYS = {
   'manager.paste': 'shortcuts_paste',
   'popup.focus_search': 'managerDefaults_focusSearch',
   'popup.recent_searches': 'shortcuts_recentSearches',
+  'popup.edit_save_title': 'shortcuts_editSaveTitle',
 } as const satisfies Record<PageShortcutId, MessageKey>;
 
 /** The shortcuts no key may be shared with: those of one section, unless grouped apart. */

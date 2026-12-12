@@ -14,7 +14,7 @@ mod_sections = ["manager"]
 
 # Shortcuts that act while the user types in a text field (the empty search box), so they need a
 # key that types nothing: an arrow, function, or other named key.
-while_typing = ["popup.recent_searches"]
+while_typing = ["popup.recent_searches", "popup.edit_save_title"]
 
 # No key may do two shortcuts that can act at the same time: those of one section, unless a
 # shortcut is put in its own group here. The preview's keys act only inside the open preview,

@@ -111,6 +111,8 @@ type PopupShortcutOptions = {
   onApplyQuery?: () => void;
   /** Saves the current page into a folder; Enter in the search box calls it for the first match. */
   onSaveToFolder?: (folderId: string) => void;
+  /** Starts editing the name the next save uses (`popup.edit_save_title`, F2 unless changed). */
+  onEditSaveTitle?: () => void;
 };
 
 /**
@@ -144,12 +146,23 @@ export function usePopupShortcuts({
   onClearQuery,
   onApplyQuery,
   onSaveToFolder,
+  onEditSaveTitle,
 }: PopupShortcutOptions) {
   const { popup } = usePageShortcuts();
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const input = searchInputRef.current;
       if (!input) return;
+
+      // A key that types nothing, so it works from the search box too (`while_typing`).
+      if (
+        onEditSaveTitle &&
+        findShortcut(event, popup, { allowWhileTyping: true }) === 'editSaveTitle'
+      ) {
+        event.preventDefault();
+        onEditSaveTitle();
+        return;
+      }
 
       if (event.target === input) {
         // The search box handles its own history list first and marks those keys handled.
@@ -179,7 +192,7 @@ export function usePopupShortcuts({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [searchInputRef, treeRef, onClearQuery, onApplyQuery, onSaveToFolder, popup]);
+  }, [searchInputRef, treeRef, onClearQuery, onApplyQuery, onSaveToFolder, onEditSaveTitle, popup]);
 }
 
 /** Where the keyboard is, for what Enter does: the search box, a folder row that saves, or other. */
