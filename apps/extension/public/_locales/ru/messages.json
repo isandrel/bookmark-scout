@@ -12454,7 +12454,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве.",
+        "message": "Какие папки раскрыты при открытии всплывающего окна или боковой панели. «Как в прошлый раз» запоминает их на этом устройстве. Последние три раскрывают только путь к одной папке и прокручивают к ней; если её нет, все папки остаются свёрнутыми.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -12468,6 +12468,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Как в прошлый раз",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "Папка последнего сохранения",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "Папка текущей страницы",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "Выбранная мной папка",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "Папка для раскрытия",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "Раскрывает путь к этой папке и прокручивает к ней. Если папка удалена, все папки остаются свёрнутыми.",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "Действия с закладками во всплывающем окне",

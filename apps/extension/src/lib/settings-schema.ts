@@ -394,7 +394,14 @@ export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
 /** Which folders are open when the popup or side panel opens. */
-export const popupExpandOnOpenSchema = z.enum(['none', 'bookmarks_bar', 'last']);
+export const popupExpandOnOpenSchema = z.enum([
+  'none',
+  'bookmarks_bar',
+  'last',
+  'last_saved',
+  'current_page',
+  'chosen',
+]);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
 /** Which name the popup line naming the page shows once the page is saved. */
@@ -1061,8 +1068,12 @@ const fields = {
         none: t('settings_popupExpandOnOpenNone'),
         bookmarks_bar: t('settings_popupExpandOnOpenBar'),
         last: t('settings_popupExpandOnOpenLast'),
+        last_saved: t('settings_popupExpandOnOpenLastSaved'),
+        current_page: t('settings_popupExpandOnOpenCurrentPage'),
+        chosen: t('settings_popupExpandOnOpenChosen'),
       })[value],
   ),
+  popupExpandFolderId: folderField('behavior.tree.expand_folder_id', 'popupExpandFolderId'),
   saveTitleEditable: switchField('behavior.save_title.editable', 'saveTitleEditable'),
   saveTitleSavedSource: enumField(
     'behavior.save_title.saved_title_source',
@@ -2095,7 +2106,13 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'tree',
         labelKey: 'settings_sectionTree',
-        fields: ['sortOrder', 'groupByFolders', 'treeDragAndDrop', 'popupExpandOnOpen'],
+        fields: [
+          'sortOrder',
+          'groupByFolders',
+          'treeDragAndDrop',
+          'popupExpandOnOpen',
+          'popupExpandFolderId',
+        ],
       },
       {
         id: 'saveTitle',
@@ -2470,6 +2487,8 @@ export const SETTING_SHOWN_WHEN = {
   quickSaveCoverExisting: 'quickSaveCover',
   // The folder to start on, only while Start Folder says to use a chosen one.
   managerStartFolderId: { key: 'managerStartFolder', equals: 'chosen' },
+  // The folder the tree opens to, only while Expand on Open says to use a chosen one.
+  popupExpandFolderId: { key: 'popupExpandOnOpen', equals: 'chosen' },
   // The tab the Tools sidebar opens on, only while it shows tabs.
   toolsSidebarDefaultTab: { key: 'toolsSidebarLayout', equals: 'tabs' },
 } as const satisfies Partial<Record<keyof Settings, ShownWhen>>;

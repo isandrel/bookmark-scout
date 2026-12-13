@@ -10920,7 +10920,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們。",
+        "message": "開啟彈出視窗或側邊面板時展開哪些資料夾。「維持上次的狀態」會在此裝置上記住它們。後三項只展開通往一個資料夾的路徑並捲動到它；找不到時所有資料夾保持收合。",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -10934,6 +10934,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "維持上次的狀態",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "上次儲存的資料夾",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "目前頁面所在的資料夾",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "我選擇的資料夾",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "要展開的資料夾",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "展開到此資料夾並捲動到它。如果它被刪除，所有資料夾都保持收合。",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "彈出視窗中的書籤操作",

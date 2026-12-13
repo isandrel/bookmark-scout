@@ -270,6 +270,8 @@ export const DEVICE_SETTING_KEYS = [
   /** The manager's start folder: the last one, or a chosen one, is a folder of this device. */
   'managerStartFolder',
   'managerStartFolderId',
+  /** The folder Expand on Open's "A folder I choose" opens to, a folder of this device too. */
+  'popupExpandFolderId',
   /** Whether the manager's sidebars reopen as they were, which suits one screen. */
   'managerSidebarsStart',
   /** What a new table view, a card, and the preview show suit one screen, as Manager View does. */

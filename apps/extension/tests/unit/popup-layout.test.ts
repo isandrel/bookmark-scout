@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialExpandedFolders } from '@/lib/popup-expansion-storage';
+import { expandOnOpenTarget, initialExpandedFolders } from '@/lib/popup-expansion-storage';
 import {
   getPopupSections,
   getPopupToolbarButtons,
@@ -108,7 +108,17 @@ describe('expand on open', () => {
           parentId: '0',
           title: 'Bookmarks bar',
           folderType: 'bookmarks-bar',
-          children: [{ id: '10', parentId: '1', title: 'Work', children: [] }],
+          children: [
+            {
+              id: '10',
+              parentId: '1',
+              title: 'Work',
+              children: [
+                { id: '100', parentId: '10', title: 'Docs', children: [] },
+                { id: '101', parentId: '10', title: 'Page', url: 'https://example.com/' },
+              ],
+            },
+          ],
         },
         { id: '2', parentId: '0', title: 'Other bookmarks', folderType: 'other', children: [] },
       ],
@@ -117,12 +127,45 @@ describe('expand on open', () => {
 
   it('opens nothing by default', () => {
     expect(defaultSettings.popupExpandOnOpen).toBe('none');
-    expect(initialExpandedFolders('none', tree, ['1'])).toEqual([]);
+    expect(initialExpandedFolders('none', tree, { remembered: ['1'] })).toEqual([]);
   });
 
   it('opens the bookmarks bar, or the remembered folders that still exist', () => {
-    expect(initialExpandedFolders('bookmarks_bar', tree, [])).toEqual(['1']);
-    expect(initialExpandedFolders('last', tree, ['10', 'gone', '2'])).toEqual(['10', '2']);
+    expect(initialExpandedFolders('bookmarks_bar', tree, { remembered: [] })).toEqual(['1']);
+    expect(initialExpandedFolders('last', tree, { remembered: ['10', 'gone', '2'] })).toEqual([
+      '10',
+      '2',
+    ]);
+  });
+
+  it('opens the path to the last saved or chosen folder, and scrolls to it', () => {
+    const lastSaved = { remembered: [], lastSavedFolderId: '100' };
+    expect(initialExpandedFolders('last_saved', tree, lastSaved)).toEqual(['1', '10', '100']);
+    expect(expandOnOpenTarget('last_saved', tree, lastSaved)?.rowId).toBe('100');
+    const chosen = { remembered: [], chosenFolderId: '2' };
+    expect(initialExpandedFolders('chosen', tree, chosen)).toEqual(['2']);
+    expect(expandOnOpenTarget('chosen', tree, chosen)?.rowId).toBe('2');
+  });
+
+  it("opens the folders around the current page's bookmark, and scrolls to it", () => {
+    const context = { remembered: [], currentPageUrl: 'https://example.com/' };
+    expect(initialExpandedFolders('current_page', tree, context)).toEqual(['1', '10']);
+    expect(expandOnOpenTarget('current_page', tree, context)?.rowId).toBe('101');
+  });
+
+  it('opens nothing when the folder is gone, is a bookmark, or the page is not saved', () => {
+    const cases = [
+      ['last_saved', { remembered: [], lastSavedFolderId: 'gone' }],
+      ['last_saved', { remembered: [] }],
+      ['chosen', { remembered: [], chosenFolderId: '101' }],
+      ['chosen', { remembered: [], chosenFolderId: '' }],
+      ['current_page', { remembered: [], currentPageUrl: 'https://example.org/' }],
+      ['current_page', { remembered: [] }],
+    ] as const;
+    for (const [mode, context] of cases) {
+      expect(initialExpandedFolders(mode, tree, context)).toEqual([]);
+      expect(expandOnOpenTarget(mode, tree, context)).toBeUndefined();
+    }
   });
 });
 

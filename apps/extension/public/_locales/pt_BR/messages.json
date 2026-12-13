@@ -11406,7 +11406,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo.",
+        "message": "Quais pastas ficam abertas quando o pop-up ou o painel lateral abre. Como da última vez as lembra neste dispositivo. As três últimas abrem só o caminho até uma pasta e rolam até ela; se ela não existir mais, todas começam fechadas.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11420,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Como da última vez",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "Última pasta usada para salvar",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "Pasta da página atual",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "Uma pasta que eu escolher",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "Pasta a abrir",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "Abre o caminho até esta pasta e rola até ela. Se ela for excluída, todas as pastas começam fechadas.",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "Ações de favoritos no pop-up",

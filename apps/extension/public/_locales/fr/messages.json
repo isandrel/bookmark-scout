@@ -11406,7 +11406,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil.",
+        "message": "Les dossiers dépliés à l'ouverture de la fenêtre contextuelle ou du panneau latéral. Comme la dernière fois les mémorise sur cet appareil. Les trois dernières n'ouvrent que le chemin vers un dossier et le font défiler à l'écran ; s'il n'existe plus, tous restent fermés.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11420,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Comme la dernière fois",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "Dernier dossier d'enregistrement",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "Dossier de la page actuelle",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "Un dossier de mon choix",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "Dossier à ouvrir",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "Ouvre le chemin vers ce dossier et le fait défiler à l'écran. S'il est supprimé, tous les dossiers restent fermés.",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "Actions des favoris dans la fenêtre contextuelle",

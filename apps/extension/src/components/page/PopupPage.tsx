@@ -146,6 +146,7 @@ function PopupPage() {
   const { value: storedSections } = useSetting('popupSections');
   const sections = useMemo(() => getPopupSections(storedSections), [storedSections]);
   const { value: expandOnOpen } = useSetting('popupExpandOnOpen');
+  const { value: expandFolderId } = useSetting('popupExpandFolderId');
   const { value: duplicateSave } = useSetting('saveTitleDuplicateSave');
   // The name every save of the current page uses, edited on the line naming the page.
   const saveTitle = useSaveTitle(folders);
@@ -161,13 +162,32 @@ function PopupPage() {
     setExpandFoldersOnSearch(expandFoldersOnSearch);
   }, [expandFoldersOnSearch, setExpandFoldersOnSearch]);
 
-  // Fetch folders on mount, opening the folders Expand on Open says in the same update. Settings
-  // and the remembered folders are read before the first render (`preloadPopupPage`).
+  // Fetch folders on mount, opening the folders Expand on Open says in the same update. Settings,
+  // the remembered and recent folders, and the current page are read before the first render
+  // (`preloadPopupPage`).
+  const revealOnOpenRef = useRef<string | undefined>(undefined);
   // biome-ignore lint/correctness/useExhaustiveDependencies: only the first load expands folders.
   useEffect(() => {
-    const remembered = getStoredValueStore(popupExpandedFoldersValue).getSnapshot().value;
-    fetchFolders((tree) => initialExpandedFolders(expandOnOpen, tree, remembered));
+    const context: ExpandOnOpenContext = {
+      remembered: getStoredValueStore(popupExpandedFoldersValue).getSnapshot().value,
+      lastSavedFolderId: getStoredValueStore(recentFoldersValue).getSnapshot().value[0]?.id,
+      currentPageUrl: saveTitle.page?.url,
+      chosenFolderId: expandFolderId,
+    };
+    fetchFolders((tree) => {
+      revealOnOpenRef.current = expandOnOpenTarget(expandOnOpen, tree, context)?.rowId;
+      return initialExpandedFolders(expandOnOpen, tree, context);
+    });
   }, [fetchFolders]);
+
+  // Scroll once to the folder or bookmark Expand on Open opened to, leaving focus in the search
+  // box; a search shows its own results instead.
+  useEffect(() => {
+    const rowId = revealOnOpenRef.current;
+    if (rowId === undefined || isLoading) return;
+    revealOnOpenRef.current = undefined;
+    if (!activeQuery) treeRef.current?.revealRow(rowId);
+  }, [activeQuery, isLoading]);
 
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {

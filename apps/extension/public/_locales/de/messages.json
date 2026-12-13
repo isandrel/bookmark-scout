@@ -11406,7 +11406,7 @@
         "description": "Options > Behavior > Tree: setting name for which folders are open when the popup opens."
     },
     "settings_popupExpandOnOpenDesc": {
-        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät.",
+        "message": "Welche Ordner beim Öffnen des Pop-ups oder der Seitenleiste aufgeklappt sind. „Wie zuletzt“ merkt sie sich auf diesem Gerät. Die letzten drei öffnen nur den Pfad zu einem Ordner und scrollen zu ihm; fehlt er, bleiben alle Ordner geschlossen.",
         "description": "Description of the Expand on Open setting."
     },
     "settings_popupExpandOnOpenNone": {
@@ -11420,6 +11420,26 @@
     "settings_popupExpandOnOpenLast": {
         "message": "Wie zuletzt",
         "description": "Expand on Open option: the folders open when the popup was last closed."
+    },
+    "settings_popupExpandOnOpenLastSaved": {
+        "message": "Zuletzt gespeicherter Ordner",
+        "description": "Expand on Open option: the folder of the last save, from the popup, side panel, Quick Save or the right-click menu."
+    },
+    "settings_popupExpandOnOpenCurrentPage": {
+        "message": "Ordner der aktuellen Seite",
+        "description": "Expand on Open option: the folder the current page is saved in, scrolled to its bookmark."
+    },
+    "settings_popupExpandOnOpenChosen": {
+        "message": "Ein Ordner meiner Wahl",
+        "description": "Expand on Open option: a folder picked in the next setting."
+    },
+    "settings_popupExpandFolderId": {
+        "message": "Zu öffnender Ordner",
+        "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
+    },
+    "settings_popupExpandFolderIdDesc": {
+        "message": "Öffnet den Pfad zu diesem Ordner und scrollt zu ihm. Wird er gelöscht, bleiben alle Ordner geschlossen.",
+        "description": "Settings: description of Folder to Open To"
     },
     "settings_popupBookmarkMenu": {
         "message": "Lesezeichenaktionen im Pop-up",

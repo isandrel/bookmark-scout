@@ -25,6 +25,8 @@ import type { BookmarkTreeNode } from '@/types';
 export type PopupTreeHandle = {
   /** Scrolls the row into view and focuses it once it is rendered. */
   focusRow: (id: string) => void;
+  /** Scrolls the row to the middle of the tree without focusing it. */
+  revealRow: (id: string) => void;
   /** The row `offset` rows away from `id`, in display order; undefined past either end. */
   rowIdAt: (id: string, offset: number) => string | undefined;
   firstRowId: () => string | undefined;
@@ -152,6 +154,10 @@ export function PopupTree({
         focusedIndexRef.current = index;
         virtualizer.scrollToIndex(index, { align: 'auto' });
         setPendingFocusId(id);
+      },
+      revealRow: (id) => {
+        const index = indexById.get(id);
+        if (index !== undefined) virtualizer.scrollToIndex(index, { align: 'center' });
       },
       rowIdAt: (id, offset) => {
         const index = indexById.get(id);
