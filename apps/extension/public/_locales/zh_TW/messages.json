@@ -1164,7 +1164,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "彈出式視窗的寬度 (瀏覽器最多允許 800 px)",
+        "message": "彈出式視窗的寬度 (瀏覽器最多允許 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1172,7 +1172,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "彈出式視窗的高度 (瀏覽器最多允許 600 px)",
+        "message": "彈出式視窗的高度 (瀏覽器最多允許 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6078,7 +6078,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "工具列彈出式視窗的寬度和高度。瀏覽器最多支援 800 × 600 px",
+        "message": "工具列彈出式視窗的寬度和高度。瀏覽器最多支援 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

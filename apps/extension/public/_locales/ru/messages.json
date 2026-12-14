@@ -1188,7 +1188,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Ширина всплывающего окна (браузеры допускают не более 800 px)",
+        "message": "Ширина всплывающего окна (браузеры допускают не более 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1196,7 +1196,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Высота всплывающего окна (браузеры допускают не более 600 px)",
+        "message": "Высота всплывающего окна (браузеры допускают не более 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6856,7 +6856,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Ширина и высота всплывающего окна на панели инструментов. Браузеры допускают не более 800 × 600 px",
+        "message": "Ширина и высота всплывающего окна на панели инструментов. Браузеры допускают не более 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

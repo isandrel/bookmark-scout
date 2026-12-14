@@ -1172,7 +1172,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Breite des Pop-up-Fensters (Browser erlauben höchstens 800 px)",
+        "message": "Breite des Pop-up-Fensters (Browser erlauben höchstens 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1180,7 +1180,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Höhe des Pop-up-Fensters (Browser erlauben höchstens 600 px)",
+        "message": "Höhe des Pop-up-Fensters (Browser erlauben höchstens 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6324,7 +6324,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Breite und Höhe des Symbolleisten-Pop-ups. Browser erlauben höchstens 800 × 600 px",
+        "message": "Breite und Höhe des Symbolleisten-Pop-ups. Browser erlauben höchstens 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

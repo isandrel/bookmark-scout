@@ -131,13 +131,13 @@ describe('settings validation', () => {
       language: 'ja',
       faviconSize: 0,
       deadLinksSuccessStatuses: ['200', '301'],
-      popupHeight: 900,
+      popupHeight: 1300,
     });
     expect(settings.theme).toBe('dark');
     expect(settings.language).toBe('ja');
     expect(settings.faviconSize).toBe(defaultSettings.faviconSize);
     expect(settings.deadLinksSuccessStatuses).toEqual(defaultSettings.deadLinksSuccessStatuses);
-    expect(settings.popupHeight).toBe(600);
+    expect(settings.popupHeight).toBe(1200);
   });
 
   it('clamps a stored popup size below the minimum instead of resetting it', () => {

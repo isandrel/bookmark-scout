@@ -1172,7 +1172,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Ancho de la ventana emergente (los navegadores permiten como máximo 800 px)",
+        "message": "Ancho de la ventana emergente (los navegadores permiten como máximo 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1180,7 +1180,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Alto de la ventana emergente (los navegadores permiten como máximo 600 px)",
+        "message": "Alto de la ventana emergente (los navegadores permiten como máximo 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6324,7 +6324,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Ancho y alto de la ventana emergente de la barra de herramientas. Los navegadores permiten como máximo 800 × 600 px",
+        "message": "Ancho y alto de la ventana emergente de la barra de herramientas. Los navegadores permiten como máximo 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

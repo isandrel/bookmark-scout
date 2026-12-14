@@ -1172,7 +1172,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Width of the popup window (browsers allow at most 800 px)",
+        "message": "Width of the popup window (browsers allow at most 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1180,7 +1180,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Height of the popup window (browsers allow at most 600 px)",
+        "message": "Height of the popup window (browsers allow at most 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6324,7 +6324,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Width and height of the toolbar popup. Browsers allow at most 800 × 600 px",
+        "message": "Width and height of the toolbar popup. Browsers allow at most 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

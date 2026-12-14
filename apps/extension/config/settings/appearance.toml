@@ -36,11 +36,12 @@ default_surface = "popup"
 # Show only folders in the popup and side panel tree, hiding web bookmarks so a path is easier to
 # follow. The Folders only button next to the surface switch writes this setting on this device.
 folders_only = false
-# Popup window size in pixels. Chrome and Edge cap extension popups at 800x600, so larger stored
-# values snap to the limit (clamp) instead of resetting. src/entrypoints/popup/index.html opens at
-# the defaults and minimums; a unit test keeps it in step with these values.
-width = { default = 400, min = 300, max = 800, step = 50, clamp = true }
-height = { default = 500, min = 300, max = 600, step = 50, clamp = true }
+# Popup window size in pixels. The configured limit is 1600x1200, so larger stored values
+# snap to the limit (clamp) instead of resetting. Unmodified browsers may still cap the native
+# popup below this. src/entrypoints/popup/index.html opens at the defaults and minimums; a unit
+# test keeps it in step with these values.
+width = { default = 400, min = 300, max = 1600, step = 50, clamp = true }
+height = { default = 500, min = 300, max = 1200, step = 50, clamp = true }
 # Maximum characters before truncating bookmark titles
 truncate_length = { default = 50, min = 20, max = 200, step = 10 }
 # Resting the pointer on a bookmark in the popup or side panel, or moving to it with the arrow keys,

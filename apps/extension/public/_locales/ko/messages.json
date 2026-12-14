@@ -6316,7 +6316,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "도구 모음 팝업의 너비와 높이. 브라우저 최대값은 800 × 600 px입니다",
+        "message": "도구 모음 팝업의 너비와 높이. 브라우저 최대값은 800 × 1200 px입니다",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

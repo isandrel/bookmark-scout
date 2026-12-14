@@ -597,7 +597,7 @@ test('settings search marks the matched words and says where hidden matches are'
   ).toHaveText('1');
   const note = page.locator('[data-setting-note="popupWidth"] [data-source="description"]');
   await expect(note).toHaveText(
-    'Found in its description: Width of the popup window (browsers allow at most 800 px)',
+    'Found in its description: Width of the popup window (browsers allow at most 1600 px)',
   );
   await expect(note.locator('mark')).toHaveText(['Width', 'window']);
 

@@ -57,7 +57,7 @@ const sourcesOf = (entries: readonly { source: SettingSearchSource }[] | undefin
 
 describe('settings search', () => {
   it('marks words in the label and description where they were found', () => {
-    // "Popup Width" / "Width of the popup window (browsers allow at most 800 px)"
+    // "Popup Width" / "Width of the popup window (browsers allow at most 1600 px)"
     expect(marked('popupWidth', 'WIDTH popup', 'label')).toEqual(['Popup', 'Width']);
     expect(marked('popupWidth', 'WIDTH popup', 'description')).toEqual(['Width', 'popup']);
     expect(marked('popupWidth', 'WIDTH popup', 'id')).toEqual(['popupWidth']);

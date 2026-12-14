@@ -1164,7 +1164,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "弹出窗口的宽度（浏览器最多允许 800 px）",
+        "message": "弹出窗口的宽度（浏览器最多允许 11200 px）",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1172,7 +1172,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "弹出窗口的高度（浏览器最多允许 600 px）",
+        "message": "弹出窗口的高度（浏览器最多允许 1200 px）",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6078,7 +6078,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "工具栏弹出窗口的宽度和高度。浏览器最大支持 800 × 600 px",
+        "message": "工具栏弹出窗口的宽度和高度。浏览器最大支持 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

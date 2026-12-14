@@ -1164,7 +1164,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Lebar jendela popup (browser mengizinkan paling banyak 800 px)",
+        "message": "Lebar jendela popup (browser mengizinkan paling banyak 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1172,7 +1172,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Tinggi jendela popup (browser mengizinkan paling banyak 600 px)",
+        "message": "Tinggi jendela popup (browser mengizinkan paling banyak 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6058,7 +6058,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Lebar dan tinggi popup toolbar. Browser mengizinkan paling banyak 800 × 600 px",
+        "message": "Lebar dan tinggi popup toolbar. Browser mengizinkan paling banyak 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

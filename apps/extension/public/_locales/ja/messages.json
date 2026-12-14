@@ -1144,7 +1144,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "ポップアップウィンドウの幅（ブラウザーの上限は 800 px）",
+        "message": "ポップアップウィンドウの幅（ブラウザーの上限は 11200 px）",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1152,7 +1152,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "ポップアップウィンドウの高さ（ブラウザーの上限は 600 px）",
+        "message": "ポップアップウィンドウの高さ（ブラウザーの上限は 1200 px）",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6276,7 +6276,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "ツールバーのポップアップの幅と高さ。ブラウザーの上限は 800 × 600 px です",
+        "message": "ツールバーのポップアップの幅と高さ。ブラウザーの上限は 800 × 1200 px です",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

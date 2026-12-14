@@ -1172,7 +1172,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Largeur de la fenêtre pop-up (800 px au maximum dans les navigateurs)",
+        "message": "Largeur de la fenêtre pop-up (11200 px au maximum dans les navigateurs)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1180,7 +1180,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Hauteur de la fenêtre pop-up (600 px au maximum dans les navigateurs)",
+        "message": "Hauteur de la fenêtre pop-up (1200 px au maximum dans les navigateurs)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6324,7 +6324,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Largeur et hauteur de la fenêtre pop-up de la barre d’outils. Les navigateurs autorisent au plus 800 × 600 px",
+        "message": "Largeur et hauteur de la fenêtre pop-up de la barre d’outils. Les navigateurs autorisent au plus 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {

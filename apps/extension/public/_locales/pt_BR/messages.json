@@ -1172,7 +1172,7 @@
         "description": "Popup width setting label"
     },
     "settings_popupWidthDesc": {
-        "message": "Largura da janela pop-up (os navegadores permitem no máximo 800 px)",
+        "message": "Largura da janela pop-up (os navegadores permitem no máximo 11200 px)",
         "description": "Popup width setting description"
     },
     "settings_popupHeight": {
@@ -1180,7 +1180,7 @@
         "description": "Popup height setting label"
     },
     "settings_popupHeightDesc": {
-        "message": "Altura da janela pop-up (os navegadores permitem no máximo 600 px)",
+        "message": "Altura da janela pop-up (os navegadores permitem no máximo 1200 px)",
         "description": "Popup height setting description"
     },
     "settings_truncateLength": {
@@ -6324,7 +6324,7 @@
         "description": "Settings row: popup width and height together"
     },
     "settings_groupPopupSizeDesc": {
-        "message": "Largura e altura do pop-up da barra de ferramentas. Os navegadores permitem no máximo 800 × 600 px",
+        "message": "Largura e altura do pop-up da barra de ferramentas. Os navegadores permitem no máximo 800 × 1200 px",
         "description": "Settings row description: popup size"
     },
     "settings_groupTagsPerBookmark": {
