@@ -11,6 +11,8 @@ interface RecentFoldersPanelProps {
   /** The whole tree, to name each folder's parents where two chips share a title. */
   folders: readonly BookmarkTreeNode[];
   onAddToFolder: (folderId: string) => void;
+  /** Reveals the folder in the tree; right-clicking a chip calls this directly. */
+  onLocateFolder: (folderId: string) => void;
   maxFolders: number;
   /** Folders the current page is being saved into; their chips are disabled meanwhile. */
   pendingFolderIds?: readonly string[];
@@ -19,6 +21,7 @@ interface RecentFoldersPanelProps {
 export function RecentFoldersPanel({
   folders,
   onAddToFolder,
+  onLocateFolder,
   maxFolders,
   pendingFolderIds = [],
 }: RecentFoldersPanelProps) {
@@ -68,6 +71,10 @@ export function RecentFoldersPanel({
                   className="h-6 min-w-0 max-w-full shrink-0 gap-1.5 rounded-full px-2.5 text-xs font-normal hover:bg-accent aria-disabled:pointer-events-none aria-disabled:opacity-50"
                   onClick={() => {
                     if (!isPending) onAddToFolder(folder.id);
+                  }}
+                  onContextMenu={(event) => {
+                    event.preventDefault();
+                    onLocateFolder(folder.id);
                   }}
                   aria-disabled={isPending || undefined}
                   aria-label={addLabel}

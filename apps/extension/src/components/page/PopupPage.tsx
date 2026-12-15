@@ -80,7 +80,8 @@ function PopupPage() {
   const treeScrollRef = useRef<HTMLDivElement>(null);
   // "As last saved" reveals its folder once the tree renders it, before the user touches scroll.
   const lastSavedRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
-  // A breadcrumb click reveals the same row later, but focuses it so Enter saves into that folder.
+  // A breadcrumb click or a recent-folder right-click reveals the same row later, but focuses it so
+  // Enter saves into that folder.
   const breadcrumbRevealRef = useRef<{ folderId: string; done: boolean } | null>(null);
   const [breadcrumbRevealRequest, setBreadcrumbRevealRequest] = useState(0);
   // Saving in this page reveals the bookmark itself, not just the folder it went into.
@@ -262,7 +263,7 @@ function PopupPage() {
     if (!ancestors.every((id) => expandedFolders.includes(id))) return;
     const tree = treeRef.current;
     if (!tree) return;
-    tree.focusRow(reveal.folderId);
+    tree.focusRow(reveal.folderId, 'center');
     reveal.done = true;
   }, [activeQuery, breadcrumbRevealRequest, expandedFolders, folders, isLoading]);
 
@@ -1079,6 +1080,7 @@ function PopupPage() {
           maxFolders={recentFoldersMax}
           pendingFolderIds={addingToFolderIds}
           onAddToFolder={saveCurrentPage}
+          onLocateFolder={selectFolderFromBreadcrumb}
         />
       ) : null,
     aiSuggestions:
