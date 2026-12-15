@@ -6,6 +6,9 @@
     <title>Bookmark Scout</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png" />
+    <!-- Apply the cached adjusted size before the first paint; use-popup-size.ts keeps it in step. -->
+    <!-- A classic external script runs synchronously here; the extension CSP forbids inline scripts. -->
+    <script src="/popup-size-init.js"></script>
     <!-- Sizes match [popup] width and height in config/settings/appearance.toml (unit-tested). -->
     <style>
       :root {

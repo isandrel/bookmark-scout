@@ -8,6 +8,9 @@ import { useLayoutEffect } from 'react';
 /** CSS variables popup.html sizes itself with; its inline defaults are unit-tested. */
 export const POPUP_SIZE_CSS_VARS = { width: '--popup-width', height: '--popup-height' } as const;
 
+/** Last applied size, read by public/popup-size-init.js before the popup's first paint. */
+export const POPUP_SIZE_CACHE_STORAGE_KEY = 'popup-size';
+
 /** The popupWidth/popupHeight bounds from config/settings/appearance.toml ([popup]). */
 export const POPUP_SIZE_LIMITS = {
   width: SETTING_NUMBER_BOUNDS.popupWidth,
@@ -27,12 +30,18 @@ export function usePopupSize(): void {
   const { settings, isLoading } = useSettings();
   const { popupWidth, popupHeight } = settings;
 
-  // Before paint: with settings read before the first render, the first frame has the right size.
+  // Settings are preloaded before the first render, so this runs before that frame's paint. It
+  // also caches the result for the next popup, whose init script applies it before any paint.
   useLayoutEffect(() => {
     if (isLoading) return;
     const { width, height } = clampPopupSize(popupWidth, popupHeight);
     const root = document.documentElement.style;
     root.setProperty(POPUP_SIZE_CSS_VARS.width, `${width}px`);
     root.setProperty(POPUP_SIZE_CSS_VARS.height, `${height}px`);
+    try {
+      localStorage.setItem(POPUP_SIZE_CACHE_STORAGE_KEY, JSON.stringify({ width, height }));
+    } catch {
+      // localStorage can be unavailable; the next popup simply starts at the defaults.
+    }
   }, [isLoading, popupWidth, popupHeight]);
 }
