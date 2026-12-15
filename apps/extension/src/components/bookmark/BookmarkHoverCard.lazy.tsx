@@ -47,8 +47,9 @@ export function BookmarkHoverCardPopup({
       <HoverCardContent
         anchor={anchor}
         // Above the row first, so a pointer moving on down the list never lands on the card.
+        // Right-aligned with the row, so the card grows leftward instead of covering the right.
         side="top"
-        align="start"
+        align="end"
         sideOffset={HOVER_CARD_ROW_GAP_PX}
         collisionPadding={HOVER_CARD_EDGE_GAP_PX}
         data-testid="bookmark-hover-card"
