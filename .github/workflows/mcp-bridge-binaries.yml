@@ -19,6 +19,11 @@ jobs:
     name: Build ${{ matrix.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # id-token and attestations sign the build provenance of the binary.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +54,12 @@ jobs:
           name="${name#bun-}${suffix}"
           bun build src/cli.ts --compile --target=${{ matrix.target }} --outfile "dist/${name}"
           echo "BINARY=packages/mcp-bridge/dist/${name}" >> "$GITHUB_ENV"
+
+      # The proof is tied to the file's digest, so it still holds once the binary is on a release.
+      - name: Attest the binary
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ env.BINARY }}
 
       - name: Keep the binary
         uses: actions/upload-artifact@v7
