@@ -6,8 +6,7 @@
 
 /** A saved search action's answer as the menu words it: the search's name as kept, or why not. */
 export type SavedSearchChange =
-  | { ok: true; name: string }
-  | { ok: false; error: SavedSearchError | 'failed' };
+  { ok: true; name: string } | { ok: false; error: SavedSearchError | 'failed' };
 
 function asChange(result: unknown): SavedSearchChange {
   if (!isActionError(result)) return { ok: true, name: (result as { name: string }).name };

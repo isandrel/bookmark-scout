@@ -31,21 +31,37 @@ updates:
           - "ai"
           - "ollama-ai-provider-v2"
       # Next.js, its ESLint config, and the docs framework built on it.
+      # A major update in a group holds back every small one with it until its migration is done
+      # (fumadocs-mdx 16, December 2026), so the groups take minor and patch updates only and
+      # each major update gets a PR of its own.
       next-and-docs:
         patterns:
           - "next"
           - "eslint-config-next"
           - "fumadocs*"
+        update-types:
+          - "minor"
+          - "patch"
+      # Biome's patch releases can change how code is formatted, which takes a reformat commit,
+      # so it gets its own PR rather than holding back the test tooling.
+      biome:
+        patterns:
+          - "@biomejs/*"
+        update-types:
+          - "minor"
+          - "patch"
       # Build, lint, and test tooling.
       tooling:
         patterns:
-          - "@biomejs/*"
           - "nx"
           - "@nx/*"
           - "vitest"
           - "wxt"
           - "@playwright/test"
           - "playwright"
+        update-types:
+          - "minor"
+          - "patch"
       # Everything else: minor and patch updates together, major updates one per PR.
       minor-and-patch:
         patterns:

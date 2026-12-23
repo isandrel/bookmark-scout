@@ -506,6 +506,46 @@ test('an earlier toast does not cover the review dialog buttons', async ({
   await expect.poll(overlaps, { timeout: 3_000 }).toBe(0);
 });
 
+test('suggestions asked for again while a suggestion saves still save', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await seedFolder(extensionWorker, 'E2E Again Target', []);
+  await configureStubProvider(extensionWorker, { aiMaxRecommendations: 2 });
+  const barTitle = await readBarTitle(extensionWorker);
+  await stubRecommendations(context, [
+    {
+      type: 'existing',
+      folderPath: `${barTitle}/E2E Again Target`,
+      parentPath: '',
+      reason: 'Existing fixture',
+    },
+    { folderPath: `${barTitle}/E2E Again Target/Later`, parentPath: '', reason: 'New fixture' },
+  ]);
+  // A slow bookmark write, as in a large synced library, so the second request lands mid-save.
+  const SAVE_DELAY_MS = 1_500;
+  await context.addInitScript((delay) => {
+    if (!location.pathname.endsWith('/popup.html')) return;
+    const create = chrome.bookmarks.create.bind(chrome.bookmarks);
+    chrome.bookmarks.create = (async (details: chrome.bookmarks.CreateDetails) => {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return create(details);
+    }) as typeof chrome.bookmarks.create;
+  }, SAVE_DELAY_MS);
+
+  const popup = await openSuggestions(page, context, extensionWorker, extensionId);
+  const suggestion = (path: string) =>
+    popup.getByRole('button', { name: new RegExp(`^${path}\\s*\\d`) });
+  await suggestion('E2E Again Target').click();
+  await popup.getByTitle('AI folder recommendation').click();
+  await expect(toastRegion(popup).getByText('✓ Bookmark Added', { exact: true })).toBeVisible();
+  // The end of the first save leaves the new list, and its suggestions still know the page.
+  await suggestion('E2E Again Target/Later').click();
+  await expect(popup.getByRole('dialog', { name: 'Review new folder' })).toBeVisible();
+});
+
 test('[mocked provider contract] a keyless request the service refuses says it needs a key, with a way to the service', async ({
   context,
   extensionId,

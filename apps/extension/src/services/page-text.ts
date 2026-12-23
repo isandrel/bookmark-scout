@@ -206,8 +206,7 @@ export function pageTextPrivacyReason(
 }
 
 export type PageTextNeed =
-  | { status: 'current' | 'read' }
-  | { status: 'skipped'; reason?: PageTextSkipReason };
+  { status: 'current' | 'read' } | { status: 'skipped'; reason?: PageTextSkipReason };
 
 /** Whether a bookmark's page is indexed already, may not be read, or is one to download. */
 export function pageTextNeed(
