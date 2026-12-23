@@ -1,6 +1,10 @@
 name: Greetings
 
-on: [pull_request_target, issues]
+# Issues only. Greeting a pull request from a fork needs a write token, which only
+# `pull_request_target` gives, and GitHub blocks that trigger in public repositories.
+on:
+  issues:
+    types: [opened]
 
 jobs:
   greeting:
@@ -9,7 +13,6 @@ jobs:
     if: github.actor != 'dependabot[bot]' && github.actor != 'github-actions[bot]'
     permissions:
       issues: write
-      pull-requests: write
     steps:
       - uses: actions/first-interaction@v3
         continue-on-error: true
@@ -24,14 +27,5 @@ jobs:
             - Feel free to submit a PR if you'd like to contribute a fix!
 
             📚 Check out our [Contributing Guide](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CONTRIBUTING.md) for more info.
-          pr_message: |
-            🎉 Welcome to **Bookmark Scout**! Thanks for your first contribution!
-
-            We're excited to review your pull request. Here's what to expect:
-            - CI checks will run automatically
-            - A maintainer will review your changes
-            - Please ensure all checks pass before requesting review
-
-            📚 Check out our [Contributing Guide](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CONTRIBUTING.md) for best practices.
-
-            Thanks for helping make Bookmark Scout better! 🚀
+          # Never posted, but the action stops with an error when it is missing.
+          pr_message: Unused
