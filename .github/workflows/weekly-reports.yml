@@ -33,8 +33,12 @@ jobs:
         run: bunx playwright install --with-deps --no-shell chromium
 
       # A failing test still leaves the coverage of the rest, so the report is written either way.
+      # The test runner holds every page's coverage until the suite ends; with about 625 tests it
+      # passed Node's default 4 GB heap and aborted (December 2026). The runner has 16 GB.
       - name: Run the Chromium suite with coverage
         run: bunx nx run extension:test:e2e:coverage
+        env:
+          NODE_OPTIONS: --max-old-space-size=10240
 
       - name: Summarize coverage
         if: ${{ !cancelled() }}

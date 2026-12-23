@@ -124,6 +124,8 @@ function PopupPage() {
     useSetting('aiAutoTriggerOnOpen');
   const [aiLoading, setAILoading] = useState(false);
   const [aiRecommendations, setAIRecommendations] = useState<FolderRecommendation[]>([]);
+  /** Counts suggestion requests, so a late answer or save leaves a newer list alone. */
+  const aiRequestRef = useRef(0);
   const [currentTabInfo, setCurrentTabInfo] = useState<{ title: string; url: string } | null>(null);
   const [pendingNewFolder, setPendingNewFolder] = useState<FolderRecommendation | null>(null);
   const [newFolderSaving, setNewFolderSaving] = useState(false);
@@ -215,6 +217,7 @@ function PopupPage() {
 
   // AI Recommendation handler. Throws PermissionRequiredError when the current tab is unreadable.
   const handleAIRecommend = useCallback(async () => {
+    const request = ++aiRequestRef.current;
     setAILoading(true);
     setAIRecommendations([]);
 
@@ -241,6 +244,8 @@ function PopupPage() {
         aiReadPageContent,
       );
 
+      // A newer request owns the list now; this answer is for a list no longer shown.
+      if (request !== aiRequestRef.current) return;
       setAIRecommendations(recommendations);
       // An answer without a usable suggestion is not an error, but the click needs an answer.
       if (recommendations.length === 0) toast({ title: t('popup_aiNoSuggestions') });
@@ -252,7 +257,7 @@ function PopupPage() {
         action: aiKeyRequiredToastAction(error, 'folderRecommendation'),
       });
     } finally {
-      setAILoading(false);
+      if (request === aiRequestRef.current) setAILoading(false);
     }
   }, [aiEnabled, folders, aiMaxRecommendations, aiReadPageContent]);
 
@@ -407,7 +412,11 @@ function PopupPage() {
         setPendingNewFolder(rec);
         return;
       }
+      // The list stays while the page saves. Asking again meanwhile starts a new list, which
+      // the end of this save must leave alone, or its suggestions lose their page and do nothing.
+      const request = aiRequestRef.current;
       await saveCurrentPage(rec.folderId);
+      if (request !== aiRequestRef.current) return;
       setAIRecommendations([]);
       setCurrentTabInfo(null);
     },
