@@ -135,8 +135,7 @@ export type PageShortcutSection = 'manager' | 'popup';
  * docs' `<Shortcut id>` uses too.
  */
 export type PageShortcutId =
-  | `manager.${keyof typeof shortcutsConfig.manager}`
-  | `popup.${keyof typeof shortcutsConfig.popup}`;
+  `manager.${keyof typeof shortcutsConfig.manager}` | `popup.${keyof typeof shortcutsConfig.popup}`;
 
 const sectionEntries = (section: PageShortcutSection) =>
   Object.entries(shortcutsConfig[section]).map(

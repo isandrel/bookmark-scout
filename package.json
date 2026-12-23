@@ -10,7 +10,7 @@
       "packages/*"
     ],
     "catalog": {
-      "@biomejs/biome": "^2.6.10",
+      "@biomejs/biome": "^2.6.12",
       "@playwright/test": "^1.65.2",
       "@tailwindcss/postcss": "^4.3.4",
       "@types/bun": "1.4.5",

@@ -53,10 +53,7 @@ export type FaviconDisplay = {
  * Types of drag-and-drop operations.
  */
 export type DragOperationType =
-  | 'folder-move'
-  | 'folder-reorder'
-  | 'bookmark-move'
-  | 'bookmark-reorder';
+  'folder-move' | 'folder-reorder' | 'bookmark-move' | 'bookmark-reorder';
 
 /**
  * Represents a drag-and-drop operation for bookmarks/folders.

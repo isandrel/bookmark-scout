@@ -60,10 +60,7 @@ export const ALL_URLS_ORIGINS = ['<all_urls>'] as const;
  * as collected when it leaves the browser, including to an AI provider the user picks.
  */
 export type DataCollectionCategory =
-  | 'authenticationInfo'
-  | 'bookmarksInfo'
-  | 'browsingActivity'
-  | 'websiteContent';
+  'authenticationInfo' | 'bookmarksInfo' | 'browsingActivity' | 'websiteContent';
 
 /**
  * What turning on AI lets the AI features send to the provider the user chose: the API key
