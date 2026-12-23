@@ -1,4 +1,3 @@
-import { docs } from "fumadocs-mdx:collections/server";
 import { site } from "@bookmark-scout/config";
 import {
   localizedSegments,
@@ -6,8 +5,20 @@ import {
 } from "@bookmark-scout/config/locale-path";
 import { type InferPageType, llms, loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+import { defineDocs } from "fumadocs-mdx/macro";
 import { DEFAULT_LOCALE, i18n, LOCALE_ROUTING, LOCALES } from "@/lib/i18n";
 import { absolutizeLinks, resolveMdxForText } from "@/lib/mdx-text";
+
+// The pages and their meta files, compiled by the bundler (`createMDX` in next.config.mjs). Every
+// page loads up front, as the static export renders them all anyway, and `lastModified` reads
+// each file's last Git commit for the "Last updated" line and the sitemap.
+const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    async: false,
+    lastModified: true,
+  },
+});
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
