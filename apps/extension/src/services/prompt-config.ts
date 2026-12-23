@@ -27,11 +27,7 @@ export type PromptVariable = {
 };
 
 export type PromptTaskId =
-  | 'folder_recommendation'
-  | 'folder_reorganization'
-  | 'auto_tagging'
-  | 'summarization'
-  | 'ask_ai';
+  'folder_recommendation' | 'folder_reorganization' | 'auto_tagging' | 'summarization' | 'ask_ai';
 
 export type PromptTask = {
   id: PromptTaskId;

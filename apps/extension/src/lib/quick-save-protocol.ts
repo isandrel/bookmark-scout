@@ -205,8 +205,7 @@ export type QuickSaveHostRequest =
  * had more readable text than was asked for.
  */
 export type PageTextReading =
-  | { status: 'read'; text: string; truncated: boolean }
-  | { status: 'empty' | 'signIn' };
+  { status: 'read'; text: string; truncated: boolean } | { status: 'empty' | 'signIn' };
 
 export type QuickSaveHostResponse =
   | {

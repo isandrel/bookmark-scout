@@ -49,9 +49,7 @@ export const actionLimits = readConfig(
  * with input and needs no agent approval: the user asked for it.
  */
 export type ActionClient =
-  | { kind: 'askAI' }
-  | { kind: 'external'; name: string }
-  | { kind: 'ui'; page: ActionUIPage };
+  { kind: 'askAI' } | { kind: 'external'; name: string } | { kind: 'ui'; page: ActionUIPage };
 
 /** The Bookmark Scout pages a user's own call comes from: every job source but an agent. */
 export type ActionUIPage = Exclude<(typeof JOB_SOURCES)[number], 'agent'>;
