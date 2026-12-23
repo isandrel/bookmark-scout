@@ -58,8 +58,7 @@ export function privacyEffectiveDate(locale: string) {
 }
 
 export type StoreListing =
-  | { live: true; url: string; text: string }
-  | { live: false; text: string };
+  { live: true; url: string; text: string } | { live: false; text: string };
 
 /** What to say about a browser's store listing, so pages never link to a listing that is not live. */
 export function storeListing(browser: string, locale: string): StoreListing {

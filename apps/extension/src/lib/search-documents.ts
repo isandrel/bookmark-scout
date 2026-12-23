@@ -39,13 +39,7 @@ export type SearchDocument = {
 };
 
 export type SearchMatchField =
-  | 'title'
-  | 'url'
-  | 'domain'
-  | 'folder'
-  | 'tag'
-  | 'summary'
-  | 'content';
+  'title' | 'url' | 'domain' | 'folder' | 'tag' | 'summary' | 'content';
 
 /**
  * Where a document matched; `ranges` are highlights in that field's text, `[start, end)` in UTF-16

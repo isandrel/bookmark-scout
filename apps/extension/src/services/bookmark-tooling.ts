@@ -47,9 +47,7 @@ export type DuplicateScanResult = {
  * parameter matched, a parameter repeated with the same value, or only its fragment.
  */
 export type UrlCleanerReason =
-  | { kind: 'pattern'; pattern: string }
-  | { kind: 'duplicate' }
-  | { kind: 'fragment' };
+  { kind: 'pattern'; pattern: string } | { kind: 'duplicate' } | { kind: 'fragment' };
 
 export type UrlCleanerPreview = {
   id: string;
