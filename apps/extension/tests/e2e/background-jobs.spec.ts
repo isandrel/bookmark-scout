@@ -86,7 +86,7 @@ async function startHeldSite(): Promise<HeldSite> {
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address() as AddressInfo;
-  // A request the extension stopped (pause, or a stopped worker) closes its connection.
+  // A request the extension stopped (pause) closes its connection.
   const live = () => waiting.filter(({ res }) => !res.destroyed && !res.writableEnded);
   return {
     origin: `http://127.0.0.1:${port}`,
@@ -605,6 +605,15 @@ async function stopWorker(page: Page, extensionId: string) {
   );
   if (!worker) throw new Error('No extension service worker to stop');
   await session.send('Target.closeTarget', { targetId: worker.targetId });
+  // Stopped once its target is gone. Its requests in flight are not a sign: since Chromium 161
+  // a stopped worker's fetches keep their connections open until the server answers them.
+  await expect
+    .poll(async () =>
+      (await session.send('Target.getTargets')).targetInfos.some(
+        (target) => target.targetId === worker.targetId,
+      ),
+    )
+    .toBe(false);
   await session.detach();
 }
 
@@ -644,7 +653,6 @@ test('Index Page Text picks up after its worker is stopped mid-run: a page opene
   const later = await context.newPage();
   await later.goto('about:blank');
   await stopWorker(later, extensionId);
-  await expect.poll(() => site.held()).toBe(0);
   site.open();
 
   // A page opened later shows the job and wakes the worker with its first command.
@@ -690,7 +698,6 @@ test('a stopped worker picks up from saved results, and a paused job stays pause
     await expect.poll(() => site.requests.length).toBe(3);
     await expect.poll(async () => (await storedJobs(page))[0]?.done.succeeded).toBe(2);
     await stopWorker(page, extensionId);
-    await expect.poll(() => site.held()).toBe(0);
 
     // J17: any command wakes the background, which runs the job on from its saved results.
     const [job] = await storedJobs(page);

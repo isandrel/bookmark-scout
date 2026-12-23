@@ -63,7 +63,7 @@ SIMPAN KE FOLDER YANG TEPAT DALAM HITUNGAN DETIK
 PINTASAN SIMPAN CEPAT
 • Tekan ⌥⇧S di Mac (Alt+Shift+S di Windows dan Linux) di halaman mana pun untuk menyimpannya tanpa membuka Bookmark Scout: secara default ke folder yang paling cocok dengan halaman tersebut (dihitung di perangkat Anda), atau ke folder yang terakhir Anda gunakan, atau folder pilihan Anda
 • Notifikasi kecil di halaman memberi tahu tempat halaman disimpan, dengan Urungkan dan folder lain untuk memindahkannya
-• Jika AI aktif, ⌥⇧D di Mac (Alt+Shift+D di Windows dan Linux) menyimpan halaman ke saran folder AI yang pertama
+• Jika AI aktif, ⌥⇧E di Mac (Alt+Shift+E di Windows dan Linux) menyimpan halaman ke saran folder AI yang pertama
 • Ubah tombolnya di halaman pintasan browser. Di sana Anda juga dapat memberikan ⌘D di Mac (Ctrl+D di Windows dan Linux) ke simpan cepat, sehingga menggantikan dialog bookmark browser; Setelan menunjukkan caranya
 
 TEMUKAN BOOKMARK ANDA
@@ -162,7 +162,7 @@ SIMPAN KE FOLDER YANG TEPAT DALAM HITUNGAN DETIK
 PINTASAN SIMPAN CEPAT
 • Tekan ⌥⇧S di Mac (Alt+Shift+S di Windows dan Linux) di halaman mana pun untuk menyimpannya tanpa membuka Bookmark Scout: secara default ke folder yang paling cocok dengan halaman tersebut (dihitung di perangkat Anda), atau ke folder yang terakhir Anda gunakan, atau folder pilihan Anda
 • Notifikasi kecil di halaman memberi tahu tempat halaman disimpan, dengan Urungkan dan folder lain untuk memindahkannya
-• Jika AI aktif, ⌥⇧D di Mac (Alt+Shift+D di Windows dan Linux) menyimpan halaman ke saran folder AI yang pertama
+• Jika AI aktif, ⌥⇧E di Mac (Alt+Shift+E di Windows dan Linux) menyimpan halaman ke saran folder AI yang pertama
 • Ubah tombolnya di Setelan > Penyimpanan & Penelusuran > Pintasan keyboard
 
 TEMUKAN BOOKMARK ANDA

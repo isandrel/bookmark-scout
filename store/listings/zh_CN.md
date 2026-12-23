@@ -63,7 +63,7 @@ Bookmark Scout 可以通过工具栏或一个键盘快捷键，在几秒钟内�
 快速保存快捷键
 • 在任意网页上按 Mac 上的 ⌥⇧S（Windows 和 Linux 上的 Alt+Shift+S），无需打开 Bookmark Scout 即可保存：默认保存到与网页最匹配的文件夹（在你的设备上计算得出），也可以保存到上次使用的文件夹或指定的文件夹
 • 网页中会显示一条小通知，说明保存到了哪里，并提供“撤消”和可移动到的其他文件夹
-• 开启 AI 后，按 Mac 上的 ⌥⇧D（Windows 和 Linux 上的 Alt+Shift+D） 可将网页保存到 AI 建议的第一个文件夹
+• 开启 AI 后，按 Mac 上的 ⌥⇧E（Windows 和 Linux 上的 Alt+Shift+E） 可将网页保存到 AI 建议的第一个文件夹
 • 可在浏览器的快捷键页面中更改按键。也可以在那里将 Mac 上的 ⌘D（Windows 和 Linux 上的 Ctrl+D）分配给快速保存，以代替浏览器的书签对话框；设置中有操作说明
 
 查找书签
@@ -162,7 +162,7 @@ Bookmark Scout 可以通过工具栏或一个键盘快捷键，在几秒钟内�
 快速保存快捷键
 • 在任意网页上按 Mac 上的 ⌥⇧S（Windows 和 Linux 上的 Alt+Shift+S），无需打开 Bookmark Scout 即可保存：默认保存到与网页最匹配的文件夹（在你的设备上计算得出），也可以保存到上次使用的文件夹或指定的文件夹
 • 网页中会显示一条小通知，说明保存到了哪里，并提供“撤消”和可移动到的其他文件夹
-• 开启 AI 后，按 Mac 上的 ⌥⇧D（Windows 和 Linux 上的 Alt+Shift+D） 可将网页保存到 AI 建议的第一个文件夹
+• 开启 AI 后，按 Mac 上的 ⌥⇧E（Windows 和 Linux 上的 Alt+Shift+E） 可将网页保存到 AI 建议的第一个文件夹
 • 可在“设置 > 保存与搜索 > 键盘快捷键”中更改按键
 
 查找书签

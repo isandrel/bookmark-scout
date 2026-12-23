@@ -63,7 +63,7 @@ ENREGISTRER DANS LE BON DOSSIER EN QUELQUES SECONDES
 RACCOURCIS D'ENREGISTREMENT RAPIDE
 • Appuyez sur ⌥⇧S sur Mac (Alt+Shift+S sous Windows et Linux) sur n'importe quelle page pour l'enregistrer sans ouvrir Bookmark Scout : par défaut dans le dossier qui correspond le mieux à la page (déterminé sur votre appareil), ou dans le dernier dossier utilisé ou un dossier de votre choix
 • Une petite notification dans la page indique où elle a été enregistrée, avec Annuler et d'autres dossiers vers lesquels la déplacer
-• Lorsque l'IA est activée, ⌥⇧D sur Mac (Alt+Shift+D sous Windows et Linux) enregistre la page dans le premier dossier suggéré par l'IA
+• Lorsque l'IA est activée, ⌥⇧E sur Mac (Alt+Shift+E sous Windows et Linux) enregistre la page dans le premier dossier suggéré par l'IA
 • Modifiez les touches sur la page des raccourcis du navigateur. Vous pouvez aussi y attribuer ⌘D sur Mac (Ctrl+D sous Windows et Linux) à l'enregistrement rapide, qui remplace alors la fenêtre de favoris du navigateur ; les paramètres expliquent comment faire
 
 RETROUVER VOS FAVORIS
@@ -162,7 +162,7 @@ ENREGISTRER DANS LE BON DOSSIER EN QUELQUES SECONDES
 RACCOURCIS D'ENREGISTREMENT RAPIDE
 • Appuyez sur ⌥⇧S sur Mac (Alt+Shift+S sous Windows et Linux) sur n'importe quelle page pour l'enregistrer sans ouvrir Bookmark Scout : par défaut dans le dossier qui correspond le mieux à la page (déterminé sur votre appareil), ou dans le dernier dossier utilisé ou un dossier de votre choix
 • Une petite notification dans la page indique où elle a été enregistrée, avec Annuler et d'autres dossiers vers lesquels la déplacer
-• Lorsque l'IA est activée, ⌥⇧D sur Mac (Alt+Shift+D sous Windows et Linux) enregistre la page dans le premier dossier suggéré par l'IA
+• Lorsque l'IA est activée, ⌥⇧E sur Mac (Alt+Shift+E sous Windows et Linux) enregistre la page dans le premier dossier suggéré par l'IA
 • Modifiez les touches dans Paramètres > Enregistrement et recherche > Raccourcis clavier
 
 RETROUVER VOS FAVORIS
