@@ -33,7 +33,7 @@ jobs:
       scopes: ${{ steps.scopes.outputs.scopes }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -67,10 +67,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
+
+      # A workflow whose actions are not in .github/workflows/actions.lock does not start at all,
+      # and for a release or a scheduled workflow nobody would notice until it is needed.
+      - name: Check the workflow lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          args: --verify-local
 
       - name: Run lint
         run: bunx nx run extension:lint
@@ -102,7 +109,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -131,7 +138,7 @@ jobs:
 
       - name: Checkout
         if: env.RUN == 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         if: env.RUN == 'true'
@@ -163,7 +170,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -179,7 +186,7 @@ jobs:
 
       - name: Upload coverage report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: unit-coverage
           path: apps/extension/coverage/unit
@@ -202,7 +209,7 @@ jobs:
         shard: [1, 2, 3]
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -233,7 +240,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -277,7 +284,7 @@ jobs:
         shard: [1, 2, 3]
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -328,7 +335,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -357,7 +364,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace

@@ -37,7 +37,7 @@ jobs:
 
       - name: Checkout
         if: steps.secrets.outputs.configured == 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         if: steps.secrets.outputs.configured == 'true'

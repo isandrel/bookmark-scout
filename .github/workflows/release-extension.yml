@@ -26,7 +26,7 @@ jobs:
       version: ${{ steps.get_version.outputs.version }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace
@@ -64,7 +64,7 @@ jobs:
           echo "crx=${zip%.zip}.crx" >> "$GITHUB_OUTPUT"
 
       - name: Build Chrome CRX
-        uses: cardinalby/webext-buildtools-chrome-crx-action@v2
+        uses: cardinalby/webext-buildtools-chrome-crx-action@2.0.3
         with:
           zipFilePath: ${{ steps.chrome.outputs.zip }}
           crxFilePath: ${{ steps.chrome.outputs.crx }}
@@ -73,7 +73,7 @@ jobs:
       # Signed proof that these files were built by this workflow from this commit, checked with
       # `gh attestation verify` (DEVELOPMENT.md). It covers the same files the release step uploads.
       - name: Attest the release files
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.2
         with:
           subject-path: |
             apps/extension/dist/*.zip
@@ -88,7 +88,7 @@ jobs:
             console.log(`install=${site.docs.url("/installation")}`);' >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.0
         with:
           tag_name: ${{ steps.get_version.outputs.version }}
           name: ${{ steps.links.outputs.name }} ${{ steps.get_version.outputs.version }}
@@ -130,7 +130,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
         uses: $/.github/actions/setup-workspace

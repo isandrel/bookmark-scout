@@ -1,0 +1,21 @@
+name: TEMP generate lockfile
+on:
+  push:
+    branches: [claude/project-thread-mbd2vs]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm .github/workflows/temp-lock.yml
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          gh actions-lock || echo "exit $?"
+          gh actions-lock --verify || echo "verify exit $?"
+          git add -A .github
+          git diff --cached -- .github ':!.github/workflows/temp-lock.yml' > /tmp/lock.patch
+          echo "PATCH-BEGIN"; gzip -9 < /tmp/lock.patch | base64 -w 180; echo "PATCH-END"
