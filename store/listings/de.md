@@ -63,7 +63,7 @@ IN SEKUNDEN IM RICHTIGEN ORDNER SPEICHERN
 TASTENKÜRZEL ZUM SCHNELLSPEICHERN
 • Auf einer beliebigen Seite ⌥⇧S auf dem Mac (Alt+Shift+S unter Windows und Linux) drücken, um sie zu speichern, ohne Bookmark Scout zu öffnen: standardmäßig im Ordner, der am besten zur Seite passt (ermittelt auf Ihrem Gerät), oder im zuletzt verwendeten Ordner oder in einem Ordner Ihrer Wahl
 • Eine kleine Benachrichtigung auf der Seite zeigt, wo sie gespeichert wurde, mit „Rückgängig“ und weiteren Ordnern, in die Sie sie verschieben können
-• Bei aktivierter KI speichert ⌥⇧D auf dem Mac (Alt+Shift+D unter Windows und Linux) die Seite im ersten KI-Ordnervorschlag
+• Bei aktivierter KI speichert ⌥⇧E auf dem Mac (Alt+Shift+E unter Windows und Linux) die Seite im ersten KI-Ordnervorschlag
 • Die Tasten ändern Sie auf der Seite für Tastenkombinationen des Browsers. Dort können Sie dem Schnellspeichern auch ⌘D auf dem Mac (Ctrl+D unter Windows und Linux) zuweisen, sodass es den Lesezeichendialog des Browsers ersetzt; die Einstellungen zeigen, wie das geht
 
 IHRE LESEZEICHEN FINDEN
@@ -162,7 +162,7 @@ IN SEKUNDEN IM RICHTIGEN ORDNER SPEICHERN
 TASTENKÜRZEL ZUM SCHNELLSPEICHERN
 • Auf einer beliebigen Seite ⌥⇧S auf dem Mac (Alt+Shift+S unter Windows und Linux) drücken, um sie zu speichern, ohne Bookmark Scout zu öffnen: standardmäßig im Ordner, der am besten zur Seite passt (ermittelt auf Ihrem Gerät), oder im zuletzt verwendeten Ordner oder in einem Ordner Ihrer Wahl
 • Eine kleine Benachrichtigung auf der Seite zeigt, wo sie gespeichert wurde, mit „Rückgängig“ und weiteren Ordnern, in die Sie sie verschieben können
-• Bei aktivierter KI speichert ⌥⇧D auf dem Mac (Alt+Shift+D unter Windows und Linux) die Seite im ersten KI-Ordnervorschlag
+• Bei aktivierter KI speichert ⌥⇧E auf dem Mac (Alt+Shift+E unter Windows und Linux) die Seite im ersten KI-Ordnervorschlag
 • Die Tasten ändern Sie unter Einstellungen > Speichern & Suche > Tastenkürzel
 
 IHRE LESEZEICHEN FINDEN

@@ -65,7 +65,7 @@ SAVE TO THE RIGHT FOLDER IN SECONDS
 QUICK SAVE SHORTCUTS
 • Press ⌥⇧S on Mac (Alt+Shift+S on Windows and Linux) on any page to save it without opening Bookmark Scout: by default to the folder that best matches the page (worked out on your device), or to the folder you used last or one you choose
 • A small notification in the page says where it went, with Undo and other folders to move it to
-• With AI turned on, ⌥⇧D on Mac (Alt+Shift+D on Windows and Linux) saves the page to the first AI folder suggestion
+• With AI turned on, ⌥⇧E on Mac (Alt+Shift+E on Windows and Linux) saves the page to the first AI folder suggestion
 • Change the keys on the browser's shortcut page. You can also give quick save ⌘D on Mac (Ctrl+D on Windows and Linux) there, so it replaces the browser's bookmark dialog; Settings shows how
 
 FIND YOUR BOOKMARKS
@@ -166,7 +166,7 @@ SAVE TO THE RIGHT FOLDER IN SECONDS
 QUICK SAVE SHORTCUTS
 • Press ⌥⇧S on Mac (Alt+Shift+S on Windows and Linux) on any page to save it without opening Bookmark Scout: by default to the folder that best matches the page (worked out on your device), or to the folder you used last or one you choose
 • A small notification in the page says where it went, with Undo and other folders to move it to
-• With AI turned on, ⌥⇧D on Mac (Alt+Shift+D on Windows and Linux) saves the page to the first AI folder suggestion
+• With AI turned on, ⌥⇧E on Mac (Alt+Shift+E on Windows and Linux) saves the page to the first AI folder suggestion
 • Change the keys in Settings > Saving & Search > Keyboard shortcuts
 
 FIND YOUR BOOKMARKS

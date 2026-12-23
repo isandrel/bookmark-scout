@@ -63,7 +63,7 @@ SALVA NELLA CARTELLA GIUSTA IN POCHI SECONDI
 SCORCIATOIE DI SALVATAGGIO RAPIDO
 • Premi ⌥⇧S su Mac (Alt+Shift+S su Windows e Linux) su qualsiasi pagina per salvarla senza aprire Bookmark Scout: per impostazione predefinita nella cartella che corrisponde meglio alla pagina (calcolata sul tuo dispositivo), oppure nell'ultima cartella usata o in una che scegli tu
 • Una piccola notifica nella pagina indica dove è stata salvata, con Annulla e altre cartelle in cui spostarla
-• Con l'IA attiva, ⌥⇧D su Mac (Alt+Shift+D su Windows e Linux) salva la pagina nella prima cartella suggerita dall'IA
+• Con l'IA attiva, ⌥⇧E su Mac (Alt+Shift+E su Windows e Linux) salva la pagina nella prima cartella suggerita dall'IA
 • Cambia i tasti nella pagina delle scorciatoie del browser. Lì puoi anche assegnare ⌘D su Mac (Ctrl+D su Windows e Linux) al salvataggio rapido, che sostituisce così la finestra dei preferiti del browser; le Impostazioni spiegano come
 
 TROVA I TUOI PREFERITI
@@ -162,7 +162,7 @@ SALVA NELLA CARTELLA GIUSTA IN POCHI SECONDI
 SCORCIATOIE DI SALVATAGGIO RAPIDO
 • Premi ⌥⇧S su Mac (Alt+Shift+S su Windows e Linux) su qualsiasi pagina per salvarla senza aprire Bookmark Scout: per impostazione predefinita nella cartella che corrisponde meglio alla pagina (calcolata sul tuo dispositivo), oppure nell'ultima cartella usata o in una che scegli tu
 • Una piccola notifica nella pagina indica dove è stata salvata, con Annulla e altre cartelle in cui spostarla
-• Con l'IA attiva, ⌥⇧D su Mac (Alt+Shift+D su Windows e Linux) salva la pagina nella prima cartella suggerita dall'IA
+• Con l'IA attiva, ⌥⇧E su Mac (Alt+Shift+E su Windows e Linux) salva la pagina nella prima cartella suggerita dall'IA
 • Cambia i tasti in Impostazioni > Salvataggio e ricerca > Scorciatoie da tastiera
 
 TROVA I TUOI PREFERITI

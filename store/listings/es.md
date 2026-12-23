@@ -63,7 +63,7 @@ GUARDA EN LA CARPETA CORRECTA EN SEGUNDOS
 ATAJOS DE GUARDADO RÁPIDO
 • Pulsa ⌥⇧S en Mac (Alt+Shift+S en Windows y Linux) en cualquier página para guardarla sin abrir Bookmark Scout: de forma predeterminada, en la carpeta que mejor coincide con la página (calculada en tu dispositivo), o en la última carpeta que usaste o en una que elijas
 • Una pequeña notificación en la página indica dónde se guardó, con Deshacer y otras carpetas a las que moverla
-• Con la IA activada, ⌥⇧D en Mac (Alt+Shift+D en Windows y Linux) guarda la página en la primera carpeta que sugiere la IA
+• Con la IA activada, ⌥⇧E en Mac (Alt+Shift+E en Windows y Linux) guarda la página en la primera carpeta que sugiere la IA
 • Cambia las teclas en la página de combinaciones de teclas del navegador. Ahí también puedes asignar ⌘D en Mac (Ctrl+D en Windows y Linux) al guardado rápido para que sustituya al cuadro de diálogo de marcadores del navegador; Configuración explica cómo
 
 ENCUENTRA TUS MARCADORES
@@ -162,7 +162,7 @@ GUARDA EN LA CARPETA CORRECTA EN SEGUNDOS
 ATAJOS DE GUARDADO RÁPIDO
 • Pulsa ⌥⇧S en Mac (Alt+Shift+S en Windows y Linux) en cualquier página para guardarla sin abrir Bookmark Scout: de forma predeterminada, en la carpeta que mejor coincide con la página (calculada en tu dispositivo), o en la última carpeta que usaste o en una que elijas
 • Una pequeña notificación en la página indica dónde se guardó, con Deshacer y otras carpetas a las que moverla
-• Con la IA activada, ⌥⇧D en Mac (Alt+Shift+D en Windows y Linux) guarda la página en la primera carpeta que sugiere la IA
+• Con la IA activada, ⌥⇧E en Mac (Alt+Shift+E en Windows y Linux) guarda la página en la primera carpeta que sugiere la IA
 • Cambia las teclas en Configuración > Guardar y buscar > Atajos de teclado
 
 ENCUENTRA TUS MARCADORES

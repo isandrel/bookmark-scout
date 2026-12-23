@@ -705,7 +705,7 @@ test('a quick save command without keys shows the popup notice, and Options reco
   ).toBe('Reset Quick save the current page with AI to default');
 
   await clickCentered(extension, '[data-command="ai-quick-save"] button[aria-label^="Reset"]');
-  await expect.poll(() => shortcutOf(extension, 'ai-quick-save')).toBe('Alt+Shift+D');
+  await expect.poll(() => shortcutOf(extension, 'ai-quick-save')).toBe('Alt+Shift+E');
 });
 
 test('options saves a setting to sync storage and keeps it after reload', async ({ extension }) => {
