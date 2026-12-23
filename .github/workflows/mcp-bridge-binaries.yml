@@ -37,10 +37,10 @@ jobs:
           - bun-windows-arm64
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Test the bridge
         run: bun test packages/mcp-bridge
@@ -57,12 +57,12 @@ jobs:
 
       # The proof is tied to the file's digest, so it still holds once the binary is on a release.
       - name: Attest the binary
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ env.BINARY }}
 
       - name: Keep the binary
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.target }}
           path: ${{ env.BINARY }}
@@ -74,10 +74,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Build dist/cli.js and pack it
         working-directory: packages/mcp-bridge
@@ -87,7 +87,7 @@ jobs:
           bun pm pack --destination dist
 
       - name: Keep the package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: npm-package
           path: packages/mcp-bridge/dist/*.tgz

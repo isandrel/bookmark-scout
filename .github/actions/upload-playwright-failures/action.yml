@@ -15,7 +15,7 @@ runs:
   using: composite
   steps:
     - name: Upload browser test diagnostics
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: ${{ inputs.name }}
         path: |
