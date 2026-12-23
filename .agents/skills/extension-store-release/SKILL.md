@@ -53,7 +53,8 @@ Summarize the JSON with a short script; the table output truncates columns. Targ
   - `apps/extension/package.json` `version` equals `X.Y.Z`; WXT writes it into the manifest and the release workflow rejects a mismatched tag
 - If a local tag points to an older commit, move it to the current passing `main` first: `git tag -f vX.Y.Z HEAD`.
 - Push the tag to trigger `Release Extension` (`git push origin vX.Y.Z`), then watch it with `gh run watch <run-id> --exit-status`.
-- Check all five assets with `gh release view vX.Y.Z`: Chrome `.crx` and `.zip`, Firefox `.zip`, Edge `.zip`, and the Firefox sources `.zip`. Treat the first tag after any release-workflow change as its first real test.
+- Check all five assets with `gh release view vX.Y.Z`: Chrome `.crx` and `.zip`, Firefox `.zip`, Edge `.zip`, and the Firefox sources `.zip`. Then download them (`gh release download vX.Y.Z --dir <folder>`) and run `gh attestation verify <file> --repo <owner>/<repo>` on each: the workflow attests them before it creates the release. Treat the first tag after any release-workflow change as its first real test.
+- Published releases are immutable (repository setting, on since 2026-12-23): files cannot be added, replaced, or removed, the tag cannot move, and a deleted release's tag name cannot be used again. The workflow uploads every file to a draft and then publishes it. If a published release is wrong, ship the next version; anything built elsewhere, such as the MCP bridge binaries, goes on a draft.
 
 ## Chrome Web Store dashboard
 

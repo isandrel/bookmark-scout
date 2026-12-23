@@ -205,6 +205,12 @@ Release assets are published per browser:
 - `bookmark-scout-*-firefox.zip` for Firefox temporary add-on installation
 - `bookmark-scout-*-edge.zip` for Edge unpacked installation
 
+Releases after v0.3.5 carry a [build attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations): signed proof that the file was built by this repository's release workflow. To check a download:
+
+```bash
+gh attestation verify bookmark-scout-*-chrome.zip --repo isandrel/bookmark-scout
+```
+
 To load one, follow the steps for your browser in the [installation guide](https://docs.bookmark-scout.com/installation#install-from-a-github-release).
 
 ---
