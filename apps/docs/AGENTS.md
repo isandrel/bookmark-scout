@@ -36,7 +36,7 @@ The docs app is both content-driven and code-driven. Many changes are simple MDX
 - `src/components/home/`: the docs home's task finder
 - `src/lib/`: source loading and translation fallback (`source.ts`), languages (`i18n.ts`; the client-safe URL helpers are `@bookmark-scout/config/locale-path`, shared with the website), search indexes (`search.ts`), link helpers (`links.ts`), site constants (`site.ts`), UI copy outside MDX per language (`copy.ts`), the page index (`doc-index.ts`), screenshots with alt text from `copy.ts` over the shared manifest in `@bookmark-scout/config` (`screenshots.ts`), and the MDX-to-Markdown conversion for LLM text (`mdx-text.ts`)
 - `src/mdx-components.tsx`: component mapping for MDX; register new MDX components here, and in `localizedMdxComponents` too when the component takes a `locale`
-- `source.config.ts`: MDX and collection configuration
+- `src/lib/source.ts`: the docs collection (`defineDocs` from `fumadocs-mdx/macro`) and the page loader
 - `scripts/verify-build.ts`: checks the static export in `out/`
 - `DESIGN.md`: the docs theme and components
 
@@ -105,10 +105,7 @@ Rules:
 
 ### Fumadocs-specific guidance
 
-The content source is configured through:
-
-- `source.config.ts`
-- `src/lib/source.ts`
+The content source is configured in `src/lib/source.ts`: the collection (fumadocs-mdx 16's macro API, compiled by `createMDX` in `next.config.mjs`; there is no `source.config.ts` or generated `.source` folder) and the loader.
 
 Be careful when editing these files because they affect page discovery, processing, and derived outputs such as LLM text.
 
