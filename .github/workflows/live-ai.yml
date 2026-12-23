@@ -41,7 +41,7 @@ jobs:
 
       - name: Set up workspace
         if: steps.secrets.outputs.configured == 'true'
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Install Chromium
         if: steps.secrets.outputs.configured == 'true'

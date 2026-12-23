@@ -2,8 +2,7 @@ name: Set up workspace
 description: >-
   Installs the Bun version pinned by `packageManager` in package.json and, unless turned off,
   the workspace dependencies from bun.lock. On Linux it also makes apt give up on a stalled
-  package mirror and try again. Run actions/checkout first: a local action is read from the
-  checked-out repository.
+  package mirror and try again. Run actions/checkout first: both read the checked-out repository.
 
 inputs:
   install:

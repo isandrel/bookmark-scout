@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Test the bridge
         run: bun test packages/mcp-bridge
@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Build dist/cli.js and pack it
         working-directory: packages/mcp-bridge

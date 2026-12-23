@@ -43,7 +43,7 @@ jobs:
           fetch-depth: ${{ inputs.fetch-depth }}
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Build and verify
         run: bunx nx run ${{ inputs.app }}:verify

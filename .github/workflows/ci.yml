@@ -38,7 +38,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
         with:
           install: "false"
 
@@ -70,7 +70,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Run lint
         run: bunx nx run extension:lint
@@ -105,7 +105,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Check the title
         env:
@@ -135,7 +135,7 @@ jobs:
 
       - name: Set up workspace
         if: env.RUN == 'true'
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Package for ${{ matrix.target }}
         if: env.RUN == 'true'
@@ -166,7 +166,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       # The unit tests with coverage: they fail when coverage falls under a floor in
       # apps/extension/build/unit-coverage.toml.
@@ -205,14 +205,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Run browser test shard ${{ matrix.shard }}
         run: bunx nx run extension:test:e2e -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Upload browser test diagnostics
         if: failure()
-        uses: ./.github/actions/upload-playwright-failures
+        uses: $/.github/actions/upload-playwright-failures
         with:
           app: extension
           name: playwright-failures-chromium-${{ matrix.shard }}
@@ -236,14 +236,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Run the bridge end to end
         run: bunx nx run extension:test:e2e:bridge
 
       - name: Upload browser test diagnostics
         if: failure()
-        uses: ./.github/actions/upload-playwright-failures
+        uses: $/.github/actions/upload-playwright-failures
         with:
           app: extension
           name: playwright-failures-bridge-${{ matrix.os }}
@@ -255,13 +255,8 @@ jobs:
     needs: [changes, unit, e2e-chromium]
     if: ${{ always() }}
     steps:
-      - name: Checkout the CI actions
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: .github/actions
-
       - name: Require every job to pass
-        uses: ./.github/actions/require-jobs
+        uses: $/.github/actions/require-jobs
         with:
           needs: ${{ toJSON(needs) }}
           scope: extension
@@ -285,7 +280,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Ensure Microsoft Edge
         run: |
@@ -305,7 +300,7 @@ jobs:
 
       - name: Upload browser test diagnostics
         if: failure()
-        uses: ./.github/actions/upload-playwright-failures
+        uses: $/.github/actions/upload-playwright-failures
         with:
           app: extension
           name: playwright-failures-edge-${{ matrix.shard }}
@@ -317,13 +312,8 @@ jobs:
     needs: [changes, e2e-edge-shard]
     if: ${{ always() }}
     steps:
-      - name: Checkout the CI actions
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: .github/actions
-
       - name: Require every shard to pass
-        uses: ./.github/actions/require-jobs
+        uses: $/.github/actions/require-jobs
         with:
           needs: ${{ toJSON(needs) }}
           scope: extension
@@ -341,7 +331,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Show Firefox and geckodriver versions
         run: |
@@ -353,7 +343,7 @@ jobs:
 
       - name: Upload browser test diagnostics
         if: failure()
-        uses: ./.github/actions/upload-playwright-failures
+        uses: $/.github/actions/upload-playwright-failures
         with:
           app: extension
           name: playwright-failures-firefox
@@ -370,7 +360,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Lint website
         run: bunx nx run website:lint
@@ -396,7 +386,7 @@ jobs:
 
       - name: Upload website test diagnostics
         if: failure()
-        uses: ./.github/actions/upload-playwright-failures
+        uses: $/.github/actions/upload-playwright-failures
         with:
           app: website
           name: playwright-failures-website

@@ -41,7 +41,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up workspace
-        uses: ./.github/actions/setup-workspace
+        uses: $/.github/actions/setup-workspace
 
       - name: Install Chromium
         working-directory: apps/extension
