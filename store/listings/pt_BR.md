@@ -63,7 +63,7 @@ SALVE NA PASTA CERTA EM SEGUNDOS
 ATALHOS DE SALVAMENTO RÁPIDO
 • Pressione ⌥⇧S no Mac (Alt+Shift+S no Windows e no Linux) em qualquer página para salvá-la sem abrir o Bookmark Scout: por padrão, na pasta que melhor corresponde à página (calculada no seu dispositivo), ou na última pasta que você usou ou em uma que você escolher
 • Uma pequena notificação na página mostra onde ela foi salva, com Desfazer e outras pastas para onde você pode movê-la
-• Com a IA ativada, ⌥⇧D no Mac (Alt+Shift+D no Windows e no Linux) salva a página na primeira pasta sugerida pela IA
+• Com a IA ativada, ⌥⇧E no Mac (Alt+Shift+E no Windows e no Linux) salva a página na primeira pasta sugerida pela IA
 • Altere as teclas na página de atalhos do navegador. Lá você também pode atribuir ⌘D no Mac (Ctrl+D no Windows e no Linux) ao salvamento rápido, para que ele substitua a janela de favoritos do navegador; as Configurações mostram como
 
 ENCONTRE SEUS FAVORITOS
@@ -162,7 +162,7 @@ SALVE NA PASTA CERTA EM SEGUNDOS
 ATALHOS DE SALVAMENTO RÁPIDO
 • Pressione ⌥⇧S no Mac (Alt+Shift+S no Windows e no Linux) em qualquer página para salvá-la sem abrir o Bookmark Scout: por padrão, na pasta que melhor corresponde à página (calculada no seu dispositivo), ou na última pasta que você usou ou em uma que você escolher
 • Uma pequena notificação na página mostra onde ela foi salva, com Desfazer e outras pastas para onde você pode movê-la
-• Com a IA ativada, ⌥⇧D no Mac (Alt+Shift+D no Windows e no Linux) salva a página na primeira pasta sugerida pela IA
+• Com a IA ativada, ⌥⇧E no Mac (Alt+Shift+E no Windows e no Linux) salva a página na primeira pasta sugerida pela IA
 • Altere as teclas em Configurações > Salvar e pesquisar > Atalhos de teclado
 
 ENCONTRE SEUS FAVORITOS

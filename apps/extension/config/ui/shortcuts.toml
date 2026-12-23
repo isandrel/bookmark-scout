@@ -33,10 +33,13 @@ primary = "mac"
 # manifest suggests, in the browser's command format (MDN `commands`: up to two of Ctrl, Alt,
 # Command, MacCtrl, and Shift, then one key; `Ctrl` is Command on a Mac). The browser keeps the keys
 # the user picks; Options shows them from `commands.getAll()`. src/lib/command-catalog.ts lists
-# the same commands. Suggested keys avoid every built-in shortcut of Chrome, Edge, and Firefox.
+# the same commands. Suggested keys avoid every built-in shortcut of Chrome, Edge, and Firefox
+# (Chrome's list: chrome/browser/ui/accelerator_table.cc). A key the browser takes for itself is
+# left unset at install: Chrome 161 made Alt+Shift+D Duplicate Tab on Windows and Linux, so AI
+# quick save moved from it to Alt+Shift+E.
 [commands]
 quick-save = "Alt+Shift+S"
-ai-quick-save = "Alt+Shift+D"
+ai-quick-save = "Alt+Shift+E"
 open-manager = "Alt+Shift+M"
 
 # The browser's own keys that the extension acts on or the docs name, in the same format. A value

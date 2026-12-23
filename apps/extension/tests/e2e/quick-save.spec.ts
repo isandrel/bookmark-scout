@@ -368,7 +368,7 @@ test('Options shows the shortcut keys and saves the chosen quick save folder', a
   );
   // The suggested keys, as the browser reports them on this platform.
   await expect(shortcuts.locator('[data-command="quick-save"] kbd').last()).toHaveText('S');
-  await expect(shortcuts.locator('[data-command="ai-quick-save"] kbd').last()).toHaveText('D');
+  await expect(shortcuts.locator('[data-command="ai-quick-save"] kbd').last()).toHaveText('E');
   await expect(shortcuts.getByRole('button', { name: 'Change shortcuts' })).toBeVisible();
 
   const folderSetting = page.locator('[data-setting="quickSaveFixedFolder"]');
