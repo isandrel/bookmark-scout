@@ -11433,6 +11433,22 @@
         "message": "Uma pasta que eu escolher",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Depois de salvar",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "O que a árvore mostra depois de salvar pelo pop-up ou pelo painel lateral. Mostrar o novo favorito limpa a pesquisa, abre as pastas ao redor dele e rola até ele; a caixa de pesquisa mantém o foco.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Deixar como está",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Mostrar o novo favorito",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Pasta a abrir",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11472,6 +11488,10 @@
     "popup_savedTitleLabel": {
         "message": "Salvo como:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Mostrar nos favoritos",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Usar este nome",
@@ -11516,6 +11536,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Editar o nome da página a salvar",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Mostrar a página salva nos favoritos",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nome da página ao salvar",

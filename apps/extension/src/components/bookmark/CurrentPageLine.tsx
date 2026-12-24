@@ -1,4 +1,4 @@
-import { BookmarkCheck, FilePlus } from 'lucide-react';
+import { BookmarkCheck, FilePlus, LocateFixed } from 'lucide-react';
 
 /**
  * Reads the current page and its bookmarks before the popup's first render
@@ -17,10 +17,17 @@ const lineClassName =
  * already saved, so a save into another folder is a known second copy. The name on the first
  * line can be edited (`useSaveTitle`, `EditableTitle`): before a save it names the bookmark the
  * next save makes, and once the page is saved it renames that bookmark. Follows the tree, so a
- * save shows at once. Hidden while the page is unknown (the side panel before tab access) and,
- * like the other optional lines, below 400px of height.
+ * save shows at once. The second line's first button, and its shortcut (`popup.locate_saved_page`),
+ * shows the page's bookmark in the tree (`onLocate`). Hidden while the page is unknown (the side
+ * panel before tab access) and, like the other optional lines, below 400px of height.
  */
-export function CurrentPageLine({ saveTitle }: { saveTitle: SaveTitleState }) {
+export function CurrentPageLine({
+  saveTitle,
+  onLocate,
+}: {
+  saveTitle: SaveTitleState;
+  onLocate: () => void;
+}) {
   const { page, saved, editable, editing, title, renames } = saveTitle;
   const { popup } = usePageShortcuts();
   if (!page) return null;
@@ -64,6 +71,18 @@ export function CurrentPageLine({ saveTitle }: { saveTitle: SaveTitleState }) {
           <BookmarkCheck aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="min-w-0 truncate">{savedText}</span>
           <span className="ml-auto flex shrink-0 items-center gap-0.5">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-5 shrink-0"
+              aria-label={t('popup_locateSavedPage')}
+              aria-keyshortcuts={ariaKeyShortcuts(popup.locateSavedPage)}
+              title={t('popup_locateSavedPage')}
+              data-testid="locate-saved-page"
+              onClick={onLocate}
+            >
+              <LocateFixed aria-hidden="true" className="size-3.5" />
+            </Button>
             <IndexTabTextButton url={page.url} />
             <CaptureCoverButton url={page.url} />
           </span>

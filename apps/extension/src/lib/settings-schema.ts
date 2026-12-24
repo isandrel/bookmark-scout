@@ -404,6 +404,10 @@ export const popupExpandOnOpenSchema = z.enum([
 ]);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
+/** What the popup and side panel tree shows after a save from it. */
+export const popupAfterSaveSchema = z.enum(['stay', 'show_bookmark']);
+export type PopupAfterSave = z.infer<typeof popupAfterSaveSchema>;
+
 /** Which name the popup line naming the page shows once the page is saved. */
 export const saveTitleSavedSourceSchema = z.enum(['bookmark', 'page']);
 export type SaveTitleSavedSource = z.infer<typeof saveTitleSavedSourceSchema>;
@@ -1074,6 +1078,16 @@ const fields = {
       })[value],
   ),
   popupExpandFolderId: folderField('behavior.tree.expand_folder_id', 'popupExpandFolderId'),
+  popupAfterSave: enumField(
+    'behavior.tree.after_save',
+    'popupAfterSave',
+    popupAfterSaveSchema,
+    (value) =>
+      ({
+        stay: t('settings_popupAfterSaveStay'),
+        show_bookmark: t('settings_popupAfterSaveShowBookmark'),
+      })[value],
+  ),
   saveTitleEditable: switchField('behavior.save_title.editable', 'saveTitleEditable'),
   saveTitleSavedSource: enumField(
     'behavior.save_title.saved_title_source',
@@ -2112,6 +2126,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
           'treeDragAndDrop',
           'popupExpandOnOpen',
           'popupExpandFolderId',
+          'popupAfterSave',
         ],
       },
       {

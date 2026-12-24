@@ -113,3 +113,7 @@ recent_searches = [{ key = "ArrowDown", alt = true }]
 # Edit the name the next save uses, on the line naming the page under the search box (F2 renames
 # in the system file managers too); Enter keeps the name and Escape puts it back
 edit_save_title = [{ key = "F2" }]
+# Show the current page's bookmark in the tree, from the line saying where it is already saved:
+# clears the search, opens the folders around it, and scrolls to it; pressed again, the next copy
+# when the page is saved in several folders. Focus stays where it was
+locate_saved_page = [{ key = "F4" }]

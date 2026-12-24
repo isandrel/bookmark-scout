@@ -11433,6 +11433,22 @@
         "message": "A folder I choose",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "After Saving",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "What the tree shows after a save from the popup or side panel. Show the new bookmark clears the search, opens the folders around the bookmark, and scrolls to it; the search box keeps focus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Leave it as it is",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Show the new bookmark",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Folder to Open To",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11472,6 +11488,10 @@
     "popup_savedTitleLabel": {
         "message": "Saved as:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Show in bookmarks",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Keep this name",
@@ -11516,6 +11536,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Edit the name of the page to save",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Show the saved page in the bookmarks",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Page name when saving",
