@@ -108,7 +108,7 @@ Bookmark Scout는 회사가 아닌 개인 개발자 [@isandrel](https://github.c
 
 ## 🛠️ 개발자와 AI 에이전트를 위한 안내
 
-소스에서 빌드하기, 기술 스택, 개발 현황, 테스트는 [DEVELOPMENT.md](../../DEVELOPMENT.md)(영어)에 있습니다. 기여하고 싶다면 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. Claude Code 같은 내 컴퓨터의 AI 코딩 에이전트가 승인을 거쳐 북마크를 검색하고 정리하게 할 수도 있습니다. [로컬 AI 에이전트와 함께 사용하기](https://docs.bookmark-scout.com/ko/guides/local-agents)를 참고하세요.
+소스에서 빌드하기, 기술 스택, 개발 현황, 테스트는 [DEVELOPMENT.md](../../DEVELOPMENT.md)(영어)에 있습니다. 기여하고 싶다면 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. Claude Code 같은 내 컴퓨터의 AI 코딩 에이전트가 북마크를 검색하고 정리하게 할 수도 있습니다. [로컬 AI 에이전트와 함께 사용하기](https://docs.bookmark-scout.com/ko/guides/local-agents)를 참고하세요.
 
 ---
 

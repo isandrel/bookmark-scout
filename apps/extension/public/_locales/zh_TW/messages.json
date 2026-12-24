@@ -4442,7 +4442,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "只有你同時開啟「允許變更」，代理才能變更你的書籤，而且每次變更都要等你核准。Bookmark Scout 不會收到這些資料，但代理可能會把讀取到的內容傳送給它自己的 AI 服務商。隨時關閉此設定即可停止。",
+        "message": "只有你同時開啟「允許變更」，代理才能變更你的書籤，每次變更是否先詢問你，也在那裡選擇。Bookmark Scout 不會收到這些資料，但代理可能會把讀取到的內容傳送給它自己的 AI 服務商。隨時關閉此設定即可停止。",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -8067,11 +8067,27 @@
     },
     "settings_agentBridgeWrites": {
         "message": "允許變更",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "讓代理也可以儲存網頁，並提議移動、重新命名、刪除和新增資料夾。每次變更都會開啟 Bookmark Scout 視窗，由你核准或拒絕，你也可以在書籤管理器中復原。",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "讓代理也可以儲存網頁，以及移動、重新命名或刪除書籤。你可以在書籤管理器中復原對書籤的變更。",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "變更核准",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "「先詢問」會為每次變更開啟 Bookmark Scout 視窗，由你核准或拒絕。「不詢問」會立即執行變更，包括刪除。",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "先詢問",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "不詢問",
+        "description": "Approval for changes option: changes are made without asking"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "隱藏隱私值",
@@ -8086,7 +8102,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "關閉你不希望代理執行的動作，它將完全不會提供給代理。變更還需要開啟「允許變更」，而且每次都要等你核准。",
+        "message": "關閉你不希望代理執行的動作，它將完全不會提供給代理。變更還需要開啟「允許變更」。",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {

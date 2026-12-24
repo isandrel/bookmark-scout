@@ -4774,7 +4774,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Агенты могут изменять ваши закладки, только если вы также включите «Разрешить изменения», и тогда каждое изменение ждёт вашего подтверждения. Bookmark Scout никогда не получает эти данные, но агент может отправить прочитанное своему ИИ-провайдеру. Чтобы прекратить, выключите эту настройку в любой момент.",
+        "message": "Агенты могут изменять ваши закладки, только если вы также включите «Разрешить изменения», и там же вы выбираете, спрашивать ли вас перед каждым изменением. Bookmark Scout никогда не получает эти данные, но агент может отправить прочитанное своему ИИ-провайдеру. Чтобы прекратить, выключите эту настройку в любой момент.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -8857,11 +8857,27 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Разрешить изменения",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Разрешить агентам также сохранять страницы и предлагать перемещения, переименования, удаления и новые папки. Каждое изменение открывает окно Bookmark Scout, где вы подтверждаете или отклоняете его, а отменить его можно в диспетчере закладок.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Разрешить агентам также сохранять страницы и перемещать, переименовывать или удалять закладки. Изменения закладок можно отменить в диспетчере закладок.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Подтверждение изменений",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "«Сначала спрашивать» открывает окно Bookmark Scout, где вы подтверждаете или отклоняете каждое изменение. «Не спрашивать» выполняет изменения сразу, включая удаления.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Сначала спрашивать",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Не спрашивать",
+        "description": "Approval for changes option: changes are made without asking"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Скрывать личные значения",
@@ -8876,7 +8892,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Выключите то, что агенты делать не должны; тогда это им вообще не предлагается. Для изменений также нужно «Разрешить изменения», и каждое из них ждёт вашего подтверждения.",
+        "message": "Выключите то, что агенты делать не должны; тогда это им вообще не предлагается. Для изменений также нужно «Разрешить изменения».",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {

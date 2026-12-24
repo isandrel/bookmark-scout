@@ -658,7 +658,25 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
         'a local agent saves a page only after the user approves it in the approval window',
       ),
     ],
-    'A device setting; every change still waits for approval.',
+    'A device setting; agentBridgeApproval says whether each change waits for approval.',
+  ),
+  agentBridgeApproval: tested(
+    'services/agent-bridge.ts',
+    [
+      unit(
+        'agent-approvals.test.ts',
+        'makes a change at once, without opening the approval window, and it can be undone',
+      ),
+      unit(
+        'agent-approvals.test.ts',
+        'asks by default, and refuses an agent that tries to change it, alone or in a batch',
+      ),
+      e2e(
+        'agent-bridge.spec.ts',
+        'Options turns approval for changes off, and a local agent then saves without asking',
+      ),
+    ],
+    'A device setting, shown while Allow changes is on; only the user can change it.',
   ),
   agentBridgeRedactUrls: tested('services/agent-bridge.ts', [
     unit('agent-bridge.test.ts', 'hides private values in the titles and URLs agents receive'),

@@ -229,3 +229,67 @@ test('a local agent saves a page only after the user approves it in the approval
   });
   expect(await childTitles(extensionWorker, folderId)).toEqual(['Approved page']);
 });
+
+test('Options turns approval for changes off, and a local agent then saves without asking', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const { folderId } = await seedFolder(extensionWorker, 'Agent Inbox', []);
+  await installFakeBridge(extensionWorker);
+  await setSettings(extensionWorker, { language: 'en', agentBridgeEnabled: true });
+  await expect.poll(async () => (await bridgeState(extensionWorker)).connects).toHaveLength(1);
+
+  await page.goto(`chrome-extension://${extensionId}/options.html`);
+  await page.getByRole('tab', { name: 'For developers', exact: true }).click();
+  // Shown only while agents may change anything, and it asks first by default.
+  const approval = page.getByRole('radiogroup', { name: 'Approval for changes' });
+  await expect(page.getByRole('switch', { name: 'Allow changes' })).not.toBeChecked();
+  await expect(approval).toHaveCount(0);
+  await page.getByRole('switch', { name: 'Allow changes' }).click();
+  await expect(approval.getByRole('radio', { name: 'Ask first' })).toBeChecked();
+  await approval.getByRole('radio', { name: "Don't ask" }).click();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeApproval)
+    .toBe('bypass');
+
+  const call = (id: string, tool: string, args: Record<string, unknown>) =>
+    sendFromBridge(extensionWorker, {
+      type: 'call',
+      id,
+      client: { name: 'E2E agent' },
+      tool,
+      args,
+    });
+  const result = (id: string) =>
+    expect.poll(async () => (await bridgeState(extensionWorker)).posted.find((m) => m.id === id));
+  const save = (id: string) =>
+    call(id, 'saveBookmark', {
+      url: `https://agent.e2e.invalid/${id}`,
+      title: `Page ${id}`,
+      folder: `f:${folderId}`,
+    });
+  const approvalPages = () => context.pages().filter((p) => p.url().includes('agent-approval'));
+
+  await save('3.1');
+  await result('3.1').toMatchObject({ isError: false, result: { created: true } });
+  expect(await childTitles(extensionWorker, folderId)).toEqual(['Page 3.1']);
+  expect(approvalPages()).toHaveLength(0);
+
+  // Back to asking: the next change waits in the approval window again.
+  await approval.getByRole('radio', { name: 'Ask first' }).click();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeApproval)
+    .toBeUndefined();
+  const opened = context.waitForEvent('page', (p) => p.url().includes('agent-approval'));
+  await save('3.2');
+  await answer(await opened, 'Decline');
+  await result('3.2').toMatchObject({ isError: true, result: { error: { code: 'not_allowed' } } });
+  expect(await childTitles(extensionWorker, folderId)).toEqual(['Page 3.1']);
+
+  // An agent cannot turn asking off itself.
+  await call('3.3', 'changeSettings', { changes: { agentBridgeApproval: 'bypass' } });
+  await result('3.3').toMatchObject({ isError: true, result: { error: { code: 'not_allowed' } } });
+  expect(approvalPages()).toHaveLength(0);
+});

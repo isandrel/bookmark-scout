@@ -394,6 +394,9 @@ export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
 /** Which folders are open when the popup or side panel opens. */
+/** Whether a local agent's changes wait for the user's approval (`ask`) or run at once (`bypass`). */
+const agentBridgeApprovalSchema = z.enum(['ask', 'bypass']);
+
 export const popupExpandOnOpenSchema = z.enum([
   'none',
   'bookmarks_bar',
@@ -1228,6 +1231,16 @@ const fields = {
   ),
   agentBridgeEnabled: switchField('developers.agent_bridge.enabled', 'agentBridgeEnabled'),
   agentBridgeWrites: switchField('developers.agent_bridge.writes', 'agentBridgeWrites'),
+  agentBridgeApproval: enumField(
+    'developers.agent_bridge.approval',
+    'agentBridgeApproval',
+    agentBridgeApprovalSchema,
+    (value) =>
+      ({
+        ask: t('settings_agentBridgeApprovalAsk'),
+        bypass: t('settings_agentBridgeApprovalBypass'),
+      })[value],
+  ),
   agentBridgeRedactUrls: switchField(
     'developers.agent_bridge.redact_urls',
     'agentBridgeRedactUrls',
@@ -2451,7 +2464,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         id: 'agentBridge',
         labelKey: 'settings_agentBridge',
         toggle: 'agentBridgeEnabled',
-        fields: ['agentBridgeWrites', 'agentBridgeRedactUrls'],
+        fields: ['agentBridgeWrites', 'agentBridgeApproval', 'agentBridgeRedactUrls'],
         panel: 'agentBridge',
       },
     ]),
@@ -2485,6 +2498,7 @@ export const SETTING_SHOWN_WHEN = {
   quickSaveCoverSource: 'quickSaveCover',
   addressBarMaxResults: 'addressBarEnabled',
   quickSaveCoverExisting: 'quickSaveCover',
+  agentBridgeApproval: 'agentBridgeWrites',
   // The folder to start on, only while Start Folder says to use a chosen one.
   managerStartFolderId: { key: 'managerStartFolder', equals: 'chosen' },
   // The folder the tree opens to, only while Expand on Open says to use a chosen one.

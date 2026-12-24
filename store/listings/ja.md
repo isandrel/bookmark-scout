@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 75 |
 | Firefox Add-ons summary | 168 |
-| Full description, Chrome and Edge | 5,875 |
+| Full description, Chrome and Edge | 5,836 |
 | Full description, Firefox | 3,276 |
 | What's new in 0.3.5 | 604 |
 
@@ -48,7 +48,7 @@ AI ブックマーク
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 5,875 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 5,836 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 Bookmark Scout（ブックマークスカウト）は、ツールバーから、またはキーボードショートカット 1 つで、どのページも数秒で正しいフォルダに保存し、ブラウザを離れずにブックマークを探して整理できる拡張機能です。無料で、アカウントも広告もありません。
@@ -136,7 +136,7 @@ AI 機能を使うと、その機能に必要なデータがブラウザから�
 • AI サービスには、クラウドの AI プロバイダー、OpenAI 互換の任意のエンドポイント、自分のコンピューターで動くモデルサーバーを、API キーの有無にかかわらず使えます
 • 選択したブックマークを AI チャット用の Markdown または XML としてエクスポート（AI なしで使え、何も送信しません）
 • プライバシースキャナーは、機密性の高いクエリパラメータ、URL フラグメント、UUID も検出します
-• ローカル AI エージェント（既定でオフ）：Claude Code などコンピューター上の AI エージェントが、別途インストールするオープンソースの bookmark-scout-mcp プログラムを通じてブックマークを調べられます。「変更を許可」もオンにすると、ブックマークの保存や整理もでき、変更はすべて Bookmark Scout のウィンドウであなたの承認を待ちます
+• ローカル AI エージェント（既定でオフ）：Claude Code などコンピューター上の AI エージェントが、別途インストールするオープンソースの bookmark-scout-mcp プログラムを通じてブックマークを調べられます。「変更を許可」もオンにすると、ブックマークの保存や整理もできます
 • AGPL-3.0 のオープンソース：https://github.com/isandrel/bookmark-scout
 
 以前のバージョンからの更新

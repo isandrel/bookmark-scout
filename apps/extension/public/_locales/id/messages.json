@@ -4426,7 +4426,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Agen hanya dapat mengubah bookmark Anda jika Anda juga mengaktifkan Izinkan perubahan, dan setiap perubahan tetap menunggu persetujuan Anda. Bookmark Scout tidak pernah menerima data ini, tetapi agen mungkin mengirim apa yang dibacanya ke penyedia AI-nya sendiri. Nonaktifkan setelan ini untuk berhenti kapan saja.",
+        "message": "Agen hanya dapat mengubah bookmark Anda jika Anda juga mengaktifkan Izinkan perubahan, dan di sana Anda memilih apakah setiap perubahan bertanya dulu. Bookmark Scout tidak pernah menerima data ini, tetapi agen mungkin mengirim apa yang dibacanya ke penyedia AI-nya sendiri. Nonaktifkan setelan ini untuk berhenti kapan saja.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -8047,11 +8047,27 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Izinkan perubahan",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Izinkan agen juga menyimpan halaman dan mengusulkan pemindahan, penggantian nama, penghapusan, dan folder baru. Setiap perubahan membuka jendela Bookmark Scout tempat Anda menyetujui atau menolaknya, dan Anda dapat mengurungkannya di pengelola bookmark.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Izinkan agen juga menyimpan halaman dan memindahkan, mengganti nama, atau menghapus bookmark. Anda dapat mengurungkan perubahan bookmark di pengelola bookmark.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Persetujuan perubahan",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "“Tanya dulu” membuka jendela Bookmark Scout tempat Anda menyetujui atau menolak setiap perubahan. “Jangan tanya” langsung melakukan perubahan, termasuk penghapusan.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Tanya dulu",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Jangan tanya",
+        "description": "Approval for changes option: changes are made without asking"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Sembunyikan nilai pribadi",
@@ -8066,7 +8082,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Nonaktifkan apa yang tidak ingin dilakukan agen; tindakan itu sama sekali tidak ditawarkan kepada mereka. Perubahan juga memerlukan Izinkan perubahan, dan setiap perubahan menunggu persetujuan Anda.",
+        "message": "Nonaktifkan apa yang tidak ingin dilakukan agen; tindakan itu sama sekali tidak ditawarkan kepada mereka. Perubahan juga memerlukan Izinkan perubahan.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {

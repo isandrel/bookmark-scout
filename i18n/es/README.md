@@ -108,7 +108,7 @@ Bookmark Scout lo crea un desarrollador independiente, [@isandrel](https://githu
 
 ## 🛠️ Para desarrolladores y agentes de IA
 
-Cómo compilarla desde el código fuente, las tecnologías que usa, el estado del proyecto y las pruebas están en [DEVELOPMENT.md](../../DEVELOPMENT.md) (en inglés). Si quieres colaborar, lee [CONTRIBUTING.md](CONTRIBUTING.md). Los agentes de programación con IA de tu equipo, como Claude Code, pueden buscar y organizar tus marcadores con tu aprobación: consulta [Usar con agentes de IA locales](https://docs.bookmark-scout.com/es/guides/local-agents).
+Cómo compilarla desde el código fuente, las tecnologías que usa, el estado del proyecto y las pruebas están en [DEVELOPMENT.md](../../DEVELOPMENT.md) (en inglés). Si quieres colaborar, lee [CONTRIBUTING.md](CONTRIBUTING.md). Los agentes de programación con IA de tu equipo, como Claude Code, pueden buscar y organizar tus marcadores: consulta [Usar con agentes de IA locales](https://docs.bookmark-scout.com/es/guides/local-agents).
 
 ---
 

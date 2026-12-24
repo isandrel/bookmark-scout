@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 131 |
 | Firefox Add-ons summary | 248 |
-| Full description, Chrome and Edge | 12,493 |
+| Full description, Chrome and Edge | 12,428 |
 | Full description, Firefox | 6,868 |
 | What's new in 0.3.5 | 1,390 |
 
@@ -48,7 +48,7 @@ favoritos com IA
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 12,493 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 12,428 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 O Bookmark Scout salva cada página na pasta certa em segundos, pela barra de ferramentas ou com um atalho de teclado, e depois ajuda você a encontrar e arrumar seus favoritos sem sair do navegador. Gratuito, sem conta e sem anúncios.
@@ -136,7 +136,7 @@ PARA DESENVOLVEDORES
 • Os serviços de IA podem ser provedores de IA na nuvem, qualquer endpoint compatível com OpenAI ou um servidor de modelos no seu próprio computador, com ou sem chave de API
 • Exportação dos favoritos selecionados como contexto em Markdown ou XML para uma conversa com IA (funciona sem IA e não envia nada)
 • O Verificador de privacidade também sinaliza parâmetros de consulta confidenciais, fragmentos de URL e UUIDs
-• Agentes de IA locais (desativado por padrão): permita que agentes de IA do seu computador, como o Claude Code, consultem seus favoritos pelo programa de código aberto bookmark-scout-mcp, instalado à parte. Com Permitir alterações também ativado, eles podem salvar e reorganizar favoritos, e cada alteração aguarda sua aprovação em uma janela do Bookmark Scout
+• Agentes de IA locais (desativado por padrão): permita que agentes de IA do seu computador, como o Claude Code, consultem seus favoritos pelo programa de código aberto bookmark-scout-mcp, instalado à parte. Com Permitir alterações também ativado, eles também podem salvar e reorganizar favoritos
 • Código aberto sob a licença AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 ATUALIZAÇÃO DE UMA VERSÃO ANTERIOR

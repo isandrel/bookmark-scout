@@ -4,8 +4,9 @@
  * bridge program through native messaging, tells it which actions agents may use (the registry's
  * entries as JSON Schema), and answers their calls through `runAction`, like Ask AI's tools.
  *
- * Local agents look things up, and change bookmarks only while the user allows it, each change
- * after the user approves it in the browser (`agent-approvals.ts`). What an agent may use is
+ * Local agents look things up, and change bookmarks only while the user allows it. Each change
+ * waits for the user's approval in the browser (`agent-approvals.ts`) unless the user turned that
+ * off (`agentBridgeApproval`), which an agent cannot do itself. What an agent may use is
  * decided here and in `runAction`, never by the bridge program or the agent: the tool list leaves
  * out what the user turned off, a call for anything else is refused, and calls are rate limited.
  * Titles and URLs in results have
@@ -145,8 +146,8 @@ const NOT_APPROVED: Record<Exclude<ApprovalOutcome, 'approved'>, [string, string
 };
 
 /**
- * Every change a local agent asks for waits for the user's approval in the browser, whatever the
- * agent says about it. A call that would be refused or fail anyway (turned off, invalid input, a
+ * A change a local agent asks for waits for the user's approval in the browser, whatever the agent
+ * says about it, unless the user chose not to be asked. A call that would be refused or fail anyway (turned off, invalid input, a
  * plan that no longer exists, a change already undone) is answered at once with the reason and
  * never shown. Undefined when the call may run.
  */
@@ -157,6 +158,7 @@ async function approvalFor(
   if (!isActionId(call.tool) || callRisk(call.tool, call.args) === 'read') return undefined;
   const problem = await checkActionCall(call.tool, call.args, context);
   if (problem) return { isError: true, result: problem };
+  if (context.settings.agentBridgeApproval === 'bypass') return undefined;
   const outcome = await requestAgentApproval({
     id: call.id,
     client: call.client.name,

@@ -6,9 +6,12 @@
 # bookmark-scout-mcp bridge the user installs. Needs native messaging, asked for when turned on.
 # Device settings: the bridge is installed on one computer.
 enabled = false
-# Let agents also save pages, propose changes, and undo them. Each change waits for the user's
-# approval in a Bookmark Scout window, whatever this says.
+# Let agents also save pages, propose changes, and undo them.
 writes = false
+# Whether each change waits for the user's approval in a Bookmark Scout window: ask, or bypass to
+# run changes right away. Only the user can change it, in Options (guarded_settings in
+# config/ai/actions.toml).
+approval = "ask"
 # Hide private values (sensitive query parameters, tokens, email addresses) in the titles and URLs
 # agents receive, by the Privacy Scanner's rules.
 redact_urls = true

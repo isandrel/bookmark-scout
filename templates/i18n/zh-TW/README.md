@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Firefox 和 Edge：可以 (請參閱「[安裝](#-安裝)」)。Safari：不行�
 
 ## 🛠️ 給開發人員和 AI 代理
 
-從原始碼建置、技術堆疊、專案狀態和測試，請參閱 [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (英文)。如果想參與貢獻，請閱讀 [CONTRIBUTING.md]({{ links.CONTRIBUTING }})。你電腦上的 AI 程式設計代理 (例如 Claude Code) 在你核准後，也能搜尋和整理你的書籤：請參閱「[搭配本機 AI 代理使用]({{ docs_url }}/guides/local-agents)」。
+從原始碼建置、技術堆疊、專案狀態和測試，請參閱 [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (英文)。如果想參與貢獻，請閱讀 [CONTRIBUTING.md]({{ links.CONTRIBUTING }})。你電腦上的 AI 程式設計代理 (例如 Claude Code) 也能搜尋和整理你的書籤：請參閱「[搭配本機 AI 代理使用]({{ docs_url }}/guides/local-agents)」。
 
 ---
 

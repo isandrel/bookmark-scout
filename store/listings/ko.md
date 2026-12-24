@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 75 |
 | Firefox Add-ons summary | 176 |
-| Full description, Chrome and Edge | 6,089 |
+| Full description, Chrome and Edge | 6,054 |
 | Full description, Firefox | 3,402 |
 | What's new in 0.3.5 | 664 |
 
@@ -48,7 +48,7 @@ AI 북마크
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 6,089 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 6,054 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 Bookmark Scout(북마크 스카우트)는 툴바에서 또는 키보드 단축키 하나로 모든 페이지를 몇 초 만에 알맞은 폴더에 저장하고, 브라우저를 떠나지 않고 북마크를 찾고 정돈할 수 있게 도와주는 확장 프로그램입니다. 무료이며, 계정도 광고도 없습니다.
@@ -136,7 +136,7 @@ AI 기능을 사용하면 해당 기능에 필요한 데이터가 브라우저�
 • AI 서비스로 클라우드 AI 제공업체, 모든 OpenAI 호환 엔드포인트, 내 컴퓨터에서 실행되는 모델 서버를 API 키 유무와 관계없이 사용 가능
 • 선택한 북마크를 AI 채팅용 Markdown 또는 XML 컨텍스트로 내보내기(AI 없이 동작하며 아무것도 전송하지 않음)
 • 개인정보 스캐너는 민감한 쿼리 매개변수, URL 프래그먼트, UUID도 찾아 줌
-• 로컬 AI 에이전트(기본값 꺼짐): Claude Code 같은 컴퓨터의 AI 에이전트가 별도로 설치하는 오픈 소스 bookmark-scout-mcp 프로그램을 통해 북마크를 조회합니다. '변경 허용'도 켜면 북마크를 저장하고 재구성할 수 있으며, 모든 변경은 Bookmark Scout 창에서 승인을 기다립니다
+• 로컬 AI 에이전트(기본값 꺼짐): Claude Code 같은 컴퓨터의 AI 에이전트가 별도로 설치하는 오픈 소스 bookmark-scout-mcp 프로그램을 통해 북마크를 조회합니다. '변경 허용'도 켜면 북마크를 저장하고 재구성할 수도 있습니다
 • AGPL-3.0 오픈 소스: https://github.com/isandrel/bookmark-scout
 
 이전 버전에서 업데이트

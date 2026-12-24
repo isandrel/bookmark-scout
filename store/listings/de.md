@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 130 |
 | Firefox Add-ons summary | 246 |
-| Full description, Chrome and Edge | 13,241 |
+| Full description, Chrome and Edge | 13,168 |
 | Full description, Firefox | 7,298 |
 | What's new in 0.3.5 | 1,391 |
 
@@ -136,7 +136,7 @@ FÜR ENTWICKLER
 • KI-Dienste können Cloud-KI-Anbieter, ein beliebiger OpenAI-kompatibler Endpunkt oder ein Modellserver auf Ihrem eigenen Computer sein, mit oder ohne API-Schlüssel
 • Ausgewählte Lesezeichen als Markdown- oder XML-Kontext für einen KI-Chat exportieren (funktioniert ohne KI und sendet nichts)
 • Die Datenschutzprüfung markiert außerdem sensible Abfrageparameter, URL-Fragmente und UUIDs
-• Lokale KI-Agenten (standardmäßig deaktiviert): KI-Agenten auf Ihrem Computer, etwa Claude Code, Ihre Lesezeichen über das separate Open-Source-Programm bookmark-scout-mcp nachschlagen lassen. Ist zusätzlich „Änderungen erlauben“ aktiviert, können sie Lesezeichen speichern und neu ordnen, und jede Änderung wartet in einem Bookmark-Scout-Fenster auf Ihre Zustimmung
+• Lokale KI-Agenten (standardmäßig deaktiviert): KI-Agenten auf Ihrem Computer, etwa Claude Code, Ihre Lesezeichen über das separate Open-Source-Programm bookmark-scout-mcp nachschlagen lassen. Ist zusätzlich „Änderungen erlauben“ aktiviert, können sie auch Lesezeichen speichern und neu ordnen
 • Open Source unter AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 UPDATE VON EINER FRÜHEREN VERSION

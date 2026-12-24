@@ -4542,7 +4542,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Agenten können Ihre Lesezeichen nur ändern, wenn Sie auch „Änderungen erlauben“ aktivieren, und dann wartet jede Änderung auf Ihre Zustimmung. Bookmark Scout erhält diese Daten nie, aber ein Agent kann Gelesenes an seinen eigenen KI-Anbieter senden. Schalten Sie die Einstellung aus, um jederzeit aufzuhören.",
+        "message": "Agenten können Ihre Lesezeichen nur ändern, wenn Sie auch „Änderungen erlauben“ aktivieren, und dort wählen Sie, ob Sie vor jeder Änderung gefragt werden. Bookmark Scout erhält diese Daten nie, aber ein Agent kann Gelesenes an seinen eigenen KI-Anbieter senden. Schalten Sie die Einstellung aus, um jederzeit aufzuhören.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -8317,11 +8317,27 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Änderungen erlauben",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Agenten dürfen auch Seiten speichern und Verschiebungen, Umbenennungen, Löschungen und neue Ordner vorschlagen. Jede Änderung öffnet ein Bookmark-Scout-Fenster, in dem Sie zustimmen oder ablehnen, und Sie können sie in der Lesezeichenverwaltung rückgängig machen.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Agenten dürfen auch Seiten speichern und Lesezeichen verschieben, umbenennen oder löschen. Änderungen an Lesezeichen können Sie in der Lesezeichenverwaltung rückgängig machen.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Zustimmung zu Änderungen",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "„Zuerst fragen“ öffnet ein Bookmark-Scout-Fenster, in dem Sie jeder Änderung zustimmen oder sie ablehnen. „Nicht fragen“ führt Änderungen sofort aus, auch Löschungen.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Zuerst fragen",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Nicht fragen",
+        "description": "Approval for changes option: changes are made without asking"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Private Werte ausblenden",
@@ -8336,7 +8352,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Schalten Sie aus, was Agenten nicht tun sollen; es wird ihnen dann gar nicht angeboten. Änderungen brauchen außerdem „Änderungen erlauben“, und jede wartet auf Ihre Zustimmung.",
+        "message": "Schalten Sie aus, was Agenten nicht tun sollen; es wird ihnen dann gar nicht angeboten. Änderungen brauchen außerdem „Änderungen erlauben“.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {

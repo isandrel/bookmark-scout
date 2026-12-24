@@ -2,7 +2,8 @@
  * Smart Rules as actions, for agents and Bookmark Scout's own pages: listing the rules, saving a
  * new or changed one, and deleting one, through the rules' own storage and checks
  * (`bookmark-rules-storage.ts`, `bookmarkRuleSchema`). A rule can tag and move new bookmarks on
- * its own, so every save or delete an agent asks for waits for the user's approval (`alwaysAsk`);
+ * its own, so every save or delete Ask AI asks for waits for the user's approval (`alwaysAsk`), as a local
+ * agent's does unless the user chose not to be asked (`agentBridgeApproval`);
  * moving new bookmarks without a review (`autoMove`) is only ever turned on by the user in Options.
  */
 import { z } from 'zod';

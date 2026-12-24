@@ -187,7 +187,8 @@ function refusedFor(id: ActionId, context: ActionContext): string | undefined {
   // The user in Bookmark Scout's own pages may run any action; the agent settings limit agents.
   if (kind === 'ui') return undefined;
   if (!offeredTo(id, kind)) return `${id} is not offered to this agent.`;
-  // Local agents change bookmarks only once the user allows it; each change still asks first.
+  // Local agents change bookmarks only once the user allows it; whether each change asks first is
+  // decided in agent-bridge.ts.
   if (kind === 'external' && changesBookmarks(id) && !context.settings.agentBridgeWrites) {
     return 'The user has not allowed local agents to change bookmarks.';
   }

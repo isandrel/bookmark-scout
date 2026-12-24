@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 121 |
 | Firefox Add-ons summary | 241 |
-| Full description, Chrome and Edge | 12,179 |
+| Full description, Chrome and Edge | 12,117 |
 | Full description, Firefox | 6,673 |
 | What's new in 0.3.5 | 1,289 |
 
@@ -48,7 +48,7 @@ Ships with the release that adds Russian (`extDescription`; changing it needs a 
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 12,179 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 12,117 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 Bookmark Scout за секунды сохраняет любую страницу в нужную папку — с панели инструментов или одним сочетанием клавиш, а затем помогает находить и упорядочивать закладки, не выходя из браузера. Бесплатно, без аккаунта и без рекламы.
@@ -136,7 +136,7 @@ Bookmark Scout заменяет страницу «Закладки» брауз
 • ИИ-сервисами могут быть облачные ИИ-провайдеры, любой OpenAI-совместимый адрес API или сервер моделей на вашем компьютере, с API-ключом или без него
 • Экспорт выбранных закладок в виде контекста в Markdown или XML для ИИ-чата (работает без ИИ и ничего не отправляет)
 • Проверка конфиденциальности также отмечает конфиденциальные параметры запроса, фрагменты URL и UUID
-• Локальные ИИ-агенты (по умолчанию выключены): позвольте ИИ-агентам на вашем компьютере, например Claude Code, просматривать ваши закладки через отдельную программу с открытым исходным кодом bookmark-scout-mcp. Если также включено «Разрешить изменения», они могут сохранять и реорганизовывать закладки, и каждое изменение ждёт вашего подтверждения в окне Bookmark Scout
+• Локальные ИИ-агенты (по умолчанию выключены): позвольте ИИ-агентам на вашем компьютере, например Claude Code, просматривать ваши закладки через отдельную программу с открытым исходным кодом bookmark-scout-mcp. Если также включено «Разрешить изменения», они могут также сохранять и реорганизовывать закладки
 • Открытый исходный код по лицензии AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 ОБНОВЛЕНИЕ С ПРЕДЫДУЩЕЙ ВЕРСИИ

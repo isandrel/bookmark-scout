@@ -53,6 +53,7 @@ guarded_settings = [
   "askAiLocalSkillFolders",
   "agentBridgeEnabled",
   "agentBridgeWrites",
+  "agentBridgeApproval",
   "agentBridgeRedactUrls",
   "agentBridgeDisabledActions",
   "backupExportCategories",
