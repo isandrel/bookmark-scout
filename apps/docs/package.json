@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@bookmark-scout/config": "workspace:*",
-    "fumadocs-core": "17.0.1",
+    "fumadocs-core": "17.0.3",
     "fumadocs-mdx": "16.1.6",
     "fumadocs-ui": "17.0.3",
     "lucide-react": "catalog:",
