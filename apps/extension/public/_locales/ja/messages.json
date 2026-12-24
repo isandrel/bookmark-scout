@@ -6547,6 +6547,10 @@
         "message": "この変更を承認しますか？",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "この検索を許可しますか？",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "このチャットは Web の内容を読み込んでいます。そこには AI 向けの指示が含まれている場合があります。依頼した内容と一致しているか確認してください。",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7038,6 +7042,10 @@
     "settings_folderNotChosen": {
         "message": "未選択",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "フォルダーを追加",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "削除されたフォルダ",
@@ -8316,16 +8324,128 @@
         "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
     },
     "settings_agentBridgeApprovalDesc": {
-        "message": "「先に確認」では、変更ごとに Bookmark Scout のウィンドウが開き、承認または拒否できます。「確認しない」では、削除を含む変更がすぐに行われます。",
+        "message": "「先に確認」では、変更ごとに Bookmark Scout のウィンドウが開き、承認または拒否できます。「安全な変更は自動で承認」では、保存、名前の変更、移動、タグの追加はすぐに行われ、削除などそのほかの変更は確認します。「確認しない」では、すべての変更がすぐに行われます。「カスタム」は下の自分のルールに従います。",
         "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
     },
     "settings_agentBridgeApprovalAsk": {
         "message": "先に確認",
         "description": "Approval for changes option: the user approves each change first"
     },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "安全な変更は自動で承認",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
     "settings_agentBridgeApprovalBypass": {
         "message": "確認しない",
         "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "カスタム",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "この件数を超えたら確認",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "1 回のリクエストで変更するブックマークとフォルダーがこの件数を超えると、ルールが「許可」でも先に確認します。フォルダーの削除では、中のブックマークをすべて数えます。",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "常に確認するフォルダー",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "これらのフォルダーとその中のフォルダーでの変更は、「確認しない」でも先に確認します。",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "ローカルエージェントのルール",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "「変更の承認」が操作の種類ごとにどう扱うかを示します。ここでルールを変えると「カスタム」に切り替わり、そちらで別の選択肢を選ぶと元に戻ります。",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "ルールを表示",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "変更についてのルールを見るには「変更を許可」をオンにしてください。",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "許可",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "確認",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "ブロック",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "ブックマークを調べる・検索する",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "ウェブページを読む・リンクを確認する",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "ブックマークをエクスポートする",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "ブックマークを保存する・フォルダーを作る",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "名前やアドレスを変更する",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "ブックマークとフォルダーを移動する",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "タグを追加する",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "タグや要約を削除する・置き換える",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "ブックマークとフォルダーを削除する",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "変更を元に戻す",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "ブックマークをインポートする",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "保存した検索を変更する",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "スマートルールを変更する",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "ツールを開始・操作する",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "設定を変更する",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "非公開の値を隠す",
@@ -8376,16 +8496,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "承認待ちのローカル AI エージェントの変更: $1 件",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "承認待ちのローカル AI エージェントのリクエスト: $1 件",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "変更の承認",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "AI エージェントからのリクエスト",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "このコンピューターの AI エージェントがブックマークの変更を求めています。承認するまで何も変更されず、承認した変更はブックマークマネージャーで元に戻せます。",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "このコンピューターの AI エージェントが情報の検索を求めています。ルールにより先に確認しています。承認するまで何も渡されません。",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "「$1」から（エージェントが名乗った名前）",

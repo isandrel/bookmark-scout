@@ -73,6 +73,10 @@ Agents only look things up until you also turn on **Allow changes**. Then they c
 
 **Approval for changes**, shown while **Allow changes** is on, sets whether you are asked. With **Ask first** (the default), a Bookmark Scout window shows each change as it will be made, with the name the agent gave: **Approve** makes it, and **Decline**, closing the window, or five minutes without an answer changes nothing. With **Don't ask**, changes are made right away, including deletions. Choose it only for agents you trust, since an agent can misread a request or follow text on a page it read. Only you can change this setting; agents cannot. Either way, changes to bookmarks can be undone in the bookmark manager with <Shortcut id="manager.undo" />.
 
+Between the two, **Auto-approve safe changes** makes some changes right away: saving pages, creating folders, renaming, changing addresses, moving, adding tags, and undoing a change. Everything else asks, such as deleting, importing, and changing settings. It follows fixed rules; no AI judges a request.
+
+**Rules for local agents**, below these settings, lists what your choice does with each kind of action, lookups included. Set one to **Allow**, **Ask**, or **Block** and the choice becomes **Custom**; pick another choice to go back to its rules. When one request holds several kinds, **Block** wins over **Ask**, and **Ask** over **Allow**. With **Auto-approve safe changes** and **Custom**, a request that changes more than <SettingDefault path="developers.agent_bridge.ask_above" /> items asks first (**Ask above this many items**). Changes in **Folders that always ask**, and in the folders inside them, ask first even with **Don't ask**.
+
 Under **What local agents may do**, turn off any lookup or change you do not want agents to use. **Hide private values** (on by default) replaces sensitive URL parameters, tokens, and email addresses in what agents receive, using the Privacy Scanner's list.
 
 With **Record requests** on under **AI activity**, every call an agent makes is listed there with the agent's name.

@@ -10,7 +10,7 @@ Read `packages/mcp-bridge/README.md`, the "MCP bridge changes" checks in the roo
 ## How it fits together
 
 - One program, two ends. The browser starts `native-host` (native messaging over stdio); an agent starts `serve` (MCP over stdio). They meet on a per-user socket (a named pipe on Windows) under a runtime folder, never on TCP: the localhost designs reviewed during research had no authentication, and the MCP spec recommends stdio or a user-only socket. Keep it that way.
-- The native host decides nothing. It relays messages, renumbers call ids, and enforces the size and connection limits in `config/bridge.toml`. The extension decides everything: which actions are offered, private values hidden, rate limits (`config/ai/agent-bridge.toml`), and approval in its own window, unless the user set `agentBridgeApproval` to `bypass` (guarded: no agent can). MCP tool annotations are hints a client may ignore, so never rely on them for safety.
+- The native host decides nothing. It relays messages, renumbers call ids, and enforces the size and connection limits in `config/bridge.toml`. The extension decides everything: which actions are offered, private values hidden, rate limits (`config/ai/agent-bridge.toml`), and which calls run, ask in its own window, or are refused, by the user's rules (`src/services/agent-rule-check.ts`, `config/ai/agent-rules.toml`; the settings are guarded, so no agent can change them). MCP tool annotations are hints a client may ignore, so never rely on them for safety.
 - `src/protocol.ts` is the only shared schema. The extension imports it from the package.
 
 ## Give agents a new tool

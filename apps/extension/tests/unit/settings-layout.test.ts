@@ -25,6 +25,7 @@ const EDITED_ELSEWHERE = new Set([
   'askAiDisabledActions',
   'askAiDisabledSkills',
   'agentBridgeDisabledActions',
+  'agentBridgeRules',
   'managerMenuActions',
   'managerOrganizeMenu',
   'managerEmptySpaceMenu',

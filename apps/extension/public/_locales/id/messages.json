@@ -6325,6 +6325,10 @@
         "message": "Setujui perubahan ini?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Izinkan pencarian ini?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "Chat ini telah membaca konten web, yang mungkin berisi instruksi yang ditujukan untuk AI. Pastikan ini memang yang Anda minta.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -6780,6 +6784,10 @@
     "settings_folderNotChosen": {
         "message": "Belum dipilih",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Tambahkan folder",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Folder dihapus",
@@ -8058,16 +8066,128 @@
         "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
     },
     "settings_agentBridgeApprovalDesc": {
-        "message": "“Tanya dulu” membuka jendela Bookmark Scout tempat Anda menyetujui atau menolak setiap perubahan. “Jangan tanya” langsung melakukan perubahan, termasuk penghapusan.",
+        "message": "“Tanya dulu” membuka jendela Bookmark Scout tempat Anda menyetujui atau menolak setiap perubahan. “Setujui perubahan aman” langsung menyimpan, mengganti nama, memindahkan, dan menambahkan tag, serta menanyakan sisanya, seperti penghapusan. “Jangan tanya” langsung melakukan semua perubahan. “Khusus” mengikuti aturan Anda sendiri di bawah.",
         "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
     },
     "settings_agentBridgeApprovalAsk": {
         "message": "Tanya dulu",
         "description": "Approval for changes option: the user approves each change first"
     },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Setujui perubahan aman",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
     "settings_agentBridgeApprovalBypass": {
         "message": "Jangan tanya",
         "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Khusus",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Tanya jika lebih dari jumlah ini",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Permintaan yang mengubah lebih banyak bookmark dan folder dari ini akan bertanya dulu, meskipun aturannya “Izinkan”. Menghapus folder menghitung setiap bookmark di dalamnya.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Folder yang selalu bertanya",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Perubahan di folder ini dan folder di dalamnya akan bertanya dulu, bahkan dengan “Jangan tanya”.",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Aturan untuk agen lokal",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "Apa yang dilakukan “Persetujuan perubahan” untuk setiap jenis tindakan. Ubah satu aturan di sini dan pilihannya beralih ke “Khusus”; pilih opsi lain di sana untuk kembali.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Tampilkan aturan",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Aktifkan “Izinkan perubahan” untuk melihat aturan perubahan.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Izinkan",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Tanya",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Blokir",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Melihat dan mencari bookmark",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Membaca halaman web dan memeriksa tautan",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Mengekspor bookmark",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Menyimpan bookmark dan membuat folder",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Mengganti nama dan alamat",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Memindahkan bookmark dan folder",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Menambahkan tag",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Menghapus atau mengganti tag dan ringkasan",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Menghapus bookmark dan folder",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Mengurungkan perubahan",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Mengimpor bookmark",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Mengubah penelusuran tersimpan",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Mengubah Aturan Pintar",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Memulai dan mengontrol alat",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Mengubah setelan",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Sembunyikan nilai pribadi",
@@ -8118,16 +8238,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Perubahan dari agen AI lokal yang menunggu persetujuan Anda: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Permintaan dari agen AI lokal yang menunggu persetujuan Anda: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Setujui perubahan",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Permintaan dari agen AI",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "Agen AI di komputer ini meminta untuk mengubah bookmark Anda. Tidak ada yang berubah sampai Anda menyetujuinya, dan Anda dapat mengurungkan perubahan yang disetujui di pengelola bookmark.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "Agen AI di komputer ini meminta untuk mencari sesuatu, dan aturan Anda meminta agar Anda ditanya dulu. Agen tidak mendapat apa pun sampai Anda menyetujuinya.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "Dari “$1” (nama yang diberikan agen)",

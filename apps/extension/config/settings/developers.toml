@@ -8,10 +8,17 @@
 enabled = false
 # Let agents also save pages, propose changes, and undo them.
 writes = false
-# Whether each change waits for the user's approval in a Bookmark Scout window: ask, or bypass to
-# run changes right away. Only the user can change it, in Options (guarded_settings in
-# config/ai/actions.toml).
+# Which changes wait for the user's approval in a Bookmark Scout window: ask (every change), auto
+# (safe changes run, the rest ask), bypass (none ask), or custom (the user's own rules, below).
+# config/ai/agent-rules.toml says what each does. Only the user can change these settings, in
+# Options (guarded_settings in config/ai/actions.toml).
 approval = "ask"
+# With auto or custom, a request that changes more items than this asks, whatever its rule.
+ask_above = { default = 10, min = 1, max = 500, step = 1, integer = true }
+# Folders (by id) whose changes always ask, with every choice above.
+ask_folders = { default = [], max_items = 20, max_length = 64 }
+# The user's own rules, by kind of action: allow, ask, or block.
+rules = { default = {}, max_items = 40, max_length = 20 }
 # Hide private values (sensitive query parameters, tokens, email addresses) in the titles and URLs
 # agents receive, by the Privacy Scanner's rules.
 redact_urls = true

@@ -6345,6 +6345,10 @@
         "message": "要核准這項變更嗎？",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "要允許這次查詢嗎？",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "此對話讀取過網頁內容，其中可能含有針對 AI 的指示。請確認這是你要求的操作。",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -6800,6 +6804,10 @@
     "settings_folderNotChosen": {
         "message": "未選擇",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "加入資料夾",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "已刪除的資料夾",
@@ -8078,16 +8086,128 @@
         "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
     },
     "settings_agentBridgeApprovalDesc": {
-        "message": "「先詢問」會為每次變更開啟 Bookmark Scout 視窗，由你核准或拒絕。「不詢問」會立即執行變更，包括刪除。",
+        "message": "「先詢問」會為每次變更開啟 Bookmark Scout 視窗，由你核准或拒絕。「自動核准安全變更」會直接儲存、重新命名、移動和加入標籤，刪除等其他變更仍會詢問。「不詢問」會立即執行所有變更。「自訂」依照你在下方設定的規則執行。",
         "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
     },
     "settings_agentBridgeApprovalAsk": {
         "message": "先詢問",
         "description": "Approval for changes option: the user approves each change first"
     },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "自動核准安全變更",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
     "settings_agentBridgeApprovalBypass": {
         "message": "不詢問",
         "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "自訂",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "超過此數量時詢問",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "一次請求變更的書籤和資料夾超過此數量時會先詢問，即使對應規則是「允許」。刪除資料夾時，其中的每個書籤都計入數量。",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "一律詢問的資料夾",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "變更這些資料夾及其子資料夾中的內容時都會先詢問，即使選擇了「不詢問」。",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "本機代理的規則",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "「變更核准」對每類動作的處理方式。在這裡修改任何一條規則，都會切換到「自訂」；在那裡選擇其他選項即可還原。",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "顯示規則",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "開啟「允許變更」後可查看變更類動作的規則。",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "允許",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "詢問",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "封鎖",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "查詢和搜尋書籤",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "讀取網頁和檢查連結",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "匯出書籤",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "儲存書籤和建立資料夾",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "重新命名和修改網址",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "移動書籤和資料夾",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "加入標籤",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "移除或取代標籤和摘要",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "刪除書籤和資料夾",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "復原變更",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "匯入書籤",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "變更已儲存的搜尋",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "變更智慧規則",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "啟動和控制工具",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "變更設定",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "隱藏隱私值",
@@ -8138,16 +8258,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "等待你核准的本機 AI 代理變更：$1 項",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "等待你核准的本機 AI 代理請求：$1 項",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "核准變更",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "AI 代理的請求",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "這台電腦上的一個 AI 代理請求變更你的書籤。在你核准之前不會有任何變更，已核准的變更也可以在書籤管理器中復原。",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "這台電腦上的一個 AI 代理請求查詢資訊，而你的規則要求先詢問你。在你核准之前，它不會取得任何內容。",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "來自「$1」（代理自稱的名稱）",

@@ -3,7 +3,7 @@
  * new or changed one, and deleting one, through the rules' own storage and checks
  * (`bookmark-rules-storage.ts`, `bookmarkRuleSchema`). A rule can tag and move new bookmarks on
  * its own, so every save or delete Ask AI asks for waits for the user's approval (`alwaysAsk`), as a local
- * agent's does unless the user chose not to be asked (`agentBridgeApproval`);
+ * agent's does unless the user's rules allow it (`agent-rule-check.ts`);
  * moving new bookmarks without a review (`autoMove`) is only ever turned on by the user in Options.
  */
 import { z } from 'zod';

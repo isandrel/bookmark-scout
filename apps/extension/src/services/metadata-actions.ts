@@ -14,6 +14,15 @@ const tagInput = z.string().trim().min(1).max(actionLimits.max_tag_chars);
 const tagList = (description: string) =>
   z.array(tagInput).max(actionLimits.max_tags_per_call).describe(description);
 
+/** What changing the tags or summary of the bookmarks `refs` names reaches. */
+function bookmarksReach(refs: readonly string[], library: ActionLibrary): ActionReach {
+  const ids = resolveActionBookmarks(library, refs);
+  const folders = isActionError(ids)
+    ? []
+    : ids.flatMap((id) => library.bookmarkById.get(id)?.folder.node.id ?? []);
+  return { items: refs.length, folders, whole: [] };
+}
+
 /** `tags` without those `remove` names and with `add`, each once, ignoring case. */
 function editedTags(tags: readonly string[], add: readonly string[], remove: readonly string[]) {
   const removed = new Set(remove.map(tagKey));
@@ -103,6 +112,7 @@ const editTags = defineAction({
         : []),
     ],
   },
+  reach: (input, library) => bookmarksReach(input.refs, library),
   async precheck(input) {
     const ids = resolveActionBookmarks(await loadActionLibrary(), input.refs);
     return isActionError(ids) ? ids : undefined;
@@ -154,6 +164,7 @@ const setBookmarkDetails = defineAction({
     summary: z.string(),
   }),
   describe: () => t('askAI_toolSetDetails'),
+  reach: (input, library) => bookmarksReach([input.ref], library),
   async precheck(input) {
     const ids = resolveActionBookmarks(await loadActionLibrary(), [input.ref]);
     return isActionError(ids) ? ids : undefined;

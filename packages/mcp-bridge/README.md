@@ -1,6 +1,6 @@
 # bookmark-scout-mcp
 
-An MCP server that lets AI agents on your computer (Claude Code, Codex, Cursor, and other MCP clients) search and organize the bookmarks in your browser through the [Bookmark Scout](https://github.com/isandrel/bookmark-scout) extension. It reaches the extension through the browser's native messaging and listens only on a per-user socket (a named pipe on Windows), never on the network. Agents change bookmarks only with **Allow changes** on; **Approval for changes** sets whether each change asks you first (the default).
+An MCP server that lets AI agents on your computer (Claude Code, Codex, Cursor, and other MCP clients) search and organize the bookmarks in your browser through the [Bookmark Scout](https://github.com/isandrel/bookmark-scout) extension. It reaches the extension through the browser's native messaging and listens only on a per-user socket (a named pipe on Windows), never on the network. Agents change bookmarks only with **Allow changes** on; **Approval for changes** sets which of them ask you first: every change (the default), all but safe ones, none, or your own rules for each kind of action.
 
 Guide: [Use with local AI agents](https://docs.bookmark-scout.com/guides/local-agents).
 

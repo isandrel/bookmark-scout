@@ -126,6 +126,7 @@ const moveBookmarks = defineAction({
       expect: items.map((item) =>
         expectOf((item.folder?.node ?? item.bookmark?.node) as BookmarkTreeNode),
       ),
+      into: target.node.id,
     };
   },
   async execute(input, context) {
@@ -287,6 +288,7 @@ const createFolder = defineAction({
     return {
       preview: [{ kind: 'createFolder', title: input.title, to: parent.path }],
       expect: [],
+      into: parent.node.id,
     };
   },
   async execute(input, context) {
@@ -351,6 +353,10 @@ const saveBookmark = defineAction({
     },
     url: (input) => (typeof input.url === 'string' ? input.url : undefined),
   },
+  reach(input, library) {
+    const target = saveTarget(input, library);
+    return { items: 1, folders: isActionError(target) ? [] : [target.node.id], whole: [] };
+  },
   async precheck(input) {
     const target = saveTarget(input, await loadActionLibrary());
     return isActionError(target) ? target : undefined;
@@ -402,6 +408,27 @@ function changeGone(change: string): ActionError {
   );
 }
 
+/** What undoing a change reaches: every folder it took something from or put something in. */
+function bookmarkChangeReach(entry: BookmarkHistoryEntry, library: ActionLibrary): ActionReach {
+  let items = 0;
+  const folders: string[] = [];
+  const whole: string[] = [];
+  for (const op of entry.operations) {
+    const id = op.kind === 'create' || op.kind === 'remove' ? op.node.id : op.id;
+    if (id !== undefined && library.folderById.has(id)) whole.push(id);
+    if (op.kind === 'create' || op.kind === 'remove') {
+      items += 1 + countRecordedItems(op.node);
+      folders.push(op.at.parentId);
+      continue;
+    }
+    items += 1;
+    if (op.kind === 'move') folders.push(op.from.parentId, op.to.parentId);
+    const parent = library.folderById.get(op.id)?.parent ?? library.bookmarkById.get(op.id)?.folder;
+    if (parent) folders.push(parent.node.id);
+  }
+  return { items, folders, whole };
+}
+
 const undoChange = defineAction({
   risk: 'write',
   batch: false,
@@ -427,6 +454,10 @@ const undoChange = defineAction({
       },
       missingKey: 'askAI_undoMissing',
     },
+  },
+  async reach(input, library) {
+    const entry = await getUndoableBookmarkChange(input.change);
+    return entry ? bookmarkChangeReach(entry, library) : { items: 0, folders: [], whole: [] };
   },
   async precheck(input) {
     return (await getUndoableBookmarkChange(input.change)) ? undefined : changeGone(input.change);
