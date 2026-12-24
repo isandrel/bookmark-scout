@@ -126,5 +126,7 @@ test('After Saving can show the new bookmark, keeping the search box focused; by
   await expect(bookmarkRow(page, 'Second Copy')).toBeVisible();
   await expect(folderRow(page, 'Filler 01')).not.toBeInViewport();
   await expect(search).toBeFocused();
+  // The cleared search is no request for recent searches, which would cover the tree.
+  await expect(page.getByRole('listbox', { name: 'Recent searches' })).toHaveCount(0);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
