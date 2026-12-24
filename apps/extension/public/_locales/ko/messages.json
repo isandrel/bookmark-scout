@@ -3667,6 +3667,66 @@
         "message": "임의 모델 이름을 허용하는 제공자용 모델 ID(선택 사항)",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "사고 수준",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "이 모델이 답하기 전에 얼마나 생각할지 정합니다. 수준이 높을수록 느리고 비용이 더 듭니다. 모델마다 따로 기억됩니다.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "이 모델에는 선택할 수 있는 사고 수준이 없습니다.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "제공자가 이 모델에서 \"$1\" 수준을 거부하여 기본값을 사용합니다. 다시 시도하려면 다른 수준을 선택하세요.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "사고 수준이 허용되지 않음",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1에서 $2에 선택한 사고 수준을 거부하여 제공자의 기본값을 사용합니다. 설정 > AI에서 변경하세요.",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "제공자 기본값",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "끔",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "최소",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "낮음",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "보통",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "높음",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "매우 높음",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "최대",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "켬",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "추가 헤더(JSON)",
         "description": "Extra headers label"

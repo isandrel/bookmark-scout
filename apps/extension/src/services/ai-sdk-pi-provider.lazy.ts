@@ -29,6 +29,7 @@ import {
   type LanguageModel,
   type LanguageModelUsage,
   type ModelMessage,
+  type ProviderMetadata,
   streamText,
   type ToolSet,
   tool,
@@ -92,8 +93,18 @@ function toUsage(usage: LanguageModelUsage | undefined): AssistantMessage['usage
   };
 }
 
-/** One transcript message as AI SDK messages; system messages are folded in beforehand. */
-function toModelMessages(message: Message): ModelMessage[] {
+/** The metadata Anthropic signs a thinking block with, and reads back from it. */
+type SignedThinking = { signature?: string; redactedData?: string };
+
+const signedThinking = (metadata: ProviderMetadata | undefined) =>
+  metadata?.anthropic as SignedThinking | undefined;
+
+/**
+ * One transcript message as AI SDK messages; system messages are folded in beforehand. Within the
+ * turn being answered (`inTurn`), a signed thinking block goes back whole: a Claude model needs the
+ * thinking that led to a tool call, and some refuse the tool's result without it.
+ */
+function toModelMessages(message: Message, inTurn: boolean): ModelMessage[] {
   switch (message.role) {
     case 'user':
       return [
@@ -114,6 +125,14 @@ function toModelMessages(message: Message): ModelMessage[] {
         if (part.type === 'text')
           return part.text ? [{ type: 'text' as const, text: part.text }] : [];
         if (part.type === 'thinking') {
+          if (inTurn && part.thinkingSignature) {
+            const signed: SignedThinking = part.redacted
+              ? { redactedData: part.thinkingSignature }
+              : { signature: part.thinkingSignature };
+            return [
+              { type: 'reasoning', text: part.thinking, providerOptions: { anthropic: signed } },
+            ];
+          }
           return part.thinking && !part.redacted
             ? [{ type: 'reasoning' as const, text: part.thinking }]
             : [];
@@ -160,6 +179,7 @@ export function toAISdkRequest(context: TranscriptContext): {
 } {
   const collapsed = collapseSystemMessages(context);
   const system = collapsed.messages.find((message) => message.role === 'system');
+  const lastQuestion = collapsed.messages.map((message) => message.role).lastIndexOf('user');
   const tools: ToolSet = Object.fromEntries(
     getCurrentTools(context.messages).map((definition) => [
       definition.name,
@@ -172,7 +192,9 @@ export function toAISdkRequest(context: TranscriptContext): {
   );
   return {
     system: system ? getSystemMessageText(system) || undefined : undefined,
-    messages: collapsed.messages.flatMap(toModelMessages),
+    messages: collapsed.messages.flatMap((message, index) =>
+      toModelMessages(message, index > lastQuestion),
+    ),
     tools,
   };
 }
@@ -224,6 +246,12 @@ function streamWith(options: AISdkPiProviderOptions) {
               );
               const contentIndex = partial.content.length - 1;
               blocks.set(part.id, contentIndex);
+              const redacted = signedThinking(part.providerMetadata)?.redactedData;
+              const block = partial.content[contentIndex];
+              if (redacted && block.type === 'thinking') {
+                block.thinkingSignature = redacted;
+                block.redacted = true;
+              }
               stream.push({
                 type: part.type === 'text-start' ? 'text_start' : 'thinking_start',
                 contentIndex,
@@ -237,7 +265,11 @@ function streamWith(options: AISdkPiProviderOptions) {
               const block = contentIndex === undefined ? undefined : partial.content[contentIndex];
               if (contentIndex === undefined || !block) break;
               if (block.type === 'text') block.text += part.text;
-              else if (block.type === 'thinking') block.thinking += part.text;
+              else if (block.type === 'thinking') {
+                block.thinking += part.text;
+                const signature = signedThinking(part.providerMetadata)?.signature;
+                if (signature) block.thinkingSignature = signature;
+              }
               stream.push({
                 type: block.type === 'text' ? 'text_delta' : 'thinking_delta',
                 contentIndex,

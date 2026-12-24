@@ -3675,6 +3675,66 @@
         "message": "ID del modello alternativo facoltativo, per i provider che accettano nomi di modello arbitrari.",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "Livello di ragionamento",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "Quanto ragiona questo modello prima di rispondere. I livelli più alti sono più lenti e costano di più. Memorizzato per ogni modello.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "Questo modello non ha livelli di ragionamento tra cui scegliere.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "Il provider ha rifiutato \"$1\" per questo modello, quindi viene usato il suo valore predefinito. Scegli un altro livello per riprovare.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "Livello di ragionamento non accettato",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 ha rifiutato il livello di ragionamento scelto per $2, quindi viene usato il valore predefinito del provider. Modificalo in Impostazioni > IA.",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "Predefinito del provider",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "Disattivato",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "Minimo",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "Basso",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "Medio",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "Alto",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "Molto alto",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "Massimo",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "Attivato",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "Intestazioni aggiuntive (JSON)",
         "description": "Extra headers label"

@@ -18,6 +18,8 @@ const serviceSchema = z.object({
    * service run with no key, such as behind a proxy that adds it (`serviceRequiresApiKey`).
    */
   requiresApiKey: z.boolean().optional(),
+  /** The thinking level chosen for each model, by model id; absent means the provider's default. */
+  thinking: z.record(z.string(), thinkingChoiceSchema).optional().catch(undefined),
 });
 
 export type AIService = z.infer<typeof serviceSchema> & { provider: AIProvider };
@@ -95,6 +97,41 @@ export async function setAIServiceRequiresApiKey(
     requiresApiKey:
       requiresApiKey === providerRequiresApiKey(service.provider) ? undefined : requiresApiKey,
   });
+}
+
+/** Sets the thinking level of the service's current model; undefined means the provider's default. */
+export async function setAIServiceThinking(
+  id: string,
+  model: string,
+  level: ThinkingLevel | undefined,
+): Promise<void> {
+  await updateServices((state) => ({
+    ...state,
+    services: state.services.map((service) => {
+      if (service.id !== id) return service;
+      const { [model]: _replaced, ...others } = service.thinking ?? {};
+      return { ...service, thinking: level ? { ...others, [model]: { level } } : others };
+    }),
+  }));
+}
+
+/** Marks a level the provider refused, unless the user chose another one meanwhile. */
+export async function markThinkingRejected(
+  id: string,
+  model: string,
+  level: ThinkingLevel,
+): Promise<void> {
+  await updateServices((state) => ({
+    ...state,
+    services: state.services.map((service) =>
+      service.id === id && service.thinking?.[model]?.level === level
+        ? {
+            ...service,
+            thinking: { ...service.thinking, [model]: { level, rejected: true } },
+          }
+        : service,
+    ),
+  }));
 }
 
 export async function getDefaultAIService(): Promise<AIService | undefined> {
@@ -204,6 +241,7 @@ export async function duplicateAIService(id: string): Promise<AIService | undefi
     model: source.model,
     enabled: source.enabled,
     requiresApiKey: source.requiresApiKey,
+    thinking: source.thinking,
   });
   const config = await getStoredAIProviderConfig(source.id);
   if (Object.keys(config).length > 0) await saveStoredAIProviderConfig(copy.id, config);
@@ -212,6 +250,7 @@ export async function duplicateAIService(id: string): Promise<AIService | undefi
     model: source.model,
     enabled: source.enabled,
     ...(source.requiresApiKey === undefined ? {} : { requiresApiKey: source.requiresApiKey }),
+    ...(source.thinking ? { thinking: source.thinking } : {}),
   };
 }
 

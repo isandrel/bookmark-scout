@@ -34,6 +34,9 @@ Digite sua **Chave de API** se o provedor exigir uma. Nos provedores em destaque
 <Step>
 Opcional: clique em **Atualizar modelos** para carregar a lista atual de modelos do provedor, ou em **Verificar serviço** para confirmar que o provedor está acessível, aceita a chave e oferece o modelo escolhido. Os dois leem a lista de modelos do provedor, o que não tem custo; a verificação só envia um prompt de teste curto aos provedores que não têm uma lista, como o Azure OpenAI. Na primeira vez, o navegador pede acesso ao endereço desse provedor. Uma lista atualizada fica guardada para o seletor de modelos até você atualizar de novo.
 </Step>
+<Step>
+Opcional: em **Nível de raciocínio**, escolha quanto o modelo raciocina antes de responder. **Padrão do provedor** deixa a decisão com o provedor. Níveis mais altos são mais lentos e custam mais. Só aparecem os níveis que o modelo escolhido oferece; clique primeiro em **Atualizar modelos**, pois alguns provedores os informam ali. **Desativado** só aparece quando se sabe que o raciocínio do modelo pode ser desativado, o que muitos modelos recentes não permitem. A escolha é lembrada para cada modelo. Se o provedor recusar um nível, você ainda recebe uma resposta com o padrão dele, uma mensagem avisa e esse nível não é enviado de novo.
+</Step>
 </Steps>
 
 <Screenshot name="options-ai" />

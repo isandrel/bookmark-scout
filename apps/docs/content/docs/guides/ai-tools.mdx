@@ -34,6 +34,9 @@ Enter your **API Key** if the provider needs one. For the featured providers, **
 <Step>
 Optional: click **Refresh Models** to load the provider's current model list, or **Verify Service** to check that the provider is reachable, accepts the key, and offers the chosen model. Both read the provider's model list, which costs nothing; Verify only sends a short test prompt to providers without a list, such as Azure OpenAI. The browser asks for access to that one provider's address the first time. A refreshed list is kept for the model picker until you refresh again.
 </Step>
+<Step>
+Optional: under **Thinking Effort**, choose how much the model thinks before it answers. **Provider default** leaves it to the provider. Higher levels are slower and cost more. Only the levels the chosen model offers are listed; click **Refresh Models** first, since some providers report them there. **Off** appears only where the model's thinking is known to turn off, which many newer models do not allow. The choice is remembered for each model. If the provider refuses a level, you still get an answer with the provider's default, a message says so, and that level is not sent again.
+</Step>
 </Steps>
 
 <Screenshot name="options-ai" />

@@ -3667,6 +3667,66 @@
         "message": "可选。对允许任意模型名称的服务商，用于覆盖模型 ID。",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "思考强度",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "此模型在回答前思考多少。强度越高，速度越慢，费用也越高。每个模型分别记住。",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "此模型没有可选的思考强度。",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "服务商拒绝了此模型的“$1”强度，因此改用其默认设置。可选择其他强度重试。",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "思考强度未被接受",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 拒绝了为 $2 选择的思考强度，因此改用服务商的默认设置。可在“设置 > AI”中更改。",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "服务商默认",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "关闭",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "最低",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "低",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "中",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "高",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "超高",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "最高",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "开启",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "额外请求头 JSON",
         "description": "Extra headers label"

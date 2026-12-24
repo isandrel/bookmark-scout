@@ -189,6 +189,37 @@ describe('AI SDK models as a pi-ai provider', () => {
     ]);
   });
 
+  it('sends signed thinking back whole within the turn, and unsigned after it', async () => {
+    const signed = { anthropic: { signature: 'sig' } };
+    const { result } = await collect([
+      [
+        { type: 'reasoning-start', id: 'r' },
+        { type: 'reasoning-delta', id: 'r', delta: 'List them.' },
+        { type: 'reasoning-delta', id: 'r', delta: '', providerMetadata: signed },
+        { type: 'reasoning-end', id: 'r' },
+        {
+          type: 'reasoning-start',
+          id: 'h',
+          providerMetadata: { anthropic: { redactedData: 'hidden' } },
+        },
+        { type: 'reasoning-end', id: 'h' },
+        finishPart('tool-calls'),
+      ],
+    ]);
+    const question = (timestamp: number) => ({ role: 'user' as const, content: 'Hi', timestamp });
+    const turn = toAISdkRequest(normalizeContext({ messages: [question(1), result] }));
+    expect(turn.messages[1].content).toEqual([
+      { type: 'reasoning', text: 'List them.', providerOptions: signed },
+      {
+        type: 'reasoning',
+        text: '',
+        providerOptions: { anthropic: { redactedData: 'hidden' } },
+      },
+    ]);
+    const next = toAISdkRequest(normalizeContext({ messages: [question(1), result, question(2)] }));
+    expect(next.messages[1].content).toEqual([{ type: 'reasoning', text: 'List them.' }]);
+  });
+
   it('runs a Pi Durable tool loop end to end', async () => {
     const { model, calls } = scriptedStreamModel([
       [

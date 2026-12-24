@@ -3723,6 +3723,66 @@
         "message": "Необязательный ID модели для провайдеров, допускающих произвольные названия моделей.",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "Глубина размышления",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "Сколько эта модель размышляет перед ответом. Чем выше уровень, тем медленнее и дороже. Запоминается для каждой модели.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "У этой модели нет уровней размышления на выбор.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "Провайдер отклонил уровень «$1» для этой модели, поэтому используется его настройка по умолчанию. Чтобы повторить попытку, выберите другой уровень.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "Глубина размышления не принята",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 не принимает глубину размышления, выбранную для $2, поэтому используется настройка провайдера по умолчанию. Изменить её можно в разделе «Настройки > ИИ».",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "По умолчанию у провайдера",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "Выключено",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "Минимальная",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "Низкая",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "Средняя",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "Высокая",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "Очень высокая",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "Максимальная",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "Включено",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "Дополнительные заголовки (JSON)",
         "description": "Extra headers label"
