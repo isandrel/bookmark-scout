@@ -11,6 +11,10 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import { usePathname } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import { PlatformAttribute } from "@/components/platform-attribute";
+import {
+  SearchIndexContext,
+  StaticSearchDialog,
+} from "@/components/static-search-dialog";
 
 /** Everything in the shell that differs by language. */
 export type LanguageShell = {
@@ -54,19 +58,21 @@ export function DocsShell({
     <html lang={locale} className={className} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col font-sans">
         <PlatformAttribute />
-        <RootProvider
-          search={{ options: { type: "static", api: shell.searchApi } }}
-          i18n={shell.i18n}
-        >
-          <DocsLayout
-            tree={shell.tree}
-            nav={{ title: navTitle }}
-            links={shell.links}
-            githubUrl={githubUrl}
+        <SearchIndexContext value={shell.searchApi}>
+          <RootProvider
+            search={{ SearchDialog: StaticSearchDialog }}
+            i18n={shell.i18n}
           >
-            {children}
-          </DocsLayout>
-        </RootProvider>
+            <DocsLayout
+              tree={shell.tree}
+              nav={{ title: navTitle }}
+              links={shell.links}
+              githubUrl={githubUrl}
+            >
+              {children}
+            </DocsLayout>
+          </RootProvider>
+        </SearchIndexContext>
       </body>
     </html>
   );

@@ -116,7 +116,6 @@ Important subareas:
 - `content/docs/`: documentation source in MDX
 - `src/app/`: docs app routes and shell
 - `src/lib/`: content-source and helper logic
-- `source.config.ts`: Fumadocs and MDX source configuration
 
 ## Monorepo working rules
 
