@@ -42,7 +42,7 @@ Settings are in `config/bridge.toml`; the messages shared with the extension are
 
 Nothing is published automatically.
 
-1. Run the **MCP bridge binaries** workflow (Actions tab) and attach its six binaries to a GitHub release.
+1. Run the **MCP bridge binaries** workflow (Actions tab) and attach its six binaries to a GitHub release while it is still a draft. Each binary has a build attestation: `gh attestation verify <file> --repo <owner>/<repo>`.
 2. npm: remove `"private": true` from `package.json`, then `bun publish --access public` from this folder (`prepublishOnly` builds `dist/cli.js`, which runs on Node 20 or later, so users without Bun can run it).
 3. MCP registry: with the npm version live, `mcp-publisher login github` and `mcp-publisher publish` from this folder (`server.json`; its name must match `mcpName` in `package.json`).
 4. Claude Code plugin: `claude-plugin/` holds a plugin and a one-plugin marketplace (`/plugin marketplace add` with that folder's URL) that start `bookmark-scout-mcp serve`.

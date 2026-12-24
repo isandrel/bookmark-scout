@@ -24,7 +24,7 @@ Closes #
 
 ## 📸 Screenshots
 
-<!-- If applicable, add screenshots or recordings to demonstrate UI changes -->
+<!-- If applicable, add screenshots or recordings to demonstrate UI changes. Use a test browser profile: no personal information or real bookmarks -->
 
 | Before | After |
 | ------ | ----- |

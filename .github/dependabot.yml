@@ -70,9 +70,12 @@ updates:
           - "minor"
           - "patch"
 
-  # GitHub Actions
+  # GitHub Actions: the workflows and the repository's own actions. Dependabot also updates
+  # .github/workflows/actions.lock in the same pull request.
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/*"
     schedule:
       interval: "weekly"
       day: "monday"
