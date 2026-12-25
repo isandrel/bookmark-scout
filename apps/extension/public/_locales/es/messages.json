@@ -11960,5 +11960,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Cambiar con el botón junto al cuadro de búsqueda también cambia lo que abre el icono. Si está desactivado, el cambio vale solo para esa vez. Activa ese botón en Aspecto > Ventana emergente > Botones de la barra.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Lado de la tarjeta de detalles",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "Con qué lado de la fila se alinea la tarjeta de detalles. En una ventana emergente o un panel lateral anchos, Derecha deja a la vista los nombres de la izquierda.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Izquierda",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Derecha",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

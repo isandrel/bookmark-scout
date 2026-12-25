@@ -13008,5 +13008,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Переключение кнопкой рядом с полем поиска меняет и то, что открывает значок. Если выключено, переключение действует только на этот раз. Включите эту кнопку в разделе Внешний вид > Всплывающее окно > Кнопки панели.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Сторона карточки сведений",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "По какой стороне строки выравнивается карточка сведений. В широком всплывающем окне или боковой панели вариант «Справа» не закрывает названия слева.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Слева",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Справа",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

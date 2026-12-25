@@ -11960,5 +11960,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Switching with the popup button beside the search box also changes what the toolbar icon opens. Off, a switch is for that one time. Turn that button on under Appearance > Popup > Toolbar buttons.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Hover Card Side",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "Which side of the row the details card lines up with. In a wide popup or side panel, Right leaves the names on the left uncovered.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Left",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Right",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

@@ -11960,5 +11960,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Der Wechsel über die Schaltfläche neben dem Suchfeld ändert auch, was das Symbol öffnet. Wenn aus, gilt ein Wechsel nur für dieses eine Mal. Die Schaltfläche schalten Sie unter Darstellung > Pop-up > Schaltflächen der Symbolleiste ein.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Seite der Detailkarte",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "An welcher Seite der Zeile die Detailkarte ausgerichtet ist. In einem breiten Pop-up oder einer breiten Seitenleiste lässt Rechts die Namen links frei.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Links",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Rechts",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

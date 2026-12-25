@@ -11960,5 +11960,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Alternar com o botão ao lado da caixa de pesquisa também muda o que o ícone abre. Desativado, a alternância vale só para aquela vez. Ative esse botão em Aparência > Pop-up > Botões da barra.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Lado do cartão de detalhes",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "O lado da linha com o qual o cartão de detalhes se alinha. Em um pop-up ou painel lateral largo, Direita deixa os nomes à esquerda visíveis.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Esquerda",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Direita",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

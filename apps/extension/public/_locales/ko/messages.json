@@ -11868,5 +11868,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "검색창 옆 버튼으로 전환하면 툴바 아이콘으로 여는 화면도 바뀝니다. 끄면 전환은 그때 한 번만 적용됩니다. 이 버튼은 외관 > 팝업 > 도구 모음 버튼에서 켭니다.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "세부 정보 카드 위치",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "세부 정보 카드를 행의 어느 쪽에 맞출지 정합니다. 넓은 팝업이나 사이드 패널에서 오른쪽을 고르면 왼쪽의 이름이 가려지지 않습니다.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "왼쪽",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "오른쪽",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

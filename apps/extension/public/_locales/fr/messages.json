@@ -11960,5 +11960,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Basculer avec le bouton à côté du champ de recherche change aussi ce qu'ouvre l'icône. Désactivé, la bascule ne vaut que pour cette fois. Activez ce bouton dans Apparence > Fenêtre pop-up > Boutons de la barre d'outils.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Côté de la carte de détails",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "Le côté de la ligne sur lequel la carte de détails s'aligne. Dans une fenêtre pop-up ou un panneau latéral larges, Droite laisse visibles les noms à gauche.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Gauche",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Droite",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }
