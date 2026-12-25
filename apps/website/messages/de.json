@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "KI bleibt aus, bis Sie sie aktivieren",
-          "body": "Dann gehen Anfragen direkt von Ihrem Browser an das KI-Unternehmen Ihrer Wahl oder bleiben mit einem kostenlosen lokalen KI-Programm auf Ihrem Computer. KI-Programme auf Ihrem Computer erhalten nichts, bis Sie sie zulassen, und ihre Änderungen warten auf Ihre Zustimmung."
+          "body": "Dann gehen Anfragen direkt von Ihrem Browser an das KI-Unternehmen Ihrer Wahl oder bleiben mit einem kostenlosen lokalen KI-Programm auf Ihrem Computer. KI-Programme auf Ihrem Computer erhalten nichts, bis Sie sie zulassen."
         },
         "exports": {
           "title": "Exporte werden auf Datenschutz geprüft",

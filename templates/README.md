@@ -93,7 +93,7 @@ More answers are in the [FAQ]({{ docs_url }}/faq).
 
 ## 🛠️ For developers and AI agents
 
-Building from source, the tech stack, project status, and tests are in [DEVELOPMENT.md]({{ links.DEVELOPMENT }}). To help out, read [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). AI coding agents on your computer, such as Claude Code, can search and organize your bookmarks with your approval: see [Use with local AI agents]({{ docs_url }}/guides/local-agents).
+Building from source, the tech stack, project status, and tests are in [DEVELOPMENT.md]({{ links.DEVELOPMENT }}). To help out, read [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). AI coding agents on your computer, such as Claude Code, can search and organize your bookmarks: see [Use with local AI agents]({{ docs_url }}/guides/local-agents).
 
 ---
 

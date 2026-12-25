@@ -853,7 +853,7 @@ export async function getUndoableBookmarkChange(
 }
 
 /** Items inside a recorded folder, at every depth. */
-function countRecordedItems(node: RecoverableBookmarkNode): number {
+export function countRecordedItems(node: RecoverableBookmarkNode): number {
   return (node.children ?? []).reduce((sum, child) => sum + 1 + countRecordedItems(child), 0);
 }
 

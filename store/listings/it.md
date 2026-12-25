@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Manifest description | 132 |
 | Firefox Add-ons summary | 236 |
-| Full description, Chrome and Edge | 12,913 |
+| Full description, Chrome and Edge | 12,834 |
 | Full description, Firefox | 7,154 |
 | What's new in 0.3.5 | 1,439 |
 
@@ -136,7 +136,7 @@ PER SVILUPPATORI
 • I servizi IA possono essere provider di IA nel cloud, qualsiasi endpoint compatibile con OpenAI o un server di modelli sul tuo computer, con o senza chiave API
 • Esporta i preferiti selezionati come contesto Markdown o XML per una chat con l'IA (funziona senza IA e non invia nulla)
 • Controllo privacy segnala anche parametri di query sensibili, frammenti di URL e UUID
-• Agenti IA locali (disattivati per impostazione predefinita): consenti agli agenti IA sul tuo computer, come Claude Code, di consultare i tuoi preferiti tramite il programma open source separato bookmark-scout-mcp. Con Consenti modifiche attivo, possono anche salvare e riorganizzare i preferiti, e ogni modifica attende la tua approvazione in una finestra di Bookmark Scout
+• Agenti IA locali (disattivati per impostazione predefinita): consenti agli agenti IA sul tuo computer, come Claude Code, di consultare i tuoi preferiti tramite il programma open source separato bookmark-scout-mcp. Con Consenti modifiche attivo, possono anche salvare e riorganizzare i preferiti
 • Open source con licenza AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 AGGIORNAMENTO DA UNA VERSIONE PRECEDENTE

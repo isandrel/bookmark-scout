@@ -3675,6 +3675,66 @@
         "message": "Optional model id override for providers that allow arbitrary model names.",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "Thinking Effort",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "How much this model thinks before it answers. Higher levels are slower and cost more. Remembered for each model.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "This model has no thinking levels to choose from.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "The provider refused $1 for this model, so its default is used. Choose another level to try again.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "Thinking effort not accepted",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 refused the thinking effort chosen for $2, so the provider's default is used. Change it in Settings > AI.",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "Provider default",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "Off",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "Minimal",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "Low",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "Medium",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "High",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "Extra high",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "Maximum",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "On",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "Extra Headers JSON",
         "description": "Extra headers label"
@@ -4542,7 +4602,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Agents can change your bookmarks only if you also turn on Allow changes, and then each change waits for your approval. Bookmark Scout never receives this data, but an agent may send what it reads to its own AI provider. Turn the setting off to stop at any time.",
+        "message": "Agents can change your bookmarks only if you also turn on Allow changes, and you choose there whether each change asks you first. Bookmark Scout never receives this data, but an agent may send what it reads to its own AI provider. Turn the setting off to stop at any time.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6591,6 +6651,10 @@
         "message": "Approve this change?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Allow this lookup?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "This chat has read web content, which can contain instructions meant for the AI. Check that this is what you asked for.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7046,6 +7110,10 @@
     "settings_folderNotChosen": {
         "message": "Not chosen",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Add a folder",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Deleted folder",
@@ -8317,11 +8385,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Allow changes",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Let agents also save pages and propose moves, renames, deletions, and new folders. Each change opens a Bookmark Scout window where you approve or decline it, and you can undo it in the bookmark manager.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Let agents also save pages and move, rename, or delete bookmarks. You can undo changes to bookmarks in the bookmark manager.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Approval for changes",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "Ask first opens a Bookmark Scout window where you approve or decline each change. Auto-approve safe changes saves, renames, moves, and adds tags right away, and asks about the rest, such as deletions. Don't ask makes every change right away. Custom follows your own rules below.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Ask first",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Auto-approve safe changes",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Don't ask",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Custom",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Ask above this many items",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "A request that changes more bookmarks and folders than this asks first, even when its rule is Allow. Deleting a folder counts every bookmark in it.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Folders that always ask",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Changes in these folders and the folders inside them ask first, even with Don't ask.",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Rules for local agents",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "What Approval for changes does with each kind of action. Change a rule here and it switches to Custom; choose another option there to go back.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Show rules",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Turn on Allow changes to see the rules for changes.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Allow",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Ask",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Block",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Look up and search bookmarks",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Read web pages and check links",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Export bookmarks",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Save bookmarks and create folders",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Rename and change addresses",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Move bookmarks and folders",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Add tags",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Remove or replace tags and summaries",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Delete bookmarks and folders",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Undo changes",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Import bookmarks",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Change saved searches",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Change Smart Rules",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Start and control tools",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Change settings",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Hide private values",
@@ -8336,7 +8532,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Turn off what you do not want agents to do; it is then not offered to them at all. Changes also need Allow changes, and each one waits for your approval.",
+        "message": "Turn off what you do not want agents to do; it is then not offered to them at all. Changes also need Allow changes.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8372,16 +8568,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Changes from local AI agents waiting for your approval: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Requests from local AI agents waiting for your approval: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Approve changes",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Requests from AI agents",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "An AI agent on this computer asks to change your bookmarks. Nothing changes until you approve, and you can undo an approved change in the bookmark manager.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "An AI agent on this computer asks to look something up, and your rules say to ask you first. It gets nothing until you approve.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "From “$1” (the name the agent gave)",
@@ -11433,6 +11633,22 @@
         "message": "A folder I choose",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "After Saving",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "What the tree shows after a save from the popup or side panel. Show the new bookmark clears the search, opens the folders around the bookmark, and scrolls to it; the search box keeps focus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Leave it as it is",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Show the new bookmark",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Folder to Open To",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11472,6 +11688,10 @@
     "popup_savedTitleLabel": {
         "message": "Saved as:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Show in bookmarks",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Keep this name",
@@ -11516,6 +11736,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Edit the name of the page to save",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Show the saved page in the bookmarks",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Page name when saving",

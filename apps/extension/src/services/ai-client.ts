@@ -44,11 +44,15 @@ export type AISettings = {
    * key header at all (`serviceRequiresApiKey`).
    */
   requiresApiKey?: boolean;
+  /** The thinking level the user chose for the model; absent leaves it to the provider. */
+  thinking?: { serviceId: string; level: ThinkingLevel };
 };
 
 export type DetectedAIModel = {
   id: string;
   name: string;
+  /** What the provider's list says about the model's thinking, where it says anything. */
+  thinking?: ReportedThinking;
 };
 
 /** One model call: the service to use and what makes the call, named in the AI activity log. */
@@ -100,6 +104,20 @@ function loadAIRuntime() {
 export async function generateAIObject<T>(request: AIObjectRequest<T>): Promise<{ object: T }> {
   const runtime = await loadAIRuntime();
   return runtime.requestAIObject(request);
+}
+
+/**
+ * The thinking levels to offer for a service's model, from what the provider's model list reports
+ * and what the AI SDK sends for it. Makes no network request and needs no API key.
+ */
+export async function getThinkingOptions(
+  { provider, model, baseUrl }: Pick<AISettings, 'provider' | 'model' | 'baseUrl'>,
+  reported: ReportedThinking | undefined,
+): Promise<ThinkingOptions> {
+  if (!model || isBuiltinProvider(provider)) return { levels: [], toggle: false };
+  const runtime = await loadAIRuntime();
+  const probed = await runtime.requestedThinkingLevels({ provider, model, baseUrl });
+  return thinkingOptions(probed, reported, sdkKnowsThinkingOff(provider));
 }
 
 export function validateAISettings(settings: AISettings): void {

@@ -72,6 +72,7 @@ The live suite (`nx run extension:test:live`, `apps/extension/tests/live/README.
 ## Settings, services, and prompts
 
 - The model picker keeps showing the saved model even when the cached model list lacks it; otherwise it silently blanks the user's choice.
+- **Thinking Effort** must work for a model released tomorrow without a change here, so never add model ids to it. If a provider starts reporting levels in its model list, parse them in `ai-model-list.ts` into `ReportedThinking`. Off is shown only when the list allows it, or when the list says nothing and the provider is one whose SDK mapping can be trusted (`sdkKnowsThinkingOff`): as of 2026-12, the AI SDK sends `disabled` for Anthropic models that answer it with 400. Verify never sends a level.
 - The service editor saves only changed fields. Saving the whole form once wrote empty `baseUrl` values over presets.
 - Per-device switches (activity recording, the web-search toggle, local agent access) are settings listed in `DEVICE_SETTING_KEYS` (`src/lib/storage/registry.ts`), stored in `local:settings` with defaults in `config/settings/ai.toml` and entries in the settings matrix; never a separate `local:` item (`extension-stored-data` skill).
 - The activity log redacts secret headers and key query parameters, truncates bodies, clones the response, never lets logging break the call, and clears itself when recording is turned off.

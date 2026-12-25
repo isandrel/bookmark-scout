@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Vous trouverez d'autres réponses dans la [FAQ]({{ docs_url }}/faq).
 
 ## 🛠️ Pour les développeurs et les agents d'IA
 
-La compilation à partir des sources, les technologies utilisées, l'état du projet et les tests sont décrits dans [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (en anglais). Pour contribuer, lisez [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). Les agents de programmation IA de votre ordinateur, comme Claude Code, peuvent rechercher et organiser vos favoris avec votre accord : consultez [Utiliser avec des agents d'IA locaux]({{ docs_url }}/guides/local-agents).
+La compilation à partir des sources, les technologies utilisées, l'état du projet et les tests sont décrits dans [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (en anglais). Pour contribuer, lisez [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). Les agents de programmation IA de votre ordinateur, comme Claude Code, peuvent rechercher et organiser vos favoris : consultez [Utiliser avec des agents d'IA locaux]({{ docs_url }}/guides/local-agents).
 
 ---
 

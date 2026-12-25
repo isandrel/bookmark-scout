@@ -19,6 +19,11 @@ drag_and_drop = true
 expand_on_open = "none"
 # The folder "chosen" opens to. Kept on this device only, as folder ids differ on every device.
 expand_folder_id = ""
+# What the tree shows after a popup or side panel save: "stay" (as it was, the search included)
+# or "show_bookmark" (clears the search, opens the folders around the new bookmark, and scrolls
+# to it, highlighted; focus stays in the search box and no hover card opens). Quick Save and the
+# right-click menu have no tree and are not affected.
+after_save = "stay"
 
 [save_title]
 # The name a popup or side panel save uses, on the line naming the page under the search box.

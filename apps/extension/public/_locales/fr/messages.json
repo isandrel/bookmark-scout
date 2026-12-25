@@ -3675,6 +3675,66 @@
         "message": "ID de modèle de remplacement facultatif, pour les fournisseurs qui acceptent n'importe quel nom de modèle.",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "Effort de réflexion",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "Combien ce modèle réfléchit avant de répondre. Les niveaux élevés sont plus lents et coûtent plus cher. Mémorisé pour chaque modèle.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "Ce modèle ne propose aucun niveau de réflexion.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "Le fournisseur a refusé « $1 » pour ce modèle : son réglage par défaut est donc utilisé. Choisissez un autre niveau pour réessayer.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "Effort de réflexion refusé",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 a refusé l'effort de réflexion choisi pour $2 : le réglage par défaut du fournisseur est donc utilisé. Modifiez-le dans Paramètres > IA.",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "Réglage du fournisseur",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "Désactivé",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "Minimal",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "Faible",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "Moyen",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "Élevé",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "Très élevé",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "Maximal",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "Activé",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "En-têtes supplémentaires (JSON)",
         "description": "Extra headers label"
@@ -4542,7 +4602,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Les agents ne peuvent modifier vos favoris que si vous activez aussi Autoriser les modifications, et chaque modification attend alors votre accord. Bookmark Scout ne reçoit jamais ces données, mais un agent peut envoyer ce qu'il lit à son propre fournisseur d'IA. Désactivez le réglage pour arrêter à tout moment.",
+        "message": "Les agents ne peuvent modifier vos favoris que si vous activez aussi Autoriser les modifications, et vous y choisissez si chaque modification vous est d'abord soumise. Bookmark Scout ne reçoit jamais ces données, mais un agent peut envoyer ce qu'il lit à son propre fournisseur d'IA. Désactivez le réglage pour arrêter à tout moment.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6591,6 +6651,10 @@
         "message": "Approuver cette modification ?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Autoriser cette consultation ?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "Cette discussion a lu du contenu Web, qui peut contenir des instructions destinées à l'IA. Vérifiez que cela correspond à votre demande.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7046,6 +7110,10 @@
     "settings_folderNotChosen": {
         "message": "Non choisi",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Ajouter un dossier",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Dossier supprimé",
@@ -8317,11 +8385,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Autoriser les modifications",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Permet aussi aux agents d'enregistrer des pages et de proposer des déplacements, renommages, suppressions et nouveaux dossiers. Chaque modification ouvre une fenêtre Bookmark Scout où vous l'acceptez ou la refusez, et vous pouvez l'annuler dans le gestionnaire de favoris.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Permet aussi aux agents d'enregistrer des pages et de déplacer, renommer ou supprimer des favoris. Vous pouvez annuler les modifications des favoris dans le gestionnaire de favoris.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Approbation des modifications",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "« Demander d'abord » ouvre une fenêtre Bookmark Scout où vous acceptez ou refusez chaque modification. « Approuver les modifications sûres » enregistre, renomme, déplace et ajoute des étiquettes immédiatement, et demande pour le reste, comme les suppressions. « Ne pas demander » effectue toutes les modifications immédiatement. « Personnalisé » suit vos propres règles ci-dessous.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Demander d'abord",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Approuver les modifications sûres",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Ne pas demander",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Personnalisé",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Demander au-delà de ce nombre d'éléments",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Une demande qui modifie plus de favoris et de dossiers que ce nombre demande d'abord, même si sa règle est « Autoriser ». Supprimer un dossier compte tous les favoris qu'il contient.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Dossiers qui demandent toujours",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Les modifications dans ces dossiers et leurs sous-dossiers demandent d'abord, même avec « Ne pas demander ».",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Règles pour les agents locaux",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "Ce que fait « Approbation des modifications » pour chaque type d'action. Si vous modifiez une règle ici, le choix passe à « Personnalisé » ; choisissez une autre option là-bas pour revenir en arrière.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Afficher les règles",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Activez « Autoriser les modifications » pour voir les règles des modifications.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Autoriser",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Demander",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Bloquer",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Consulter et chercher des favoris",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Lire des pages web et vérifier des liens",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Exporter des favoris",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Enregistrer des favoris et créer des dossiers",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Renommer et changer des adresses",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Déplacer des favoris et des dossiers",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Ajouter des étiquettes",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Retirer ou remplacer des étiquettes et des résumés",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Supprimer des favoris et des dossiers",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Annuler des modifications",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Importer des favoris",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Modifier les recherches enregistrées",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Modifier les règles intelligentes",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Lancer et contrôler des outils",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Modifier des paramètres",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Masquer les valeurs privées",
@@ -8336,7 +8532,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Désactivez ce que vous ne voulez pas que les agents fassent ; cela ne leur est alors plus proposé du tout. Les modifications demandent aussi Autoriser les modifications, et chacune attend votre accord.",
+        "message": "Désactivez ce que vous ne voulez pas que les agents fassent ; cela ne leur est alors plus proposé du tout. Les modifications demandent aussi Autoriser les modifications.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8372,16 +8568,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Modifications d’agents d’IA locaux en attente de votre approbation : $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Demandes d'agents d'IA locaux en attente de votre approbation : $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Approuver les modifications",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Demandes d'agents d'IA",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "Un agent d'IA de cet ordinateur demande à modifier vos favoris. Rien ne change avant votre accord, et vous pouvez annuler une modification approuvée dans le gestionnaire de favoris.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "Un agent d'IA de cet ordinateur demande à consulter des informations, et vos règles prévoient de vous demander d'abord. Il ne reçoit rien avant votre accord.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "De « $1 » (le nom que l'agent a donné)",
@@ -11433,6 +11633,22 @@
         "message": "Un dossier de mon choix",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Après l'enregistrement",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Ce que l'arborescence affiche après un enregistrement depuis la fenêtre ou le panneau latéral. Afficher le nouveau favori efface la recherche, ouvre les dossiers qui l'entourent et fait défiler jusqu'à lui ; le champ de recherche garde le focus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Laisser tel quel",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Afficher le nouveau favori",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Dossier à ouvrir",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11472,6 +11688,10 @@
     "popup_savedTitleLabel": {
         "message": "Enregistré sous :",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Afficher dans les favoris",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Garder ce nom",
@@ -11516,6 +11736,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Modifier le nom de la page à enregistrer",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Afficher la page enregistrée dans les favoris",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nom de la page à l'enregistrement",

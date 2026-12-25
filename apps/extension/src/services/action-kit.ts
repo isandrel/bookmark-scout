@@ -196,11 +196,25 @@ export type ActionCall<Input, Output> = {
    * the call checks the same again.
    */
   precheck?: (input: Input, context: ActionContext) => Promise<ActionError | undefined>;
+  /**
+   * What a call would change, for the rules local agents follow (`agent-rule-check.ts`). A change
+   * without one counts as one item in no folder; a plannable one is read from its `plan`.
+   */
+  reach?: (input: Input, library: ActionLibrary) => Promise<ActionReach> | ActionReach;
   /** What a call did, in the user's language, such as the chat's step text. */
   describe: (input: Partial<Input>) => string;
   /** What the approval of a call shows when `describe` is not enough (`ActionApproval.lazy.tsx`). */
   approvalPreview?: ActionApprovalPreview<Input>;
   execute: (input: Input, context: ActionContext) => Promise<Output | ActionError>;
+};
+
+/** How far a change reaches: how many items, and the folders (by id) it changes something in. */
+export type ActionReach = {
+  items: number;
+  /** Folders whose contents change. */
+  folders: readonly string[];
+  /** Folders moved, renamed, or deleted with everything in them. */
+  whole: readonly string[];
 };
 
 /** Lines an approval lists, under an optional summary, in the user's language. */
@@ -296,6 +310,8 @@ export type PlannedExpectation = { id: string; parentId?: string; title: string;
 export type PlannedChange = {
   preview: PlannedChangePreview[];
   expect: PlannedExpectation[];
+  /** The folder something goes into, when the change moves or creates something. */
+  into?: string;
   /** Bookmarks the change deletes, counting those inside deleted folders. */
   deletes?: number;
 };

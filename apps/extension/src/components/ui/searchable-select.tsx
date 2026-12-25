@@ -39,6 +39,11 @@ type SearchableSelectProps = {
    */
   searchOnlyGroups?: readonly string[];
   searchOnlyHint?: string;
+  /**
+   * Ignore letters typed on the closed select, which otherwise choose the option they match. For a
+   * select that adds what is chosen, a stray key would add an option the user never saw.
+   */
+  ignoreClosedTyping?: boolean;
 } & Pick<
   React.ComponentProps<'button'>,
   'id' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'
@@ -67,6 +72,7 @@ export function SearchableSelect({
   className,
   searchOnlyGroups,
   searchOnlyHint,
+  ignoreClosedTyping = false,
   ...triggerProps
 }: SearchableSelectProps) {
   const [query, setQuery] = React.useState('');
@@ -92,7 +98,9 @@ export function SearchableSelect({
       inputValue={query}
       onInputValueChange={setQuery}
       value={selected}
-      onValueChange={(next: SearchableSelectOption | null) => {
+      onValueChange={(next: SearchableSelectOption | null, { reason }) => {
+        // Base UI gives a choice from the open list a reason, and one typed on the closed select none.
+        if (ignoreClosedTyping && reason === 'none') return;
         if (next) onValueChange(next.value);
       }}
       itemToStringLabel={(option: SearchableSelectOption) => option.label}

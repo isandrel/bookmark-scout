@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Firefox와 Edge에서는 쓸 수 있습니다([설치](#-설치) 참고). Safari
 
 ## 🛠️ 개발자와 AI 에이전트를 위한 안내
 
-소스에서 빌드하기, 기술 스택, 개발 현황, 테스트는 [DEVELOPMENT.md]({{ links.DEVELOPMENT }})(영어)에 있습니다. 기여하고 싶다면 [CONTRIBUTING.md]({{ links.CONTRIBUTING }})를 읽어 주세요. Claude Code 같은 내 컴퓨터의 AI 코딩 에이전트가 승인을 거쳐 북마크를 검색하고 정리하게 할 수도 있습니다. [로컬 AI 에이전트와 함께 사용하기]({{ docs_url }}/guides/local-agents)를 참고하세요.
+소스에서 빌드하기, 기술 스택, 개발 현황, 테스트는 [DEVELOPMENT.md]({{ links.DEVELOPMENT }})(영어)에 있습니다. 기여하고 싶다면 [CONTRIBUTING.md]({{ links.CONTRIBUTING }})를 읽어 주세요. Claude Code 같은 내 컴퓨터의 AI 코딩 에이전트가 북마크를 검색하고 정리하게 할 수도 있습니다. [로컬 AI 에이전트와 함께 사용하기]({{ docs_url }}/guides/local-agents)를 참고하세요.
 
 ---
 

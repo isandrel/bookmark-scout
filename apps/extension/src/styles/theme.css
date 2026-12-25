@@ -453,7 +453,23 @@ tr[data-drop-zone='into'] > td {
   }
 }
 
+/* A popup tree row shown by Locate or After Saving (PopupTree.tsx). */
+[data-slot='popup-tree'] [data-located] {
+  animation: popup-tree-located var(--popup-tree-located, 1500ms) ease-out;
+}
+
+@keyframes popup-tree-located {
+  from {
+    background-color: hsl(var(--primary) / 0.25);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-slot='popup-tree'] [data-located] {
+    animation: none;
+    background-color: hsl(var(--accent));
+  }
+
   .sortable-item[data-flash] {
     animation: none;
     background-color: hsl(var(--accent));

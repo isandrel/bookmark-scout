@@ -70,6 +70,7 @@ type SettingValue = Settings[keyof Settings];
 
 const OptionsPage: React.FC = () => {
   const { settings, isLoading, resetToDefaults } = useSettings();
+  useThinkingRejectedToast();
   const { resolvedTheme, setTheme } = useTheme();
   const aiServiceSetUp = useAIServiceSetUp();
   const fileInputRef = useRef<HTMLInputElement>(null);

@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "AI nonaktif sampai Anda mengaktifkannya",
-          "body": "Setelah itu, permintaan dikirim langsung dari browser Anda ke perusahaan AI pilihan Anda, atau tetap di komputer Anda dengan program AI lokal gratis. Program AI di komputer Anda tidak mendapatkan apa pun sampai Anda mengizinkannya, dan perubahannya menunggu persetujuan Anda."
+          "body": "Setelah itu, permintaan dikirim langsung dari browser Anda ke perusahaan AI pilihan Anda, atau tetap di komputer Anda dengan program AI lokal gratis. Program AI di komputer Anda tidak mendapatkan apa pun sampai Anda mengizinkannya."
         },
         "exports": {
           "title": "Ekspor melalui tinjauan privasi",

@@ -1,7 +1,7 @@
 /**
- * Options > For developers > Local AI agents, below its switch: whether the bridge program is running
- * (`agentBridgeStatusValue`, kept by the background), how to install it, and which actions local
- * agents may use.
+ * Options > For developers > Local AI agents, below its settings: the rules for what local agents do
+ * without asking, whether the bridge program is running (`agentBridgeStatusValue`, kept by the
+ * background), how to install it, and which actions local agents may use.
  */
 
 /** What each state says, and whether Try again helps. */
@@ -24,6 +24,7 @@ export function AgentBridgePanel() {
 
   return (
     <div className="space-y-3">
+      <AgentRulesPanel />
       <OptionsPanel
         id="agent-bridge-status"
         data-testid="agent-bridge-status"

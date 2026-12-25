@@ -24,6 +24,10 @@ export async function buildAISettingsFromService(
     providerOptions: pickProviderOptions(provider, stored.options),
     requiresApiKey: serviceRequiresApiKey(service),
   };
+  const thinking = service.thinking?.[settings.model];
+  if (thinking && !thinking.rejected) {
+    settings.thinking = { serviceId: service.id, level: thinking.level };
+  }
 
   if (settings.requiresApiKey && !settings.apiKey) {
     throw new Error(t('error_aiKeyNotConfigured'));

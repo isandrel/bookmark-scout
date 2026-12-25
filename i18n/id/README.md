@@ -108,7 +108,7 @@ Bookmark Scout dibuat oleh developer independen, [@isandrel](https://github.com/
 
 ## 🛠️ Untuk developer dan agen AI
 
-Cara membangun dari kode sumber, teknologi yang dipakai, status proyek, dan pengujian ada di [DEVELOPMENT.md](../../DEVELOPMENT.md) (dalam bahasa Inggris). Untuk ikut membantu, baca [CONTRIBUTING.md](CONTRIBUTING.md). Agen coding AI di komputer Anda, seperti Claude Code, bisa menelusuri dan mengatur bookmark Anda dengan persetujuan Anda: lihat [Menggunakan dengan agen AI lokal](https://docs.bookmark-scout.com/id/guides/local-agents).
+Cara membangun dari kode sumber, teknologi yang dipakai, status proyek, dan pengujian ada di [DEVELOPMENT.md](../../DEVELOPMENT.md) (dalam bahasa Inggris). Untuk ikut membantu, baca [CONTRIBUTING.md](CONTRIBUTING.md). Agen coding AI di komputer Anda, seperti Claude Code, bisa menelusuri dan mengatur bookmark Anda: lihat [Menggunakan dengan agen AI lokal](https://docs.bookmark-scout.com/id/guides/local-agents).
 
 ---
 

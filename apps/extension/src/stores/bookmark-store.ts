@@ -19,6 +19,8 @@ export type BookmarkOperationResult = {
   renamed?: boolean;
   /** Takes the change back, for a toast's Undo; only on changes that offer one. */
   undo?: () => Promise<BookmarkChangesUndoResult>;
+  /** A save's bookmark: the one it made, or the one already in the folder. */
+  bookmarkId?: string;
 };
 
 /** How a popup or side panel save names the page, and what a save into a folder that has it does. */
@@ -294,6 +296,7 @@ export const useBookmarkStore = create<BookmarkState>()(
                   return {
                     success: true,
                     renamed: true,
+                    bookmarkId: existing.id,
                     message: t('toast_bookmarkRenamedDesc', [truncatedTitle, folderTitle]),
                     undo: renamed.undo,
                   };
@@ -302,6 +305,7 @@ export const useBookmarkStore = create<BookmarkState>()(
               return {
                 success: false,
                 skipped: true,
+                bookmarkId: existing.id,
                 message: t('toast_bookmarkAlreadyInFolderDesc', [truncatedTitle, folderTitle]),
               };
             }
@@ -325,6 +329,7 @@ export const useBookmarkStore = create<BookmarkState>()(
             const added = t('toast_bookmarkAddedDesc', [truncatedTitle, folderTitle]);
             return {
               success: true,
+              bookmarkId: created.id,
               message: otherFolderTitle
                 ? `${added} ${t('qaPopup_secondCopyNote', otherFolderTitle)}`
                 : added,

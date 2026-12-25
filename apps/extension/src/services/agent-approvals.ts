@@ -1,8 +1,9 @@
 /**
- * The user's approval of each change a local AI agent asks for. A request waits in session
+ * The user's approval of what a local AI agent asks for, where the user's rules say to ask
+ * (`agent-rule-check.ts`, checked in `agent-bridge.ts`). A request waits in session
  * storage (`agentApprovalsValue`), the approval window (`agent-approval.html`) opens or comes to the
  * front, and the toolbar badge counts what waits. The answer, a timeout, the agent giving up, or
- * the window being closed settles it; nothing is changed without an explicit approval.
+ * the window being closed settles it; a request shown here is never run without an approval.
  */
 import { z } from 'zod';
 

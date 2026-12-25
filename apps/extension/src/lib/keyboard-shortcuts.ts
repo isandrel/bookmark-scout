@@ -107,6 +107,7 @@ const shortcutsConfig = readConfig(
       focus_search: bindingsSchema,
       recent_searches: bindingsSchema,
       edit_save_title: bindingsSchema,
+      locate_saved_page: bindingsSchema,
     }),
     // Mouse gestures, which the docs and website name; the manager selects as Chrome's does, and
     // @bookmark-scout/config validates them.
@@ -219,6 +220,7 @@ export function getPageShortcutBindings(
     popup: {
       focusSearch: keys('popup.focus_search'),
       editSaveTitle: keys('popup.edit_save_title'),
+      locateSavedPage: keys('popup.locate_saved_page'),
     },
     /** Opens the recent searches from the empty search box; once open, the arrows move in them. */
     popupSearchHistory: {

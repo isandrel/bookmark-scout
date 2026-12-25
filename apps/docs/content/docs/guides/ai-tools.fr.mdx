@@ -34,6 +34,9 @@ Saisissez votre **Clé API** si le fournisseur en exige une. Pour les fournisseu
 <Step>
 Facultatif : cliquez sur **Actualiser les modèles** pour charger la liste actuelle des modèles du fournisseur, ou sur **Vérifier le service** pour vérifier que le fournisseur est joignable, accepte la clé et propose le modèle choisi. Ces deux actions lisent la liste des modèles du fournisseur, ce qui ne coûte rien ; la vérification n'envoie un court prompt de test qu'aux fournisseurs sans liste, comme Azure OpenAI. La première fois, le navigateur demande l'accès à l'adresse de ce seul fournisseur. Une liste actualisée est conservée pour le sélecteur de modèle jusqu'à la prochaine actualisation.
 </Step>
+<Step>
+Facultatif : sous **Effort de réflexion**, choisissez combien le modèle réfléchit avant de répondre. **Réglage du fournisseur** laisse le fournisseur décider. Les niveaux élevés sont plus lents et coûtent plus cher. Seuls les niveaux proposés par le modèle choisi sont affichés ; cliquez d'abord sur **Actualiser les modèles**, car certains fournisseurs les y indiquent. **Désactivé** n'apparaît que si l'on sait que la réflexion du modèle peut être désactivée, ce que beaucoup de modèles récents ne permettent pas. Le choix est mémorisé pour chaque modèle. Si le fournisseur refuse un niveau, vous obtenez quand même une réponse avec son réglage par défaut, un message vous en informe et ce niveau n'est plus envoyé.
+</Step>
 </Steps>
 
 <Screenshot name="options-ai" />

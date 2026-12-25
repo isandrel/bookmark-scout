@@ -108,7 +108,7 @@ Bookmark Scout è creato da uno sviluppatore indipendente, [@isandrel](https://g
 
 ## 🛠️ Per sviluppatori e agenti IA
 
-La compilazione dal codice sorgente, le tecnologie usate, lo stato del progetto e i test sono descritti in [DEVELOPMENT.md](../../DEVELOPMENT.md) (in inglese). Per contribuire, leggi [CONTRIBUTING.md](CONTRIBUTING.md). Gli agenti di programmazione basati sull'IA sul tuo computer, come Claude Code, possono cercare e organizzare i tuoi preferiti con la tua approvazione: vedi [Usare con agenti IA locali](https://docs.bookmark-scout.com/it/guides/local-agents).
+La compilazione dal codice sorgente, le tecnologie usate, lo stato del progetto e i test sono descritti in [DEVELOPMENT.md](../../DEVELOPMENT.md) (in inglese). Per contribuire, leggi [CONTRIBUTING.md](CONTRIBUTING.md). Gli agenti di programmazione basati sull'IA sul tuo computer, come Claude Code, possono cercare e organizzare i tuoi preferiti: vedi [Usare con agenti IA locali](https://docs.bookmark-scout.com/it/guides/local-agents).
 
 ---
 
