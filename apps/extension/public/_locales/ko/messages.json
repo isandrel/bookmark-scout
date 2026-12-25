@@ -11691,7 +11691,7 @@
     },
     "popup_locateSavedPage": {
         "message": "북마크에서 보기",
-        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree, and the right-click menu item of a recent folder that shows the folder there"
     },
     "popup_confirmSaveTitle": {
         "message": "이 이름 사용",

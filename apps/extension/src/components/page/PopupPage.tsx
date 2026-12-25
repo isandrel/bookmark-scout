@@ -873,6 +873,7 @@ function PopupPage({ surface }: { surface: Surface }) {
           maxFolders={recentFoldersMax}
           pendingFolderIds={addingToFolderIds}
           onAddToFolder={saveCurrentPage}
+          onLocateFolder={locateFolder}
         />
       ) : null,
     aiSuggestions:

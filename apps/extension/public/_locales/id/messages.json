@@ -11269,7 +11269,7 @@
     },
     "popup_locateSavedPage": {
         "message": "Tampilkan di bookmark",
-        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree, and the right-click menu item of a recent folder that shows the folder there"
     },
     "popup_confirmSaveTitle": {
         "message": "Pakai nama ini",
