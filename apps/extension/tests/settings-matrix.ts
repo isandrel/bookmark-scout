@@ -416,6 +416,20 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'groupByFolders lists folders before links under date and alphabetical order',
     ),
   ]),
+  popupFoldersOnly: tested(
+    POPUP,
+    [
+      e2e(
+        'popup-folders-only.spec.ts',
+        'the folders only button hides bookmarks, is remembered, and a search still finds them',
+      ),
+      e2e(
+        'popup-folders-only.spec.ts',
+        'with folders only, showing the saved page highlights the folder it is in',
+      ),
+    ],
+    'Kept on this device.',
+  ),
   treeDragAndDrop: tested(POPUP, [
     e2e(
       'tree-drag-drop.spec.ts',

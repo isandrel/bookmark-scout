@@ -26,7 +26,7 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
   const { node } = row;
 
   const canAddChildren = actionHost.canAddTo(node);
-  // Count total items in folder (folders + bookmarks)
+  // Every item in the folder, bookmarks included while Folders Only hides them.
   const itemCount = node.children?.length ?? 0;
 
   return (
@@ -39,9 +39,9 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
         aria-level={row.level}
         aria-posinset={row.posInSet}
         aria-setsize={row.setSize}
-        // An empty folder has nothing to expand, so it is a leaf.
-        aria-expanded={itemCount > 0 ? row.expanded : undefined}
-        data-panel-open={row.expanded || undefined}
+        // A folder with nothing to show inside is a leaf.
+        aria-expanded={row.expandable ? row.expanded : undefined}
+        data-panel-open={(row.expandable && row.expanded) || undefined}
         {...{
           [POPUP_TREE_ROW_ID_ATTRIBUTE]: node.id,
           [POPUP_TREE_FOLDER_ATTRIBUTE]: node.id,
@@ -58,7 +58,7 @@ export function FolderRow({ row, onToggle }: { row: PopupTreeRow; onToggle: () =
           aria-hidden="true"
           className={cn(
             'flex size-4 shrink-0 items-center justify-center transition-transform duration-200 group-data-[panel-open]/trigger:rotate-90 motion-reduce:transition-none',
-            itemCount === 0 && 'invisible',
+            !row.expandable && 'invisible',
           )}
         >
           <ChevronRight data-slot="tree-chevron" className="size-4 text-muted-foreground" />

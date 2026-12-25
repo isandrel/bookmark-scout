@@ -30,7 +30,7 @@ export type PopupTreeHandle = {
   focusRow: (id: string, options?: { quiet?: boolean }) => void;
   /**
    * Scrolls the row to the middle of the tree without focusing it; `flash` highlights it once it
-   * is rendered, fading out (`located_flash_ms`).
+   * is rendered, fading out (`located_flash_ms`). A bookmark Folders Only hides shows its folder.
    */
   revealRow: (id: string, options?: { flash?: boolean }) => void;
   /** The row `offset` rows away from `id`, in display order; undefined past either end. */
@@ -65,6 +65,8 @@ type PopupTreeProps = {
   roots: readonly BookmarkTreeNode[];
   expandedIds: readonly string[];
   setFolderExpanded: (folderId: string, expanded: boolean) => void;
+  /** Shows no bookmarks (Folders Only). */
+  foldersOnly: boolean;
   /** The element that scrolls the tree. */
   scrollRef: RefObject<HTMLElement | null>;
   onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => void;
@@ -75,12 +77,16 @@ export function PopupTree({
   roots,
   expandedIds,
   setFolderExpanded,
+  foldersOnly,
   scrollRef,
   onKeyDown,
   handleRef,
 }: PopupTreeProps) {
   const expanded = useMemo(() => new Set(expandedIds), [expandedIds]);
-  const rows = useMemo(() => flattenVisibleTree(roots, expanded), [roots, expanded]);
+  const rows = useMemo(
+    () => flattenVisibleTree(roots, expanded, { foldersOnly }),
+    [roots, expanded, foldersOnly],
+  );
   const indexById = useMemo(() => new Map(rows.map((row, index) => [row.node.id, index])), [rows]);
   // Tree Density: the rows size themselves from CSS variables; the list needs the numbers.
   const { value: density } = useSetting('treeDensity');
@@ -195,10 +201,12 @@ export function PopupTree({
         setPendingFocus({ id, quiet });
       },
       revealRow: (id, { flash = false } = {}) => {
-        const index = indexById.get(id);
+        const parentId = foldersOnly && !indexById.has(id) ? fullNode(id)?.parentId : undefined;
+        const rowId = parentId ?? id;
+        const index = indexById.get(rowId);
         if (index === undefined) return;
         virtualizer.scrollToIndex(index, { align: 'center' });
-        if (flash) setPendingFlashId(id);
+        if (flash) setPendingFlashId(rowId);
       },
       rowIdAt: (id, offset) => {
         const index = indexById.get(id);
@@ -211,7 +219,7 @@ export function PopupTree({
         return index === undefined ? undefined : rows[index].parentId;
       },
     }),
-    [indexById, rows, virtualizer],
+    [foldersOnly, fullNode, indexById, rows, virtualizer],
   );
 
   return (

@@ -451,6 +451,10 @@
         "message": "Espandi tutto",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostra solo le cartelle",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Comprimi tutto",
         "description": "Collapse all button tooltip"
@@ -1074,6 +1078,14 @@
     "settings_groupByFoldersDesc": {
         "message": "Nel popup e nel riquadro laterale, elenca le sottocartelle prima dei preferiti; l'ordinamento si applica all'interno di ogni gruppo",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Solo cartelle",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Nel popup e nel riquadro laterale, nasconde i preferiti nell'albero per vedere meglio le cartelle. Una ricerca mostra comunque i preferiti trovati. Per cambiarlo dal popup, mostra il suo pulsante in Aspetto > Popup.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Conferma prima di eliminare",

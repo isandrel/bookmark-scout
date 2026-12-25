@@ -39,6 +39,7 @@ export const POPUP_SECTION_LABEL_KEYS = {
 /** The buttons beside the popup's search box, in their default order. */
 export const POPUP_TOOLBAR_BUTTONS = [
   'expandAll',
+  'foldersOnly',
   'openManager',
   'theme',
   'switchSurface',
@@ -52,6 +53,7 @@ export type PopupToolbarButton = (typeof POPUP_TOOLBAR_BUTTONS)[number];
 /** What Options calls each button. */
 export const POPUP_TOOLBAR_BUTTON_LABEL_KEYS = {
   expandAll: 'popup_expandAll',
+  foldersOnly: 'popup_foldersOnly',
   openManager: 'popup_openManager',
   theme: 'settings_theme',
   switchSurface: 'settings_popupToolbarSwitchSurface',

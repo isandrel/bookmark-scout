@@ -451,6 +451,10 @@
         "message": "Tout développer",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Afficher seulement les dossiers",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Tout réduire",
         "description": "Collapse all button tooltip"
@@ -1074,6 +1078,14 @@
     "settings_groupByFoldersDesc": {
         "message": "Dans la fenêtre pop-up et le panneau latéral, afficher les sous-dossiers avant les favoris ; l'ordre de tri s'applique dans chaque groupe",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Dossiers seulement",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Dans la fenêtre pop-up et le panneau latéral, masque les favoris de l'arborescence pour mieux voir les dossiers. Une recherche affiche toujours les favoris trouvés. Pour basculer depuis la fenêtre, affichez son bouton dans Apparence > Fenêtre pop-up.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Confirmer avant de supprimer",

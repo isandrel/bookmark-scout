@@ -443,6 +443,10 @@
         "message": "全部展开",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "仅显示文件夹",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "全部收起",
         "description": "Collapse all button tooltip"
@@ -1066,6 +1070,14 @@
     "settings_groupByFoldersDesc": {
         "message": "在弹出窗口和侧边栏中，将子文件夹排在书签之前；排序方式在每组内分别生效",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "仅文件夹",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "在弹出窗口和侧边栏的树状列表中隐藏书签，方便浏览文件夹。搜索时仍会显示找到的书签。要在弹出窗口中切换，请在“外观 > 弹出窗口”中显示它的按钮。",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "删除前确认",

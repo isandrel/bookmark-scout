@@ -20,6 +20,8 @@ export type PopupTreeRow = {
   parentId: string | undefined;
   /** Folders only: whether its children are shown. */
   expanded: boolean;
+  /** Folders only: whether it holds rows to show; one that does not is a leaf. */
+  expandable: boolean;
 };
 
 /**
@@ -35,16 +37,23 @@ function rowKind(node: BookmarkTreeNode): PopupTreeRowKind {
   return node.children ? 'folder' : 'bookmark';
 }
 
-/** The rows on screen for `roots` with the folders in `expanded` open. */
+/**
+ * The rows on screen for `roots` with the folders in `expanded` open; `foldersOnly` leaves out
+ * bookmarks (and Firefox separators).
+ */
 export function flattenVisibleTree(
   roots: readonly BookmarkTreeNode[],
   expanded: ReadonlySet<string>,
+  { foldersOnly = false }: { foldersOnly?: boolean } = {},
 ): PopupTreeRow[] {
+  const shown = (nodes: readonly BookmarkTreeNode[]) =>
+    foldersOnly ? nodes.filter((node) => rowKind(node) !== 'bookmark') : nodes;
   const rows: PopupTreeRow[] = [];
   const visit = (nodes: readonly BookmarkTreeNode[], level: number, parentId?: string) => {
     nodes.forEach((node, index) => {
       const kind = rowKind(node);
       const isOpen = kind === 'folder' && expanded.has(node.id);
+      const children = shown(node.children ?? []);
       rows.push({
         kind,
         node,
@@ -53,11 +62,12 @@ export function flattenVisibleTree(
         setSize: nodes.length,
         parentId,
         expanded: isOpen,
+        expandable: children.length > 0,
       });
-      if (isOpen && node.children) visit(node.children, level + 1, node.id);
+      if (isOpen) visit(children, level + 1, node.id);
     });
   };
-  visit(roots, 1);
+  visit(shown(roots), 1);
   return rows;
 }
 

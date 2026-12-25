@@ -451,6 +451,10 @@
         "message": "Alle ausklappen",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Nur Ordner anzeigen",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Alle einklappen",
         "description": "Collapse all button tooltip"
@@ -1074,6 +1078,14 @@
     "settings_groupByFoldersDesc": {
         "message": "Im Pop-up und in der Seitenleiste Unterordner vor Lesezeichen auflisten; die Sortierung gilt innerhalb jeder Gruppe",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Nur Ordner",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Im Pop-up und in der Seitenleiste die Lesezeichen im Baum ausblenden, damit Ordner leichter zu finden sind. Eine Suche zeigt weiterhin die gefundenen Lesezeichen. Um im Pop-up umzuschalten, blenden Sie die Schaltfläche unter „Darstellung > Pop-up“ ein.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Vor dem Löschen bestätigen",

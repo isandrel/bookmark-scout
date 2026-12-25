@@ -7,6 +7,7 @@ import {
   CaseSensitive,
   ChevronDown,
   ChevronUp,
+  FolderTree,
   History,
   LibraryBig,
   type LucideIcon,
@@ -189,6 +190,9 @@ interface BookmarkSearchProps {
   /** Every folder of the search results is open, so the toggle offers Collapse all. */
   allExpanded: boolean;
   onToggleExpandAll: () => void;
+  /** The tree hides bookmarks (Folders Only). */
+  foldersOnly: boolean;
+  onToggleFoldersOnly: () => void;
   inputRef?: React.RefObject<HTMLInputElement | null>;
   onAIRecommend?: () => void;
   /** Opens the Ask AI chat. */
@@ -217,6 +221,8 @@ export function BookmarkSearch({
   onQueryChange,
   allExpanded,
   onToggleExpandAll,
+  foldersOnly,
+  onToggleFoldersOnly,
   inputRef,
   onAIRecommend,
   onAskAI,
@@ -376,6 +382,20 @@ export function BookmarkSearch({
         {allExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
       </Button>
     ) : null,
+    foldersOnly: (
+      <Button
+        variant="ghost"
+        size="icon"
+        className="shrink-0 aria-pressed:bg-accent aria-pressed:text-primary"
+        {...sample}
+        aria-pressed={foldersOnly}
+        onClick={onToggleFoldersOnly}
+        title={t('popup_foldersOnly')}
+        aria-label={t('popup_foldersOnly')}
+      >
+        <FolderTree className="h-4 w-4" />
+      </Button>
+    ),
     openManager: onOpenManager ? (
       <Button
         variant="ghost"
