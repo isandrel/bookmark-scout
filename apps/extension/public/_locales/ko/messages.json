@@ -11481,6 +11481,22 @@
         "message": "내가 선택한 폴더",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "저장 후",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "팝업이나 사이드 패널에서 저장한 뒤 트리에 보여 줄 내용입니다. 새 북마크 보기를 선택하면 검색을 지우고, 북마크가 있는 폴더를 열어 그 위치로 스크롤합니다. 검색창의 포커스는 유지됩니다.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "그대로 두기",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "새 북마크 보기",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "펼칠 폴더",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11520,6 +11536,10 @@
     "popup_savedTitleLabel": {
         "message": "저장된 이름:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "북마크에서 보기",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "이 이름 사용",
@@ -11564,6 +11584,10 @@
     "shortcuts_editSaveTitle": {
         "message": "저장할 페이지 이름 편집",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "저장된 페이지를 북마크에서 보기",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "저장할 때 페이지 이름",

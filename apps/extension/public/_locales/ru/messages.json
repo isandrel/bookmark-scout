@@ -12621,6 +12621,22 @@
         "message": "Выбранная мной папка",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "После сохранения",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Что показывает дерево после сохранения из всплывающего окна или боковой панели. «Показать новую закладку» очищает поиск, раскрывает папки вокруг закладки и прокручивает к ней; фокус остаётся в поле поиска.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Оставить как есть",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Показать новую закладку",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Папка для раскрытия",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -12660,6 +12676,10 @@
     "popup_savedTitleLabel": {
         "message": "Сохранено как:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Показать в закладках",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Использовать это имя",
@@ -12704,6 +12724,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Изменить имя сохраняемой страницы",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Показать сохранённую страницу в закладках",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Имя страницы при сохранении",

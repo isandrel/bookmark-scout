@@ -11481,6 +11481,22 @@
         "message": "選んだフォルダ",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "保存後",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "ポップアップやサイドパネルから保存したあとにツリーに表示する内容です。「新しいブックマークを表示」では、検索をクリアし、ブックマークのあるフォルダを開いてそこまでスクロールします。検索ボックスのフォーカスはそのままです。",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "そのまま",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "新しいブックマークを表示",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "展開するフォルダ",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11520,6 +11536,10 @@
     "popup_savedTitleLabel": {
         "message": "保存名:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "ブックマークに表示",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "この名前にする",
@@ -11564,6 +11584,10 @@
     "shortcuts_editSaveTitle": {
         "message": "保存するページの名前を編集",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "保存済みのページをブックマークに表示",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "保存時のページ名",

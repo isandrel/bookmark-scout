@@ -47,6 +47,7 @@ const MENUS_NOTE =
 const POPUP_CUSTOMIZE = 'popup-customize.spec.ts';
 const EXPAND_TARGET = 'popup-expand-target.spec.ts';
 const SAVE_TITLE = 'popup-save-title.spec.ts';
+const LOCATE = 'popup-locate.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
 
@@ -911,6 +912,16 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
   ]),
   popupExpandFolderId: tested(POPUP, [
     e2e(EXPAND_TARGET, 'Expand on Open opens to a folder chosen in Options, kept on this device'),
+  ]),
+  popupAfterSave: tested(POPUP, [
+    unit(
+      'popup-layout.test.ts',
+      'finds the folders around a row, and nothing for a row not in the tree',
+    ),
+    e2e(
+      LOCATE,
+      'After Saving can show the new bookmark, keeping the search box focused; by default the tree stays',
+    ),
   ]),
   pageShortcutOverrides: tested(
     'hooks/use-page-shortcuts.ts',

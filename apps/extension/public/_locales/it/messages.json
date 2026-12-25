@@ -11573,6 +11573,22 @@
         "message": "Una cartella a mia scelta",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Dopo il salvataggio",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Cosa mostra l'albero dopo un salvataggio dal popup o dal pannello laterale. Mostra il nuovo segnalibro cancella la ricerca, apre le cartelle che lo contengono e scorre fino a esso; la casella di ricerca mantiene il focus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Lascia com'è",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Mostra il nuovo segnalibro",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Cartella da aprire",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11612,6 +11628,10 @@
     "popup_savedTitleLabel": {
         "message": "Salvato come:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Mostra nei preferiti",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Usa questo nome",
@@ -11656,6 +11676,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Modifica il nome della pagina da salvare",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Mostra la pagina salvata nei preferiti",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nome della pagina al salvataggio",

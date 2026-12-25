@@ -25,8 +25,11 @@ import type { BookmarkTreeNode } from '@/types';
 export type PopupTreeHandle = {
   /** Scrolls the row into view and focuses it once it is rendered. */
   focusRow: (id: string) => void;
-  /** Scrolls the row to the middle of the tree without focusing it. */
-  revealRow: (id: string) => void;
+  /**
+   * Scrolls the row to the middle of the tree without focusing it; `flash` highlights it once it
+   * is rendered, fading out (`located_flash_ms`).
+   */
+  revealRow: (id: string, options?: { flash?: boolean }) => void;
   /** The row `offset` rows away from `id`, in display order; undefined past either end. */
   rowIdAt: (id: string, offset: number) => string | undefined;
   firstRowId: () => string | undefined;
@@ -42,6 +45,8 @@ export const POPUP_TREE_ROW_ID_ATTRIBUTE = 'data-tree-row-id';
 const BOOKMARK_ROW_SELECTOR = '.bookmark-item';
 /** Any row's outer element: a bookmark's or a folder's. */
 const ROW_SELECTOR = `${BOOKMARK_ROW_SELECTOR}, .folder-item`;
+/** On a row's outer element while Locate highlights it. */
+const LOCATED_ATTRIBUTE = 'data-located';
 
 /** The hover card target for the bookmark row `element` is in; null for folders and separators. */
 function bookmarkRowTarget(element: EventTarget | null): HoverCardTarget | null {
@@ -100,6 +105,8 @@ export function PopupTree({
 
   const treeRef = useRef<HTMLDivElement>(null);
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
+  const [pendingFlashId, setPendingFlashId] = useState<string | null>(null);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A bookmark's details on hover and keyboard focus (Show Details on Hover), from the whole tree,
   // so a search result shows its folder too.
@@ -145,6 +152,28 @@ export function PopupTree({
     setPendingFocusId(null);
   });
 
+  // Highlight a row shown by Locate once it is rendered. The attribute comes off after the fade, so
+  // the next locate of the same row starts the animation again.
+  useEffect(() => {
+    if (pendingFlashId === null) return;
+    const row = treeRef.current
+      ?.querySelector(`[${POPUP_TREE_ROW_ID_ATTRIBUTE}="${CSS.escape(pendingFlashId)}"]`)
+      ?.closest<HTMLElement>(ROW_SELECTOR);
+    if (!row) return;
+    setPendingFlashId(null);
+    row.removeAttribute(LOCATED_ATTRIBUTE);
+    // Reading the layout restarts the animation when the row was still fading.
+    void row.offsetWidth;
+    row.setAttribute(LOCATED_ATTRIBUTE, '');
+    row.style.setProperty('--popup-tree-located', `${POPUP_TREE_VIEW.located_flash_ms}ms`);
+    clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = setTimeout(
+      () => row.removeAttribute(LOCATED_ATTRIBUTE),
+      POPUP_TREE_VIEW.located_flash_ms,
+    );
+  });
+  useEffect(() => () => clearTimeout(flashTimerRef.current), []);
+
   useImperativeHandle(
     handleRef,
     () => ({
@@ -155,9 +184,11 @@ export function PopupTree({
         virtualizer.scrollToIndex(index, { align: 'auto' });
         setPendingFocusId(id);
       },
-      revealRow: (id) => {
+      revealRow: (id, { flash = false } = {}) => {
         const index = indexById.get(id);
-        if (index !== undefined) virtualizer.scrollToIndex(index, { align: 'center' });
+        if (index === undefined) return;
+        virtualizer.scrollToIndex(index, { align: 'center' });
+        if (flash) setPendingFlashId(id);
       },
       rowIdAt: (id, offset) => {
         const index = indexById.get(id);

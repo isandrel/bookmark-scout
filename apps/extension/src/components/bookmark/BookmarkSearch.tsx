@@ -254,6 +254,15 @@ export function BookmarkSearch({
   const [historyRequested, setHistoryRequested] = useState(false);
   const [activeHistoryIndex, setActiveHistoryIndex] = useState(-1);
   const showHistory = isFocused && historyRequested && !query && searchHistory.length > 0;
+  // A query set from outside the box (cleared by Escape, or by showing a bookmark in the tree) is
+  // no request for the history list, which would cover the tree right after a save.
+  const typedQueryRef = useRef(query);
+  useLayoutEffect(() => {
+    if (query === typedQueryRef.current) return;
+    typedQueryRef.current = query;
+    setHistoryRequested(false);
+    setActiveHistoryIndex(-1);
+  }, [query]);
   const regexProblem = getSearchRegexProblem(query, searchOptions);
   const isInvalidRegex = regexProblem !== undefined;
   // A query the operators cannot use as typed, such as an unknown `is:` value or a date that is
@@ -464,6 +473,7 @@ export function BookmarkSearch({
             aria-describedby={describedBy}
             value={query}
             onChange={(e) => {
+              typedQueryRef.current = e.target.value;
               onQueryChange(e.target.value);
               setHistoryRequested(true);
               setActiveHistoryIndex(-1);

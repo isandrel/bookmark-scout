@@ -11087,6 +11087,22 @@
         "message": "我選擇的資料夾",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "儲存後",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "在彈出式視窗或側邊欄儲存後，清單顯示什麼。「顯示新書籤」會清除搜尋，展開書籤所在的資料夾並捲動到它；焦點仍留在搜尋框。",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "保持不變",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "顯示新書籤",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "要展開的資料夾",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11126,6 +11142,10 @@
     "popup_savedTitleLabel": {
         "message": "書籤名稱：",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "在書籤中顯示",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "使用這個名稱",
@@ -11170,6 +11190,10 @@
     "shortcuts_editSaveTitle": {
         "message": "編輯要儲存頁面的名稱",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "在書籤中顯示已儲存的頁面",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "儲存時的頁面名稱",

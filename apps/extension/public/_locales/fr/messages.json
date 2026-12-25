@@ -11573,6 +11573,22 @@
         "message": "Un dossier de mon choix",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Après l'enregistrement",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Ce que l'arborescence affiche après un enregistrement depuis la fenêtre ou le panneau latéral. Afficher le nouveau favori efface la recherche, ouvre les dossiers qui l'entourent et fait défiler jusqu'à lui ; le champ de recherche garde le focus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Laisser tel quel",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Afficher le nouveau favori",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Dossier à ouvrir",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11612,6 +11628,10 @@
     "popup_savedTitleLabel": {
         "message": "Enregistré sous :",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Afficher dans les favoris",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Garder ce nom",
@@ -11656,6 +11676,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Modifier le nom de la page à enregistrer",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Afficher la page enregistrée dans les favoris",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nom de la page à l'enregistrement",
