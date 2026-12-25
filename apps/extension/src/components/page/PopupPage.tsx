@@ -673,7 +673,13 @@ function PopupPage() {
       if (result?.reason === 'blur' && renameCommit === 'explicit') return;
       const folder = findNode(folders, node.parentId ?? '');
       void renameWithUndo(
-        [{ id: node.id, title: node.title, path: folder ? [folder.title] : [] }],
+        [
+          {
+            id: node.id,
+            title: node.title,
+            path: folder ? [{ id: folder.id, title: folder.title }] : [],
+          },
+        ],
         title,
         node.children === undefined ? 'bookmark' : 'folder',
       );
