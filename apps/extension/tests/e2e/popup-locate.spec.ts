@@ -3,19 +3,21 @@
  * its shortcut, show the page's bookmark in the whole tree (the search cleared, the folders
  * around it opened, scrolled to and highlighted), the next copy on each press; After Saving's
  * "Show the new bookmark" does the same for the bookmark a save makes, keeping the search box
- * focused. The default leaves the tree as the save found it.
+ * focused. The default leaves the tree as the save found it. A recent folder's right-click menu
+ * shows that folder the same way.
  */
 import type { Page, Worker } from '@playwright/test';
 import { expect, test } from './fixtures';
 import {
   bookmarkRow,
+  childTitles,
   fakeCurrentPage,
   folderRow,
   openPopup,
   type SeedItem,
   seedFolder,
 } from './popup-helpers';
-import { setSettings } from './storage';
+import { STORAGE_ITEMS, setSettings, writeStored } from './storage';
 
 const SAVED_URL = 'https://e2e.invalid/locate/saved';
 const NEW_URL = 'https://e2e.invalid/locate/new';
@@ -127,4 +129,38 @@ test('After Saving can show the new bookmark, keeping the search box focused; by
   // The cleared search is no request for recent searches, which would cover the tree.
   await expect(page.getByRole('listbox', { name: 'Recent searches' })).toHaveCount(0);
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('a recent folder’s right-click menu shows the folder in the tree, open, and saves nothing', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const { ids } = await seedCopies(extensionWorker);
+  await setSettings(extensionWorker, { language: 'en' });
+  await writeStored(extensionWorker, STORAGE_ITEMS.recentFolders, [
+    { id: ids['Second Folder'], title: 'Second Folder', lastUsed: Date.now() },
+  ]);
+  await fakeCurrentPage(page, NEW_URL);
+  await openPopup(page, extensionId);
+  await searchBox(page).fill('First Copy');
+  await expect(bookmarkRow(page, 'First Copy')).toBeVisible();
+
+  const chip = page.locator('[data-slot="recent-folder"]');
+  const menu = page.getByTestId('recent-folder-menu');
+  await chip.click({ button: 'right' });
+  await menu.getByRole('menuitem', { name: 'Show in bookmarks' }).click();
+  await expect(searchBox(page)).toHaveValue('');
+  await expect(folderRow(page, 'Second Folder')).toBeInViewport();
+  await expect(folderRow(page, 'Second Folder')).toHaveAttribute('data-located', '');
+  await expect(bookmarkRow(page, 'Second Copy')).toBeVisible();
+
+  // From the keyboard, and Escape closes the menu with nothing changed.
+  await chip.focus();
+  await page.keyboard.press('Shift+F10');
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(chip).toBeFocused();
+  expect(await childTitles(extensionWorker, ids['Second Folder'])).toEqual(['Second Copy']);
 });
