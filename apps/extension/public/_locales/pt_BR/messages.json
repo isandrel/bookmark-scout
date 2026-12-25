@@ -7075,6 +7075,22 @@
         "message": "Desfazer e Mover para funcionam apenas no salvamento rápido mais recente. Altere este favorito no gerenciador de favoritos.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Abrir pop-up",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Abrir painel lateral",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Mostrar no gerenciador de favoritos",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "O navegador não abriu. Clique no ícone do Bookmark Scout na barra de ferramentas.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Atalhos de salvamento rápido",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9656,6 +9672,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Quanto tempo a notificação do salvamento rápido fica antes de fechar; apontar para ela a mantém aberta",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Botão Abrir na notificação",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Um botão ao lado de Desfazer na notificação do salvamento rápido, para alterar o favorito depois de salvar. Ele abre o Bookmark Scout e deixa o favorito como está.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Nenhum botão",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Salvar uma capa com o salvamento rápido",

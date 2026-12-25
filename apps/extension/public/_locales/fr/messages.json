@@ -7075,6 +7075,22 @@
         "message": "Annuler et Déplacer vers ne s’appliquent qu’au dernier enregistrement rapide. Modifiez ce favori dans le gestionnaire de favoris.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Ouvrir la fenêtre pop-up",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Ouvrir le panneau latéral",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Afficher dans le gestionnaire de favoris",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "Votre navigateur ne l'a pas ouvert. Cliquez plutôt sur l'icône Bookmark Scout dans la barre d'outils.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Raccourcis d'enregistrement rapide",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9656,6 +9672,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Durée d'affichage de la notification d'enregistrement rapide avant sa fermeture ; la survoler la garde ouverte",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Bouton Ouvrir dans la notification",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Un bouton à côté d'Annuler dans la notification d'enregistrement rapide, pour modifier le favori après l'enregistrement. Il ouvre Bookmark Scout et laisse le favori tel quel.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Aucun bouton",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Enregistrer une couverture avec l'enregistrement rapide",

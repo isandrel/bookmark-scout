@@ -6809,6 +6809,22 @@
         "message": "Urungkan dan Pindahkan ke hanya berlaku untuk simpan cepat terakhir. Ubah bookmark ini di pengelola bookmark.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Buka popup",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Buka panel samping",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Tampilkan di pengelola bookmark",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "Browser tidak membukanya. Klik ikon Bookmark Scout di bilah alat.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Pintasan Simpan Cepat",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9342,6 +9358,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Berapa lama notifikasi simpan cepat ditampilkan sebelum tertutup; mengarahkan kursor ke notifikasi akan membuatnya tetap terbuka",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Tombol Buka di Notifikasi",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Tombol di samping Urungkan pada notifikasi simpan cepat, untuk mengubah bookmark setelah disimpan. Tombol ini membuka Bookmark Scout dan membiarkan bookmark apa adanya.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Tanpa tombol",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Simpan Sampul dengan Simpan Cepat",

@@ -7075,6 +7075,22 @@
         "message": "Annulla e Sposta in funzionano solo sull'ultimo salvataggio rapido. Modifica questo preferito nella gestione preferiti.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Apri popup",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Apri riquadro laterale",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Mostra nella gestione preferiti",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "Il browser non l'ha aperto. Fai clic sull'icona di Bookmark Scout nella barra degli strumenti.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Scorciatoie di salvataggio rapido",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9656,6 +9672,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Per quanto tempo resta visibile la notifica del salvataggio rapido prima di chiudersi; passandoci sopra con il puntatore resta aperta",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Pulsante Apri nella notifica",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Un pulsante accanto ad Annulla nella notifica del salvataggio rapido, per modificare il preferito dopo averlo salvato. Apre Bookmark Scout e lascia il preferito com’è.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Nessun pulsante",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Salva una copertina con il salvataggio rapido",

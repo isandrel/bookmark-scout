@@ -1692,6 +1692,13 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'closes the notification and offers as many folders as the quick save settings say',
     ),
   ]),
+  quickSaveOpenButton: tested('services/quick-save.ts', [
+    unit('quick-save.test.ts', 'is left out by default, and opens what the setting says'),
+    e2e(
+      'quick-save-notification.spec.ts',
+      'the Open button opens the popup, the side panel, or the manager, and keeps the save',
+    ),
+  ]),
   askAiMaxSteps: tested('services/ask-ai-background.ts', [
     unit(
       'ai-agent.test.ts',

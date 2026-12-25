@@ -3,7 +3,8 @@
  * page (`lib/command-catalog.ts`). Quick save puts the page where the Quick save setting says
  * (`quick-save-target.ts`); AI quick save puts it in the first AI suggestion
  * (`quick-save-ai-host.ts`). A notification in the page (`entrypoints/quick-save-toast`) says
- * where it went and offers Undo and other folders; on pages the extension cannot draw in, the
+ * where it went and offers Undo, other folders, and the Open button the user chose (Open Button
+ * in the Notification: the popup, the side panel, or the bookmark manager); on pages the extension cannot draw in, the
  * toolbar badge shows the result and the popup shows the notification instead.
  * With Save a Cover With Quick Save and Fetch Covers on, the saved bookmark also gets a cover
  * (`quick-save-cover.ts`) after the save, and the notification offers Remove cover, which puts
@@ -178,18 +179,52 @@ const FAILURE_TITLES: Record<z.infer<typeof failureSchema>, MessageKey> = {
   saveFailed: 'quickSave_failed',
 };
 
+/** The Open button for each choice of the setting, but `none`. */
+const OPEN_BUTTONS = {
+  popup: { id: 'openPopup', labelKey: 'quickSave_openPopup' },
+  side_panel: { id: 'openSidePanel', labelKey: 'quickSave_openSidePanel' },
+  manager: { id: 'openManager', labelKey: 'quickSave_showInManager' },
+} as const satisfies Record<
+  Exclude<QuickSaveOpenButton, 'none'>,
+  { id: QuickSaveToastActionId; labelKey: MessageKey }
+>;
+
 /**
- * The buttons for `record`: Undo after a save, and Remove cover once quick save stored a cover;
- * after a failed AI quick save of a page, Retry (or Open AI settings when AI is not set up) and
- * Save without AI, which uses the Quick save setting.
+ * The Open button for a notification in a page. The popup's own panel has none: the popup is
+ * already open, with the manager's button in it. A side panel this browser cannot open from a page
+ * (a setting restored from another browser's backup) counts as `none`.
  */
-export function quickSaveActions(record: QuickSaveRecord): QuickSaveToastView['actions'] {
+function openButton(
+  record: QuickSaveRecord,
+  choice: QuickSaveOpenButton,
+): QuickSaveToastView['actions'] {
+  if (choice === 'none' || record.delivery !== 'page' || !record.bookmarkId) return [];
+  if (choice === 'side_panel' && !browserProfile().sidePanelFromPage) return [];
+  const { id, labelKey } = OPEN_BUTTONS[choice];
+  return [{ id, label: t(labelKey) }];
+}
+
+/**
+ * The buttons for `record`: Undo after a save, the Open button the user chose, and Remove cover
+ * once quick save stored a cover; after a failed AI quick save of a page, Retry (or Open AI
+ * settings when AI is not set up) and Save without AI, which uses the Quick save setting.
+ */
+export function quickSaveActions(
+  record: QuickSaveRecord,
+  settings: Pick<Settings, 'quickSaveOpenButton'>,
+): QuickSaveToastView['actions'] {
   const removeCover: QuickSaveToastView['actions'] =
     record.cover && record.bookmarkId ? [{ id: 'removeCover', label: t('menu_removeCover') }] : [];
   if (record.status === 'saved' && record.bookmarkId) {
-    return [{ id: 'undo', label: t('action_undo') }, ...removeCover];
+    return [
+      { id: 'undo', label: t('action_undo') },
+      ...openButton(record, settings.quickSaveOpenButton),
+      ...removeCover,
+    ];
   }
-  if (record.status === 'duplicate') return removeCover;
+  if (record.status === 'duplicate') {
+    return [...openButton(record, settings.quickSaveOpenButton), ...removeCover];
+  }
   if (record.status !== 'failed' || record.mode !== 'ai' || !record.page.url) return [];
   return [
     record.failure === 'aiUnavailable'
@@ -267,7 +302,7 @@ export function buildQuickSaveView(
     title,
     ...(hasFolder ? { detail: pathText(record.path) } : {}),
     ...(note ? { note } : {}),
-    actions: quickSaveActions(record),
+    actions: quickSaveActions(record, settings),
     alternatives: hasFolder
       ? record.alternatives.map((alternative, index) => ({
           index,
@@ -357,7 +392,7 @@ async function showInToolbar(record: QuickSaveRecord): Promise<void> {
     // The tab may be gone; the popup still shows the result.
   }
   try {
-    await action.openPopup();
+    await openExtensionPopup();
   } catch {
     // Not allowed here (no focused window, or the browser requires a click); the badge stays.
   }
@@ -984,6 +1019,32 @@ function maySenderAct(record: QuickSaveRecord, sender: Browser.runtime.MessageSe
 }
 
 /**
+ * Opens the popup or the side panel for a click in the notification; undefined for other actions.
+ * Resolves to whether the browser opened it: Firefox before 149 opens the popup only straight from
+ * a click in its own interface, and any browser can refuse without a focused window.
+ */
+function openFromNotification(
+  action: QuickSaveActionMessage['action'],
+  sender: Browser.runtime.MessageSender,
+): Promise<boolean> | undefined {
+  const windowId = sender.tab?.windowId;
+  if (windowId === undefined) return undefined;
+  const opening =
+    action === 'openPopup'
+      ? openExtensionPopup()
+      : action === 'openSidePanel'
+        ? openSidePanel(windowId)
+        : undefined;
+  return opening?.then(
+    () => true,
+    (error: unknown) => {
+      bookmarkLogger.warn({ error }, 'The browser did not open Bookmark Scout from a notification');
+      return false;
+    },
+  );
+}
+
+/**
  * Answers a button press in the notification or the popup. Null when `message` is not a quick
  * save action; `{ view: null }` closes the notification.
  */
@@ -995,6 +1056,8 @@ export async function handleQuickSaveAction(
   if (!parsed.success) return null;
   const action = parsed.data;
   if (sender.id !== browser.runtime.id) return { view: null };
+  // Before the first await: Chrome and Edge open the side panel only while the click counts.
+  const opening = openFromNotification(action.action, sender);
   const record = await quickSaveRecordValue.get();
   if (!record || record.id !== action.id) {
     // Only the last quick save is kept: an older notification says so instead of closing silently.
@@ -1011,6 +1074,17 @@ export async function handleQuickSaveAction(
       await openAISettings('quickSave');
       await quickSaveRecordValue.update((current) => (current?.id === record.id ? null : current));
       return { view: null };
+    case 'openPopup':
+    case 'openSidePanel': {
+      // The notification stays, with its Undo; what it opened changes the bookmark itself.
+      const opened = await opening;
+      const shown = opened === false ? { ...record, error: t('quickSave_openFailedNote') } : record;
+      return { view: buildQuickSaveView(shown, settings) };
+    }
+    case 'openManager': {
+      await openBookmarkManager(record.folderId);
+      return { view: buildQuickSaveView(record, settings) };
+    }
     case 'undo':
     case 'move': {
       let next: QuickSaveRecord;

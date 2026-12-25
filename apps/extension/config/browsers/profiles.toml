@@ -26,6 +26,10 @@
 #                                   idle seconds, which stops the AI host frame in it and with it a
 #                                   running answer; each message resets that timer. Chrome's and
 #                                   Edge's host is an offscreen document, which outlives the worker.
+# side_panel_from_page              A button this extension draws in a web page can open the side
+#                                   panel. Firefox opens its sidebar only from the extension's own
+#                                   pages and menus: a click in a page is lost on its way to the
+#                                   background (bugzilla.mozilla.org/show_bug.cgi?id=1392624).
 
 [profiles.chrome]
 separators = false
@@ -36,6 +40,7 @@ bookmark_manager_url = "chrome://bookmarks/"
 shortcut_settings_url = "chrome://extensions/shortcuts"
 omnibox_markup = true
 chat_keep_alive_seconds = 0
+side_panel_from_page = true
 
 [profiles.firefox]
 separators = true
@@ -46,6 +51,7 @@ bookmark_manager_url = ""
 shortcut_settings_url = ""
 omnibox_markup = false
 chat_keep_alive_seconds = 20
+side_panel_from_page = false
 
 [profiles.edge]
 separators = false
@@ -56,3 +62,4 @@ bookmark_manager_url = "edge://favorites/"
 shortcut_settings_url = "edge://extensions/shortcuts"
 omnibox_markup = true
 chat_keep_alive_seconds = 0
+side_panel_from_page = true

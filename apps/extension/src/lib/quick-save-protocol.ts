@@ -38,6 +38,10 @@ export type AIHostErrorKind = 'answer' | 'keyRequired';
 /** Buttons the notification can show; each is also an action message the background answers. */
 export const QUICK_SAVE_TOAST_ACTIONS = [
   'undo',
+  // Opens the popup, the side panel, or the bookmark's folder in the manager, to change the save.
+  'openPopup',
+  'openSidePanel',
+  'openManager',
   // Removes the cover Save a Cover With Quick Save stored, keeping the bookmark.
   'removeCover',
   'openAISettings',

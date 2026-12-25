@@ -453,6 +453,9 @@ const toolScopeSchema = z.enum(['folder', 'all']);
 const contextMenuNamingSchema = z.enum(['link_text', 'page_title', 'link_url']);
 export const quickSaveFolderStrategySchema = z.enum(['best_match', 'last_used', 'fixed']);
 export type QuickSaveFolderStrategy = z.infer<typeof quickSaveFolderStrategySchema>;
+/** What the notification's Open button opens; `none` leaves the button out. */
+export const quickSaveOpenButtonSchema = z.enum(['none', 'popup', 'side_panel', 'manager']);
+export type QuickSaveOpenButton = z.infer<typeof quickSaveOpenButtonSchema>;
 /** When the Bookmark Already Has a Cover, for Save a Cover With Quick Save. */
 export const quickSaveCoverExistingSchema = z.enum(['keep', 'replace']);
 export type QuickSaveCoverExisting = z.infer<typeof quickSaveCoverExistingSchema>;
@@ -933,12 +936,16 @@ function numberOptionsField(
 
 type OptionValues = Readonly<Record<string, string>>;
 
-/** A select whose options are the values of `schema`, labelled by `label`. */
+/**
+ * A select whose options are the values of `schema`, labelled by `label`. `available` leaves out
+ * options this browser cannot do.
+ */
 function enumField<T extends OptionValues>(
   path: string,
   stem: string,
   schema: z.ZodEnum<T>,
   label: (value: T[keyof T]) => string,
+  available: (value: T[keyof T]) => boolean = () => true,
 ): FieldDefinition<z.ZodDefault<z.ZodEnum<T>>> {
   const value = configValue(path, schema);
   return {
@@ -947,7 +954,9 @@ function enumField<T extends OptionValues>(
     meta: () => ({
       ...fieldLabels(stem),
       type: 'select',
-      options: schema.options.map((option) => ({ value: option, label: label(option) })),
+      options: schema.options
+        .filter(available)
+        .map((option) => ({ value: option, label: label(option) })),
     }),
   };
 }
@@ -1270,6 +1279,19 @@ const fields = {
     'search.quick_save.notification_ms',
     'quickSaveNotification',
     { unit: 'ms', display: IN_SECONDS },
+  ),
+  quickSaveOpenButton: enumField(
+    'search.quick_save.open_button',
+    'quickSaveOpenButton',
+    quickSaveOpenButtonSchema,
+    (value) =>
+      ({
+        none: t('settings_quickSaveOpenButtonNone'),
+        popup: t('quickSave_openPopup'),
+        side_panel: t('quickSave_openSidePanel'),
+        manager: t('quickSave_showInManager'),
+      })[value],
+    (value) => value !== 'side_panel' || browserProfile().sidePanelFromPage,
   ),
   askAiMaxSteps: numberField('ai.ask_ai.max_steps', 'askAiMaxSteps'),
   readPageSkipPrivateHosts: switchField(
@@ -2151,6 +2173,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
           'quickSaveFixedFolder',
           'quickSaveAlternatives',
           'quickSaveNotificationMs',
+          'quickSaveOpenButton',
           'quickSaveCover',
           'quickSaveCoverSource',
           'quickSaveCoverExisting',

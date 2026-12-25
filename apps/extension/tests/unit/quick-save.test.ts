@@ -4,7 +4,7 @@ import { setLanguage } from '@/hooks/use-i18n';
 import { clearCovers, getCoverInfos } from '@/lib/cover-store';
 import { quickSaveActionSchema } from '@/lib/quick-save-validation';
 import { addRecentFolder } from '@/lib/recent-folders-storage';
-import { defaultSettings, type Settings } from '@/lib/settings-schema';
+import { defaultSettings, getSettingsFieldMeta, type Settings } from '@/lib/settings-schema';
 import { saveSettings } from '@/lib/settings-storage';
 import { fetchBookmarkTree } from '@/services/bookmarks';
 import {
@@ -518,7 +518,7 @@ describe('a failed AI quick save', () => {
 
   it('offers Retry and Save without AI, and only for a page that failed with AI', () => {
     const labels = (record: QuickSaveRecord) =>
-      quickSaveActions(record).map(({ id, primary }) => (primary ? `${id}*` : id));
+      quickSaveActions(record, settings()).map(({ id, primary }) => (primary ? `${id}*` : id));
     expect(labels(failed())).toEqual(['retry*', 'saveWithoutAI']);
     expect(labels(failed({ failure: 'saveFailed' }))).toEqual(['retry*', 'saveWithoutAI']);
     expect(labels(failed({ failure: 'aiUnavailable' }))).toEqual([
@@ -598,6 +598,112 @@ describe('the notification view', () => {
   });
 });
 
+describe('the Open button in the notification', () => {
+  const saved = (overrides: Partial<QuickSaveRecord> = {}): QuickSaveRecord => ({
+    id: 'q-open',
+    mode: 'local',
+    status: 'saved',
+    at: Date.now(),
+    tabId: 7,
+    delivery: 'page',
+    page: { title: 'Pasta recipe', url: 'https://food.example/pasta' },
+    bookmarkId: 'c1',
+    folderId: 'cooking',
+    path: ['Bookmarks Bar', 'Cooking'],
+    createdFolderIds: [],
+    origin: { kind: 'created' },
+    alternatives: [],
+    ...overrides,
+  });
+  const actionIds = (record: QuickSaveRecord, overrides: Partial<Settings> = {}) =>
+    quickSaveActions(record, settings(overrides)).map(({ id }) => id);
+  const press = (action: string) =>
+    handleQuickSaveAction(
+      { type: 'quick-save/action', id: 'q-open', action },
+      { id: fakeBrowser.runtime.id, tab: tab('https://food.example/pasta', 'Pasta recipe') },
+    );
+  /** Stands in for `browser.action.openPopup` and `browser.sidePanel.open`. */
+  const stubOpeners = () => {
+    const openPopup = vi.fn(async () => undefined);
+    const open = vi.fn(async () => undefined);
+    const api = fakeBrowser as unknown as Record<string, unknown>;
+    api.action = { ...(api.action as object), openPopup };
+    api.sidePanel = { open };
+    return { openPopup, open };
+  };
+
+  beforeEach(async () => {
+    await quickSaveRecordValue.update(() => saved());
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('is left out by default, and opens what the setting says', () => {
+    expect(actionIds(saved())).toEqual(['undo']);
+    expect(actionIds(saved(), { quickSaveOpenButton: 'popup' })).toEqual(['undo', 'openPopup']);
+    expect(actionIds(saved(), { quickSaveOpenButton: 'manager' })).toEqual(['undo', 'openManager']);
+    expect(quickSaveActions(saved(), settings({ quickSaveOpenButton: 'side_panel' }))).toEqual([
+      { id: 'undo', label: 'Undo' },
+      { id: 'openSidePanel', label: 'Open side panel' },
+    ]);
+  });
+
+  it('shows only in a page, for a page that is saved', () => {
+    const popup = { quickSaveOpenButton: 'popup' } as const;
+    expect(actionIds(saved({ status: 'duplicate' }), popup)).toEqual(['openPopup']);
+    expect(actionIds(saved({ delivery: 'popup' }), popup)).toEqual(['undo']);
+    expect(actionIds(saved({ status: 'removed', bookmarkId: undefined }), popup)).toEqual([]);
+    expect(actionIds(saved({ status: 'failed', mode: 'ai' }), popup)).toEqual([
+      'retry',
+      'saveWithoutAI',
+    ]);
+  });
+
+  it('offers no side panel in Firefox, which cannot open one from a page', () => {
+    const values = (browser: string) => {
+      vi.stubEnv('BROWSER', browser);
+      // The settings' labels and options are kept until the language changes.
+      setLanguage('ja');
+      setLanguage('en');
+      return getSettingsFieldMeta().quickSaveOpenButton.options?.map(({ value }) => value);
+    };
+    expect(values('chrome')).toEqual(['none', 'popup', 'side_panel', 'manager']);
+    expect(values('firefox')).toEqual(['none', 'popup', 'manager']);
+    expect(actionIds(saved(), { quickSaveOpenButton: 'side_panel' })).toEqual(['undo']);
+  });
+
+  it('opens the side panel before anything else, while the click still counts', async () => {
+    const { open } = stubOpeners();
+    const response = press('openSidePanel');
+    // Checked before awaiting: a call after an await would have lost the click.
+    expect(open).toHaveBeenCalledExactlyOnceWith({ windowId: 1 });
+    // The save and its notification stay as they were.
+    expect((await response)?.view).toMatchObject({ id: 'q-open', title: 'Saved to Cooking' });
+    expect(await quickSaveRecordValue.get()).toEqual(saved({ at: expect.any(Number) }));
+    expect(bookmarks.writes).toEqual([]);
+  });
+
+  it('says what to do when the browser does not open the popup', async () => {
+    const { openPopup } = stubOpeners();
+    expect((await press('openPopup'))?.view?.note).toBeUndefined();
+    openPopup.mockRejectedValueOnce(new Error('openPopup requires a user gesture'));
+    expect((await press('openPopup'))?.view).toMatchObject({
+      title: 'Saved to Cooking',
+      note: 'Your browser did not open it. Click the Bookmark Scout icon in the toolbar instead.',
+    });
+    // The note belongs to that press, not to the quick save.
+    expect((await quickSaveRecordValue.get())?.error).toBeUndefined();
+  });
+
+  it('opens the manager on the bookmark’s folder', async () => {
+    const create = vi.spyOn(fakeBrowser.tabs, 'create');
+    await press('openManager');
+    expect(create).toHaveBeenCalledExactlyOnceWith({
+      url: fakeBrowser.runtime.getURL('/bookmarks.html?id=cooking' as never),
+      active: true,
+    });
+  });
+});
+
 describe('quick saves in the History', () => {
   it('records a quick save and its undo as quick save changes', async () => {
     await resetAuditDatabase();
@@ -667,7 +773,7 @@ describe('Save a Cover With Quick Save', () => {
     const stored = await quickSaveRecordValue.get();
     expect(stored?.cover).toEqual({ source: 'quickSave' });
     expect(await coverIds()).toEqual([record.bookmarkId]);
-    expect(quickSaveActions(stored as QuickSaveRecord).map(({ id }) => id)).toEqual([
+    expect(quickSaveActions(stored as QuickSaveRecord, settings()).map(({ id }) => id)).toEqual([
       'undo',
       'removeCover',
     ]);

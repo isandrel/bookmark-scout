@@ -972,7 +972,7 @@ export const BOOKMARK_MANAGER_PATH = '/bookmarks.html';
 /**
  * Opens the bookmark manager in a new foreground tab, on `folderId` when given. Firefox cannot replace its bookmarks page,
  * so this is the only way in there. A new tab needs no permission; finding an open manager tab to
- * reuse would need `tabs`.
+ * reuse would need `tabs`. With `folderId` it opens on that folder instead of the start folder.
  */
 export async function openBookmarkManager(folderId?: string): Promise<void> {
   const query = folderId ? `?${new URLSearchParams({ [MANAGER_FOLDER_PARAM]: folderId })}` : '';
