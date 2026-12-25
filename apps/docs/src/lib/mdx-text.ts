@@ -3,7 +3,10 @@ import {
   readProviderAddress,
   site,
 } from "@bookmark-scout/config";
-import { settingDefaultText } from "@/components/mdx/setting-default";
+import {
+  settingDefaultText,
+  settingMaxText,
+} from "@/components/mdx/setting-default";
 import { getCopy } from "@/lib/copy";
 import { DEFAULT_LOCALE } from "@/lib/i18n";
 import { languageList } from "@/lib/languages";
@@ -91,6 +94,10 @@ const replacementsFor = (
     /<SettingDefault\s+path="([^"]+)"(\s+seconds)?(\s+percent)?\s*\/>/g,
     (path, seconds, percent) =>
       settingDefaultText(path, locale, Boolean(seconds), Boolean(percent)),
+  ],
+  [
+    /<SettingMax\s+path="([^"]+)"\s*\/>/g,
+    (path) => settingMaxText(path, locale),
   ],
   [
     /<ProviderAddress\s+id="([\w-]+)"(?:\s+part="(url|host)")?\s*\/>/g,

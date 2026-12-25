@@ -1,6 +1,7 @@
 /**
  * RecentFoldersPanel component.
- * Shows recently used folders for quick bookmark saving.
+ * Shows recently used folders for quick bookmark saving. Its height is capped and the chips scroll
+ * inside it, so a long list leaves the bookmark tree on screen.
  */
 
 import { Clock, Folder } from 'lucide-react';
@@ -39,7 +40,11 @@ export function RecentFoldersPanel({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-2">
+    <div
+      data-testid="recent-folders"
+      className="flex shrink-0 flex-wrap items-center gap-1.5 overflow-y-auto border-b px-3 py-2"
+      style={{ maxHeight: `${FOLDER_CHIPS_MAX_HEIGHT_FRACTION * PERCENT}%` }}
+    >
       <div className="mr-0.5 flex shrink-0 items-center gap-1.5">
         <Clock className="h-3 w-3 text-muted-foreground" />
         <span className="text-xs font-medium text-muted-foreground">

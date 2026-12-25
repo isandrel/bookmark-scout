@@ -2,10 +2,17 @@
  * The popup's search row at its narrowest, recent folder chips for folders with the same name,
  * folder matches that hold still under the pointer, and tooltips on tree rows.
  */
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readConfigToml } from '../config-files';
 import { expect, test, toastRegion } from './fixtures';
-import { bookmarkRow, folderRow, openPopup, seedFolder, toggleSearchOption } from './popup-helpers';
+import {
+  bookmarkRow,
+  childTitles,
+  folderRow,
+  openPopup,
+  seedFolder,
+  toggleSearchOption,
+} from './popup-helpers';
 import {
   replaceSettings,
   STORAGE_ITEMS,
@@ -204,6 +211,52 @@ test('Recent Folders Max limits the popup chips, and Recent Folders hides them',
   await expect(chips).toHaveCount(3);
   await setSettings(extensionWorker, { recentFoldersEnabled: false });
   await expect(chips).toHaveCount(0);
+});
+
+test('as many recent folders as the setting allows scroll in their panel, leaving room for the tree', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const { max } = (
+    readConfigToml('settings/search.toml') as { saving: { recent_folders_max: { max: number } } }
+  ).saving.recent_folders_max;
+  const { max_height_fraction } = readConfigToml('ui/popup-folder-chips.toml') as {
+    max_height_fraction: number;
+  };
+  await replaceSettings(extensionWorker, { language: 'en', recentFoldersMax: max });
+  const titles = Array.from({ length: max }, (_, index) => `Reading list number ${index + 1}`);
+  const folders = await seedFolder(
+    extensionWorker,
+    'E2E Many Recent',
+    titles.map((title) => ({ title, children: [] })),
+  );
+  await writeStored(
+    extensionWorker,
+    STORAGE_ITEMS.recentFolders,
+    titles.map((title, index) => ({ id: folders.ids[title], title, lastUsed: max - index })),
+  );
+
+  await openPopup(page, extensionId);
+  const chips = page.locator('[data-slot="recent-folder"]');
+  await expect(chips).toHaveCount(max);
+  const height = async (locator: Locator) => (await locator.boundingBox())?.height ?? 0;
+  const popupHeight = await height(page.locator('body'));
+  const panel = page.getByTestId('recent-folders');
+  expect(await height(panel)).toBeLessThanOrEqual(popupHeight * max_height_fraction + 1);
+  // The tree keeps at least a third of the popup, and the key hints stay at its foot.
+  expect(await height(page.locator('[data-slot="popup-tree-scroll"]'))).toBeGreaterThan(
+    popupHeight / 3,
+  );
+
+  // The last folder is a scroll away, and a click there saves like any other.
+  await expect(chips.last()).not.toBeInViewport();
+  await panel.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect(chips.last()).toBeInViewport({ ratio: 1 });
+  await chips.last().click();
+  await expect(toastRegion(page).getByText(/Bookmark Added$/)).toBeVisible();
+  expect(await childTitles(extensionWorker, folders.ids[titles[max - 1]])).toHaveLength(1);
 });
 
 test('folder matches keep their order after a save while the pointer is over them', async ({

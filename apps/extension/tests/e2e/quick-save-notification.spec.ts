@@ -1,4 +1,5 @@
 import type { Page, Worker } from '@playwright/test';
+import { readConfigToml } from '../config-files';
 import { expect, test } from './fixtures';
 import { openPopup, seedFolder, setSettings } from './popup-helpers';
 import {
@@ -132,6 +133,45 @@ test.describe('the quick save notification in the page', () => {
     // Light theme on a white surface: the page's invert filter does not reach it.
     const [red, green, blue] = await pixelAt(page, box.x + 6, box.y + box.height / 2);
     expect(Math.min(red, green, blue)).toBeGreaterThan(230);
+  });
+
+  test('offers as many folders as the setting allows, scrolling inside a small window', async ({
+    context,
+    extensionWorker,
+  }) => {
+    const { max } = (
+      readConfigToml('settings/search.toml') as { quick_save: { alternatives: { max: number } } }
+    ).quick_save.alternatives;
+    await setSettings(extensionWorker, { quickSaveAlternatives: max });
+    const titles = Array.from({ length: max + 1 }, (_, index) => `Gardening shelf ${index + 1}`);
+    const shelves = await seedFolder(
+      extensionWorker,
+      'Library',
+      titles.map((title) => ({ title, children: [] })),
+    );
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 480, height: 420 });
+    await openArticle(page, 'Gardening-shelf-ideas');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    expect(await finishedRecord(extensionWorker)).toMatchObject({
+      status: 'saved',
+      delivery: 'page',
+    });
+    await expectOnScreen(page);
+
+    const offered = async () =>
+      (await toastButtons(page)).filter((name) => name.startsWith('Gardening shelf'));
+    expect(await offered()).toHaveLength(max);
+    const last = (await offered()).at(-1) as string;
+    const first = await toastButtonBox(page, (await offered())[0]);
+    expect((await toastButtonBox(page, last)).y).toBeGreaterThan(420);
+    await page.mouse.move(first.x + first.width / 2, first.y + first.height / 2);
+    await page.mouse.wheel(0, 2000);
+    await expect.poll(async () => (await toastButtonBox(page, last)).y).toBeLessThan(420);
+    await clickToastButton(page, last);
+    await expect
+      .poll(async () => (await bookmarksWithUrl(extensionWorker, page.url()))[0]?.parentId)
+      .toBe(shelves.ids[last]);
   });
 
   test('[mocked provider contract] an AI quick save the tab left behind shows in the popup, naming the page', async ({
