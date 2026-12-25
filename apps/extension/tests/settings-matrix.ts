@@ -441,6 +441,25 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'deletes bookmarks and folders immediately when confirmation is disabled',
     ),
   ]),
+  savePosition: tested('services/save-position.ts', [
+    e2e(
+      'save-position.spec.ts',
+      'a page saved in the popup goes to the bottom of its folder, or the top once Options says so',
+    ),
+    e2e(
+      'save-position.spec.ts',
+      'quick save and its Move to put the page at the top of the folder',
+    ),
+    e2e('save-position.spec.ts', 'links dropped on a side panel folder go to its top, in order'),
+    unit(
+      'context-menu.test.ts',
+      'saves at the top of the folder only when New Bookmark Position says so',
+    ),
+    unit(
+      'ai-recommendation.test.ts',
+      'puts the bookmark, not the folders it creates, at the top when set so',
+    ),
+  ]),
   defaultNewFolderName: tested(POPUP, [popupDisplay]),
   recentFoldersMax: tested(POPUP, [recentFoldersPopup]),
   recentFoldersEnabled: tested(POPUP, [recentFoldersPopup]),

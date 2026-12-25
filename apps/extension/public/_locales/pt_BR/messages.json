@@ -1091,6 +1091,22 @@
         "message": "Nome padrão para novas pastas",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Posição dos novos favoritos",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Onde uma página salva fica na pasta, seja pelo pop-up, pelo painel lateral, por um atalho ou pelo menu do botão direito.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "No final da pasta",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "No início da pasta",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Largura do pop-up",
         "description": "Popup width setting label"

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import type { z } from 'zod';
 import { SETTING_NUMBER_BOUNDS } from '@/lib/settings-schema';
+import { saveSettings } from '@/lib/settings-storage';
 import { generateAIObject } from '@/services/ai-client';
 import {
   createRecommendedFolderBookmark,
@@ -271,6 +272,27 @@ describe('recommended folder paths', () => {
 });
 
 describe('recommended folder bookmark creation', () => {
+  it('puts the bookmark, not the folders it creates, at the top when set so', async () => {
+    await saveSettings({ savePosition: 'top' });
+    vi.mocked(createBookmark)
+      .mockResolvedValueOnce({ id: 'research', parentId: 'parent', title: 'Research' })
+      .mockResolvedValueOnce({ id: 'saved', parentId: 'research', ...bookmark });
+
+    await createRecommendedFolderBookmark(
+      recommendation('E2E Parent/Research'),
+      bookmark,
+      folderTree([{ id: 'parent', title: 'E2E Parent', children: [] }]),
+    );
+    await saveSettings({ savePosition: 'bottom' });
+
+    expect(createBookmark).toHaveBeenNthCalledWith(1, { parentId: 'parent', title: 'Research' });
+    expect(createBookmark).toHaveBeenNthCalledWith(2, {
+      parentId: 'research',
+      ...bookmark,
+      index: 0,
+    });
+  });
+
   it('creates missing path segments and saves the bookmark', async () => {
     vi.mocked(createBookmark)
       .mockResolvedValueOnce({ id: 'research', parentId: 'parent', title: 'Research' })

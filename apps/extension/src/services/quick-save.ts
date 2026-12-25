@@ -530,9 +530,16 @@ async function saveLocally(
   }
   if (!target) return { ...base, status: 'failed', failure: 'saveFailed' };
 
+  const placement = await getSavePlacement();
   const { result: bookmark } = await recordBookmarkWrites(
     { action: 'add', title: page.title },
-    (writer) => writer.create({ parentId: target.folder.id, title: page.title, url: page.url }),
+    (writer) =>
+      writer.create({
+        parentId: target.folder.id,
+        title: page.title,
+        url: page.url,
+        ...placement,
+      }),
     { source: 'quick_save' },
   );
   await trackRecentFolder(target.folder.id, target.folder.path);
@@ -965,6 +972,7 @@ export async function moveQuickSave(
   const tree = await fetchBookmarkTree();
   const folders = indexWritableFolders(tree);
   const { bookmarkId } = record;
+  const placement = await getSavePlacement();
   // The folders it creates, the move, and the folders it leaves empty are one change.
   const { result: target } = await recordBookmarkWrites(
     { action: 'move', title: record.page.title },
@@ -986,7 +994,7 @@ export async function moveQuickSave(
       } else {
         throw new Error(t('quickSave_folderGone'));
       }
-      await writer.move(bookmarkId, { parentId: next.folderId });
+      await writer.move(bookmarkId, { parentId: next.folderId, ...placement });
       await removeEmptyFolders(record.createdFolderIds, writer.remove);
       return next;
     },

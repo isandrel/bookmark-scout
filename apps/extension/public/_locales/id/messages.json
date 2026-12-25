@@ -1083,6 +1083,22 @@
         "message": "Nama default untuk folder baru",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Posisi Bookmark Baru",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Letak halaman yang Anda simpan di dalam foldernya, baik dari popup, panel samping, pintasan, maupun menu klik kanan.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "Paling bawah di folder",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "Paling atas di folder",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Lebar Popup",
         "description": "Popup width setting label"

@@ -1091,6 +1091,22 @@
         "message": "Nome predefinito per le nuove cartelle",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Posizione dei nuovi segnalibri",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Dove finisce nella sua cartella una pagina salvata dal popup, dal pannello laterale, con una scorciatoia o dal menu contestuale.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "In fondo alla cartella",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "In cima alla cartella",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Larghezza del popup",
         "description": "Popup width setting label"

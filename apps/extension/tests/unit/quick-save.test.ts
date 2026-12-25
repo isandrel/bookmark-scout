@@ -253,6 +253,25 @@ describe('runQuickSave', () => {
     expect(fixed.folderId).toBe('cooking');
   });
 
+  it('saves at the top of the folder when New Bookmark Position says so', async () => {
+    await saveSettings({ language: 'en', savePosition: 'top' });
+    const record = await runQuickSave(
+      'quick-save',
+      tab('https://react.dev/learn', 'React hooks guide'),
+    );
+    expect(record).toMatchObject({ status: 'saved', folderId: 'react' });
+    expect(bookmarks.childIds('react')).toEqual([record.bookmarkId, 'r1']);
+
+    const cooking = record.alternatives.findIndex((choice) => choice.folderId === 'cooking');
+    const moved = await moveQuickSave(
+      cooking < 0
+        ? { ...record, alternatives: [{ folderId: 'cooking', path: ['Cooking'] }] }
+        : record,
+      Math.max(cooking, 0),
+    );
+    expect(bookmarks.childIds('cooking')).toEqual([moved.bookmarkId, 'c1']);
+  });
+
   it('refuses AI quick save while AI is off, offering the AI settings', async () => {
     const record = await runQuickSave('ai-quick-save', tab('https://react.dev/c', 'React C'));
     expect(record).toMatchObject({ status: 'failed', failure: 'aiUnavailable' });

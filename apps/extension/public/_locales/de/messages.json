@@ -1091,6 +1091,22 @@
         "message": "Standardname für neue Ordner",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Position neuer Lesezeichen",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Wo eine gespeicherte Seite in ihrem Ordner landet, ob über das Popup, die Seitenleiste, ein Tastenkürzel oder das Rechtsklickmenü.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "Am Ende des Ordners",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "Am Anfang des Ordners",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Pop-up-Breite",
         "description": "Popup width setting label"

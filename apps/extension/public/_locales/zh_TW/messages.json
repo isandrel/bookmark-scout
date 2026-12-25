@@ -1083,6 +1083,22 @@
         "message": "新資料夾的預設名稱",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "新書籤的位置",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "從彈出式視窗、側邊欄、快速鍵或右鍵選單儲存的網頁，放在資料夾裡的哪個位置。",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "資料夾底部",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "資料夾頂部",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "彈出式視窗寬度",
         "description": "Popup width setting label"

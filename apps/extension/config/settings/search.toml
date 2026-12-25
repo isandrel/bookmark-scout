@@ -51,6 +51,11 @@ debounce_ms = { default = 300, min = 50, max = 1000, step = 50 }
 history_max = { default = 10, min = 1, max = 50, step = 1 }
 
 [saving]
+# Where a page you save goes in its folder: "bottom" (after everything else, as browsers do) or
+# "top" (before everything else). Applies to the popup, side panel, AI suggestions, quick save and
+# its Move to, the right-click menu, and links dropped on a folder of the tree. In the browser's own
+# order: a tree sorted by name or date shows the bookmark where that sort puts it
+save_position = "bottom"
 # Enable recent folders quick select panel
 recent_folders_enabled = true
 # Maximum number of recent folders to show for quick select. A long list scrolls inside its panel

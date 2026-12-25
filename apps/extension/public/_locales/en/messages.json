@@ -1091,6 +1091,22 @@
         "message": "Default name for new folders",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "New Bookmark Position",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Where a page you save goes in its folder, whether you save it from the popup, side panel, a shortcut, or the right-click menu.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "Bottom of the folder",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "Top of the folder",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Popup Width",
         "description": "Popup width setting label"
