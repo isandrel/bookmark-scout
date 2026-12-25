@@ -53,6 +53,9 @@ multi_saved_target = "shown"
 # "open_manager" (opens the bookmark manager on that folder in a new tab). How much of a long path
 # shows as buttons is config/ui/popup-breadcrumb.toml.
 folder_click = "none"
+# A button at the end of the line that deletes the page's bookmark, asking first while "Deleting"
+# below says so, with Undo. A page saved more than once asks which copy, or all of them.
+delete_button = false
 
 [links]
 # Where a clicked link opens: "new_tab" (switch to it), "background_tab" (stay here), or
