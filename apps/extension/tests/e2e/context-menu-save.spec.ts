@@ -460,11 +460,12 @@ test.describe('context menu save', () => {
         async () => (await menuEntries(extensionWorker)).find((e) => e.id === ROOT_ID)?.contexts,
       )
       .toEqual(['link', 'page', 'selection']);
+    // The root comes first and the folders a moment later, once they are looked up. Chrome
+    // registered them: the items exist with those contexts.
+    await expect.poll(() => isRegistered(extensionWorker, recentId(target.folderId))).toBe(true);
     for (const entry of await menuEntries(extensionWorker)) {
       expect(entry.contexts, entry.id).toEqual(['link', 'page', 'selection']);
     }
-    // Chrome registered them: the items exist with those contexts.
-    expect(await isRegistered(extensionWorker, recentId(target.folderId))).toBe(true);
   });
 
   test('on pages and selections the menu saves the page, named after the selection', async ({

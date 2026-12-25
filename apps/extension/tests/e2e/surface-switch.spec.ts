@@ -4,7 +4,7 @@
  * icon or reach a real popup or panel, so the pages start in a tab and the tests read the
  * browser's own list of open surfaces.
  */
-import type { Worker } from '@playwright/test';
+import type { Page, Worker } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { openOptionsTab } from './options-helpers';
 import { openPopup } from './popup-helpers';
@@ -25,6 +25,18 @@ const iconOpensPanel = (worker: Worker) =>
   worker.evaluate(
     async () => (await chrome.sidePanel.getPanelBehavior()).openPanelOnActionClick ?? false,
   );
+
+/** Switches from `page`, which may close itself before Playwright sees the click end. */
+async function switchFrom(page: Page, name: string): Promise<void> {
+  const closed = page.waitForEvent('close');
+  await page
+    .getByRole('button', { name })
+    .click()
+    .catch((error: unknown) => {
+      if (!page.isClosed()) throw error;
+    });
+  await closed;
+}
 
 test('the switch button opens the other surface and closes its own, once or from now on', async ({
   context,
@@ -48,9 +60,7 @@ test('the switch button opens the other surface and closes its own, once or from
 
   const popup = await context.newPage();
   await openPopup(popup, extensionId);
-  let closed = popup.waitForEvent('close');
-  await popup.getByRole('button', { name: SWITCH_TO_PANEL }).click();
-  await closed;
+  await switchFrom(popup, SWITCH_TO_PANEL);
   await expect.poll(() => openSurfaces(extensionWorker)).toEqual(['SIDE_PANEL']);
   // Remember the Switch is off: the icon opens what it did.
   expect((await readSettings(extensionWorker)).toolbarClick).toBeUndefined();
@@ -59,9 +69,7 @@ test('the switch button opens the other surface and closes its own, once or from
   await setSettings(extensionWorker, { toolbarClickFollowsSwitch: true });
   const again = await context.newPage();
   await openPopup(again, extensionId);
-  closed = again.waitForEvent('close');
-  await again.getByRole('button', { name: SWITCH_TO_PANEL }).click();
-  await closed;
+  await switchFrom(again, SWITCH_TO_PANEL);
   await expect
     .poll(async () => (await readSettings(extensionWorker)).toolbarClick)
     .toBe('side_panel');
@@ -69,9 +77,7 @@ test('the switch button opens the other surface and closes its own, once or from
 
   const panel = await context.newPage();
   await panel.goto(`chrome-extension://${extensionId}/sidepanel.html`);
-  closed = panel.waitForEvent('close');
-  await panel.getByRole('button', { name: SWITCH_TO_POPUP }).click();
-  await closed;
+  await switchFrom(panel, SWITCH_TO_POPUP);
   await expect.poll(() => openSurfaces(extensionWorker)).toContain('POPUP');
   await expect.poll(() => iconOpensPanel(extensionWorker)).toBe(false);
 });
