@@ -11581,6 +11581,14 @@
         "message": "관리자에서 열기",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "삭제 버튼",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "팝업과 사이드 패널의 ‘이미 저장된 위치’ 줄에 이 페이지의 북마크를 삭제하는 버튼을 추가합니다. 실행 취소할 수 있습니다. 여러 번 저장된 페이지는 어느 사본을 삭제할지 묻습니다.",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "이 페이지가 있는 다른 폴더: $1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."

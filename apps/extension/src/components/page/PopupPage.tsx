@@ -20,11 +20,14 @@ import '@/styles/popup.scss';
 /** Id of the placeholder row that holds the new-folder input. */
 const NEW_FOLDER_PLACEHOLDER_ID = 'temp-folder';
 
-function focusFolderRow(folderId: string | undefined): void {
-  if (!folderId) return;
-  document
-    .querySelector<HTMLElement>(`[${POPUP_TREE_FOLDER_ATTRIBUTE}="${CSS.escape(folderId)}"]`)
-    ?.focus();
+/** Focuses the folder's row; false when it is not rendered. */
+function focusFolderRow(folderId: string | undefined): boolean {
+  if (!folderId) return false;
+  const row = document.querySelector<HTMLElement>(
+    `[${POPUP_TREE_FOLDER_ATTRIBUTE}="${CSS.escape(folderId)}"]`,
+  );
+  row?.focus();
+  return row !== null;
 }
 
 function describeRecommendedFolderError(error: unknown): string {
@@ -52,7 +55,9 @@ function PopupPage() {
   const treeRef = useRef<PopupTreeHandle>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);
   // The control that opened a dialog or the new-folder input, to get focus back afterwards.
-  const focusReturnRef = useRef<{ opener: HTMLElement | null; folderId?: string } | null>(null);
+  const focusReturnRef = useRef<{ opener: () => HTMLElement | null; folderId?: string } | null>(
+    null,
+  );
 
   // Zustand store
   const {
@@ -153,6 +158,7 @@ function PopupPage() {
   const { value: duplicateSave } = useSetting('saveTitleDuplicateSave');
   const { value: afterSave } = useSetting('popupAfterSave');
   const { value: savedFolderClick } = useSetting('savedPageFolderClick');
+  const { value: savedPageDeleteButton } = useSetting('savedPageDeleteButton');
   // The name every save of the current page uses, edited on the line naming the page.
   const saveTitle = useSaveTitle(folders);
   const saveTitleValue = saveTitle.saveTitle;
@@ -580,25 +586,25 @@ function PopupPage() {
 
   const rememberFocus = useCallback((folderId: string | undefined) => {
     const active = document.activeElement;
-    focusReturnRef.current = {
-      opener: active instanceof HTMLElement && active !== document.body ? active : null,
-      folderId,
-    };
+    const opener = active instanceof HTMLElement && active !== document.body ? active : null;
+    focusReturnRef.current = { opener: () => opener, folderId };
   }, []);
 
   /**
    * Return focus to the control that opened a dialog or input, or to its folder row when that
-   * control is gone (e.g. the deleted row). Focus the user already moved elsewhere is kept.
+   * control is gone (e.g. the deleted row), or to the search box when that row is not shown either.
+   * Focus the user already moved elsewhere is kept.
    */
   const restoreFocus = useCallback((force = false) => {
     const target = focusReturnRef.current;
     if (!target) return;
     const active = document.activeElement;
     if (!force && active && active !== document.body && active.isConnected) return;
-    if (target.opener?.isConnected) {
-      target.opener.focus();
-    } else {
-      focusFolderRow(target.folderId);
+    const opener = target.opener();
+    if (opener?.isConnected) {
+      opener.focus();
+    } else if (!focusFolderRow(target.folderId)) {
+      inputRef.current?.focus();
     }
   }, []);
 
@@ -736,6 +742,29 @@ function PopupPage() {
     [rememberFocus, requestDeletion, restoreFocusAfterRender],
   );
 
+  /** The delete button of the "Already saved in" line: one copy of the page, or all of them. */
+  const handleDeleteSavedPage = useCallback(
+    (bookmarks: readonly SavedPageBookmark[], opener: () => HTMLElement | null) => {
+      const url = saveTitle.page?.url;
+      const items = bookmarks.map(({ id, title }) => ({
+        id,
+        title,
+        type: 'bookmark' as const,
+        ...(url !== undefined ? { url } : {}),
+      }));
+      const [first] = items;
+      if (!first) return;
+      // The button goes with the last copy; focus then moves to the search box.
+      focusReturnRef.current = { opener };
+      void requestDeletion({
+        ...first,
+        ...(items.length > 1 ? { items } : {}),
+        onDone: restoreFocusAfterRender,
+      });
+    },
+    [requestDeletion, restoreFocusAfterRender, saveTitle.page?.url],
+  );
+
   const sortedFolders = useMemo(() => {
     const visibleFolders = creatingFolderId
       ? addTemporaryFolder(filteredFolders, creatingFolderId)
@@ -819,6 +848,7 @@ function PopupPage() {
         saveTitle={saveTitle}
         onLocate={locateSavedPage}
         onOpenFolder={savedFolderActions[savedFolderClick]}
+        onDelete={savedPageDeleteButton ? handleDeleteSavedPage : undefined}
       />
     ),
     activeJobs: <ActiveJobsLine />,

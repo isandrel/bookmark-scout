@@ -49,6 +49,7 @@ const EXPAND_TARGET = 'popup-expand-target.spec.ts';
 const SAVE_TITLE = 'popup-save-title.spec.ts';
 const LOCATE = 'popup-locate.spec.ts';
 const SAVED_PATH = 'popup-saved-path.spec.ts';
+const SAVED_DELETE = 'popup-delete-saved-page.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
 
@@ -934,6 +935,12 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'folders of the saved page path are plain text by default, and show in the tree once set',
     ),
     e2e(SAVED_PATH, 'set to the manager, a folder of the saved page path opens there'),
+  ]),
+  savedPageDeleteButton: tested(POPUP, [
+    e2e(
+      SAVED_DELETE,
+      'the delete button, off by default, deletes the saved page after asking, and Undo restores it',
+    ),
   ]),
   pageShortcutOverrides: tested(
     'hooks/use-page-shortcuts.ts',

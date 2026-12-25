@@ -11673,6 +11673,14 @@
         "message": "L'ouvrir dans le gestionnaire",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "Bouton Supprimer",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "Ajoute à la ligne « Déjà enregistrée dans » de la fenêtre et du panneau latéral un bouton qui supprime le favori de la page, avec Annuler. Si la page est enregistrée plusieurs fois, il demande quelle copie.",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "Autres dossiers contenant cette page : $1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."
