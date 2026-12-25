@@ -30,6 +30,28 @@ function directLines(
 }
 
 /**
+ * What a lookup a local agent asks for would do: the action's name, then what the agent passed. Its
+ * `describe` line tells what a finished lookup did.
+ */
+function lookupLines(
+  toolName: string,
+  input: Record<string, unknown>,
+  folderName: ApprovalFolderName,
+): string[] {
+  if (toolName === 'runBatch' && Array.isArray(input.steps)) {
+    return input.steps.flatMap((step: { action: string; input?: Record<string, unknown> }) =>
+      lookupLines(step.action, step.input ?? {}, folderName),
+    );
+  }
+  const labelKey = isActionId(toolName) ? getAction(toolName).labelKey : undefined;
+  const passed = Object.entries(input).map(([name, value]) => {
+    if (typeof value !== 'string') return `${name}: ${JSON.stringify(value)}`;
+    return `${name}: ${name === 'folder' ? folderName(value) : value}`;
+  });
+  return [[labelKey ? t(labelKey) : toolName, passed.join(', ')].filter(Boolean).join(' · ')];
+}
+
+/**
  * Names the folders a request refers to, from the bookmarks as they are now; undefined while they
  * are read. An agent may name a folder by reference (`f:13`), which tells the user nothing.
  */
@@ -85,6 +107,7 @@ export function ActionApprovalRequest({ toolName, input, reason, onRespond }: Ap
   const stored = useStoredChangeLines(toolName, args);
   const folderName = useFolderNames();
   const [answered, setAnswered] = useState(false);
+  const looksOnly = isActionId(toolName) && callRisk(toolName, input) === 'read';
 
   // Nothing is approved before it reads as it will be done: a stored record once loaded, a
   // direct call once its folders have names.
@@ -92,7 +115,7 @@ export function ActionApprovalRequest({ toolName, input, reason, onRespond }: Ap
   const lines = stored
     ? (stored.loaded?.lines ?? [])
     : folderName
-      ? directLines(toolName, args, folderName)
+      ? (looksOnly ? lookupLines : directLines)(toolName, args, folderName)
       : [];
   const summary = stored?.loaded?.summary;
   const missing = stored?.loaded === null;
@@ -110,7 +133,7 @@ export function ActionApprovalRequest({ toolName, input, reason, onRespond }: Ap
     >
       <p id={headingId} className="flex items-center gap-1.5 font-medium">
         <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0 text-ai" />
-        {t('askAI_approvalTitle')}
+        {t(looksOnly ? 'askAI_approvalTitleLookup' : 'askAI_approvalTitle')}
       </p>
       {summary && <p className="text-muted-foreground [overflow-wrap:anywhere]">{summary}</p>}
       {reason === 'untrusted' && (

@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "La IA está desactivada hasta que la activas",
-          "body": "Entonces, las solicitudes van directamente de tu navegador a la empresa de IA que elegiste, o se quedan en tu equipo con un programa de IA local gratuito. Los programas de IA de tu equipo no reciben nada hasta que los permites, y sus cambios esperan tu aprobación."
+          "body": "Entonces, las solicitudes van directamente de tu navegador a la empresa de IA que elegiste, o se quedan en tu equipo con un programa de IA local gratuito. Los programas de IA de tu equipo no reciben nada hasta que los permites."
         },
         "exports": {
           "title": "Las exportaciones pasan una revisión de privacidad",

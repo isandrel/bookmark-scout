@@ -50,7 +50,7 @@ AI bookmarks
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 10,705 characters (2026-10-23); the Chrome Web Store allows 16,000. It is written for people who are not developers: the benefit first, plain words, and technical details (search options, OpenAI-compatible endpoints, local AI agents, the license) in For developers near the end. Name AI providers in general terms, not as a list of brands: the Chrome Web Store rejected 0.3.1 for "excessive keywords" (Yellow Argon) when this paragraph listed nine providers. Before using it for Edge, complete the Edge bookmarks-page check in `../checklists/edge-addons.md`; if the override does not apply in Edge, remove the "Bookmarks manager" and "Maintenance tools" sections and the manager-only AI tools.
+Plain text, 10,641 characters (2026-12-24); the Chrome Web Store allows 16,000. It is written for people who are not developers: the benefit first, plain words, and technical details (search options, OpenAI-compatible endpoints, local AI agents, the license) in For developers near the end. Name AI providers in general terms, not as a list of brands: the Chrome Web Store rejected 0.3.1 for "excessive keywords" (Yellow Argon) when this paragraph listed nine providers. Before using it for Edge, complete the Edge bookmarks-page check in `../checklists/edge-addons.md`; if the override does not apply in Edge, remove the "Bookmarks manager" and "Maintenance tools" sections and the manager-only AI tools.
 
 ```text
 Bookmark Scout saves every page to the right folder in seconds, from the toolbar or with one keyboard shortcut, then helps you find and tidy your bookmarks without leaving the browser. Free, with no account and no ads.
@@ -138,7 +138,7 @@ FOR DEVELOPERS
 • AI services can be cloud AI providers, any OpenAI-compatible endpoint, or a model server on your own computer, with or without an API key
 • Export selected bookmarks as Markdown or XML context for an AI chat (works without AI and sends nothing)
 • The Privacy Scanner also flags sensitive query parameters, URL fragments, and UUIDs
-• Local AI agents (off by default): let AI agents on your computer, such as Claude Code, look up your bookmarks through the separate open-source bookmark-scout-mcp program. With Allow changes also on, they can save and reorganize bookmarks, and every change waits for your approval in a Bookmark Scout window
+• Local AI agents (off by default): let AI agents on your computer, such as Claude Code, look up your bookmarks through the separate open-source bookmark-scout-mcp program. With Allow changes also on, they can also save and reorganize bookmarks
 • Open source under AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 UPDATING FROM AN EARLIER VERSION

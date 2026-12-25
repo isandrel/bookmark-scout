@@ -394,6 +394,11 @@ export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
 /** Which folders are open when the popup or side panel opens. */
+/** Which of a local agent's calls wait for the user's approval (`config/ai/agent-rules.toml`). */
+const agentBridgeApprovalSchema = z.enum(['ask', 'auto', 'bypass', 'custom']);
+/** What a rule for local agents does with a kind of action (`src/lib/agent-rules.ts`). */
+export const agentRuleSchema = z.enum(['allow', 'ask', 'block']);
+
 export const popupExpandOnOpenSchema = z.enum([
   'none',
   'bookmarks_bar',
@@ -651,6 +656,8 @@ export function isQueryParamName(name: string): boolean {
  * letters only, so a stored list stays small. Unknown ids are left out where the list is used.
  */
 const ID_PATTERN = /^[A-Za-z]+$/;
+/** A bookmark folder's id: a number in Chrome and Edge, letters and digits in Firefox. */
+const FOLDER_ID_PATTERN = /^[\w-]+$/;
 
 /**
  * Marks the first action of each section of a menu the user arranged (`services/action-menus.ts`),
@@ -690,6 +697,51 @@ function idListField(
       maxItems: config.max_items,
       maxLength,
     }),
+  };
+}
+
+/** Bookmark folders, each stored by id. */
+function folderListField(path: string, stem: string): FieldDefinition<z.ZodType<string[]>> {
+  const field = idListField(path, stem, FOLDER_ID_PATTERN);
+  return { ...field, meta: () => ({ ...field.meta(), type: 'folder' }) };
+}
+
+/**
+ * The user's rules for local agents, by kind of action (`src/lib/agent-rules.ts`), edited in their own
+ * Options panel. Entry by entry, so one malformed entry is dropped alone; a kind this version does
+ * not know is ignored where the rules are used, which keeps the rule tables out of every page.
+ */
+function agentRulesField(
+  path: string,
+  stem: string,
+): FieldDefinition<z.ZodType<Record<string, z.infer<typeof agentRuleSchema>>>> {
+  const config = configValue(
+    path,
+    z.strictObject({
+      default: z.strictObject({}),
+      max_items: z.number().int().positive(),
+      max_length: z.number().int().positive(),
+    }),
+  );
+  const kind = z.string().max(config.max_length).regex(ID_PATTERN);
+  const schema = z.preprocess(
+    (raw) =>
+      isPlainObject(raw)
+        ? Object.fromEntries(
+            Object.entries(raw)
+              .filter(
+                ([key, value]) =>
+                  kind.safeParse(key).success && agentRuleSchema.safeParse(value).success,
+              )
+              .slice(0, config.max_items),
+          )
+        : raw,
+    z.record(kind, agentRuleSchema),
+  );
+  return {
+    section: sectionOf(path),
+    schema: schema.default(config.default),
+    meta: () => ({ ...fieldLabels(stem), type: 'text' }),
   };
 }
 
@@ -1242,6 +1294,24 @@ const fields = {
   ),
   agentBridgeEnabled: switchField('developers.agent_bridge.enabled', 'agentBridgeEnabled'),
   agentBridgeWrites: switchField('developers.agent_bridge.writes', 'agentBridgeWrites'),
+  agentBridgeApproval: enumField(
+    'developers.agent_bridge.approval',
+    'agentBridgeApproval',
+    agentBridgeApprovalSchema,
+    (approval) =>
+      ({
+        ask: t('settings_agentBridgeApprovalAsk'),
+        auto: t('settings_agentBridgeApprovalAuto'),
+        bypass: t('settings_agentBridgeApprovalBypass'),
+        custom: t('settings_agentBridgeApprovalCustom'),
+      })[approval],
+  ),
+  agentBridgeAskAbove: numberField('developers.agent_bridge.ask_above', 'agentBridgeAskAbove'),
+  agentBridgeAskFolders: folderListField(
+    'developers.agent_bridge.ask_folders',
+    'agentBridgeAskFolders',
+  ),
+  agentBridgeRules: agentRulesField('developers.agent_bridge.rules', 'agentBridgeRules'),
   agentBridgeRedactUrls: switchField(
     'developers.agent_bridge.redact_urls',
     'agentBridgeRedactUrls',
@@ -2466,7 +2536,13 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         id: 'agentBridge',
         labelKey: 'settings_agentBridge',
         toggle: 'agentBridgeEnabled',
-        fields: ['agentBridgeWrites', 'agentBridgeRedactUrls'],
+        fields: [
+          'agentBridgeRedactUrls',
+          'agentBridgeWrites',
+          'agentBridgeApproval',
+          'agentBridgeAskAbove',
+          'agentBridgeAskFolders',
+        ],
         panel: 'agentBridge',
       },
     ]),
@@ -2500,6 +2576,10 @@ export const SETTING_SHOWN_WHEN = {
   quickSaveCoverSource: 'quickSaveCover',
   addressBarMaxResults: 'addressBarEnabled',
   quickSaveCoverExisting: 'quickSaveCover',
+  agentBridgeApproval: 'agentBridgeWrites',
+  // How many items a request may change without asking, only where some changes do not ask.
+  agentBridgeAskAbove: { key: 'agentBridgeApproval', equals: ['auto', 'custom'] },
+  agentBridgeAskFolders: 'agentBridgeWrites',
   // The folder to start on, only while Start Folder says to use a chosen one.
   managerStartFolderId: { key: 'managerStartFolder', equals: 'chosen' },
   // The folder the tree opens to, only while Expand on Open says to use a chosen one.
@@ -2508,17 +2588,20 @@ export const SETTING_SHOWN_WHEN = {
   toolsSidebarDefaultTab: { key: 'toolsSidebarLayout', equals: 'tabs' },
 } as const satisfies Partial<Record<keyof Settings, ShownWhen>>;
 
-/** What a setting shows with: another setting on, or another setting at one value. */
-type ShownWhen = keyof Settings | { key: keyof Settings; equals: string };
+/** What a setting shows with: another setting on, or another setting at one value, or one of some. */
+type ShownWhen = keyof Settings | { key: keyof Settings; equals: string | readonly string[] };
 
 /**
  * Whether `key` shows with these values: always, unless the setting it depends on is off (or at
- * another value).
+ * another value) or is not shown itself.
  */
 export function isSettingShownWith(key: keyof Settings, values: Settings): boolean {
   const lead = (SETTING_SHOWN_WHEN as Partial<Record<keyof Settings, ShownWhen>>)[key];
   if (lead === undefined) return true;
-  return typeof lead === 'string' ? values[lead] === true : values[lead.key] === lead.equals;
+  if (typeof lead === 'string') return values[lead] === true;
+  return (
+    isSettingShownWith(lead.key, values) && [lead.equals].flat().includes(String(values[lead.key]))
+  );
 }
 
 /**

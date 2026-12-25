@@ -4,8 +4,9 @@
  * bridge program through native messaging, tells it which actions agents may use (the registry's
  * entries as JSON Schema), and answers their calls through `runAction`, like Ask AI's tools.
  *
- * Local agents look things up, and change bookmarks only while the user allows it, each change
- * after the user approves it in the browser (`agent-approvals.ts`). What an agent may use is
+ * Local agents look things up, and change bookmarks only while the user allows it. The user's rules
+ * (`agent-rule-check.ts`), which an agent cannot change, say which calls run, which wait for the
+ * user's approval in the browser (`agent-approvals.ts`), and which are refused. What an agent may use is
  * decided here and in `runAction`, never by the bridge program or the agent: the tool list leaves
  * out what the user turned off, a call for anything else is refused, and calls are rate limited.
  * Titles and URLs in results have
@@ -145,18 +146,27 @@ const NOT_APPROVED: Record<Exclude<ApprovalOutcome, 'approved'>, [string, string
 };
 
 /**
- * Every change a local agent asks for waits for the user's approval in the browser, whatever the
- * agent says about it. A call that would be refused or fail anyway (turned off, invalid input, a
- * plan that no longer exists, a change already undone) is answered at once with the reason and
- * never shown. Undefined when the call may run.
+ * What the user's rules do with a call (`decideAgentCall`), whatever the agent says about it: it
+ * runs, it waits for the user's approval in the browser, or it is refused. A call that would be
+ * refused or fail anyway (turned off, invalid input, a plan that no longer exists, a change already
+ * undone) is answered at once with the reason and never shown. Undefined when the call may run.
  */
 async function approvalFor(
   call: CallMessage,
   context: ActionContext,
 ): Promise<CallAnswer | undefined> {
-  if (!isActionId(call.tool) || callRisk(call.tool, call.args) === 'read') return undefined;
+  if (!isActionId(call.tool)) return undefined;
   const problem = await checkActionCall(call.tool, call.args, context);
   if (problem) return { isError: true, result: problem };
+  const decision = await decideAgentCall(call.tool, call.args, context.settings);
+  if (decision.rule === 'allow') return undefined;
+  if (decision.rule === 'block') {
+    return refused(
+      'not_allowed',
+      `The user does not let local agents do this: ${decision.kinds.join(', ')}.`,
+      'Do not try to reach the same result another way; tell the user it is blocked.',
+    );
+  }
   const outcome = await requestAgentApproval({
     id: call.id,
     client: call.client.name,

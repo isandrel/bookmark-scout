@@ -108,7 +108,7 @@ Bookmark Scout 由獨立開發人員 [@isandrel](https://github.com/isandrel) �
 
 ## 🛠️ 給開發人員和 AI 代理
 
-從原始碼建置、技術堆疊、專案狀態和測試，請參閱 [DEVELOPMENT.md](../../DEVELOPMENT.md) (英文)。如果想參與貢獻，請閱讀 [CONTRIBUTING.md](CONTRIBUTING.md)。你電腦上的 AI 程式設計代理 (例如 Claude Code) 在你核准後，也能搜尋和整理你的書籤：請參閱「[搭配本機 AI 代理使用](https://docs.bookmark-scout.com/zh-TW/guides/local-agents)」。
+從原始碼建置、技術堆疊、專案狀態和測試，請參閱 [DEVELOPMENT.md](../../DEVELOPMENT.md) (英文)。如果想參與貢獻，請閱讀 [CONTRIBUTING.md](CONTRIBUTING.md)。你電腦上的 AI 程式設計代理 (例如 Claude Code) 也能搜尋和整理你的書籤：請參閱「[搭配本機 AI 代理使用](https://docs.bookmark-scout.com/zh-TW/guides/local-agents)」。
 
 ---
 

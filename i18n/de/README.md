@@ -108,7 +108,7 @@ Bookmark Scout wird von einem unabhängigen Entwickler entwickelt, [@isandrel](h
 
 ## 🛠️ Für Entwickler und KI-Agenten
 
-Wie Sie die Erweiterung aus dem Quellcode erstellen, die verwendeten Technologien, den Projektstatus und die Tests finden Sie in [DEVELOPMENT.md](../../DEVELOPMENT.md) (auf Englisch). Wenn Sie mithelfen möchten, lesen Sie [CONTRIBUTING.md](CONTRIBUTING.md). KI-Programmieragenten auf Ihrem Computer, etwa Claude Code, können Ihre Lesezeichen mit Ihrer Zustimmung durchsuchen und ordnen: siehe [Mit lokalen KI-Agenten verwenden](https://docs.bookmark-scout.com/de/guides/local-agents).
+Wie Sie die Erweiterung aus dem Quellcode erstellen, die verwendeten Technologien, den Projektstatus und die Tests finden Sie in [DEVELOPMENT.md](../../DEVELOPMENT.md) (auf Englisch). Wenn Sie mithelfen möchten, lesen Sie [CONTRIBUTING.md](CONTRIBUTING.md). KI-Programmieragenten auf Ihrem Computer, etwa Claude Code, können Ihre Lesezeichen durchsuchen und ordnen: siehe [Mit lokalen KI-Agenten verwenden](https://docs.bookmark-scout.com/de/guides/local-agents).
 
 ---
 

@@ -109,6 +109,17 @@ const importBookmarksAction = defineAction({
       ]),
     ],
   },
+  async reach(input) {
+    const plan = await importPlanFor(input);
+    // One that cannot be planned never runs; it counts as past any limit, so it is never waved on.
+    if (isActionError(plan)) return { items: Number.POSITIVE_INFINITY, folders: [], whole: [] };
+    const { bookmarksToCreate, foldersToCreate } = plan.counts;
+    return {
+      items: bookmarksToCreate + foldersToCreate,
+      folders: [plan.targetFolderId],
+      whole: [],
+    };
+  },
   async precheck(input) {
     const plan = await importPlanFor(input);
     return isActionError(plan) ? plan : undefined;

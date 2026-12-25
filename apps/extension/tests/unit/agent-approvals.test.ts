@@ -6,7 +6,8 @@ import {
   AGENT_BRIDGE_MESSAGE,
   agentApprovalsValue,
 } from '@/lib/agent-bridge-storage';
-import { saveSettings } from '@/lib/settings-storage';
+import { defaultSettings } from '@/lib/settings-schema';
+import { getSettings, saveSettings } from '@/lib/settings-storage';
 import {
   cancelAgentApproval,
   registerAgentApprovals,
@@ -130,6 +131,72 @@ describe('approving changes from local agents', () => {
       }),
     ).toMatchObject({ isError: true, result: { error: { code: 'not_allowed' } } });
     expect(await waitingIds()).toEqual([]);
+  });
+});
+
+describe('with approval for changes turned off', () => {
+  const call = (id: string, tool: string, args: Record<string, unknown>) =>
+    answerAgentCall({ type: 'call', id, client: { name: 'Agent' }, tool, args });
+  const save = (id: string) =>
+    call(id, 'saveBookmark', { url: `https://example.com/${id}`, title: id, folder: 'f:docs' });
+
+  beforeEach(() => saveSettings({ agentBridgeApproval: 'bypass' }));
+
+  it('makes a change at once, without opening the approval window, and it can be undone', async () => {
+    const create = vi.spyOn(fakeBrowser.windows, 'create');
+    const saved = await save('8.1');
+    expect(saved).toMatchObject({ isError: false, result: { created: true } });
+    expect(await fakeBrowser.bookmarks.getChildren('docs')).toHaveLength(1);
+
+    const { change } = saved.result as { change: string };
+    expect(await call('8.2', 'undoChange', { change })).toMatchObject({ isError: false });
+    expect(await fakeBrowser.bookmarks.getChildren('docs')).toEqual([]);
+    expect(create).not.toHaveBeenCalled();
+    expect(await waitingIds()).toEqual([]);
+  });
+
+  it('still refuses changes while they are not allowed, and actions the user turned off', async () => {
+    await saveSettings({ agentBridgeDisabledActions: ['saveBookmark'] });
+    expect(await save('8.3')).toMatchObject({
+      isError: true,
+      result: { error: { code: 'not_allowed' } },
+    });
+    await saveSettings({ agentBridgeDisabledActions: [], agentBridgeWrites: false });
+    expect(await save('8.4')).toMatchObject({
+      isError: true,
+      result: { error: { code: 'not_allowed' } },
+    });
+    expect(await fakeBrowser.bookmarks.getChildren('docs')).toEqual([]);
+  });
+
+  it('asks again from the next change once the user turns approval back on', async () => {
+    await saveSettings({ agentBridgeApproval: 'ask' });
+    const asked = save('8.5');
+    await vi.waitFor(async () => expect(await waitingIds()).toEqual(['8.5']));
+    await answerFrom(pageSender(), '8.5', false);
+    expect(await asked).toMatchObject({ isError: true });
+  });
+});
+
+describe('who may turn approval for changes off', () => {
+  it('asks by default, and refuses an agent that tries to change it, alone or in a batch', async () => {
+    expect(defaultSettings.agentBridgeApproval).toBe('ask');
+    const change = { changes: { agentBridgeApproval: 'bypass' } };
+    for (const [id, tool, args] of [
+      ['9.1', 'changeSettings', change],
+      ['9.2', 'runBatch', { steps: [{ action: 'changeSettings', input: change }] }],
+    ] as const) {
+      const answer = answerAgentCall({ type: 'call', id, client: { name: 'Agent' }, tool, args });
+      // Were it ever shown, approving it must not turn approval off either.
+      void vi
+        .waitFor(async () => expect(await waitingIds()).toContain(id))
+        .then(() => answerFrom(pageSender(), id, true))
+        .catch(() => undefined);
+      expect(JSON.stringify((await answer).result)).toContain(
+        'Only the user can change agentBridgeApproval, in Options.',
+      );
+      expect((await getSettings()).agentBridgeApproval).toBe('ask');
+    }
   });
 });
 

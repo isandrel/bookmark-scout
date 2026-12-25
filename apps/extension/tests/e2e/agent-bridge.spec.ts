@@ -1,4 +1,4 @@
-import type { Page, Worker } from '@playwright/test';
+import type { BrowserContext, Page, Worker } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { childTitles, seedFolder } from './popup-helpers';
 import { readSettings, setSettings } from './storage';
@@ -228,4 +228,250 @@ test('a local agent saves a page only after the user approves it in the approval
     result: { error: { code: 'not_allowed', message: 'The user declined this change.' } },
   });
   expect(await childTitles(extensionWorker, folderId)).toEqual(['Approved page']);
+});
+
+/** The approval choices in Options, by what each stores (the default stores nothing). */
+const APPROVAL_CHOICES = {
+  'Ask first': undefined,
+  'Auto-approve safe changes': 'auto',
+  "Don't ask": 'bypass',
+};
+
+/** The approval choice in Options, a dropdown; `choose` picks another option and waits for its save. */
+function approvalChoice(page: Page, worker: Worker) {
+  const control = page.getByRole('combobox', { name: 'Approval for changes' });
+  return {
+    control,
+    async choose(option: keyof typeof APPROVAL_CHOICES) {
+      await control.click();
+      await page.getByRole('option', { name: option, exact: true }).click();
+      await expect(control).toContainText(option);
+      await expect
+        .poll(async () => (await readSettings(worker)).agentBridgeApproval)
+        .toBe(APPROVAL_CHOICES[option]);
+    },
+  };
+}
+
+/** Turns on the bridge with an open Options page, and returns how to call it as an agent. */
+async function openAgentOptions({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}: {
+  context: BrowserContext;
+  extensionId: string;
+  extensionWorker: Worker;
+  page: Page;
+}) {
+  await installFakeBridge(extensionWorker);
+  await setSettings(extensionWorker, { language: 'en', agentBridgeEnabled: true });
+  await expect.poll(async () => (await bridgeState(extensionWorker)).connects).toHaveLength(1);
+  await page.goto(`chrome-extension://${extensionId}/options.html`);
+  await page.getByRole('tab', { name: 'For developers', exact: true }).click();
+  const posted = async (id: string) =>
+    (await bridgeState(extensionWorker)).posted.find((message) => message.id === id);
+  return {
+    call: (id: string, tool: string, args: Record<string, unknown>) =>
+      sendFromBridge(extensionWorker, {
+        type: 'call',
+        id,
+        client: { name: 'E2E agent' },
+        tool,
+        args,
+      }),
+    result: (id: string) => expect.poll(() => posted(id)),
+    planId: async (id: string) =>
+      ((await posted(id))?.result as { planId: string } | undefined)?.planId ?? '',
+    approvalPages: () => context.pages().filter((p) => p.url().includes('agent-approval')),
+    nextApproval: () => context.waitForEvent('page', (p) => p.url().includes('agent-approval')),
+  };
+}
+
+test('Options turns approval for changes off, and a local agent then saves without asking', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const { folderId } = await seedFolder(extensionWorker, 'Agent Inbox', []);
+  const agent = await openAgentOptions({ context, extensionId, extensionWorker, page });
+  // Shown only while agents may change anything, and it asks first by default.
+  const approval = approvalChoice(page, extensionWorker);
+  await expect(page.getByRole('switch', { name: 'Allow changes' })).not.toBeChecked();
+  await expect(approval.control).toHaveCount(0);
+  await page.getByRole('switch', { name: 'Allow changes' }).click();
+  await expect(approval.control).toContainText('Ask first');
+  await approval.choose("Don't ask");
+  const save = (id: string) =>
+    agent.call(id, 'saveBookmark', {
+      url: `https://agent.e2e.invalid/${id}`,
+      title: `Page ${id}`,
+      folder: `f:${folderId}`,
+    });
+
+  await save('3.1');
+  await agent.result('3.1').toMatchObject({ isError: false, result: { created: true } });
+  expect(await childTitles(extensionWorker, folderId)).toEqual(['Page 3.1']);
+  expect(agent.approvalPages()).toHaveLength(0);
+
+  // Back to asking: the next change waits in the approval window again.
+  await approval.choose('Ask first');
+  const opened = agent.nextApproval();
+  await save('3.2');
+  await answer(await opened, 'Decline');
+  await agent
+    .result('3.2')
+    .toMatchObject({ isError: true, result: { error: { code: 'not_allowed' } } });
+  expect(await childTitles(extensionWorker, folderId)).toEqual(['Page 3.1']);
+
+  // An agent cannot turn asking off itself.
+  await agent.call('3.3', 'changeSettings', { changes: { agentBridgeApproval: 'bypass' } });
+  await agent
+    .result('3.3')
+    .toMatchObject({ isError: true, result: { error: { code: 'not_allowed' } } });
+  expect(agent.approvalPages()).toHaveLength(0);
+});
+
+test('Options auto-approves safe changes, and changing one rule makes the rules custom', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const { folderId, ids } = await seedFolder(extensionWorker, 'Agent Inbox', [
+    { title: 'One', url: 'https://agent.e2e.invalid/one' },
+    { title: 'Two', url: 'https://agent.e2e.invalid/two' },
+  ]);
+  const agent = await openAgentOptions({ context, extensionId, extensionWorker, page });
+  await page.getByRole('switch', { name: 'Allow changes' }).click();
+  const approval = approvalChoice(page, extensionWorker);
+  await expect(page.getByText('Ask above this many items')).toHaveCount(0);
+  await approval.choose('Auto-approve safe changes');
+
+  const rename = (id: string, titles: string[]) =>
+    agent.call(id, 'proposeChanges', {
+      summary: 'Tidy up',
+      changes: titles.map((title, index) => ({
+        action: 'renameBookmark',
+        input: { ref: `b:${[ids.One, ids.Two][index]}`, title },
+      })),
+    });
+  const apply = async (id: string, proposal: string) => {
+    await agent.result(proposal).toMatchObject({ isError: false });
+    await agent.call(id, 'applyChanges', { planId: await agent.planId(proposal) });
+  };
+
+  // A rename runs, a deletion asks.
+  await rename('4.1', ['First', 'Second']);
+  await apply('4.2', '4.1');
+  await agent.result('4.2').toMatchObject({ isError: false, result: { applied: 2 } });
+  expect(agent.approvalPages()).toHaveLength(0);
+  await agent.call('4.3', 'proposeChanges', {
+    summary: 'Remove it',
+    changes: [{ action: 'deleteBookmarks', input: { refs: [`b:${ids.One}`] } }],
+  });
+  let opened = agent.nextApproval();
+  await apply('4.4', '4.3');
+  await answer(await opened, 'Decline');
+  await agent.result('4.4').toMatchObject({ isError: true });
+  expect(await childTitles(extensionWorker, folderId)).toEqual(['First', 'Second']);
+
+  // More items than the limit: the same kind of change asks.
+  await page.getByRole('textbox', { name: 'Ask above this many items' }).fill('1');
+  await page.keyboard.press('Tab');
+  await expect.poll(async () => (await readSettings(extensionWorker)).agentBridgeAskAbove).toBe(1);
+  await rename('4.5', ['A', 'B']);
+  opened = agent.nextApproval();
+  await apply('4.6', '4.5');
+  await answer(await opened, 'Approve');
+  await agent.result('4.6').toMatchObject({ isError: false, result: { applied: 2 } });
+
+  // The rules show what the choice does; changing one switches it to Custom.
+  const rules = page.getByTestId('agent-bridge-rules');
+  await rules.getByRole('button', { name: 'Show rules' }).click();
+  const renames = rules.getByRole('radiogroup', { name: 'Rename and change addresses' });
+  const saves = rules.getByRole('radiogroup', { name: 'Save bookmarks and create folders' });
+  await expect(renames.getByRole('radio', { name: 'Allow' })).toBeChecked();
+  await renames.getByRole('radio', { name: 'Block' }).click();
+  await expect(approval.control).toContainText('Custom');
+  await expect(saves.getByRole('radio', { name: 'Allow' })).toBeChecked();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeRules)
+    .toMatchObject({ edit: 'block', save: 'allow' });
+  await rename('4.7', ['C']);
+  await agent.result('4.7').toMatchObject({
+    isError: true,
+    result: { error: { message: 'The user does not let local agents do this: edit.' } },
+  });
+
+  // A lookup can ask too, and nothing is sent before the answer.
+  await rules
+    .getByRole('radiogroup', { name: 'Look up and search bookmarks' })
+    .getByRole('radio', { name: 'Ask' })
+    .click();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeRules)
+    .toMatchObject({ lookUp: 'ask', edit: 'block', save: 'allow' });
+  opened = agent.nextApproval();
+  await agent.call('4.8', 'searchBookmarks', { query: 'agent inbox' });
+  const lookup = await opened;
+  await expect(lookup.getByTestId('agent-approval')).toContainText('Allow this lookup?');
+  await expect(lookup.getByTestId('agent-approval')).toContainText('query: agent inbox');
+  await answer(lookup, 'Decline');
+  await agent.result('4.8').toMatchObject({ isError: true });
+
+  // Choosing a preset goes back to its rules.
+  await approval.choose('Ask first');
+  await expect(renames.getByRole('radio', { name: 'Ask' })).toBeChecked();
+});
+
+test('a folder chosen in Options asks before each change in it, even with Don’t ask', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  const guarded = await seedFolder(extensionWorker, 'Taxes', []);
+  const other = await seedFolder(extensionWorker, 'Agent Inbox', []);
+  const agent = await openAgentOptions({ context, extensionId, extensionWorker, page });
+  await page.getByRole('switch', { name: 'Allow changes' }).click();
+  await approvalChoice(page, extensionWorker).choose("Don't ask");
+  const addFolder = page.getByRole('combobox', { name: 'Folders that always ask' });
+  // Letters typed on the closed list add nothing: only a folder picked from the open list is added.
+  await addFolder.focus();
+  await page.keyboard.type('o');
+  await addFolder.press('Enter');
+  await page.keyboard.type('Taxes');
+  await expect(page.getByRole('option')).toHaveCount(1);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: /^Remove .*Taxes/ })).toBeVisible();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeAskFolders)
+    .toEqual([guarded.folderId]);
+
+  const save = (id: string, folderId: string) =>
+    agent.call(id, 'saveBookmark', {
+      url: `https://agent.e2e.invalid/${id}`,
+      title: `Page ${id}`,
+      folder: `f:${folderId}`,
+    });
+  await save('5.1', other.folderId);
+  await agent.result('5.1').toMatchObject({ isError: false });
+  expect(agent.approvalPages()).toHaveLength(0);
+  const opened = agent.nextApproval();
+  await save('5.2', guarded.folderId);
+  await answer(await opened, 'Decline');
+  await agent.result('5.2').toMatchObject({ isError: true });
+  expect(await childTitles(extensionWorker, guarded.folderId)).toEqual([]);
+
+  // Taken off the list, the folder no longer asks.
+  await page.getByRole('button', { name: /^Remove .*Taxes/ }).click();
+  await expect
+    .poll(async () => (await readSettings(extensionWorker)).agentBridgeAskFolders)
+    .toBeUndefined();
+  await save('5.3', guarded.folderId);
+  await agent.result('5.3').toMatchObject({ isError: false });
 });

@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Firefox と Edge は使えます（[インストール](#-インストール) �
 
 ## 🛠️ 開発者と AI エージェントの方へ
 
-ソースからのビルド、技術スタック、開発状況、テストは [DEVELOPMENT.md]({{ links.DEVELOPMENT }})（英語）にあります。協力していただける場合は [CONTRIBUTING.md]({{ links.CONTRIBUTING }}) をお読みください。Claude Code など、パソコン上の AI コーディングエージェントに、承認したうえでブックマークの検索と整理を任せることもできます。[ローカル AI エージェントで使う]({{ docs_url }}/guides/local-agents) をご覧ください。
+ソースからのビルド、技術スタック、開発状況、テストは [DEVELOPMENT.md]({{ links.DEVELOPMENT }})（英語）にあります。協力していただける場合は [CONTRIBUTING.md]({{ links.CONTRIBUTING }}) をお読みください。Claude Code など、パソコン上の AI コーディングエージェントに、ブックマークの検索と整理を任せることもできます。[ローカル AI エージェントで使う]({{ docs_url }}/guides/local-agents) をご覧ください。
 
 ---
 

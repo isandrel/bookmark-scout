@@ -181,15 +181,34 @@ const DISABLED_ACTIONS = {
   external: 'agentBridgeDisabledActions',
 } as const satisfies Record<AgentKind, keyof Settings>;
 
+/**
+ * Whether the user's rules for local agents block every kind of change or lookup an action can be,
+ * so it is not offered at all. One that can be several kinds is checked again by its input
+ * (`decideAgentCall`).
+ */
+function blockedByRules(id: ActionId, settings: Settings): boolean {
+  if (id === 'runBatch') return false;
+  const plannable = ACTION_IDS.filter((action) => getAction(action).plan);
+  const held = id === 'proposeChanges' || id === 'applyChanges' ? plannable : [id];
+  const kinds = held.flatMap(agentRuleKindsOf);
+  if (kinds.length === 0 && getAction(id).risk === 'read') kinds.push('lookUp');
+  const rules = agentRules(settings);
+  return kinds.length > 0 && kinds.every((kind) => rules[kind] === 'block');
+}
+
 /** Why the agent making the call may not use this action, or nothing. */
 function refusedFor(id: ActionId, context: ActionContext): string | undefined {
   const { kind } = context.client;
   // The user in Bookmark Scout's own pages may run any action; the agent settings limit agents.
   if (kind === 'ui') return undefined;
   if (!offeredTo(id, kind)) return `${id} is not offered to this agent.`;
-  // Local agents change bookmarks only once the user allows it; each change still asks first.
+  // Local agents change bookmarks only once the user allows it; whether a change asks first is
+  // decided by the user's rules (agent-rule-check.ts).
   if (kind === 'external' && changesBookmarks(id) && !context.settings.agentBridgeWrites) {
     return 'The user has not allowed local agents to change bookmarks.';
+  }
+  if (kind === 'external' && blockedByRules(id, context.settings)) {
+    return `The user does not let local agents use ${id}.`;
   }
   return context.settings[DISABLED_ACTIONS[kind]].includes(id)
     ? `The user turned off ${id} for ${kind === 'askAI' ? 'Ask AI' : 'local agents'}.`
@@ -268,6 +287,30 @@ export async function checkActionCall(
   } catch (error) {
     return actionError('failed', getErrorMessage(error));
   }
+}
+
+/** What a change would reach (`ActionReach`), from its `reach` or, for a plannable one, its plan. */
+export async function actionReach(
+  id: ActionId,
+  input: unknown,
+  library: ActionLibrary,
+): Promise<ActionReach> {
+  const action = getAction(id);
+  const parsed = action.input?.safeParse(input);
+  if (!parsed?.success) return { items: Number.POSITIVE_INFINITY, folders: [], whole: [] };
+  if (action.reach) return action.reach(parsed.data, library);
+  const planned = action.plan?.(parsed.data, library);
+  if (!planned) return { items: 1, folders: [], whole: [] };
+  // An item that is gone is skipped when the plan is applied.
+  if (isActionError(planned)) return { items: 0, folders: [], whole: [] };
+  return {
+    items: planned.preview.reduce((sum, line) => sum + Math.max(1, line.contains ?? 1), 0),
+    folders: [
+      ...planned.expect.flatMap((item) => item.parentId ?? []),
+      ...(planned.into ? [planned.into] : []),
+    ],
+    whole: planned.expect.filter((item) => !item.url).map((item) => item.id),
+  };
 }
 
 /** Runs one call, after the checks in `prepareCall`. */

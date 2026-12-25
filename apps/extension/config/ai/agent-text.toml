@@ -87,7 +87,7 @@ url = "The bookmark's new web address, such as a cleaned one from findUrlCleanup
 folder = "A folder (ref or full path) to look in; all bookmarks when left out"
 
 [find_url_cleanups]
-agent_description = "Find bookmarks whose addresses URL Cleaner would clean with the user's settings: tracking parameters and the like removed. Nothing changes; to clean them, propose changeUrl changes with proposeChanges, which the user approves."
+agent_description = "Find bookmarks whose addresses URL Cleaner would clean with the user's settings: tracking parameters and the like removed. Nothing changes; to clean them, propose changeUrl changes with proposeChanges."
 
 [scan_privacy]
 agent_description = "Find bookmarks whose addresses or titles hold private values (tokens, passwords, emails, sensitive parameters) by the user's Privacy Scanner settings. Addresses are left out of the result. Nothing changes; to remove them, propose deletions with proposeChanges."
@@ -101,7 +101,7 @@ auto_move = "The user lets the rule move new bookmarks without a review"
 agent_description = "List the user's Smart Rules in the order they run: each rule's search, the tags it adds, the folder it moves bookmarks to, and whether it is on."
 
 [save_rule]
-agent_description = "Save a new Smart Rule, or change one by its id: a search (the same words and operators as searchBookmarks) and what to do with the bookmarks it finds, adding tags, moving them to a folder, or both. The user always approves first. Rules tag new bookmarks when the user lets them; running a rule on existing bookmarks stays with the user in the Tools sidebar."
+agent_description = "Save a new Smart Rule, or change one by its id: a search (the same words and operators as searchBookmarks) and what to do with the bookmarks it finds, adding tags, moving them to a folder, or both. The user may be asked to approve it. Rules tag new bookmarks when the user lets them; running a rule on existing bookmarks stays with the user in the Tools sidebar."
 id = "The rule to change, from listRules; leave out for a new rule"
 query = "The search the rule matches bookmarks by"
 add_tags = "Tags to add to the bookmarks it finds"
@@ -109,7 +109,7 @@ move_to = "A folder (ref or full path) to move them to"
 auto_move = "Only the user can turn this on, in Options; leave it out"
 
 [delete_rule]
-agent_description = "Delete one of the user's Smart Rules, by its id from listRules. Bookmarks are not touched. The user always approves first."
+agent_description = "Delete one of the user's Smart Rules, by its id from listRules. Bookmarks are not touched. The user may be asked to approve it."
 id = "The rule id"
 deleted = "The rule that was deleted"
 
@@ -163,7 +163,7 @@ agent_description = "Export all bookmarks or a folder as text, in one of the exp
 format = "The export format"
 
 [import_bookmarks]
-agent_description = "Import bookmarks from file text into a folder, as the Tools sidebar's import does: duplicates are skipped by default, and the import is one step the user can undo in the bookmark manager. The user always approves first. In JSON, give the shape exportBookmarkFile writes: a title and children, each a bookmark (title, url) or a folder (title, children)."
+agent_description = "Import bookmarks from file text into a folder, as the Tools sidebar's import does: duplicates are skipped by default, and the import is one step the user can undo in the bookmark manager. The user may be asked to approve it. In JSON, give the shape exportBookmarkFile writes: a title and children, each a bookmark (title, url) or a folder (title, children)."
 format = "json, or html from Bookmark Scout's pages only"
 content = "The file's text"
 folder = "The folder (ref or full path) to import into"
@@ -175,7 +175,7 @@ change = "The change id a write returned"
 skipped = "Parts left alone because they changed since"
 
 [run_batch]
-agent_description = "Run several actions in order as one request: the user approves the whole list once when any step changes something, and the changes are one undo step. Stops at the first step that fails; the steps before it stay done. Not for applyChanges, undoChange, or another runBatch."
+agent_description = "Run several actions in order as one request: if the user is asked to approve changes, they approve the whole list once, and the changes are one undo step. Stops at the first step that fails; the steps before it stay done. Not for applyChanges, undoChange, or another runBatch."
 steps = "The calls to run, in order"
 step_action = "An action name, as the tools are named"
 step_input = "That action's arguments"
@@ -233,7 +233,7 @@ scope = "sync: follows the user's browser account; lists: a synced list; device:
 changeable = "False for settings only the user can change in Options"
 
 [change_settings]
-agent_description = "Change Bookmark Scout settings: pass setting keys and their new values, as listSettings names them. The user always approves first and sees every change. Settings that control what AI and agents may do or see, and switches that need a browser permission, are refused: tell the user to change those in Options."
+agent_description = "Change Bookmark Scout settings: pass setting keys and their new values, as listSettings names them. The user may be asked to approve it, seeing every change. Settings that control what AI and agents may do or see, and switches that need a browser permission, are refused: tell the user to change those in Options."
 changes = "Setting keys and their new values"
 changed = "The settings that changed, with their old and new values"
 
@@ -251,11 +251,11 @@ ref = "open (required): a bookmark, b:<id>. show (required): b:<id> or f:<id>"
 dropped = "Why suggestions were left out"
 
 [propose_changes]
-agent_description = "Propose bookmark changes for the user to approve: moves (optionally into a new folder), renames, new addresses (changeUrl), deletions, and new folders, checked against the library now. Nothing changes yet. Returns a planId and the changes as the user will see them; then call applyChanges with the planId, which asks the user. Folders are named by ref or full path."
+agent_description = "Propose bookmark changes as a plan: moves (optionally into a new folder), renames, new addresses (changeUrl), deletions, and new folders, checked against the library now. Nothing changes yet. Returns a planId and the changes the plan holds; check them, then call applyChanges with the planId, which may ask the user to approve. Folders are named by ref or full path."
 summary = "One short sentence on what this does"
 
 [apply_changes]
-agent_description = "Apply a plan from proposeChanges. The user is always asked first and sees the plan; if they decline, do not try again. A plan is applied once; one that expired, was applied, or names items changed since is refused at once, so propose again. Items that change while the user decides are skipped. Returns a change id for undoChange."
+agent_description = "Apply a plan from proposeChanges. It may run without asking, so apply only what the user asked for. When the user is asked, they see the plan; if they decline, do not try again. A plan is applied once; one that expired, was applied, or names items changed since is refused at once, so propose again. Items that change while the user decides are skipped. Returns a change id for undoChange."
 applied = "Items changed, as the plan listed them"
 skipped = "Titles left alone because they changed since"
 

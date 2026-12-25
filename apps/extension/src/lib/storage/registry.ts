@@ -254,6 +254,10 @@ export const DEVICE_SETTING_KEYS = [
   /** Access for local AI agents: the bridge program is installed on one computer. */
   'agentBridgeEnabled',
   'agentBridgeWrites',
+  'agentBridgeApproval',
+  'agentBridgeAskAbove',
+  'agentBridgeAskFolders',
+  'agentBridgeRules',
   'agentBridgeRedactUrls',
   'agentBridgeDisabledActions',
   /** The History is kept on each device, and so is whether it records changes from elsewhere. */

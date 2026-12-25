@@ -1,5 +1,5 @@
-# Every change a local AI agent asks for waits in an approval window (Options > AI > Local AI
-# agents). Read by src/services/agent-approvals.ts.
+# Changes local AI agents ask for wait in an approval window, unless the user turned asking off
+# (Options > For developers > Local AI agents). Read by src/services/agent-approvals.ts.
 
 # Seconds before an unanswered request is declined. The bridge program waits a little longer
 # (call_timeout_seconds in packages/mcp-bridge/config/bridge.toml).

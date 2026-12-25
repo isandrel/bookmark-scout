@@ -659,7 +659,81 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
         'a local agent saves a page only after the user approves it in the approval window',
       ),
     ],
-    'A device setting; every change still waits for approval.',
+    'A device setting; agentBridgeApproval says which changes wait for approval.',
+  ),
+  agentBridgeApproval: tested(
+    'services/agent-rule-check.ts',
+    [
+      unit(
+        'agent-approvals.test.ts',
+        'makes a change at once, without opening the approval window, and it can be undone',
+      ),
+      unit(
+        'agent-approvals.test.ts',
+        'asks by default, and refuses an agent that tries to change it, alone or in a batch',
+      ),
+      unit(
+        'agent-rules.test.ts',
+        'runs saves, renames, moves, new folders, and undoing one of them without asking',
+      ),
+      e2e(
+        'agent-bridge.spec.ts',
+        'Options turns approval for changes off, and a local agent then saves without asking',
+      ),
+      e2e(
+        'agent-bridge.spec.ts',
+        'Options auto-approves safe changes, and changing one rule makes the rules custom',
+      ),
+    ],
+    'A device setting, shown while Allow changes is on; only the user can change it.',
+  ),
+  agentBridgeAskAbove: tested(
+    'services/agent-rule-check.ts',
+    [
+      unit(
+        'agent-rules.test.ts',
+        'asks when one request changes more items than the user set, however it is split',
+      ),
+      unit('agent-rules.test.ts', 'count every bookmark in a deleted folder toward the limit'),
+      e2e(
+        'agent-bridge.spec.ts',
+        'Options auto-approves safe changes, and changing one rule makes the rules custom',
+      ),
+    ],
+    'A device setting, shown while agentBridgeApproval is auto or custom.',
+  ),
+  agentBridgeAskFolders: tested(
+    'services/agent-rule-check.ts',
+    [
+      unit(
+        'agent-rules.test.ts',
+        'ask about any change in them or in a folder inside them, even with Don’t ask',
+      ),
+      unit('agent-rules.test.ts', 'ask before a folder around them is deleted or moved'),
+      e2e(
+        'agent-bridge.spec.ts',
+        'a folder chosen in Options asks before each change in it, even with Don’t ask',
+      ),
+    ],
+    'A device setting, shown while Allow changes is on.',
+  ),
+  agentBridgeRules: tested(
+    'lib/agent-rules.ts',
+    [
+      unit(
+        'agent-rules.test.ts',
+        'decide each kind of action, and ask about a change with no rule of its own',
+      ),
+      unit(
+        'agent-rules.test.ts',
+        'refuse a blocked kind before anything else, and do not offer its actions',
+      ),
+      e2e(
+        'agent-bridge.spec.ts',
+        'Options auto-approves safe changes, and changing one rule makes the rules custom',
+      ),
+    ],
+    'Edited in Options > For developers > Local AI agents (AgentRulesPanel).',
   ),
   agentBridgeRedactUrls: tested('services/agent-bridge.ts', [
     unit('agent-bridge.test.ts', 'hides private values in the titles and URLs agents receive'),

@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "L'IA è disattivata finché non la attivi",
-          "body": "A quel punto le richieste vanno direttamente dal browser all'azienda di IA che hai scelto, oppure restano sul tuo computer con un programma di IA locale gratuito. I programmi di IA sul tuo computer non ricevono nulla finché non lo consenti, e le loro modifiche attendono la tua approvazione."
+          "body": "A quel punto le richieste vanno direttamente dal browser all'azienda di IA che hai scelto, oppure restano sul tuo computer con un programma di IA locale gratuito. I programmi di IA sul tuo computer non ricevono nulla finché non lo consenti."
         },
         "exports": {
           "title": "Le esportazioni passano un controllo della privacy",

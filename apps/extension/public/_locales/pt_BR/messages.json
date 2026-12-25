@@ -4542,7 +4542,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Os agentes só podem alterar seus favoritos se você também ativar Permitir alterações, e então cada alteração aguarda sua aprovação. O Bookmark Scout nunca recebe esses dados, mas um agente pode enviar o que lê ao próprio provedor de IA. Desative a configuração para parar a qualquer momento.",
+        "message": "Os agentes só podem alterar seus favoritos se você também ativar Permitir alterações, e ali você escolhe se cada alteração pergunta antes. O Bookmark Scout nunca recebe esses dados, mas um agente pode enviar o que lê ao próprio provedor de IA. Desative a configuração para parar a qualquer momento.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6591,6 +6591,10 @@
         "message": "Aprovar esta alteração?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Permitir esta consulta?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "Esta conversa leu conteúdo da web, que pode conter instruções destinadas à IA. Confira se é isto que você pediu.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7046,6 +7050,10 @@
     "settings_folderNotChosen": {
         "message": "Não escolhida",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Adicionar uma pasta",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Pasta excluída",
@@ -8317,11 +8325,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Permitir alterações",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Permite que os agentes também salvem páginas e proponham movimentações, renomeações, exclusões e novas pastas. Cada alteração abre uma janela do Bookmark Scout onde você aprova ou recusa, e é possível desfazê-la no gerenciador de favoritos.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Permite que os agentes também salvem páginas e movam, renomeiem ou excluam favoritos. Você pode desfazer as alterações nos favoritos no gerenciador de favoritos.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Aprovação de alterações",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "“Perguntar antes” abre uma janela do Bookmark Scout onde você aprova ou recusa cada alteração. “Aprovar alterações seguras” salva, renomeia, move e adiciona tags na hora, e pergunta sobre o resto, como exclusões. “Não perguntar” faz todas as alterações na hora. “Personalizado” segue suas próprias regras abaixo.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Perguntar antes",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Aprovar alterações seguras",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Não perguntar",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Personalizado",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Perguntar acima desta quantidade de itens",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Um pedido que altera mais favoritos e pastas do que isso pergunta antes, mesmo que a regra seja “Permitir”. Ao excluir uma pasta, cada favorito dentro dela conta.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Pastas que sempre perguntam",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Alterações nestas pastas e nas pastas dentro delas perguntam antes, mesmo com “Não perguntar”.",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Regras para agentes locais",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "O que “Aprovação de alterações” faz com cada tipo de ação. Mude uma regra aqui e a opção passa para “Personalizado”; escolha outra opção lá para voltar.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Mostrar regras",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Ative “Permitir alterações” para ver as regras das alterações.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Permitir",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Perguntar",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Bloquear",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Consultar e pesquisar favoritos",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Ler páginas da web e verificar links",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Exportar favoritos",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Salvar favoritos e criar pastas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Renomear e alterar endereços",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Mover favoritos e pastas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Adicionar tags",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Remover ou substituir tags e resumos",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Excluir favoritos e pastas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Desfazer alterações",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Importar favoritos",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Alterar pesquisas salvas",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Alterar regras inteligentes",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Iniciar e controlar ferramentas",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Alterar configurações",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Ocultar valores privados",
@@ -8336,7 +8472,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Desative o que você não quer que os agentes façam; isso nem é oferecido a eles. Alterações também precisam de Permitir alterações, e cada uma aguarda sua aprovação.",
+        "message": "Desative o que você não quer que os agentes façam; isso nem é oferecido a eles. Alterações também precisam de Permitir alterações.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8372,16 +8508,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Alterações de agentes de IA locais aguardando sua aprovação: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Pedidos de agentes de IA locais aguardando sua aprovação: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Aprovar alterações",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Pedidos de agentes de IA",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "Um agente de IA deste computador pede para alterar seus favoritos. Nada muda até você aprovar, e uma alteração aprovada pode ser desfeita no gerenciador de favoritos.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "Um agente de IA deste computador pede para consultar algo, e suas regras dizem para perguntar a você antes. Ele não recebe nada até você aprovar.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "De “$1” (o nome que o agente informou)",
