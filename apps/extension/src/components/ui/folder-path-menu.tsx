@@ -38,8 +38,9 @@ export function FolderPathMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="max-w-80">
         {items.map((item) => (
-          <DropdownMenuItem key={item.id} title={item.text} onClick={() => onSelect(item.id)}>
-            <span className="truncate">{item.text}</span>
+          <DropdownMenuItem key={item.id} onClick={() => onSelect(item.id)}>
+            {/* Never cut short: the end of a path is what tells it apart. */}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{item.text}</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
