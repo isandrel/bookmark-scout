@@ -47,6 +47,7 @@ function tryResolveFolderPath(
 }
 
 function PopupPage() {
+  useThinkingRejectedToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const treeRef = useRef<PopupTreeHandle>(null);
   const treeScrollRef = useRef<HTMLDivElement>(null);

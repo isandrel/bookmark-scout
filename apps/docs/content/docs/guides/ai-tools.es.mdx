@@ -34,6 +34,9 @@ Escribe tu **Clave de API** si el proveedor la necesita. En los proveedores dest
 <Step>
 Opcional: haz clic en **Actualizar modelos** para cargar la lista de modelos actual del proveedor, o en **Verificar servicio** para comprobar que el proveedor está accesible, acepta la clave y ofrece el modelo elegido. Ambos leen la lista de modelos del proveedor, lo que no cuesta nada; Verificar solo envía un breve prompt de prueba a los proveedores que no tienen lista, como Azure OpenAI. La primera vez, el navegador pide acceso a la dirección de ese proveedor, y solo a esa. Una lista actualizada se conserva para el selector de modelos hasta que vuelvas a actualizarla.
 </Step>
+<Step>
+Opcional: en **Nivel de razonamiento**, elige cuánto razona el modelo antes de responder. **Predeterminado del proveedor** lo deja en manos del proveedor. Los niveles más altos son más lentos y cuestan más. Solo aparecen los niveles que ofrece el modelo elegido; haz clic primero en **Actualizar modelos**, porque algunos proveedores los indican ahí. **Desactivado** aparece solo cuando se sabe que el razonamiento del modelo se puede desactivar, algo que muchos modelos recientes no permiten. La elección se recuerda para cada modelo. Si el proveedor rechaza un nivel, recibes igualmente una respuesta con su valor predeterminado, un mensaje te lo indica y ese nivel no se vuelve a enviar.
+</Step>
 </Steps>
 
 <Screenshot name="options-ai" />

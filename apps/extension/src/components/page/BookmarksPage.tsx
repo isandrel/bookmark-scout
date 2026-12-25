@@ -56,6 +56,7 @@ function toDeletionTarget(bookmark: Bookmark): BookmarkDeletionTarget {
 }
 
 export default function BookmarksPage() {
+  useThinkingRejectedToast();
   const {
     currentFolder,
     rootId,

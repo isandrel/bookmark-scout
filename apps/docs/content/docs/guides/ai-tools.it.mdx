@@ -34,6 +34,9 @@ Inserisci la tua **Chiave API** se il provider ne richiede una. Per i provider i
 <Step>
 Facoltativo: fai clic su **Aggiorna modelli** per caricare l'elenco aggiornato dei modelli del provider, oppure su **Verifica servizio** per controllare che il provider sia raggiungibile, accetti la chiave e offra il modello scelto. Entrambi leggono l'elenco dei modelli del provider, cosa che non costa nulla; la verifica invia un breve prompt di prova solo ai provider senza elenco, come Azure OpenAI. La prima volta il browser chiede l'accesso all'indirizzo di quel provider. Un elenco aggiornato viene conservato per il selettore dei modelli finché non lo aggiorni di nuovo.
 </Step>
+<Step>
+Facoltativo: in **Livello di ragionamento**, scegli quanto ragiona il modello prima di rispondere. **Predefinito del provider** lascia decidere al provider. I livelli più alti sono più lenti e costano di più. Sono elencati solo i livelli offerti dal modello scelto; fai prima clic su **Aggiorna modelli**, perché alcuni provider li indicano lì. **Disattivato** compare solo quando si sa che il ragionamento del modello può essere disattivato, cosa che molti modelli recenti non permettono. La scelta viene memorizzata per ogni modello. Se il provider rifiuta un livello, ricevi comunque una risposta con il suo valore predefinito, un messaggio te lo segnala e quel livello non viene più inviato.
+</Step>
 </Steps>
 
 <Screenshot name="options-ai" />

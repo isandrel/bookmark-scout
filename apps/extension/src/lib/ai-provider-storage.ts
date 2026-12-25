@@ -34,7 +34,13 @@ export type StoredAIProviderConfig = Omit<z.infer<typeof credentialsSchema>, 'op
 const cachedModelListSchema = z.object({
   /** The endpoint the list came from; a list from another endpoint is not offered. */
   endpoint: z.string(),
-  models: z.array(z.object({ id: z.string(), name: z.string() })),
+  models: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      thinking: reportedThinkingSchema.optional().catch(undefined),
+    }),
+  ),
   fetchedAt: z.number().finite(),
 });
 

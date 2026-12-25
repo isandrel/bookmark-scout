@@ -3651,6 +3651,66 @@
         "message": "ID model pengganti opsional untuk penyedia yang mengizinkan nama model bebas.",
         "description": "Custom model description"
     },
+    "options_thinkingEffort": {
+        "message": "Tingkat Berpikir",
+        "description": "AI service editor: label of the choice of how much the model thinks before it answers"
+    },
+    "options_thinkingEffortDescription": {
+        "message": "Seberapa banyak model ini berpikir sebelum menjawab. Tingkat yang lebih tinggi lebih lambat dan lebih mahal. Diingat untuk setiap model.",
+        "description": "Description of the Thinking Effort choice"
+    },
+    "options_thinkingEffortNone": {
+        "message": "Model ini tidak punya tingkat berpikir untuk dipilih.",
+        "description": "Shown instead of the description when the chosen model has no thinking levels"
+    },
+    "options_thinkingEffortRejected": {
+        "message": "Penyedia menolak \"$1\" untuk model ini, jadi setelan bawaannya digunakan. Pilih tingkat lain untuk mencoba lagi.",
+        "description": "Shown under Thinking Effort when the provider refused the chosen level; $1 level, such as High"
+    },
+    "toast_thinkingRejected": {
+        "message": "Tingkat berpikir tidak diterima",
+        "description": "Toast title when a provider refuses the thinking level"
+    },
+    "toast_thinkingRejectedDescription": {
+        "message": "$1 menolak tingkat berpikir yang dipilih untuk $2, jadi setelan bawaan penyedia digunakan. Ubah di Setelan > AI.",
+        "description": "Toast text when a provider refuses the thinking level; $1 AI service, $2 model id"
+    },
+    "thinking_providerDefault": {
+        "message": "Bawaan penyedia",
+        "description": "Thinking level: whatever the provider does by default"
+    },
+    "thinking_none": {
+        "message": "Mati",
+        "description": "Thinking level: no thinking"
+    },
+    "thinking_minimal": {
+        "message": "Minimal",
+        "description": "Thinking level, the least"
+    },
+    "thinking_low": {
+        "message": "Rendah",
+        "description": "Thinking level"
+    },
+    "thinking_medium": {
+        "message": "Sedang",
+        "description": "Thinking level"
+    },
+    "thinking_high": {
+        "message": "Tinggi",
+        "description": "Thinking level"
+    },
+    "thinking_xhigh": {
+        "message": "Sangat tinggi",
+        "description": "Thinking level above High"
+    },
+    "thinking_max": {
+        "message": "Maksimum",
+        "description": "Thinking level, the most"
+    },
+    "thinking_on": {
+        "message": "Aktif",
+        "description": "Thinking choice for a model that offers only on and off"
+    },
     "options_extraHeaders": {
         "message": "JSON Header Tambahan",
         "description": "Extra headers label"

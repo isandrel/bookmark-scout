@@ -217,6 +217,18 @@ export function getProviderModelListStyle(provider: AIProvider): ModelListStyle 
   return getProviderConfig(provider)?.model_list ?? 'openai';
 }
 
+/**
+ * Whether the AI SDK can say that a model's thinking turns off. Not for compatible endpoints, whose
+ * models it does not know, nor where the provider's own list says it (Anthropic): there an SDK
+ * older than the model would offer an off that the model refuses.
+ */
+export function sdkKnowsThinkingOff(provider: AIProvider): boolean {
+  const kind = getProviderKind(provider);
+  return (
+    (kind === 'native' || kind === 'ollama') && getProviderModelListStyle(provider) !== 'anthropic'
+  );
+}
+
 export function getProviderExtraFields(provider: AIProvider): AIProviderExtraField[] {
   return getProviderConfig(provider)?.extra_fields ?? [];
 }

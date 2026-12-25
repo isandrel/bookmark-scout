@@ -78,6 +78,39 @@ const readModels = (list: unknown[], read: (item: JsonRecord) => DetectedAIModel
     return model ? [model] : [];
   });
 
+/** `{ supported: true }`, the way Anthropic's list reports a capability. */
+const isSupported = (value: unknown) => isPlainObject(value) && value.supported === true;
+
+/** Anthropic's `capabilities`: an entry per effort level, and per thinking type. */
+function anthropicThinking({ capabilities }: JsonRecord): ReportedThinking | undefined {
+  if (!isPlainObject(capabilities)) return undefined;
+  const { effort, thinking } = capabilities;
+  const types = isPlainObject(thinking) && isPlainObject(thinking.types) ? thinking.types : {};
+  if (isPlainObject(effort) && isSupported(effort)) {
+    const levels = THINKING_LEVELS.filter((level) => isSupported(effort[level]));
+    return { levels, off: isSupported(types.disabled) };
+  }
+  // Without effort levels, a model that thinks takes a token budget, which the AI SDK works out.
+  return isSupported(thinking) ? { off: isSupported(types.disabled) } : { levels: [], off: false };
+}
+
+/**
+ * OpenRouter's `reasoning` (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens),
+ * which other gateways copy: null efforts mean every level, absent ones only on or off.
+ */
+function openRouterThinking(item: JsonRecord): ReportedThinking | undefined {
+  const { reasoning, supported_parameters: parameters } = item;
+  if (!isPlainObject(reasoning)) {
+    const known = Array.isArray(parameters) && !parameters.includes('reasoning');
+    return known ? { levels: [], off: false } : undefined;
+  }
+  const off = reasoning.mandatory === false;
+  const { supported_efforts: efforts } = reasoning;
+  if (efforts === null) return { off };
+  if (!Array.isArray(efforts)) return off ? { off, toggle: true } : { levels: [], off };
+  return { levels: THINKING_LEVELS.filter((l) => l !== 'none' && efforts.includes(l)), off };
+}
+
 /** The same URL with one query parameter set, for the next page of a list. */
 function nextPage(requestUrl: URL, param: string, value: string | undefined): URL | undefined {
   if (!value) return undefined;
@@ -102,7 +135,9 @@ export const MODEL_LIST_STYLES: Record<Exclude<ModelListStyle, 'none'>, ModelLis
       if (!Array.isArray(payload.data)) return null;
       const models = readModels(payload.data, (item) => {
         const id = stringField(item, 'id');
-        return id ? { id, name: stringField(item, 'name') ?? id } : undefined;
+        if (!id) return undefined;
+        const thinking = openRouterThinking(item);
+        return { id, name: stringField(item, 'name') ?? id, ...(thinking ? { thinking } : {}) };
       });
       return { models };
     },
@@ -119,7 +154,13 @@ export const MODEL_LIST_STYLES: Record<Exclude<ModelListStyle, 'none'>, ModelLis
       if (!Array.isArray(payload.data)) return null;
       const models = readModels(payload.data, (item) => {
         const id = stringField(item, 'id');
-        return id ? { id, name: stringField(item, 'display_name') ?? id } : undefined;
+        if (!id) return undefined;
+        const thinking = anthropicThinking(item);
+        return {
+          id,
+          name: stringField(item, 'display_name') ?? id,
+          ...(thinking ? { thinking } : {}),
+        };
       });
       const lastId = payload.has_more === true ? stringField(payload, 'last_id') : undefined;
       return { models, next: nextPage(requestUrl, 'after_id', lastId) };
@@ -139,7 +180,13 @@ export const MODEL_LIST_STYLES: Record<Exclude<ModelListStyle, 'none'>, ModelLis
         // Embedding and image-only models cannot answer prompts.
         if (!name || !methods.includes('generateContent')) return undefined;
         const id = name.replace(/^models\//, '');
-        return { id, name: stringField(item, 'displayName') ?? id };
+        // The list says only whether a model thinks, not its levels.
+        const noThinking = item.thinking === false;
+        return {
+          id,
+          name: stringField(item, 'displayName') ?? id,
+          ...(noThinking ? { thinking: { levels: [], off: false } } : {}),
+        };
       });
       const token = stringField(payload, 'nextPageToken');
       return { models, next: nextPage(requestUrl, 'pageToken', token) };

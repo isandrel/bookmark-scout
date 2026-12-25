@@ -86,6 +86,7 @@ export function getAIServicesSearchFields(): AIServicesSearchField[] {
     field(false, 'options_requiresApiKey'),
     field(false, 'settings_aiModel'),
     field(false, 'options_customModel', 'options_customModelDescription'),
+    field(false, 'options_thinkingEffort', 'options_thinkingEffortDescription'),
     field(true, 'options_baseUrl', 'options_baseUrlDescription'),
     field(true, 'options_extraHeaders', 'options_extraHeadersDescription'),
     // Provider-specific fields match by label only; their descriptions mention other fields.
@@ -233,6 +234,97 @@ export function BuiltinAIServiceEditor({ service }: { service: AIService }) {
   );
 }
 
+/** The choice that leaves thinking to the provider; not a level, so never stored. */
+const PROVIDER_DEFAULT = 'provider-default';
+
+/**
+ * How much the service's model thinks before it answers. The levels are the model's own
+ * (`getThinkingOptions`), so the field says there is nothing to choose for a model without any.
+ */
+function AIThinkingField({
+  service,
+  baseUrl,
+  reported,
+}: {
+  service: AIService;
+  baseUrl: string;
+  /** What the provider's model list says about the model, once it was fetched. */
+  reported: ReportedThinking | undefined;
+}) {
+  const { provider, model } = service;
+  const [options, setOptions] = useState<ThinkingOptions>();
+  useEffect(() => {
+    let active = true;
+    const endpoint = isValidProviderBaseUrl(baseUrl) ? baseUrl.trim() : undefined;
+    getThinkingOptions({ provider, model, baseUrl: endpoint }, reported).then(
+      (next) => active && setOptions(next),
+      () => active && setOptions({ levels: [], toggle: false }),
+    );
+    return () => {
+      active = false;
+    };
+  }, [provider, model, baseUrl, reported]);
+
+  const choice = service.thinking?.[model];
+  const levels = options?.levels ?? [];
+  // Keep the chosen level selectable even when the model's levels no longer include it.
+  const offered =
+    choice && !levels.includes(choice.level)
+      ? THINKING_LEVELS.filter((level) => level === choice.level || levels.includes(level))
+      : levels;
+  const items = [
+    { value: PROVIDER_DEFAULT, label: t('thinking_providerDefault') },
+    ...offered.map((level) => ({
+      value: level,
+      label: getThinkingLevelLabel(level, options?.toggle),
+    })),
+  ];
+  const nothingToChoose = options !== undefined && offered.length === 0;
+
+  return (
+    <Field
+      id={`ai-service-${service.id}-thinking`}
+      label={<SearchMatchText text={t('options_thinkingEffort')} />}
+      description={
+        nothingToChoose ? (
+          t('options_thinkingEffortNone')
+        ) : (
+          <SearchMatchText text={t('options_thinkingEffortDescription')} />
+        )
+      }
+      error={
+        choice?.rejected
+          ? t('options_thinkingEffortRejected', [
+              getThinkingLevelLabel(choice.level, options?.toggle),
+            ])
+          : undefined
+      }
+    >
+      {(control) => (
+        <Select
+          value={choice?.level ?? PROVIDER_DEFAULT}
+          disabled={offered.length === 0}
+          onValueChange={(next) =>
+            void setAIServiceThinking(service.id, model, isThinkingLevel(next) ? next : undefined)
+          }
+          items={items}
+        >
+          <SelectTrigger {...control} className="w-full sm:w-72">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {items.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+    </Field>
+  );
+}
+
 export function AIServiceEditor({
   service,
   showAdvanced = false,
@@ -256,7 +348,7 @@ export function AIServiceEditor({
   const [fields, setFields] = useState<StoredFields>({ apiKey: '', baseUrl: '', extraHeaders: '' });
   const [options, setOptions] = useState<Partial<Record<AIProviderExtraField, string>>>({});
   const [customModel, setCustomModel] = useState('');
-  const [detectedModels, setDetectedModels] = useState<string[]>([]);
+  const [detectedModels, setDetectedModels] = useState<DetectedAIModel[]>([]);
   const [showApiKey, setShowApiKey] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isVerifying, setIsVerifying] = useState(false);
@@ -313,7 +405,7 @@ export function AIServiceEditor({
       // Offer the list fetched earlier from the same endpoint.
       const endpoint = getProviderEndpoint(provider, stored.baseUrl, stored.options);
       const cached = await getCachedModelList(service.id, endpoint);
-      if (active && cached?.models.length) setDetectedModels(cached.models.map((m) => m.id));
+      if (active && cached?.models.length) setDetectedModels(cached.models);
     });
     // Another Options tab, or a reset, can change the stored values while this one is open.
     const unwatch = aiProviderConfigValue.watch((next) => {
@@ -327,7 +419,7 @@ export function AIServiceEditor({
 
   const modelOptions = useMemo(() => {
     const listed = detectedModels.length
-      ? detectedModels.map((id) => ({ value: id, label: id }))
+      ? detectedModels.map(({ id }) => ({ value: id, label: id }))
       : getModelsForProvider(provider).map((model) => ({ value: model.id, label: model.name }));
     // Keep the chosen model selectable even when the list no longer offers it.
     return service.model && !listed.some((option) => option.value === service.model)
@@ -406,9 +498,8 @@ export function AIServiceEditor({
     const endpoint = getProviderEndpoint(provider, settings.baseUrl, settings.providerOptions);
     if (endpoint)
       await saveCachedModelList(service.id, { endpoint, models, fetchedAt: Date.now() });
-    const ids = models.map((model) => model.id);
-    setDetectedModels(ids);
-    if (!ids.includes(service.model)) setModel(ids[0]);
+    setDetectedModels(models);
+    if (!models.some((model) => model.id === service.model)) setModel(models[0].id);
   };
 
   const verifyConnection = async () => {
@@ -426,7 +517,7 @@ export function AIServiceEditor({
             fetchedAt: Date.now(),
           });
         }
-        setDetectedModels(check.models.map((model) => model.id));
+        setDetectedModels(check.models);
       }
       const label = service.name;
       if (check.rateLimited) {
@@ -640,6 +731,12 @@ export function AIServiceEditor({
           </div>
         )}
       </div>
+
+      <AIThinkingField
+        service={service}
+        baseUrl={fields.baseUrl}
+        reported={detectedModels.find((model) => model.id === service.model)?.thinking}
+      />
 
       <Collapsible open={moreOpen} onOpenChange={setMoreOpen}>
         <CollapsibleTrigger className="group/more inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

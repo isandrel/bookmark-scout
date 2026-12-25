@@ -7,6 +7,7 @@
 
 import { generateText, type LanguageModel, Output } from 'ai';
 import { isKeylessRejection, KEYLESS_REJECTION_HEADER } from './ai-model-list';
+import { probeThinkingLevels, withThinkingLevel } from './ai-thinking.lazy';
 
 /**
  * The API key provider packages get for a service used without one: most of them refuse to start
@@ -41,17 +42,45 @@ function withoutKeyHeaders(fetch: typeof globalThis.fetch): typeof globalThis.fe
 }
 
 /**
- * A language model for the settings. `source` names what makes the calls (a tool name) in the
- * AI activity log, which records them when the user turned recording on.
+ * A language model for the settings, with the thinking level the user chose for it. `source` names
+ * what makes the calls (a tool name) in the AI activity log, which records them when the user
+ * turned recording on.
  */
 export async function createAIModel(
   input: AISettings,
   source: AIActivitySource = 'ai',
+  transport?: typeof globalThis.fetch,
+  onDevice?: BuiltinOnDeviceOptions,
+): Promise<LanguageModel> {
+  const model = await createProviderModel(input, source, transport, onDevice);
+  if (!input.thinking) return model;
+  const { serviceId, level } = input.thinking;
+  return withThinkingLevel(model, level, () =>
+    reportThinkingRejected({ serviceId, model: input.model, level }),
+  );
+}
+
+/** Any valid address: the probe reads each request and never sends it. */
+const PROBE_BASE_URL = 'https://probe.invalid/v1';
+
+/** The levels the AI SDK sends for a model (`probeThinkingLevels`). */
+export function requestedThinkingLevels({
+  provider,
+  model,
+  baseUrl = PROBE_BASE_URL,
+}: Pick<AISettings, 'provider' | 'model' | 'baseUrl'>): Promise<ProbedThinkingLevel[]> {
+  const settings = { enabled: true, provider, model, baseUrl, apiKey: '', requiresApiKey: false };
+  return probeThinkingLevels((fetch) => createProviderModel(settings, 'ai', fetch));
+}
+
+async function createProviderModel(
+  input: AISettings,
+  source: AIActivitySource,
   /** Sends the requests instead of the logging fetch; see `AIModelRequest.transport`. */
   transport?: typeof globalThis.fetch,
   /** Sessions and logging for the browser's built-in model; see `AIModelRequest.onDevice`. */
   onDevice?: BuiltinOnDeviceOptions,
-): Promise<LanguageModel> {
+): Promise<Exclude<LanguageModel, string>> {
   validateAISettings(input);
 
   const modelId = input.model || getDefaultModel(input.provider);
@@ -148,7 +177,8 @@ export async function requestAIText(request: AITextRequest): Promise<{ text: str
   const { settings, source, transport, onDevice, ...prompt } = request;
   const { text } = await generateText({
     ...prompt,
-    model: await createAIModel(settings, source, transport, onDevice),
+    // Its answer is one word within a tiny output limit, which thinking would use up.
+    model: await createProviderModel(settings, source, transport, onDevice),
   });
   return { text };
 }
@@ -173,7 +203,7 @@ async function createNativeModel(
   settings: AISettings,
   modelId: string,
   fetch: typeof globalThis.fetch,
-): Promise<LanguageModel> {
+): Promise<Exclude<LanguageModel, string>> {
   switch (settings.provider) {
     case 'openai': {
       const { createOpenAI } = await import('@ai-sdk/openai');
@@ -232,7 +262,7 @@ async function createCompatibleFallback(
   settings: AISettings,
   modelId: string,
   fetch: typeof globalThis.fetch,
-): Promise<LanguageModel> {
+): Promise<Exclude<LanguageModel, string>> {
   const { createOpenAI } = await import('@ai-sdk/openai');
   const compatible = createOpenAI({
     apiKey: settings.apiKey,

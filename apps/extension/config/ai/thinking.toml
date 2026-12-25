@@ -1,0 +1,9 @@
+# Thinking effort: how much a model thinks before it answers, chosen per model in Options > AI.
+# Read by src/lib/ai-thinking.ts. No list of models belongs here: the levels come from the
+# provider's model list and from what the AI SDK sends for each model.
+
+# HTTP statuses a provider answers with when it refuses a level. The request is then sent once more
+# without one, and if that works the level is not sent again.
+rejected_statuses = [400, 422]
+# The level sent to turn thinking on for a model that offers only on and off
+on_level = "medium"
