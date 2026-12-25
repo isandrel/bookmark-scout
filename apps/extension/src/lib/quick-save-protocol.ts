@@ -77,7 +77,10 @@ export type QuickSaveToastView = {
   actions: { id: QuickSaveToastActionId; label: string; primary?: boolean }[];
   /** "Move to", over the alternatives. */
   alternativesLabel: string;
+  /** `title` is the folder's full path, in the tooltip of its button. */
   alternatives: { index: number; label: string; title: string }[];
+  /** Milliseconds the pointer rests on a folder before its tooltip opens. */
+  tooltipDelayMs: number;
   dismissLabel: string;
   /** Milliseconds before it closes on its own, paused on hover and focus; null stays open. */
   autoDismissMs: number | null;

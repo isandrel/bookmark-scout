@@ -143,7 +143,7 @@ test('recent folder chips name the parents of folders with the same title', asyn
   extensionWorker,
   page,
 }) => {
-  await replaceSettings(extensionWorker, { language: 'en' });
+  await replaceSettings(extensionWorker, { language: 'en', tooltipDelayMs: 0 });
   const work = await seedFolder(extensionWorker, 'E2E Work', [{ title: 'Inbox', children: [] }]);
   const home = await seedFolder(extensionWorker, 'E2E Home', [{ title: 'Inbox', children: [] }]);
   const unique = await seedFolder(extensionWorker, 'E2E Unique Recent', []);
@@ -160,14 +160,23 @@ test('recent folder chips name the parents of folders with the same title', asyn
   const homeChip = page.getByRole('button', { name: 'Add to "E2E Home / Inbox"', exact: true });
   await expect(workChip).toHaveText('InboxE2E Work');
   await expect(homeChip).toHaveText('InboxE2E Home');
-  await expect(workChip).toHaveAttribute('title', `Add to "${work.barTitle} / E2E Work / Inbox"`);
+  // Only the open one: the last chip's tooltip can still be fading out.
+  const tooltip = page.locator('[data-slot="tooltip"][data-open]');
+  const workPath = `Add to "${work.barTitle} / E2E Work / Inbox"`;
+  await workChip.hover();
+  await expect(tooltip).toHaveText(workPath);
+  await expect(tooltip).toBeInViewport({ ratio: 1 });
+  await expect(workChip).toHaveAttribute('aria-description', workPath);
   // A unique title shows no parents, but its tooltip still has the whole path.
   const uniqueChip = page.getByRole('button', { name: 'Add to "E2E Unique Recent"', exact: true });
   await expect(uniqueChip).toHaveText('E2E Unique Recent');
-  await expect(uniqueChip).toHaveAttribute(
-    'title',
-    `Add to "${unique.barTitle} / E2E Unique Recent"`,
-  );
+  // The keyboard gets it too, without the pointer.
+  await page.mouse.move(0, 0);
+  await expect(tooltip).toHaveCount(0);
+  await homeChip.focus();
+  await page.keyboard.press('Tab');
+  await expect(uniqueChip).toBeFocused();
+  await expect(tooltip).toHaveText(`Add to "${unique.barTitle} / E2E Unique Recent"`);
 
   await homeChip.click();
   await expect(toastRegion(page).getByText(/Bookmark Added$/)).toBeVisible();

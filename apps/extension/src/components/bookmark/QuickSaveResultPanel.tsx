@@ -134,26 +134,26 @@ export function QuickSaveResultPanel() {
             <span className="text-xs text-muted-foreground">{view.alternativesLabel}</span>
           )}
           {view.alternatives.map((alternative) => (
-            <Button
-              key={alternative.title}
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={busy}
-              className="h-6 gap-1.5 rounded-full px-2.5 text-xs font-normal"
-              title={alternative.title}
-              onClick={() =>
-                void send({
-                  type: QUICK_SAVE_MESSAGE.action,
-                  id: view.id,
-                  action: 'move',
-                  index: alternative.index,
-                })
-              }
-            >
-              <Folder aria-hidden="true" className="size-3 text-muted-foreground" />
-              <span className="max-w-chip-alternative truncate">{alternative.label}</span>
-            </Button>
+            <FolderPathTooltip key={alternative.title} text={alternative.title}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                className="h-6 gap-1.5 rounded-full px-2.5 text-xs font-normal"
+                onClick={() =>
+                  void send({
+                    type: QUICK_SAVE_MESSAGE.action,
+                    id: view.id,
+                    action: 'move',
+                    index: alternative.index,
+                  })
+                }
+              >
+                <Folder aria-hidden="true" className="size-3 text-muted-foreground" />
+                <span className="max-w-chip-alternative truncate">{alternative.label}</span>
+              </Button>
+            </FolderPathTooltip>
           ))}
         </div>
       )}
