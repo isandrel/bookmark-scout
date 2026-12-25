@@ -7,7 +7,14 @@
  */
 import type { Page, Worker } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { bookmarkRow, folderRow, openPopup, type SeedItem, seedFolder } from './popup-helpers';
+import {
+  bookmarkRow,
+  fakeCurrentPage,
+  folderRow,
+  openPopup,
+  type SeedItem,
+  seedFolder,
+} from './popup-helpers';
 import { setSettings } from './storage';
 
 const SAVED_URL = 'https://e2e.invalid/locate/saved';
@@ -35,15 +42,6 @@ function seedCopies(worker: Worker) {
       ],
     },
   ]);
-}
-
-/** Makes the popup's current page a fixed tab, as a real popup opened over a page sees it. */
-async function fakeCurrentPage(page: Page, url: string) {
-  await page.addInitScript((address) => {
-    chrome.tabs.query = (async () => [
-      { id: 99, index: 0, windowId: 1, active: true, title: 'E2E Locate Page', url: address },
-    ]) as unknown as typeof chrome.tabs.query;
-  }, url);
 }
 
 /** The row is scrolled into view and highlighted by Locate. */
@@ -113,14 +111,14 @@ test('After Saving can show the new bookmark, keeping the search box focused; by
   // Show the new bookmark: the search clears, its folders open, and it is scrolled to.
   await setSettings(extensionWorker, { popupAfterSave: 'show_bookmark' });
   await page.reload();
-  await expect(bookmarkRow(page, 'E2E Locate Page')).toHaveCount(0);
+  await expect(bookmarkRow(page, 'E2E Current Page')).toHaveCount(0);
   await search.fill('second folder');
   await expect(match).toContainText('Second Folder');
   await search.press('Enter');
   await expect(search).toHaveValue('');
   const saved = page
     .locator('.bookmark-item')
-    .filter({ hasText: 'E2E Locate Page' })
+    .filter({ hasText: 'E2E Current Page' })
     .and(page.locator('[data-located]'));
   await expect(saved).toBeInViewport();
   await expect(bookmarkRow(page, 'Second Copy')).toBeVisible();

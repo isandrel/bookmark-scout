@@ -11135,6 +11135,34 @@
         "message": "Tampilkan bookmark baru",
         "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
     },
+    "settings_sectionSavedPage": {
+        "message": "Halaman yang sudah disimpan",
+        "description": "Settings section heading: the 'Already saved in' line the popup shows for a page that is bookmarked"
+    },
+    "settings_savedPageFolderClick": {
+        "message": "Klik Folder di Jalur",
+        "description": "Options > Behavior > Page already saved: setting name for what clicking a folder in the 'Already saved in' path does"
+    },
+    "settings_savedPageFolderClickDesc": {
+        "message": "Yang terjadi saat folder di baris “Sudah disimpan di” pada popup dan panel samping diklik.",
+        "description": "Description of the Click a Folder in the Path setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
+    "settings_savedPageFolderClickNone": {
+        "message": "Tidak ada",
+        "description": "Click a Folder in the Path option: the path is plain text"
+    },
+    "settings_savedPageFolderClickShowInTree": {
+        "message": "Tampilkan di pohon",
+        "description": "Click a Folder in the Path option: show the folder in the popup's bookmark tree"
+    },
+    "settings_savedPageFolderClickOpenManager": {
+        "message": "Buka di pengelola",
+        "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
+    },
+    "popup_savedPageOtherFolders": {
+        "message": "Folder lain yang berisi halaman ini: $1",
+        "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."
+    },
     "settings_popupExpandFolderId": {
         "message": "Folder yang Dibuka",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
