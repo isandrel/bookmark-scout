@@ -11701,6 +11701,14 @@
         "message": "Im Manager öffnen",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "Löschen-Schaltfläche",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "Fügt der Zeile „Bereits gespeichert in“ im Pop-up und in der Seitenleiste eine Schaltfläche hinzu, die das Lesezeichen der Seite löscht, mit Rückgängig. Ist die Seite mehrfach gespeichert, wird gefragt, welche Kopie.",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "Weitere Ordner mit dieser Seite: $1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."

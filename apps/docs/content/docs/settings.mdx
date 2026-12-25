@@ -69,7 +69,7 @@ See [Search and saved searches](/guides/search).
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Recent Folders** | On | Show recently used folders in the popup; the right-click menu has its own **Recent Folders in Menu** |
-| **Recent Folders Max** | <SettingDefault path="search.saving.recent_folders_max" /> | How many recent folders to show |
+| **Recent Folders Max** | <SettingDefault path="search.saving.recent_folders_max" /> | How many recent folders to show, up to <SettingMax path="search.saving.recent_folders_max" />; a long list scrolls |
 | **Default Folder Name** | New Folder | The name a new folder starts with |
 
 See [Save and organize](/guides/save-and-organize).
@@ -80,7 +80,7 @@ See [Save and organize](/guides/save-and-organize).
 | --- | --- | --- |
 | **Quick Save Folder** | Best match | Where <Shortcut id="commands.quick-save" /> saves the current page: the folder that best matches it, the last used folder, or a chosen folder. The AI shortcut always uses the AI suggestion |
 | **Folder to Save To** | Not chosen | The folder for **Chosen folder**. If it is deleted, quick save uses the last used folder. Kept on this device only |
-| **Other Folders Offered** | <SettingDefault path="search.quick_save.alternatives" /> | How many other folders the quick save notification offers to move the page to |
+| **Other Folders Offered** | <SettingDefault path="search.quick_save.alternatives" /> | How many other folders the quick save notification offers to move the page to, up to <SettingMax path="search.quick_save.alternatives" />; a long list scrolls |
 | **Notification Duration** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | How long the quick save notification stays before it closes; pointing at it keeps it open |
 | **Open Button in the Notification** | No button | A button beside **Undo** in the quick save notification, for changing the bookmark after a quick save: **Open popup**, **Open side panel** (Chrome and Edge), or **Show in bookmark manager**. It leaves the save as it is. In Firefox, **Open popup** needs Firefox 149 or later |
 | **Save a Cover With Quick Save** | Off | After a quick save, also keep a cover for the bookmark: the page's own image (downloaded only from its site or a site you allowed) or a screenshot of the tab, taken when you press the shortcut, without a review. Works only while **Enable Fetch Covers** is on, never in private windows or on sites in **Never Capture These Sites** or **Never Read These Sites**. The notification offers **Remove cover**, and **Undo** removes it with the bookmark. Kept on this device only. The next two settings show while it is on |
@@ -96,7 +96,7 @@ Below them, **Keyboard shortcuts** shows the keys each shortcut has in your brow
 | **Right-Click Menu** | Off | Show **Save bookmark to...** in the browser's right-click menu. In Chrome and Edge, turning it on adds the optional right-click menu permission, without a prompt |
 | **Show Menu On** | Links | Where right-clicking shows the menu: **Links** (saves the link), **Pages** (saves the page you are on), and **Selected text** (saves the page, named after the selected text with **Link text** naming). None of them needs another permission |
 | **Bookmark Name Source** | Link text | Name a right-click save after the link text, the page title, or the link URL |
-| **Recent Folders in Menu** | <SettingDefault path="search.context_menu.recent_max" /> | How many recent folders the menu lists, apart from the popup's **Recent Folders Max** |
+| **Recent Folders in Menu** | <SettingDefault path="search.context_menu.recent_max" /> | How many recent folders the menu lists, apart from the popup's **Recent Folders Max**, up to <SettingMax path="search.context_menu.recent_max" /> |
 
 **Menu entries** chooses what the menu offers, in order: **Recent Folders** (a submenu) and **Bookmarks Bar**. Check an entry to show it and drag it by its handle (or use the handle's menu) to move it; **Restore defaults** shows both again in their first order.
 
@@ -194,6 +194,7 @@ Below the table, three lists arrange the popup and side panel. Check an item to 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Click a Folder in the Path** | Nothing | What clicking a folder on the **Already saved in** line under the popup and side panel search box does. **Nothing** shows the path as plain text. **Show it in the tree** clears the search, opens the folder and those around it, and scrolls to it. **Open it in the manager** opens the folder in a new tab. A deep path shows its first and last folders, with the others under **…**, and a page saved in several folders lists the rest under **+1** |
+| **Delete Button** | Off | Adds a button to the end of the **Already saved in** line that deletes the page's bookmark, asking first while **Confirm Before Delete** is on, with **Undo**. A page saved more than once asks which copy to delete, or all of them |
 
 ### Links [#links]
 

@@ -19,7 +19,7 @@ import {
 } from "@/components/mdx/links";
 import { ProviderAddress } from "@/components/mdx/provider-address";
 import { Screenshot } from "@/components/mdx/screenshot";
-import { SettingDefault } from "@/components/mdx/setting-default";
+import { SettingDefault, SettingMax } from "@/components/mdx/setting-default";
 import { Shortcut } from "@/components/mdx/shortcut";
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
@@ -41,6 +41,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     RepoLink,
     Screenshot,
     SettingDefault,
+    SettingMax,
     Shortcut,
     SiteLink,
     StartHere,
@@ -71,6 +72,7 @@ export function localizedMdxComponents(locale: string): MDXComponents {
     ReleaseLink: withLocale(ReleaseLink, locale),
     Screenshot: withLocale(Screenshot, locale),
     SettingDefault: withLocale(SettingDefault, locale),
+    SettingMax: withLocale(SettingMax, locale),
     Shortcut: withLocale(Shortcut, locale),
     SiteLink: withLocale(SiteLink, locale),
     StartHere: withLocale(StartHere, locale),

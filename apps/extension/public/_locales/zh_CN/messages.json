@@ -11215,6 +11215,14 @@
         "message": "在管理器中打开",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "删除按钮",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "在弹出窗口和侧边栏的“已保存在”那一行加一个按钮，用来删除此页面的书签，可以撤消。页面保存了多份时，会先问删除哪一份。",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "还保存了此页面的其他文件夹：$1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."

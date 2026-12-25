@@ -1,0 +1,6 @@
+# Lists of folder chips in the popup and side panel: the recent folders, and the folders the last
+# quick save offers to move the page to. Read by src/lib/popup-folder-chips.ts.
+
+# Largest share of the popup's height one of these lists may take, from 0 to 1. More chips scroll
+# inside the list, so the bookmark tree below stays usable.
+max_height_fraction = 0.3

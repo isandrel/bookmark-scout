@@ -69,7 +69,7 @@ Consultez [Recherche et recherches enregistrées](/guides/search).
 | Paramètre | Valeur par défaut | Effet |
 | --- | --- | --- |
 | **Dossiers récents** | Activé | Affiche les dossiers récemment utilisés dans la fenêtre pop-up ; le menu du clic droit a son propre réglage **Dossiers récents dans le menu** |
-| **Nombre maximal de dossiers récents** | <SettingDefault path="search.saving.recent_folders_max" /> | Nombre de dossiers récents à afficher |
+| **Nombre maximal de dossiers récents** | <SettingDefault path="search.saving.recent_folders_max" /> | Nombre de dossiers récents à afficher, jusqu'à <SettingMax path="search.saving.recent_folders_max" /> ; une longue liste défile |
 | **Nom de dossier par défaut** | Nouveau dossier | Le nom initial d'un nouveau dossier |
 
 Consultez [Enregistrer et organiser](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Consultez [Enregistrer et organiser](/guides/save-and-organize).
 | --- | --- | --- |
 | **Dossier d'enregistrement rapide** | Meilleure correspondance | Où <Shortcut id="commands.quick-save" /> enregistre la page actuelle : le dossier qui lui correspond le mieux, le dernier dossier utilisé ou un dossier choisi. Le raccourci IA utilise toujours la suggestion de l'IA |
 | **Dossier de destination** | Non choisi | Le dossier utilisé pour **Dossier choisi**. S'il est supprimé, l'enregistrement rapide utilise le dernier dossier utilisé. Enregistré sur cet appareil uniquement |
-| **Autres dossiers proposés** | <SettingDefault path="search.quick_save.alternatives" /> | Nombre d'autres dossiers proposés par la notification d'enregistrement rapide pour déplacer la page |
+| **Autres dossiers proposés** | <SettingDefault path="search.quick_save.alternatives" /> | Nombre d'autres dossiers proposés par la notification d'enregistrement rapide pour déplacer la page, jusqu'à <SettingMax path="search.quick_save.alternatives" /> ; une longue liste défile |
 | **Durée de la notification** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Durée d'affichage de la notification d'enregistrement rapide avant sa fermeture ; la survoler la garde ouverte |
 | **Bouton Ouvrir dans la notification** | Aucun bouton | Un bouton à côté d'**Annuler** dans la notification d'enregistrement rapide, pour modifier le favori après l'enregistrement : **Ouvrir la fenêtre pop-up**, **Ouvrir le panneau latéral** (Chrome et Edge) ou **Afficher dans le gestionnaire de favoris**. Il laisse le favori tel quel. Dans Firefox, **Ouvrir la fenêtre pop-up** nécessite Firefox 149 ou une version ultérieure |
 | **Enregistrer une couverture avec l'enregistrement rapide** | Désactivé | Après un enregistrement rapide, garder aussi une couverture pour le favori : l'image propre à la page (téléchargée seulement depuis son site ou un site que vous avez autorisé) ou une capture de l'onglet, prise quand vous appuyez sur le raccourci, sans vérification. Fonctionne seulement si **Activer Récupérer les couvertures** est activé, jamais dans une fenêtre privée ni sur les sites de **Ne jamais capturer ces sites** ou **Ne jamais lire ces sites**. La notification propose **Supprimer la couverture**, et **Annuler** la supprime avec le favori. Gardé sur cet appareil uniquement. Les deux paramètres suivants s'affichent quand il est activé |
@@ -96,7 +96,7 @@ En dessous, **Raccourcis clavier** affiche les touches attribuées à chaque rac
 | **Menu du clic droit** | Désactivé | Affiche **Enregistrer le favori dans…** dans le menu du clic droit du navigateur. Dans Chrome et Edge, l'activation ajoute l'autorisation facultative du menu contextuel, sans demande de confirmation |
 | **Afficher le menu sur** | Liens | Où le clic droit affiche le menu : **Liens** (enregistre le lien), **Pages** (enregistre la page ouverte) et **Texte sélectionné** (enregistre la page, nommée d’après le texte sélectionné avec le nommage **Texte du lien**). Aucun ne demande d’autre autorisation |
 | **Source du nom du favori** | Texte du lien | Nomme un favori enregistré par clic droit d'après le texte du lien, le titre de la page ou l'URL du lien |
-| **Dossiers récents dans le menu** | <SettingDefault path="search.context_menu.recent_max" /> | Nombre de dossiers récents listés dans le menu, indépendamment du **Nombre maximal de dossiers récents** de la fenêtre pop-up |
+| **Dossiers récents dans le menu** | <SettingDefault path="search.context_menu.recent_max" /> | Nombre de dossiers récents listés dans le menu, indépendamment du **Nombre maximal de dossiers récents** de la fenêtre pop-up, jusqu'à <SettingMax path="search.context_menu.recent_max" /> |
 
 **Entrées du menu** choisit ce que propose le menu, dans l’ordre : **Dossiers récents** (un sous-menu) et **Barre de favoris**. Cochez une entrée pour l’afficher et faites-la glisser par sa poignée (ou utilisez le menu de la poignée) pour la déplacer ; **Rétablir les valeurs par défaut** les affiche de nouveau toutes les deux dans leur ordre initial.
 
@@ -194,6 +194,7 @@ Sous le tableau, trois listes organisent la fenêtre contextuelle et le panneau 
 | Paramètre | Valeur par défaut | Effet |
 | --- | --- | --- |
 | **Clic sur un dossier du chemin** | Rien | Ce que fait un clic sur un dossier de la ligne **Déjà enregistrée dans**, sous le champ de recherche de la fenêtre et du panneau latéral. **Rien** affiche le chemin en texte simple. **L'afficher dans l'arborescence** efface la recherche, ouvre le dossier et ceux qui l'entourent et fait défiler jusqu'à lui. **L'ouvrir dans le gestionnaire** ouvre le dossier dans un nouvel onglet. Un chemin profond montre son premier dossier et les derniers, les autres étant sous **…** ; une page enregistrée dans plusieurs dossiers liste les autres sous **+1** |
+| **Bouton Supprimer** | Désactivé | Ajoute au bout de la ligne **Déjà enregistrée dans** un bouton qui supprime le favori de la page, après confirmation tant que **Confirmer avant de supprimer** est activé, avec **Annuler**. Si la page est enregistrée plusieurs fois, il demande quelle copie supprimer, ou toutes |
 
 ### Liens [#links]
 

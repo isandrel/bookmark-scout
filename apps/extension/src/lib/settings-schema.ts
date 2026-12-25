@@ -1205,6 +1205,7 @@ const fields = {
         open_manager: t('settings_savedPageFolderClickOpenManager'),
       })[value],
   ),
+  savedPageDeleteButton: switchField('behavior.saved_page.delete_button', 'savedPageDeleteButton'),
   linkOpenTarget: enumField(
     'behavior.links.open_target',
     'linkOpenTarget',
@@ -2251,7 +2252,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'savedPage',
         labelKey: 'settings_sectionSavedPage',
-        fields: ['savedPageFolderClick'],
+        fields: ['savedPageFolderClick', 'savedPageDeleteButton'],
       },
       {
         id: 'links',

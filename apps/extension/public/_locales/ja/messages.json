@@ -11609,6 +11609,14 @@
         "message": "マネージャーで開く",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "削除ボタン",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "ポップアップとサイドパネルの「保存済み」の行に、このページのブックマークを削除するボタンを追加します。元に戻すこともできます。複数保存されているときは、どれを削除するか選べます。",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "このページがあるほかのフォルダ: $1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."

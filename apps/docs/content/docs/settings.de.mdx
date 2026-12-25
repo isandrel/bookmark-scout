@@ -69,7 +69,7 @@ Siehe [Suche und gespeicherte Suchen](/guides/search).
 | Einstellung | Standard | Wirkung |
 | --- | --- | --- |
 | **Letzte Ordner** | An | Zuletzt verwendete Ordner im Pop-up anzeigen; das Rechtsklickmenü hat seine eigene Einstellung **Letzte Ordner im Menü** |
-| **Max. letzte Ordner** | <SettingDefault path="search.saving.recent_folders_max" /> | Wie viele zuletzt verwendete Ordner angezeigt werden |
+| **Max. letzte Ordner** | <SettingDefault path="search.saving.recent_folders_max" /> | Wie viele zuletzt verwendete Ordner angezeigt werden, höchstens <SettingMax path="search.saving.recent_folders_max" />; eine lange Liste lässt sich scrollen |
 | **Standardname für Ordner** | Neuer Ordner | Der Name, mit dem ein neuer Ordner beginnt |
 
 Siehe [Speichern und ordnen](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Siehe [Speichern und ordnen](/guides/save-and-organize).
 | --- | --- | --- |
 | **Ordner für Schnellspeichern** | Beste Übereinstimmung | Wo <Shortcut id="commands.quick-save" /> die aktuelle Seite speichert: im am besten passenden Ordner, im zuletzt verwendeten Ordner oder in einem gewählten Ordner. Das KI-Kürzel verwendet immer den KI-Vorschlag |
 | **Zielordner** | Nicht gewählt | Der Ordner für **Gewählter Ordner**. Wird er gelöscht, verwendet das Schnellspeichern den zuletzt verwendeten Ordner. Nur auf diesem Gerät gespeichert |
-| **Angebotene andere Ordner** | <SettingDefault path="search.quick_save.alternatives" /> | Wie viele andere Ordner die Schnellspeichern-Benachrichtigung zum Verschieben anbietet |
+| **Angebotene andere Ordner** | <SettingDefault path="search.quick_save.alternatives" /> | Wie viele andere Ordner die Schnellspeichern-Benachrichtigung zum Verschieben anbietet, höchstens <SettingMax path="search.quick_save.alternatives" />; eine lange Liste lässt sich scrollen |
 | **Anzeigedauer der Benachrichtigung** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Wie lange die Schnellspeichern-Benachrichtigung bleibt; zeigt der Zeiger darauf, bleibt sie offen |
 | **Öffnen-Schaltfläche in der Benachrichtigung** | Keine Schaltfläche | Eine Schaltfläche neben **Rückgängig** in der Schnellspeichern-Benachrichtigung, um das Lesezeichen nach dem Speichern zu ändern: **Pop-up öffnen**, **Seitenleiste öffnen** (Chrome und Edge) oder **Im Lesezeichen-Manager zeigen**. Das gespeicherte Lesezeichen bleibt unverändert. In Firefox braucht **Pop-up öffnen** Firefox 149 oder neuer |
 | **Beim Schnellspeichern ein Titelbild speichern** | Aus | Nach dem Schnellspeichern auch ein Titelbild für das Lesezeichen behalten: das eigene Bild der Seite (nur von ihrer Website oder einer erlaubten Website geladen) oder einen Screenshot des Tabs, beim Drücken des Tastenkürzels aufgenommen, ohne Prüfung. Wirkt nur, solange **Titelbilder laden aktivieren** an ist, nie in privaten Fenstern und nie auf Websites unter **Diese Websites nie aufnehmen** oder **Diese Websites nie lesen**. Die Benachrichtigung bietet **Titelbild entfernen**, und **Rückgängig** entfernt es mit dem Lesezeichen. Nur auf diesem Gerät gespeichert. Die nächsten zwei Einstellungen erscheinen, solange sie an ist |
@@ -96,7 +96,7 @@ Darunter zeigt **Tastenkürzel** die Tasten, die jedes Tastenkürzel in Ihrem Br
 | **Rechtsklickmenü** | Aus | **Lesezeichen speichern in...** im Rechtsklickmenü des Browsers anzeigen. In Chrome und Edge fügt das Aktivieren die optionale Berechtigung für das Rechtsklickmenü ohne Nachfrage hinzu |
 | **Menü anzeigen bei** | Links | Wo ein Rechtsklick das Menü zeigt: **Links** (speichert den Link), **Seiten** (speichert die geöffnete Seite) und **Markierter Text** (speichert die Seite, mit der Benennung **Linktext** nach dem markierten Text benannt). Keine davon braucht eine weitere Berechtigung |
 | **Quelle für Lesezeichennamen** | Linktext | Ein per Rechtsklick gespeichertes Lesezeichen nach dem Linktext, dem Seitentitel oder der Link-URL benennen |
-| **Letzte Ordner im Menü** | <SettingDefault path="search.context_menu.recent_max" /> | Wie viele zuletzt verwendete Ordner das Menü zeigt, unabhängig von **Max. letzte Ordner** im Pop-up |
+| **Letzte Ordner im Menü** | <SettingDefault path="search.context_menu.recent_max" /> | Wie viele zuletzt verwendete Ordner das Menü zeigt, unabhängig von **Max. letzte Ordner** im Pop-up, höchstens <SettingMax path="search.context_menu.recent_max" /> |
 
 **Menüeinträge** legt fest, was das Menü anbietet, in dieser Reihenfolge: **Letzte Ordner** (ein Untermenü) und **Lesezeichenleiste**. Haken Sie einen Eintrag an, um ihn anzuzeigen, und ziehen Sie ihn am Griff (oder nutzen Sie das Menü des Griffs), um ihn zu verschieben; **Standard wiederherstellen** zeigt wieder beide in der ursprünglichen Reihenfolge.
 
@@ -194,6 +194,7 @@ Unter der Tabelle ordnen drei Listen das Pop-up und die Seitenleiste. Haken Sie 
 | Einstellung | Standard | Wirkung |
 | --- | --- | --- |
 | **Klick auf einen Ordner im Pfad** | Nichts | Was ein Klick auf einen Ordner in der Zeile **Bereits gespeichert in** unter dem Suchfeld im Pop-up und in der Seitenleiste tut. **Nichts** zeigt den Pfad als reinen Text. **Im Baum zeigen** leert die Suche, öffnet den Ordner und die Ordner darum und scrollt zu ihm. **Im Manager öffnen** öffnet den Ordner in einem neuen Tab. Ein tiefer Pfad zeigt den ersten und die letzten Ordner, die übrigen stehen unter **…**; bei einer in mehreren Ordnern gespeicherten Seite stehen die weiteren unter **+1** |
+| **Löschen-Schaltfläche** | Aus | Fügt am Ende der Zeile **Bereits gespeichert in** eine Schaltfläche hinzu, die das Lesezeichen der Seite löscht, mit Rückfrage, solange **Vor dem Löschen bestätigen** an ist, und mit **Rückgängig**. Ist die Seite mehrfach gespeichert, wählen Sie eine Kopie oder alle |
 
 ### Links [#links]
 

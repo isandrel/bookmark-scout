@@ -12749,6 +12749,14 @@
         "message": "Открыть в диспетчере",
         "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
     },
+    "settings_savedPageDeleteButton": {
+        "message": "Кнопка удаления",
+        "description": "Options > Behavior > Page already saved: switch for a button on the popup's 'Already saved in' line that deletes the page's bookmark"
+    },
+    "settings_savedPageDeleteButtonDesc": {
+        "message": "Добавляет в строку «Уже сохранено в» во всплывающем окне и на боковой панели кнопку, которая удаляет закладку страницы, с возможностью отмены. Если страница сохранена несколько раз, спрашивает, какую копию удалить.",
+        "description": "Description of the Delete Button setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
     "popup_savedPageOtherFolders": {
         "message": "Другие папки с этой страницей: $1",
         "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."

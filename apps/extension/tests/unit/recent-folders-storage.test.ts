@@ -28,7 +28,8 @@ beforeEach(() => {
 
 describe('recent folders storage', () => {
   it('stores up to the maximum configurable limit, most recent first, without duplicates', async () => {
-    for (let index = 0; index < 12; index += 1) {
+    const last = RECENT_FOLDERS_STORAGE_LIMIT + 1;
+    for (let index = 0; index <= last; index += 1) {
       folders.set(String(index), `Folder ${index}`);
       await addRecentFolder(String(index), `Folder ${index}`);
     }
@@ -38,15 +39,10 @@ describe('recent folders storage', () => {
     expect(stored).toHaveLength(RECENT_FOLDERS_STORAGE_LIMIT);
     expect(stored[0].id).toBe('5');
     expect(new Set(stored.map((folder) => folder.id)).size).toBe(stored.length);
-    expect((await getRecentFolders(8)).map((folder) => folder.id)).toEqual([
+    expect((await getRecentFolders(3)).map((folder) => folder.id)).toEqual([
       '5',
-      '11',
-      '10',
-      '9',
-      '8',
-      '7',
-      '6',
-      '4',
+      String(last),
+      String(last - 1),
     ]);
   });
 

@@ -12,7 +12,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BookmarkTreeNode } from '@/types';
 
 /** A bookmark of the current page: its id, its name, and its folder path (the root left out). */
-export type SavedPageBookmark = { id: string; title: string; path: PathFolder[] };
+export type SavedPageBookmark = {
+  id: string;
+  title: string;
+  path: PathFolder[];
+  /** Set when the browser manages the bookmark (a policy), so it cannot be deleted. */
+  unmodifiable?: 'managed' | undefined;
+};
 
 /** A folder path as text, e.g. "Bookmarks bar / Work / Docs". */
 export function folderPathText(path: readonly PathFolder[]): string {
@@ -30,7 +36,9 @@ export function findSavedPageBookmarks(
   const saved: SavedPageBookmark[] = [];
   const visit = (nodes: readonly BookmarkTreeNode[], path: PathFolder[]) => {
     for (const node of nodes) {
-      if (node.url === url) saved.push({ id: node.id, title: node.title, path });
+      if (node.url === url) {
+        saved.push({ id: node.id, title: node.title, path, unmodifiable: node.unmodifiable });
+      }
       if (!node.children) continue;
       const folder = { id: node.id, title: node.title };
       visit(node.children, isBookmarkTreeRoot(node) ? path : [...path, folder]);
@@ -58,6 +66,7 @@ export async function preloadSavedPageBookmarks(): Promise<void> {
         id: node.id,
         title: node.title,
         path: await getBookmarkPathFolders(node.parentId),
+        unmodifiable: node.unmodifiable,
       })),
     );
     savedBeforeTree = { url: page.url, saved };

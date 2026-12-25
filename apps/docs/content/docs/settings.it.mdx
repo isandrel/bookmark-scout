@@ -69,7 +69,7 @@ Vedi [Ricerca e ricerche salvate](/guides/search).
 | Impostazione | Predefinito | Cosa fa |
 | --- | --- | --- |
 | **Cartelle recenti** | Attivo | Mostra le cartelle usate di recente nel popup; il menu contestuale ha il suo **Cartelle recenti nel menu** |
-| **Numero massimo di cartelle recenti** | <SettingDefault path="search.saving.recent_folders_max" /> | Quante cartelle recenti mostrare |
+| **Numero massimo di cartelle recenti** | <SettingDefault path="search.saving.recent_folders_max" /> | Quante cartelle recenti mostrare, fino a <SettingMax path="search.saving.recent_folders_max" />; un elenco lungo scorre |
 | **Nome predefinito cartella** | Nuova cartella | Il nome iniziale di una nuova cartella |
 
 Vedi [Salvare e organizzare](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Vedi [Salvare e organizzare](/guides/save-and-organize).
 | --- | --- | --- |
 | **Cartella del salvataggio rapido** | Migliore corrispondenza | Dove <Shortcut id="commands.quick-save" /> salva la pagina corrente: la cartella più adatta, l'ultima cartella usata o una cartella scelta. La scorciatoia con IA usa sempre il suggerimento dell'IA |
 | **Cartella in cui salvare** | Non scelta | La cartella per **Cartella scelta**. Se viene eliminata, il salvataggio rapido usa l'ultima cartella usata. Salvata solo su questo dispositivo |
-| **Altre cartelle proposte** | <SettingDefault path="search.quick_save.alternatives" /> | In quante altre cartelle la notifica del salvataggio rapido propone di spostare la pagina |
+| **Altre cartelle proposte** | <SettingDefault path="search.quick_save.alternatives" /> | In quante altre cartelle la notifica del salvataggio rapido propone di spostare la pagina, fino a <SettingMax path="search.quick_save.alternatives" />; un elenco lungo scorre |
 | **Durata della notifica** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Quanto resta visibile la notifica del salvataggio rapido prima di chiudersi; se ci passi sopra con il puntatore, resta aperta |
 | **Pulsante Apri nella notifica** | Nessun pulsante | Un pulsante accanto ad **Annulla** nella notifica del salvataggio rapido, per modificare il preferito dopo averlo salvato: **Apri popup**, **Apri riquadro laterale** (Chrome ed Edge) o **Mostra nella gestione preferiti**. Lascia il preferito com’è. In Firefox, **Apri popup** richiede Firefox 149 o versioni successive |
 | **Salva una copertina con il salvataggio rapido** | Disattivato | Dopo un salvataggio rapido, tiene anche una copertina per il segnalibro: l'immagine della pagina (scaricata solo dal suo sito o da un sito che hai permesso) o uno screenshot della scheda, catturato quando premi la scorciatoia, senza revisione. Funziona solo con **Attiva Recupera copertine** attivo, mai nelle finestre private né sui siti in **Non catturare mai questi siti** o **Non leggere mai questi siti**. La notifica offre **Rimuovi copertina**, e **Annulla** la rimuove insieme al segnalibro. Solo su questo dispositivo. Le due impostazioni seguenti compaiono mentre è attivo |
@@ -96,7 +96,7 @@ Sotto di esse, **Scorciatoie da tastiera** mostra i tasti di ogni scorciatoia ne
 | **Menu contestuale** | Disattivato | Mostra **Salva preferito in...** nel menu contestuale del browser. In Chrome ed Edge, attivarlo aggiunge l'autorizzazione facoltativa per il menu contestuale, senza alcuna richiesta |
 | **Mostra il menu su** | Link | Dove il clic destro mostra il menu: **Link** (salva il link), **Pagine** (salva la pagina aperta) e **Testo selezionato** (salva la pagina, con il nome del testo selezionato se usi **Testo del link**). Nessuno richiede altre autorizzazioni |
 | **Origine del nome del preferito** | Testo del link | Assegna a un preferito salvato dal menu contestuale il testo del link, il titolo della pagina o l'URL del link |
-| **Cartelle recenti nel menu** | <SettingDefault path="search.context_menu.recent_max" /> | Quante cartelle recenti elenca il menu, indipendentemente dal **Numero massimo di cartelle recenti** del popup |
+| **Cartelle recenti nel menu** | <SettingDefault path="search.context_menu.recent_max" /> | Quante cartelle recenti elenca il menu, indipendentemente dal **Numero massimo di cartelle recenti** del popup, fino a <SettingMax path="search.context_menu.recent_max" /> |
 
 **Voci del menu** sceglie cosa offre il menu, in ordine: **Cartelle recenti** (un sottomenu) e **Barra dei preferiti**. Seleziona una voce per mostrarla e trascinala dalla maniglia (o usa il menu della maniglia) per spostarla; **Ripristina predefiniti** le mostra di nuovo entrambe nell’ordine iniziale.
 
@@ -194,6 +194,7 @@ Sotto la tabella, tre elenchi organizzano il popup e il riquadro laterale. Selez
 | Impostazione | Predefinito | Cosa fa |
 | --- | --- | --- |
 | **Clic su una cartella del percorso** | Niente | Cosa fa un clic su una cartella della riga **Già salvata in**, sotto la casella di ricerca del popup e del pannello laterale. **Niente** mostra il percorso come testo. **Mostrala nell'albero** cancella la ricerca, apre la cartella e quelle che la contengono e scorre fino a essa. **Aprila nella gestione preferiti** apre la cartella in una nuova scheda. Un percorso profondo mostra la prima cartella e le ultime, con le altre sotto **…**, e una pagina salvata in più cartelle elenca le altre sotto **+1** |
+| **Pulsante Elimina** | Disattivato | Aggiunge alla fine della riga **Già salvata in** un pulsante che elimina il segnalibro della pagina, chiedendo conferma finché **Conferma prima di eliminare** è attivo, con **Annulla**. Se la pagina è salvata più volte, chiede quale copia eliminare, o tutte |
 
 ### Link [#links]
 

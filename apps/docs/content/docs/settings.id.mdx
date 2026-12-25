@@ -69,7 +69,7 @@ Lihat [Penelusuran dan penelusuran tersimpan](/guides/search).
 | Setelan | Default | Fungsinya |
 | --- | --- | --- |
 | **Folder Terbaru** | Aktif | Tampilkan folder yang baru-baru ini digunakan di popup; menu klik kanan memiliki **Folder Terbaru di Menu** sendiri |
-| **Maks Folder Terbaru** | <SettingDefault path="search.saving.recent_folders_max" /> | Berapa banyak folder terbaru yang ditampilkan |
+| **Maks Folder Terbaru** | <SettingDefault path="search.saving.recent_folders_max" /> | Berapa banyak folder terbaru yang ditampilkan, paling banyak <SettingMax path="search.saving.recent_folders_max" />; daftar yang panjang dapat digulir |
 | **Nama Folder Default** | Folder Baru | Nama awal folder baru |
 
 Lihat [Menyimpan dan mengatur](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Lihat [Menyimpan dan mengatur](/guides/save-and-organize).
 | --- | --- | --- |
 | **Folder Simpan Cepat** | Paling cocok | Tempat <Shortcut id="commands.quick-save" /> menyimpan halaman saat ini: folder yang paling cocok dengannya, folder yang terakhir digunakan, atau folder pilihan. Pintasan AI selalu memakai saran AI |
 | **Folder Tujuan** | Belum dipilih | Folder untuk **Folder pilihan**. Jika folder itu dihapus, simpan cepat memakai folder yang terakhir digunakan. Hanya disimpan di perangkat ini |
-| **Folder Lain yang Ditawarkan** | <SettingDefault path="search.quick_save.alternatives" /> | Berapa banyak folder lain yang ditawarkan notifikasi simpan cepat sebagai tujuan pemindahan halaman |
+| **Folder Lain yang Ditawarkan** | <SettingDefault path="search.quick_save.alternatives" /> | Berapa banyak folder lain yang ditawarkan notifikasi simpan cepat sebagai tujuan pemindahan halaman, paling banyak <SettingMax path="search.quick_save.alternatives" />; daftar yang panjang dapat digulir |
 | **Durasi Notifikasi** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Berapa lama notifikasi simpan cepat tetap tampil sebelum tertutup; mengarahkan pointer ke notifikasi membuatnya tetap terbuka |
 | **Tombol Buka di Notifikasi** | Tanpa tombol | Tombol di samping **Urungkan** pada notifikasi simpan cepat, untuk mengubah bookmark setelah disimpan: **Buka popup**, **Buka panel samping** (Chrome dan Edge), atau **Tampilkan di pengelola bookmark**. Bookmark yang tersimpan tidak berubah. Di Firefox, **Buka popup** memerlukan Firefox 149 atau yang lebih baru |
 | **Simpan Sampul dengan Simpan Cepat** | Nonaktif | Setelah simpan cepat, simpan juga sampul untuk bookmark: gambar milik halaman (diunduh hanya dari situsnya atau situs yang Anda izinkan) atau tangkapan layar tab, diambil saat Anda menekan pintasan, tanpa ditinjau. Hanya berfungsi saat **Aktifkan Ambil Sampul** aktif, tidak pernah di jendela pribadi atau di situs dalam **Jangan Pernah Tangkap Situs Ini** atau **Jangan Pernah Baca Situs Ini**. Notifikasi menawarkan **Hapus sampul**, dan **Urungkan** menghapusnya bersama bookmark. Hanya disimpan di perangkat ini. Dua pengaturan berikut tampil saat ini aktif |
@@ -96,7 +96,7 @@ Di bawahnya, **Pintasan keyboard** menampilkan tombol setiap pintasan di browser
 | **Menu Klik Kanan** | Nonaktif | Tampilkan **Simpan bookmark ke...** di menu klik kanan browser. Di Chrome dan Edge, mengaktifkannya menambahkan izin opsional menu klik kanan, tanpa permintaan izin |
 | **Tampilkan Menu Pada** | Link | Tempat menu muncul saat klik kanan: **Link** (menyimpan link), **Halaman** (menyimpan halaman yang sedang dibuka), dan **Teks yang dipilih** (menyimpan halaman, dengan nama dari teks yang dipilih saat penamaan **Teks link**). Tidak ada yang memerlukan izin lain |
 | **Sumber Nama Bookmark** | Teks link | Beri nama bookmark yang disimpan lewat klik kanan sesuai teks link, judul halaman, atau URL link |
-| **Folder Terbaru di Menu** | <SettingDefault path="search.context_menu.recent_max" /> | Jumlah folder terbaru yang ditampilkan menu, terpisah dari **Maks Folder Terbaru** di popup |
+| **Folder Terbaru di Menu** | <SettingDefault path="search.context_menu.recent_max" /> | Jumlah folder terbaru yang ditampilkan menu, terpisah dari **Maks Folder Terbaru** di popup, paling banyak <SettingMax path="search.context_menu.recent_max" /> |
 
 **Entri menu** memilih apa yang ditawarkan menu, sesuai urutan: **Folder Terbaru** (submenu) dan **Bilah bookmark**. Centang entri untuk menampilkannya dan seret pegangannya (atau gunakan menu pegangan) untuk memindahkannya; **Pulihkan default** menampilkan keduanya lagi dalam urutan awal.
 
@@ -194,6 +194,7 @@ Di bawah tabel, tiga daftar mengatur popup dan panel samping. Centang item untuk
 | Setelan | Default | Fungsinya |
 | --- | --- | --- |
 | **Klik Folder di Jalur** | Tidak ada | Yang terjadi saat folder di baris **Sudah disimpan di**, di bawah kotak penelusuran popup dan panel samping, diklik. **Tidak ada** menampilkan jalur sebagai teks biasa. **Tampilkan di pohon** menghapus penelusuran, membuka folder itu dan folder di sekitarnya, lalu menggulir ke sana. **Buka di pengelola** membuka folder di tab baru. Jalur yang dalam menampilkan folder pertama dan terakhir, sisanya ada di **…**, dan halaman yang disimpan di beberapa folder mencantumkan folder lainnya di **+1** |
+| **Tombol Hapus** | Nonaktif | Menambahkan tombol di ujung baris **Sudah disimpan di** yang menghapus bookmark halaman ini, dengan konfirmasi selama **Konfirmasi Sebelum Menghapus** aktif, dan dengan **Urungkan**. Jika halaman disimpan lebih dari sekali, Anda memilih salinan yang dihapus, atau semuanya |
 
 ### Link [#links]
 
