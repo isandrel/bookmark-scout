@@ -1,4 +1,4 @@
-import { readSettingDefault } from "@bookmark-scout/config";
+import { readSettingDefault, readSettingMax } from "@bookmark-scout/config";
 import { DEFAULT_LOCALE } from "@/lib/i18n";
 
 /** Milliseconds in a second, for defaults written in milliseconds and shown in seconds. */
@@ -69,4 +69,20 @@ export function SettingDefault({
     );
   }
   return <>{settingDefaultText(path, locale, seconds, percent)}</>;
+}
+
+/** The largest value of a number setting as text in the page's language. */
+export function settingMaxText(path: string, locale: string): string {
+  return new Intl.NumberFormat(locale).format(readSettingMax(path));
+}
+
+/** The largest value a number setting takes (`<SettingMax path="..." />`), read as its default is. */
+export function SettingMax({
+  path,
+  locale = DEFAULT_LOCALE,
+}: {
+  path: string;
+  locale?: string;
+}) {
+  return <>{settingMaxText(path, locale)}</>;
 }

@@ -111,7 +111,11 @@ export function QuickSaveResultPanel() {
         </Button>
       </div>
       {(view.actions.length > 0 || view.alternatives.length > 0) && (
-        <div className="flex flex-wrap items-center gap-1.5 pl-6">
+        // Many folders scroll here; the padding is room for the focus ring, which that would cut off.
+        <div
+          className="-m-1 flex flex-wrap items-center gap-1.5 overflow-y-auto p-1 pl-7"
+          style={{ maxHeight: `${FOLDER_CHIPS_MAX_HEIGHT_FRACTION * PERCENT}vh` }}
+        >
           {view.actions.map((action) => (
             <Button
               key={action.id}

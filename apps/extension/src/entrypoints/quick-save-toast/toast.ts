@@ -162,7 +162,12 @@ button:disabled { cursor: default; opacity: 0.6; }
 }
 .action:hover { background: var(--sunken); }
 .action[data-primary] { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
-.alternatives { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-inline-start: 26px; }
+/* A long list scrolls, so the notification stays inside the window; the padding is room for the
+   focus ring, which scrolling would cut off. */
+.alternatives {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px; padding: 4px;
+  padding-inline-start: 30px; max-height: 40vh; overflow-y: auto; overscroll-behavior: contain;
+}
 .alternatives-label { color: var(--ink-soft); font-size: 12px; margin-inline-end: 2px; }
 .chip {
   max-width: 100%; height: 24px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9999px;

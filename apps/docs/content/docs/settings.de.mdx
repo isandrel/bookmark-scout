@@ -69,7 +69,7 @@ Siehe [Suche und gespeicherte Suchen](/guides/search).
 | Einstellung | Standard | Wirkung |
 | --- | --- | --- |
 | **Letzte Ordner** | An | Zuletzt verwendete Ordner im Pop-up anzeigen; das Rechtsklickmenü hat seine eigene Einstellung **Letzte Ordner im Menü** |
-| **Max. letzte Ordner** | <SettingDefault path="search.saving.recent_folders_max" /> | Wie viele zuletzt verwendete Ordner angezeigt werden |
+| **Max. letzte Ordner** | <SettingDefault path="search.saving.recent_folders_max" /> | Wie viele zuletzt verwendete Ordner angezeigt werden, höchstens <SettingMax path="search.saving.recent_folders_max" />; eine lange Liste lässt sich scrollen |
 | **Standardname für Ordner** | Neuer Ordner | Der Name, mit dem ein neuer Ordner beginnt |
 
 Siehe [Speichern und ordnen](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Siehe [Speichern und ordnen](/guides/save-and-organize).
 | --- | --- | --- |
 | **Ordner für Schnellspeichern** | Beste Übereinstimmung | Wo <Shortcut id="commands.quick-save" /> die aktuelle Seite speichert: im am besten passenden Ordner, im zuletzt verwendeten Ordner oder in einem gewählten Ordner. Das KI-Kürzel verwendet immer den KI-Vorschlag |
 | **Zielordner** | Nicht gewählt | Der Ordner für **Gewählter Ordner**. Wird er gelöscht, verwendet das Schnellspeichern den zuletzt verwendeten Ordner. Nur auf diesem Gerät gespeichert |
-| **Angebotene andere Ordner** | <SettingDefault path="search.quick_save.alternatives" /> | Wie viele andere Ordner die Schnellspeichern-Benachrichtigung zum Verschieben anbietet |
+| **Angebotene andere Ordner** | <SettingDefault path="search.quick_save.alternatives" /> | Wie viele andere Ordner die Schnellspeichern-Benachrichtigung zum Verschieben anbietet, höchstens <SettingMax path="search.quick_save.alternatives" />; eine lange Liste lässt sich scrollen |
 | **Anzeigedauer der Benachrichtigung** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Wie lange die Schnellspeichern-Benachrichtigung bleibt; zeigt der Zeiger darauf, bleibt sie offen |
 | **Beim Schnellspeichern ein Titelbild speichern** | Aus | Nach dem Schnellspeichern auch ein Titelbild für das Lesezeichen behalten: das eigene Bild der Seite (nur von ihrer Website oder einer erlaubten Website geladen) oder einen Screenshot des Tabs, beim Drücken des Tastenkürzels aufgenommen, ohne Prüfung. Wirkt nur, solange **Titelbilder laden aktivieren** an ist, nie in privaten Fenstern und nie auf Websites unter **Diese Websites nie aufnehmen** oder **Diese Websites nie lesen**. Die Benachrichtigung bietet **Titelbild entfernen**, und **Rückgängig** entfernt es mit dem Lesezeichen. Nur auf diesem Gerät gespeichert. Die nächsten zwei Einstellungen erscheinen, solange sie an ist |
 | **Titelbildquelle beim Schnellspeichern** | Wie Titelbildquelle | Welches Titelbild das Schnellspeichern behält: die Reihenfolge von [Titelbildquelle](#fetch-covers) oder eine ihrer Möglichkeiten nur für das Schnellspeichern |
@@ -95,7 +95,7 @@ Darunter zeigt **Tastenkürzel** die Tasten, die jedes Tastenkürzel in Ihrem Br
 | **Rechtsklickmenü** | Aus | **Lesezeichen speichern in...** im Rechtsklickmenü des Browsers anzeigen. In Chrome und Edge fügt das Aktivieren die optionale Berechtigung für das Rechtsklickmenü ohne Nachfrage hinzu |
 | **Menü anzeigen bei** | Links | Wo ein Rechtsklick das Menü zeigt: **Links** (speichert den Link), **Seiten** (speichert die geöffnete Seite) und **Markierter Text** (speichert die Seite, mit der Benennung **Linktext** nach dem markierten Text benannt). Keine davon braucht eine weitere Berechtigung |
 | **Quelle für Lesezeichennamen** | Linktext | Ein per Rechtsklick gespeichertes Lesezeichen nach dem Linktext, dem Seitentitel oder der Link-URL benennen |
-| **Letzte Ordner im Menü** | <SettingDefault path="search.context_menu.recent_max" /> | Wie viele zuletzt verwendete Ordner das Menü zeigt, unabhängig von **Max. letzte Ordner** im Pop-up |
+| **Letzte Ordner im Menü** | <SettingDefault path="search.context_menu.recent_max" /> | Wie viele zuletzt verwendete Ordner das Menü zeigt, unabhängig von **Max. letzte Ordner** im Pop-up, höchstens <SettingMax path="search.context_menu.recent_max" /> |
 
 **Menüeinträge** legt fest, was das Menü anbietet, in dieser Reihenfolge: **Letzte Ordner** (ein Untermenü) und **Lesezeichenleiste**. Haken Sie einen Eintrag an, um ihn anzuzeigen, und ziehen Sie ihn am Griff (oder nutzen Sie das Menü des Griffs), um ihn zu verschieben; **Standard wiederherstellen** zeigt wieder beide in der ursprünglichen Reihenfolge.
 

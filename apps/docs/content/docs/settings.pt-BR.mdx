@@ -69,7 +69,7 @@ Consulte [Pesquisa e pesquisas salvas](/guides/search).
 | Configuração | Padrão | O que faz |
 | --- | --- | --- |
 | **Pastas recentes** | Ativado | Mostra as pastas usadas recentemente no pop-up; o menu do botão direito tem o próprio **Pastas recentes no menu** |
-| **Máximo de pastas recentes** | <SettingDefault path="search.saving.recent_folders_max" /> | Quantas pastas recentes mostrar |
+| **Máximo de pastas recentes** | <SettingDefault path="search.saving.recent_folders_max" /> | Quantas pastas recentes mostrar, até <SettingMax path="search.saving.recent_folders_max" />; uma lista longa rola |
 | **Nome padrão da pasta** | Nova pasta | O nome inicial de uma nova pasta |
 
 Consulte [Salvar e organizar](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Consulte [Salvar e organizar](/guides/save-and-organize).
 | --- | --- | --- |
 | **Pasta de salvamento rápido** | Melhor correspondência | Onde <Shortcut id="commands.quick-save" /> salva a página atual: na pasta que melhor corresponde a ela, na última pasta usada ou em uma pasta escolhida. O atalho de IA sempre usa a sugestão da IA |
 | **Pasta de destino** | Não escolhida | A pasta usada com **Pasta escolhida**. Se ela for excluída, o salvamento rápido usa a última pasta usada. Salva apenas neste dispositivo |
-| **Outras pastas oferecidas** | <SettingDefault path="search.quick_save.alternatives" /> | Quantas outras pastas a notificação do salvamento rápido oferece para mover a página |
+| **Outras pastas oferecidas** | <SettingDefault path="search.quick_save.alternatives" /> | Quantas outras pastas a notificação do salvamento rápido oferece para mover a página, até <SettingMax path="search.quick_save.alternatives" />; uma lista longa rola |
 | **Duração da notificação** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Quanto tempo a notificação do salvamento rápido fica antes de fechar; apontar para ela a mantém aberta |
 | **Salvar uma capa com o salvamento rápido** | Desativado | Depois de um salvamento rápido, guarda também uma capa para o favorito: a imagem da própria página (baixada só do site dela ou de um site que você permitiu) ou uma captura da guia, feita quando você pressiona o atalho, sem revisão. Só funciona com **Ativar Buscar capas** ativado, nunca em janelas privadas nem em sites de **Nunca capturar estes sites** ou **Nunca ler estes sites**. A notificação oferece **Remover capa**, e **Desfazer** a remove junto com o favorito. Fica só neste dispositivo. As duas configurações seguintes aparecem enquanto está ativado |
 | **Origem da capa do salvamento rápido** | Igual a Origem da capa | Qual capa o salvamento rápido guarda: a ordem de [Origem da capa](#fetch-covers), ou uma das opções dela só para o salvamento rápido |
@@ -95,7 +95,7 @@ Abaixo delas, **Atalhos de teclado** mostra as teclas de cada atalho no seu nave
 | **Menu do botão direito** | Desativado | Mostra **Salvar favorito em...** no menu de clique com o botão direito do navegador. No Chrome e no Edge, ao ativar, a permissão opcional do menu de clique com o botão direito é adicionada sem nenhum aviso |
 | **Mostrar o menu em** | Links | Onde o clique com o botão direito mostra o menu: **Links** (salva o link), **Páginas** (salva a página aberta) e **Texto selecionado** (salva a página, com o texto selecionado como nome na nomeação **Texto do link**). Nenhum precisa de outra permissão |
 | **Origem do nome do favorito** | Texto do link | Dá a um favorito salvo pelo menu de clique com o botão direito o nome do texto do link, do título da página ou do URL do link |
-| **Pastas recentes no menu** | <SettingDefault path="search.context_menu.recent_max" /> | Quantas pastas recentes o menu lista, à parte do **Máximo de pastas recentes** do pop-up |
+| **Pastas recentes no menu** | <SettingDefault path="search.context_menu.recent_max" /> | Quantas pastas recentes o menu lista, à parte do **Máximo de pastas recentes** do pop-up, até <SettingMax path="search.context_menu.recent_max" /> |
 
 **Itens do menu** escolhe o que o menu oferece, nesta ordem: **Pastas recentes** (um submenu) e **Barra de favoritos**. Marque um item para mostrá-lo e arraste-o pela alça (ou use o menu da alça) para movê-lo; **Restaurar padrões** mostra os dois de novo na ordem inicial.
 
