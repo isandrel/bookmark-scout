@@ -37,6 +37,7 @@ function createPopupHost(overrides: Partial<ActionPopupHost> = {}): ActionPopupH
     isSaving: () => false,
     addBookmark: vi.fn(),
     addFolder: vi.fn(),
+    rename: vi.fn(),
     requestDeletion: vi.fn(),
     openableUrls: (node) =>
       node.children
@@ -88,18 +89,22 @@ describe('popup row actions', () => {
     expect(getSettingScope('popupFolderMenu')).toBe('lists');
   });
 
-  it('show today’s buttons by default: Delete on a bookmark, four on a folder, the rest in ⋯', () => {
+  it('show these buttons by default: Rename and Delete on a bookmark, five on a folder, the rest in ⋯', () => {
     const host = createPopupHost();
     expect(getPopupRowActions('bookmark', [], bookmark, host)).toEqual({
-      buttons: ['delete'],
+      buttons: ['edit', 'delete'],
       more: [['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
-      all: [['delete'], ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
+      all: [
+        ['edit', 'delete'],
+        ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow'],
+      ],
     });
     const folderActions = getPopupRowActions('folder', [], folder, host);
     expect(folderActions.buttons).toEqual([
       'expandSubfolders',
       'addBookmark',
       'addFolder',
+      'edit',
       'delete',
     ]);
     expect(folderActions.more).toEqual([
@@ -115,24 +120,32 @@ describe('popup row actions', () => {
       more: [],
       all: [['addBookmark', 'addFolder']],
     });
-    // A Firefox separator opens nothing.
+    // A Firefox separator opens nothing and has no name to change.
     const separator: BookmarkTreeNode = { ...bookmark, url: undefined, type: 'separator' };
-    expect(getPopupRowActions('bookmark', [], separator, createPopupHost()).more).toEqual([]);
+    expect(getPopupRowActions('bookmark', [], separator, createPopupHost()).all).toEqual([
+      ['delete'],
+    ]);
   });
 
   it('hide and reorder actions as the user arranged them, the first ones as buttons', () => {
     const host = createPopupHost();
     const actions = getPopupRowActions(
       'bookmark',
-      ['openInNewWindow', 'openInNewTab', 'delete', '!openInPrivateWindow'],
+      ['openInNewWindow', 'openInNewTab', 'delete', '!edit', '!openInPrivateWindow'],
       bookmark,
       host,
     );
     // Order within a group follows the setting; groups keep their configured order.
     expect(actions.all).toEqual([['delete'], ['openInNewWindow', 'openInNewTab']]);
-    expect(actions.buttons).toEqual(['delete']);
-    // Hiding Delete makes the next action the button.
-    const onlyNewTab = ['openInNewTab', '!delete', '!openInNewWindow', '!openInPrivateWindow'];
+    expect(actions.buttons).toEqual(['delete', 'openInNewWindow']);
+    // Hiding Rename and Delete makes the next action the button.
+    const onlyNewTab = [
+      'openInNewTab',
+      '!edit',
+      '!delete',
+      '!openInNewWindow',
+      '!openInPrivateWindow',
+    ];
     expect(getPopupRowActions('bookmark', onlyNewTab, bookmark, host)).toEqual({
       buttons: ['openInNewTab'],
       more: [],
@@ -140,7 +153,7 @@ describe('popup row actions', () => {
     });
     // An action the setting does not name was added since it was saved: it shows, in its place.
     expect(getPopupRowActions('bookmark', ['openInNewTab', '!delete'], bookmark, host).all).toEqual(
-      [['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
+      [['edit'], ['openInNewTab', 'openInNewWindow', 'openInPrivateWindow']],
     );
   });
 
@@ -160,6 +173,9 @@ describe('popup row actions', () => {
     expect(host.open).toHaveBeenLastCalledWith(bookmark, 'tabs');
     getAction('delete').popupMenu?.run(bookmark, host);
     expect(host.requestDeletion).toHaveBeenCalledWith(bookmark);
+    expect(getPopupMenuLabel('edit', bookmark, host)).toBe('Rename');
+    getAction('edit').popupMenu?.run(bookmark, host);
+    expect(host.rename).toHaveBeenCalledWith(bookmark);
     getAction('addFolder').popupMenu?.run(folder, host);
     expect(host.addFolder).toHaveBeenCalledWith(folder);
     getAction('expandSubfolders').popupMenu?.run(folder, host);

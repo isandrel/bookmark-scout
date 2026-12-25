@@ -499,6 +499,10 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       'a saved page is renamed on Enter with Undo, F2 opens the field, and clicking away keeps the name',
     ),
     e2e(SAVE_TITLE, 'set to rename on blur, clicking away renames the saved page'),
+    e2e(
+      'popup-rename.spec.ts',
+      'clicking away from a row’s name puts it back, or renames when Rename a Saved Page says so',
+    ),
   ]),
   saveTitleDuplicateSave: tested(POPUP, [
     unit(

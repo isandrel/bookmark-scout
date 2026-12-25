@@ -14,9 +14,6 @@ import type { BookmarkTreeNode } from '@/types';
 /** A bookmark of the current page: its id, its name, and its folder path (the root left out). */
 export type SavedPageBookmark = { id: string; title: string; path: string[] };
 
-/** How an edit of the name ended: Enter or the check button, or focus leaving the field. */
-export type SaveTitleCommitReason = 'confirm' | 'blur';
-
 /** Every bookmark of `url`, in tree order, with its folder path, outermost folder first. */
 export function findSavedPageBookmarks(
   tree: readonly BookmarkTreeNode[],
@@ -90,16 +87,36 @@ export function toastWithChangeUndo(
   });
 }
 
-/** Renames `targets` to `title` and says so in a toast with Undo. */
-async function renameWithUndo(targets: readonly SavedPageBookmark[], title: string) {
-  const result = await renameBookmarks(targets, title);
+/** What a rename says for a bookmark and for a folder. */
+const RENAME_TOASTS = {
+  bookmark: { done: 'toast_bookmarkRenamed', failed: 'toast_errorRenamingBookmark' },
+  folder: { done: 'toast_folderRenamed', failed: 'toast_errorRenamingFolder' },
+} as const satisfies Record<string, { done: MessageKey; failed: MessageKey }>;
+
+/**
+ * Renames `targets` to `title` and says so in a toast with Undo; a failure in a toast too. Each
+ * target's `path` ends with the folder it is in, which the toast names.
+ */
+export async function renameWithUndo(
+  targets: readonly SavedPageBookmark[],
+  title: string,
+  kind: keyof typeof RENAME_TOASTS = 'bookmark',
+): Promise<void> {
+  const messages = RENAME_TOASTS[kind];
+  let result: BookmarkChangesResult;
+  try {
+    result = await renameBookmarks(targets, title);
+  } catch (error) {
+    toast.error({ title: t(messages.failed), description: getErrorMessage(error) });
+    return;
+  }
   if (result.applied === 0) {
-    toast.error({ title: t('toast_errorRenamingBookmark'), description: t('toast_undoChanged') });
+    toast.error({ title: t(messages.failed), description: t('toast_undoChanged') });
     return;
   }
   const quoted = await quoteToastItemTitle(title);
   toastWithChangeUndo(
-    t('toast_bookmarkRenamed'),
+    t(messages.done),
     result.applied > 1
       ? t('toast_bookmarksRenamedDesc', [String(result.applied), quoted])
       : t('toast_bookmarkRenamedDesc', [
@@ -144,7 +161,7 @@ export function useSaveTitle(folders: readonly BookmarkTreeNode[]) {
   );
 
   const commit = useCallback(
-    async (text: string, reason: SaveTitleCommitReason) => {
+    async (text: string, reason: TitleCommitReason) => {
       setEditing(false);
       const next = text.trim();
       // An empty name puts the default back; nothing is ever saved without a name.
@@ -155,14 +172,7 @@ export function useSaveTitle(folders: readonly BookmarkTreeNode[]) {
       setDraft(null);
       if (reason === 'blur' && renameCommit === 'explicit') return;
       if (!next || next === shown.title) return;
-      try {
-        await renameWithUndo(renameTargets, next);
-      } catch (error) {
-        toast.error({
-          title: t('toast_errorRenamingBookmark'),
-          description: getErrorMessage(error),
-        });
-      }
+      await renameWithUndo(renameTargets, next);
     },
     [defaultTitle, renameCommit, renameTargets, shown],
   );

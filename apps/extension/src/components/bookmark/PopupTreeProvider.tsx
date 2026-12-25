@@ -19,6 +19,14 @@ export type PopupTreeProps = {
   onAddFolder: (folderId: string) => void;
   onDeleteFolder: (node: BookmarkTreeNode) => void;
   onDeleteBookmark: (node: BookmarkTreeNode) => void;
+  /** The bookmark or folder whose row shows a name field (`RenameRow`), if any. */
+  renamingId: string | null;
+  onRename: (node: BookmarkTreeNode) => void;
+  /** The row's field closed: with its text on Enter, the check button, or blur, else cancelled. */
+  onRenameEnd: (
+    node: BookmarkTreeNode,
+    result: { text: string; reason: TitleCommitReason } | null,
+  ) => void;
   onCreateFolder: () => void;
   onCancelCreateFolder: () => void;
   onNewFolderNameChange: (name: string) => void;
@@ -108,7 +116,7 @@ export function PopupTreeProvider({
   }, [folders]);
   const { addingToFolderIds, onAddBookmark, onAddFolder, onDeleteBookmark, onDeleteFolder } =
     actions;
-  const { onToggleExpandAllChildren } = actions;
+  const { onRename, onToggleExpandAllChildren } = actions;
   const actionHost = useMemo<ActionPopupHost>(() => {
     const expanded = new Set(expandedIds);
     const isFolder = (node: BookmarkTreeNode) => node.children !== undefined;
@@ -135,6 +143,7 @@ export function PopupTreeProvider({
       isSaving: (folder) => addingToFolderIds.includes(folder.id),
       addBookmark: (folder) => onAddBookmark(folder.id),
       addFolder: (folder) => onAddFolder(folder.id),
+      rename: onRename,
       requestDeletion: (node) => (isFolder(node) ? onDeleteFolder(node) : onDeleteBookmark(node)),
       openableUrls,
       open: (node, target) => onOpen(openableUrls(node), target),
@@ -150,6 +159,7 @@ export function PopupTreeProvider({
     onDeleteBookmark,
     onDeleteFolder,
     onOpen,
+    onRename,
     onToggleExpandAllChildren,
     privateWindowsAllowed,
   ]);

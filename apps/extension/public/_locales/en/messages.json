@@ -11701,6 +11701,10 @@
         "message": "Bookmark Renamed",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "Folder Renamed",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "Now \"$title$\" in \"$folder$\"",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11732,6 +11736,10 @@
     "toast_errorRenamingBookmark": {
         "message": "Couldn't Rename the Bookmark",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "Couldn't Rename the Folder",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "Edit the name of the page to save",
@@ -11774,7 +11782,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "When the edited name renames the bookmark. Every rename shows Undo.",
+        "message": "When the edited name renames the bookmark, also with Rename on a row. Every rename shows Undo.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

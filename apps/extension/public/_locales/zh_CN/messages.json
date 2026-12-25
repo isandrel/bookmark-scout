@@ -11215,6 +11215,10 @@
         "message": "书签已改名",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "文件夹已改名",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "“$folder$”中的书签已改名为“$title$”",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11246,6 +11250,10 @@
     "toast_errorRenamingBookmark": {
         "message": "无法给书签改名",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "无法给文件夹改名",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "编辑要保存页面的名称",
@@ -11288,7 +11296,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "修改后的名称什么时候生效为书签改名。每次改名都会提供撤消。",
+        "message": "修改后的名称什么时候生效为书签改名，也适用于树中各行的“重命名”。每次改名都会提供撤消。",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

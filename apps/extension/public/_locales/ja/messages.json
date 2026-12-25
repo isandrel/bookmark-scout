@@ -11609,6 +11609,10 @@
         "message": "ブックマークの名前を変更しました",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "フォルダの名前を変更しました",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "「$folder$」内の名前を「$title$」にしました",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11640,6 +11644,10 @@
     "toast_errorRenamingBookmark": {
         "message": "ブックマークの名前を変更できませんでした",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "フォルダの名前を変更できませんでした",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "保存するページの名前を編集",
@@ -11682,7 +11690,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "編集した名前でブックマークの名前を変えるタイミング。名前を変えるたびに「元に戻す」が表示されます。",
+        "message": "編集した名前でブックマークの名前を変えるタイミング。行の「名前を変更」にも適用されます。名前を変えるたびに「元に戻す」が表示されます。",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

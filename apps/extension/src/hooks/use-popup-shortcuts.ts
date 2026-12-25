@@ -323,8 +323,12 @@ export function usePopupTreeKeys({
           else focusTreeRow(tree?.parentIdOf(treeId));
           break;
         case 'activate':
-          // Bookmark links open natively.
-          if (!isFolder || !folderId) break;
+          // Bookmark links open natively, once per press: focus returns to a renamed row while the
+          // Enter that saved its name may still be held.
+          if (!isFolder || !folderId) {
+            if (event.repeat) event.preventDefault();
+            break;
+          }
           event.preventDefault();
           // A held Enter repeats keydown; one press saves or toggles once.
           if (event.repeat) break;

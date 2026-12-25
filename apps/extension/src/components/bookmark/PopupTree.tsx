@@ -23,8 +23,11 @@ import type { BookmarkTreeNode } from '@/types';
 
 /** Moves focus through rows by id, rendered or not. */
 export type PopupTreeHandle = {
-  /** Scrolls the row into view and focuses it once it is rendered. */
-  focusRow: (id: string) => void;
+  /**
+   * Scrolls the row into view and focuses it once it is rendered; `quiet` leaves its hover card
+   * closed, for focus that only comes back to the row.
+   */
+  focusRow: (id: string, options?: { quiet?: boolean }) => void;
   /**
    * Scrolls the row to the middle of the tree without focusing it; `flash` highlights it once it
    * is rendered, fading out (`located_flash_ms`).
@@ -83,14 +86,21 @@ export function PopupTree({
   const { value: density } = useSetting('treeDensity');
   const metrics = popupTreeDensity(density);
 
-  // The focused row stays rendered while it scrolls out of view, so focus is never lost.
+  // The focused row, and the one being renamed, stay rendered while they scroll out of view, so
+  // neither focus nor typed text is lost.
+  const { fullNode, renamingId } = usePopupTree();
+  const renamingIndex = renamingId === null ? undefined : indexById.get(renamingId);
   const focusedIndexRef = useRef<number | null>(null);
-  const rangeExtractor = useCallback((range: Range) => {
-    const indexes = defaultRangeExtractor(range);
-    const focused = focusedIndexRef.current;
-    if (focused === null || focused >= range.count || indexes.includes(focused)) return indexes;
-    return [...indexes, focused].sort((a, b) => a - b);
-  }, []);
+  const rangeExtractor = useCallback(
+    (range: Range) => {
+      const indexes = new Set(defaultRangeExtractor(range));
+      for (const kept of [focusedIndexRef.current, renamingIndex]) {
+        if (typeof kept === 'number' && kept < range.count) indexes.add(kept);
+      }
+      return [...indexes].sort((a, b) => a - b);
+    },
+    [renamingIndex],
+  );
 
   const virtualizer = useVirtualizer({
     count: rows.length,
@@ -104,7 +114,7 @@ export function PopupTree({
   });
 
   const treeRef = useRef<HTMLDivElement>(null);
-  const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
+  const [pendingFocus, setPendingFocus] = useState<{ id: string; quiet: boolean } | null>(null);
   const [pendingFlashId, setPendingFlashId] = useState<string | null>(null);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -112,7 +122,6 @@ export function PopupTree({
   // so a search result shows its folder too.
   const { value: hoverDetails } = useSetting('showHoverDetails');
   const hoverCard = useHoverCard(hoverDetails);
-  const { fullNode } = usePopupTree();
   const resolveHoverBookmark = (id: string): HoverCardBookmark | undefined => {
     const node = fullNode(id);
     if (!node?.url) return undefined;
@@ -143,13 +152,14 @@ export function PopupTree({
 
   // Focus a row asked for by the keyboard once the virtualizer has rendered it.
   useEffect(() => {
-    if (pendingFocusId === null) return;
+    if (pendingFocus === null) return;
     const element = treeRef.current?.querySelector<HTMLElement>(
-      `[${POPUP_TREE_ROW_ID_ATTRIBUTE}="${CSS.escape(pendingFocusId)}"]`,
+      `[${POPUP_TREE_ROW_ID_ATTRIBUTE}="${CSS.escape(pendingFocus.id)}"]`,
     );
     if (!element) return;
     element.focus();
-    setPendingFocusId(null);
+    if (pendingFocus.quiet) hoverCard.controller.dismiss();
+    setPendingFocus(null);
   });
 
   // Highlight a row shown by Locate once it is rendered. The attribute comes off after the fade, so
@@ -177,12 +187,12 @@ export function PopupTree({
   useImperativeHandle(
     handleRef,
     () => ({
-      focusRow: (id) => {
+      focusRow: (id, { quiet = false } = {}) => {
         const index = indexById.get(id);
         if (index === undefined) return;
         focusedIndexRef.current = index;
         virtualizer.scrollToIndex(index, { align: 'auto' });
-        setPendingFocusId(id);
+        setPendingFocus({ id, quiet });
       },
       revealRow: (id, { flash = false } = {}) => {
         const index = indexById.get(id);
@@ -252,7 +262,9 @@ export function PopupTree({
                 paddingLeft: `calc(0.5rem + ${(row.level - 1) * metrics.indent_px}px)`,
               }}
             >
-              {row.kind === 'folder' ? (
+              {row.node.id === renamingId ? (
+                <RenameRow node={row.node} />
+              ) : row.kind === 'folder' ? (
                 <FolderRow
                   row={row}
                   onToggle={() => setFolderExpanded(row.node.id, !row.expanded)}

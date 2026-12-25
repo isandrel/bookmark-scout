@@ -644,6 +644,31 @@ function PopupPage() {
     restoreFocusAfterRender();
   }, [restoreFocusAfterRender, setCreatingFolderId, setNewFolderName]);
 
+  // Rename turns a row's name into a field. Enter or the check button renames, with Undo; focus
+  // leaving the field does what Rename a Saved Page says, as for the name of the current page.
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const { value: renameCommit } = useSetting('saveTitleRenameCommit');
+  const handleRename = useCallback((node: BookmarkTreeNode) => setRenamingId(node.id), []);
+  const handleRenameEnd = useCallback(
+    (node: BookmarkTreeNode, result: { text: string; reason: TitleCommitReason } | null) => {
+      setRenamingId(null);
+      // Focus that left the field stays where the user put it.
+      if (result?.reason !== 'blur') {
+        requestAnimationFrame(() => treeRef.current?.focusRow(node.id, { quiet: true }));
+      }
+      const title = result?.text.trim();
+      if (!title || title === node.title) return;
+      if (result?.reason === 'blur' && renameCommit === 'explicit') return;
+      const folder = findNode(folders, node.parentId ?? '');
+      void renameWithUndo(
+        [{ id: node.id, title: node.title, path: folder ? [folder.title] : [] }],
+        title,
+        node.children === undefined ? 'bookmark' : 'folder',
+      );
+    },
+    [folders, renameCommit],
+  );
+
   // Date and name sorting re-sort the list, so the tree then only moves items between folders
   // and says so while a drag runs.
   const canReorder = treeShowsBrowserOrder(sortOrder);
@@ -875,6 +900,9 @@ function PopupPage() {
                 onAddFolder={handleAddFolder}
                 onDeleteFolder={(node) => handleDeleteRequest(node, 'folder')}
                 onDeleteBookmark={(node) => handleDeleteRequest(node, 'bookmark')}
+                renamingId={renamingId}
+                onRename={handleRename}
+                onRenameEnd={handleRenameEnd}
                 onCreateFolder={handleCreateFolder}
                 onCancelCreateFolder={handleCancelCreateFolder}
                 onNewFolderNameChange={setNewFolderName}
