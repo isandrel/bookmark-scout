@@ -125,28 +125,15 @@ export function BreadcrumbNav({
       {allFolders ? null : head.map(renderFolder)}
       {!allFolders && hidden.length > 0 && (
         <Segment className="shrink-0">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <button
-                  type="button"
-                  className={cn('flex items-center', SEGMENT_BUTTON_CLASS)}
-                  aria-label={t('bookmarks_breadcrumbHidden', String(hidden.length))}
-                  title={t('bookmarks_breadcrumbHidden', String(hidden.length))}
-                  data-testid="breadcrumb-more"
-                />
-              }
-            >
-              <MoreHorizontal className="h-4 w-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="max-w-80">
-              {hidden.map((item) => (
-                <DropdownMenuItem key={item.id} onClick={() => onNavigate(item.id)}>
-                  <span className="truncate">{getBookmarkDisplayTitle(item.title)}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <FolderPathMenu
+            label={t('bookmarks_breadcrumbHidden', String(hidden.length))}
+            items={hidden.map(({ id, title }) => ({ id, text: getBookmarkDisplayTitle(title) }))}
+            onSelect={onNavigate}
+            className={SEGMENT_BUTTON_CLASS}
+            testId="breadcrumb-more"
+          >
+            <MoreHorizontal className="h-4 w-4" />
+          </FolderPathMenu>
         </Segment>
       )}
       {allFolders ? null : tail.map(renderFolder)}

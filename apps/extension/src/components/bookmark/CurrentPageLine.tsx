@@ -18,15 +18,19 @@ const lineClassName =
  * line can be edited (`useSaveTitle`, `EditableTitle`): before a save it names the bookmark the
  * next save makes, and once the page is saved it renames that bookmark. Follows the tree, so a
  * save shows at once. The second line's first button, and its shortcut (`popup.locate_saved_page`),
- * shows the page's bookmark in the tree (`onLocate`). Hidden while the page is unknown (the side
+ * shows the page's bookmark in the tree (`onLocate`). With `onOpenFolder`
+ * (`savedPageFolderClick`), the folders on it are buttons (`SavedFolderPath`). Hidden while the page is unknown (the side
  * panel before tab access) and, like the other optional lines, below 400px of height.
  */
 export function CurrentPageLine({
   saveTitle,
   onLocate,
+  onOpenFolder,
 }: {
   saveTitle: SaveTitleState;
   onLocate: () => void;
+  /** Opens a folder of the saved page's path; without it the path is plain text. */
+  onOpenFolder?: (folderId: string) => void;
 }) {
   const { page, saved, editable, editing, title, renames } = saveTitle;
   const { popup } = usePageShortcuts();
@@ -35,14 +39,7 @@ export function CurrentPageLine({
   const label = renames ? t('popup_savedTitleLabel') : t('newcomer_pageToSaveLabel');
   const savedText =
     saved.length > 0
-      ? t(
-          'qaPopup_alreadySavedIn',
-          formatList(
-            saved.map(({ path }) =>
-              path.map((folder) => getBookmarkDisplayTitle(folder)).join(FOLDER_PATH_SEPARATOR),
-            ),
-          ),
-        )
+      ? t('qaPopup_alreadySavedIn', formatList(saved.map(({ path }) => folderPathText(path))))
       : null;
   return (
     <>
@@ -67,9 +64,17 @@ export function CurrentPageLine({
         </p>
       )}
       {savedText && (
-        <p data-testid="current-page-saved-in" title={savedText} className={lineClassName}>
+        <div
+          data-testid="current-page-saved-in"
+          title={onOpenFolder ? undefined : savedText}
+          className={lineClassName}
+        >
           <BookmarkCheck aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="min-w-0 truncate">{savedText}</span>
+          {onOpenFolder ? (
+            <SavedFolderPath saved={saved} onOpenFolder={onOpenFolder} />
+          ) : (
+            <span className="min-w-0 truncate">{savedText}</span>
+          )}
           <span className="ml-auto flex shrink-0 items-center gap-0.5">
             <Button
               variant="ghost"
@@ -86,7 +91,7 @@ export function CurrentPageLine({
             <IndexTabTextButton url={page.url} />
             <CaptureCoverButton url={page.url} />
           </span>
-        </p>
+        </div>
       )}
     </>
   );

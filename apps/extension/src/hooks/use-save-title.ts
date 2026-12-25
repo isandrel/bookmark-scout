@@ -12,7 +12,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BookmarkTreeNode } from '@/types';
 
 /** A bookmark of the current page: its id, its name, and its folder path (the root left out). */
-export type SavedPageBookmark = { id: string; title: string; path: string[] };
+export type SavedPageBookmark = { id: string; title: string; path: PathFolder[] };
+
+/** A folder path as text, e.g. "Bookmarks bar / Work / Docs". */
+export function folderPathText(path: readonly PathFolder[]): string {
+  return path.map((folder) => getBookmarkDisplayTitle(folder.title)).join(FOLDER_PATH_SEPARATOR);
+}
 
 /** Every bookmark of `url`, in tree order, with its folder path, outermost folder first. */
 export function findSavedPageBookmarks(
@@ -20,11 +25,12 @@ export function findSavedPageBookmarks(
   url: string,
 ): SavedPageBookmark[] {
   const saved: SavedPageBookmark[] = [];
-  const visit = (nodes: readonly BookmarkTreeNode[], path: string[]) => {
+  const visit = (nodes: readonly BookmarkTreeNode[], path: PathFolder[]) => {
     for (const node of nodes) {
       if (node.url === url) saved.push({ id: node.id, title: node.title, path });
       if (!node.children) continue;
-      visit(node.children, isBookmarkTreeRoot(node) ? path : [...path, node.title]);
+      const folder = { id: node.id, title: node.title };
+      visit(node.children, isBookmarkTreeRoot(node) ? path : [...path, folder]);
     }
   };
   visit(tree, []);
@@ -48,7 +54,7 @@ export async function preloadSavedPageBookmarks(): Promise<void> {
       nodes.map(async (node) => ({
         id: node.id,
         title: node.title,
-        path: await getBookmarkFolderPath(node.parentId),
+        path: await getBookmarkPathFolders(node.parentId),
       })),
     );
     savedBeforeTree = { url: page.url, saved };
@@ -121,7 +127,7 @@ export async function renameWithUndo(
       ? t('toast_bookmarksRenamedDesc', [String(result.applied), quoted])
       : t('toast_bookmarkRenamedDesc', [
           quoted,
-          await quoteToastItemTitle(targets[0]?.path.at(-1) ?? ''),
+          await quoteToastItemTitle(targets[0]?.path.at(-1)?.title ?? ''),
         ]),
     result.undo,
   );
