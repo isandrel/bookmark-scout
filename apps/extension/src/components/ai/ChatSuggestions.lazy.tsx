@@ -136,11 +136,7 @@ async function runSuggestion(suggestion: ChatSuggestion, send: (text: string) =>
       await openUrl(suggestion.url, (await getSettings()).linkOpenTarget);
       return;
     case 'show':
-      await browser.tabs.create({
-        url: browser.runtime.getURL(
-          `${BOOKMARK_MANAGER_PATH}?${MANAGER_FOLDER_PARAM}=${encodeURIComponent(suggestion.folderId)}`,
-        ),
-      });
+      await openBookmarkManager(suggestion.folderId);
       return;
   }
 }

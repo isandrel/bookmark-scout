@@ -429,6 +429,10 @@ export type SaveTitleDuplicateSave = z.infer<typeof saveTitleDuplicateSaveSchema
 export const saveTitleMultiSavedTargetSchema = z.enum(['shown', 'all']);
 export type SaveTitleMultiSavedTarget = z.infer<typeof saveTitleMultiSavedTargetSchema>;
 
+/** What clicking a folder in the "Already saved in" path does. */
+export const savedPageFolderClickSchema = z.enum(['none', 'show_in_tree', 'open_manager']);
+export type SavedPageFolderClick = z.infer<typeof savedPageFolderClickSchema>;
+
 export const linkOpenTargetSchema = z.enum(['new_tab', 'background_tab', 'current_tab']);
 export type LinkOpenTarget = z.infer<typeof linkOpenTargetSchema>;
 
@@ -1188,6 +1192,17 @@ const fields = {
       ({
         shown: t('settings_saveTitleMultiSavedTargetShown'),
         all: t('settings_saveTitleMultiSavedTargetAll'),
+      })[value],
+  ),
+  savedPageFolderClick: enumField(
+    'behavior.saved_page.folder_click',
+    'savedPageFolderClick',
+    savedPageFolderClickSchema,
+    (value) =>
+      ({
+        none: t('settings_savedPageFolderClickNone'),
+        show_in_tree: t('settings_savedPageFolderClickShowInTree'),
+        open_manager: t('settings_savedPageFolderClickOpenManager'),
       })[value],
   ),
   linkOpenTarget: enumField(
@@ -2232,6 +2247,11 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
           'saveTitleDuplicateSave',
           'saveTitleMultiSavedTarget',
         ],
+      },
+      {
+        id: 'savedPage',
+        labelKey: 'settings_sectionSavedPage',
+        fields: ['savedPageFolderClick'],
       },
       {
         id: 'links',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  collapseFolderPath,
   FOLDER_PATH_SEPARATOR,
   findNode,
   folderIds,
@@ -136,5 +137,30 @@ describe('tree walking helpers', () => {
 
   it('joins folder paths with one separator', () => {
     expect(['Bookmarks bar', 'Work'].join(FOLDER_PATH_SEPARATOR)).toBe('Bookmarks bar / Work');
+  });
+});
+
+describe('collapseFolderPath', () => {
+  const path = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+  it('keeps a path that fits whole', () => {
+    expect(collapseFolderPath(path.slice(0, 4), 4)).toEqual({
+      head: ['a', 'b', 'c', 'd'],
+      hidden: [],
+      tail: [],
+    });
+  });
+
+  it('shows the first folder and the last ones, the rest behind the menu', () => {
+    expect(collapseFolderPath(path, 4)).toEqual({
+      head: ['a'],
+      hidden: ['b', 'c'],
+      tail: ['d', 'e', 'f'],
+    });
+    expect(collapseFolderPath(path, 2)).toEqual({
+      head: ['a'],
+      hidden: ['b', 'c', 'd', 'e'],
+      tail: ['f'],
+    });
   });
 });

@@ -48,6 +48,7 @@ const POPUP_CUSTOMIZE = 'popup-customize.spec.ts';
 const EXPAND_TARGET = 'popup-expand-target.spec.ts';
 const SAVE_TITLE = 'popup-save-title.spec.ts';
 const LOCATE = 'popup-locate.spec.ts';
+const SAVED_PATH = 'popup-saved-path.spec.ts';
 const ADDRESS_BAR = 'services/address-bar-search.ts';
 const ADDRESS_BAR_UNIT = 'address-bar-search.test.ts';
 
@@ -922,6 +923,13 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
       LOCATE,
       'After Saving can show the new bookmark, keeping the search box focused; by default the tree stays',
     ),
+  ]),
+  savedPageFolderClick: tested(POPUP, [
+    e2e(
+      SAVED_PATH,
+      'folders of the saved page path are plain text by default, and show in the tree once set',
+    ),
+    e2e(SAVED_PATH, 'set to the manager, a folder of the saved page path opens there'),
   ]),
   pageShortcutOverrides: tested(
     'hooks/use-page-shortcuts.ts',
