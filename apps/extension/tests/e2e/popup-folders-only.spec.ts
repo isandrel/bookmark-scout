@@ -22,6 +22,8 @@ const toggle = (page: Page) => page.getByRole('button', { name: 'Show folders on
 const searchBox = (page: Page) =>
   page.getByRole('combobox', { name: 'Search bookmarks, or type a folder name' });
 const treeItem = (page: Page, title: string) => folderRow(page, title).getByRole('treeitem');
+/** The first folder; each browser names it differently ("Bookmarks bar", "Favorites bar"). */
+const bookmarksBar = (page: Page) => page.locator('.folder-item').first();
 
 const ITEMS = [
   {
@@ -47,7 +49,8 @@ test('the folders only button hides bookmarks, is remembered, and a search still
   });
   await seedFolder(extensionWorker, 'E2E Folders Only', ITEMS);
   await openPopup(page, extensionId);
-  for (const title of ['Bookmarks', 'E2E Folders Only', 'Mixed Folder', 'Inner Folder']) {
+  await bookmarksBar(page).click();
+  for (const title of ['E2E Folders Only', 'Mixed Folder', 'Inner Folder']) {
     await folderRow(page, title).click();
   }
   await expect(bookmarkRow(page, 'Inner Link')).toBeVisible();
@@ -112,7 +115,7 @@ test('with folders only, Add folder and saving into a folder still work', async 
   const { ids } = await seedFolder(extensionWorker, 'E2E Folders Only', ITEMS);
   await fakeCurrentPage(page, 'https://e2e.invalid/folders-only/new');
   await openPopup(page, extensionId);
-  await folderRow(page, 'Bookmarks').click();
+  await bookmarksBar(page).click();
   await folderRow(page, 'E2E Folders Only').click();
   await folderRow(page, 'Mixed Folder').click();
 
