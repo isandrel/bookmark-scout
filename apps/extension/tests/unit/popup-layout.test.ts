@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { expandOnOpenTarget, initialExpandedFolders } from '@/lib/popup-expansion-storage';
+import {
+  expandOnOpenTarget,
+  foldersAroundRow,
+  initialExpandedFolders,
+} from '@/lib/popup-expansion-storage';
 import {
   getPopupSections,
   getPopupToolbarButtons,
@@ -166,6 +170,14 @@ describe('expand on open', () => {
       expect(initialExpandedFolders(mode, tree, context)).toEqual([]);
       expect(expandOnOpenTarget(mode, tree, context)).toBeUndefined();
     }
+  });
+
+  it('finds the folders around a row, and nothing for a row not in the tree', () => {
+    expect(defaultSettings.popupAfterSave).toBe('stay');
+    expect(foldersAroundRow(tree, '101')).toEqual(['1', '10']);
+    expect(foldersAroundRow(tree, '10')).toEqual(['1']);
+    expect(foldersAroundRow(tree, '2')).toEqual([]);
+    expect(foldersAroundRow(tree, 'gone')).toBeUndefined();
   });
 });
 

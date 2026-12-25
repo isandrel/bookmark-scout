@@ -11433,6 +11433,22 @@
         "message": "Una carpeta que elijo",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Después de guardar",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Lo que muestra el árbol después de guardar desde la ventana emergente o el panel lateral. Mostrar el marcador nuevo borra la búsqueda, abre las carpetas que lo rodean y se desplaza hasta él; el cuadro de búsqueda conserva el foco.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Dejarlo como está",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Mostrar el marcador nuevo",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Carpeta que se abre",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11472,6 +11488,10 @@
     "popup_savedTitleLabel": {
         "message": "Guardado como:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Mostrar en marcadores",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Usar este nombre",
@@ -11516,6 +11536,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Editar el nombre de la página para guardar",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Mostrar la página guardada en los marcadores",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nombre de la página al guardar",

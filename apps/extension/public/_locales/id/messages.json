@@ -10919,6 +10919,22 @@
         "message": "Folder yang saya pilih",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Setelah Menyimpan",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Yang ditampilkan pohon setelah menyimpan dari popup atau panel samping. Tampilkan bookmark baru menghapus penelusuran, membuka folder di sekitarnya, dan menggulir ke sana; kotak penelusuran tetap fokus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Biarkan seperti itu",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Tampilkan bookmark baru",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Folder yang Dibuka",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -10958,6 +10974,10 @@
     "popup_savedTitleLabel": {
         "message": "Disimpan sebagai:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Tampilkan di bookmark",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Pakai nama ini",
@@ -11002,6 +11022,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Ubah nama halaman yang disimpan",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Tampilkan halaman tersimpan di bookmark",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nama halaman saat menyimpan",

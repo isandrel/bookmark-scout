@@ -67,6 +67,17 @@ function pathTo(
 }
 
 /**
+ * The folders to open to show the row `id` (a bookmark or folder), outermost first, for Locate and
+ * After Saving. Undefined when the row is not in the tree.
+ */
+export function foldersAroundRow(
+  tree: readonly BookmarkTreeNode[],
+  id: string,
+): string[] | undefined {
+  return pathTo(tree, (node) => node.id === id)?.folders;
+}
+
+/**
  * The row Expand on Open scrolls to, and the folders it opens to show it: the folder and every
  * folder around it for a folder, the folders around it for the current page's bookmark (its first,
  * in tree order, as the line naming the page shows). Undefined when the mode names no row, or the

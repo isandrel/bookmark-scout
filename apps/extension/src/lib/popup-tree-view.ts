@@ -18,6 +18,7 @@ const treeViewConfig = readConfig(
     overscan_rows: z.number().int().nonnegative(),
     padding_px: z.number().int().nonnegative(),
     max_remembered_folders: z.number().int().positive(),
+    located_flash_ms: z.number().int().positive(),
     density: z.strictObject({ comfortable: densitySchema, compact: densitySchema }),
   }),
 );

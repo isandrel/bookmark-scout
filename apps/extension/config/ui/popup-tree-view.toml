@@ -12,6 +12,10 @@ padding_px = 8
 # with every folder open stays a small local item
 max_remembered_folders = 500
 
+# How long a row shown by Locate (the button on the "Already saved in" line, or After Saving's
+# "show_bookmark") is highlighted, fading out
+located_flash_ms = 1500
+
 # Row metrics for each Tree Density (Settings > Appearance > Popup), one table per choice. A row is
 # `row_height_px` tall before it is measured (rows grow with a larger site icon and are then
 # measured), its text sits `row_padding_y_px` from its top and bottom, its hover buttons are
