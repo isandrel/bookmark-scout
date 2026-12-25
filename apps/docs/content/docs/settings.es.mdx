@@ -69,7 +69,7 @@ Consulta [Búsqueda y búsquedas guardadas](/guides/search).
 | Ajuste | Predeterminado | Qué hace |
 | --- | --- | --- |
 | **Carpetas recientes** | Activado | Muestra las carpetas usadas recientemente en la ventana emergente; el menú del clic derecho tiene su propio ajuste **Carpetas recientes en el menú** |
-| **Máximo de carpetas recientes** | <SettingDefault path="search.saving.recent_folders_max" /> | Cuántas carpetas recientes se muestran |
+| **Máximo de carpetas recientes** | <SettingDefault path="search.saving.recent_folders_max" /> | Cuántas carpetas recientes se muestran, hasta <SettingMax path="search.saving.recent_folders_max" />; una lista larga se desplaza |
 | **Nombre de carpeta predeterminado** | Nueva carpeta | El nombre con el que empieza una carpeta nueva |
 
 Consulta [Guardar y organizar](/guides/save-and-organize).
@@ -80,7 +80,7 @@ Consulta [Guardar y organizar](/guides/save-and-organize).
 | --- | --- | --- |
 | **Carpeta de guardado rápido** | Mejor coincidencia | Dónde guarda <Shortcut id="commands.quick-save" /> la página actual: en la carpeta que mejor le corresponde, en la última carpeta usada o en una carpeta elegida. El atajo de IA siempre usa la sugerencia de la IA |
 | **Carpeta de destino** | Sin elegir | La carpeta para **Carpeta elegida**. Si se elimina, el guardado rápido usa la última carpeta usada. Solo se guarda en este dispositivo |
-| **Otras carpetas ofrecidas** | <SettingDefault path="search.quick_save.alternatives" /> | Cuántas carpetas más ofrece la notificación del guardado rápido para mover la página |
+| **Otras carpetas ofrecidas** | <SettingDefault path="search.quick_save.alternatives" /> | Cuántas carpetas más ofrece la notificación del guardado rápido para mover la página, hasta <SettingMax path="search.quick_save.alternatives" />; una lista larga se desplaza |
 | **Duración de la notificación** | <SettingDefault path="search.quick_save.notification_ms" seconds /> s | Cuánto dura la notificación del guardado rápido antes de cerrarse; señalarla la mantiene abierta |
 | **Guardar una portada con el guardado rápido** | Desactivado | Tras un guardado rápido, guarda también una portada para el marcador: la imagen propia de la página (descargada solo de su sitio o de un sitio que permitiste) o una captura de la pestaña, tomada al pulsar el atajo, sin revisión. Solo funciona con **Activar Obtener portadas** activado, nunca en ventanas privadas ni en sitios de **Nunca capturar estos sitios** o **No leer nunca estos sitios**. La notificación ofrece **Quitar portada**, y **Deshacer** la quita junto con el marcador. Solo en este dispositivo. Los dos ajustes siguientes aparecen mientras está activado |
 | **Origen de la portada del guardado rápido** | Igual que Origen de la portada | Qué portada guarda el guardado rápido: el orden de [Origen de la portada](#fetch-covers), o una de sus opciones solo para el guardado rápido |
@@ -95,7 +95,7 @@ Debajo, **Atajos de teclado** muestra las teclas que tiene cada atajo en tu nave
 | **Menú del clic derecho** | Desactivado | Muestra **Guardar marcador en...** en el menú del clic derecho del navegador. En Chrome y Edge, al activarlo se añade el permiso opcional del menú del clic derecho, sin preguntar |
 | **Mostrar el menú en** | Enlaces | Dónde aparece el menú al hacer clic derecho: **Enlaces** (guarda el enlace), **Páginas** (guarda la página en la que estás) y **Texto seleccionado** (guarda la página, con el texto seleccionado como nombre si usas **Texto del enlace**). Ninguno necesita otro permiso |
 | **Origen del nombre del marcador** | Texto del enlace | Pone a un marcador guardado desde el menú contextual el nombre del texto del enlace, del título de la página o de la URL del enlace |
-| **Carpetas recientes en el menú** | <SettingDefault path="search.context_menu.recent_max" /> | Cuántas carpetas recientes muestra el menú, aparte del **Máximo de carpetas recientes** de la ventana emergente |
+| **Carpetas recientes en el menú** | <SettingDefault path="search.context_menu.recent_max" /> | Cuántas carpetas recientes muestra el menú, aparte del **Máximo de carpetas recientes** de la ventana emergente, hasta <SettingMax path="search.context_menu.recent_max" /> |
 
 **Opciones del menú** elige lo que ofrece el menú, en orden: **Carpetas recientes** (un submenú) y **Barra de marcadores**. Marca una opción para mostrarla y arrástrala por su asa (o usa el menú del asa) para moverla; **Restablecer valores predeterminados** vuelve a mostrar ambas en su orden inicial.
 
