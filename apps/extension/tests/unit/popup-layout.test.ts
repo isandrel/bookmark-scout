@@ -62,9 +62,9 @@ describe('popup sections', () => {
 });
 
 describe('popup toolbar buttons', () => {
-  it('default to today’s buttons in today’s order, the Settings button hidden', () => {
+  it('default to today’s buttons in today’s order, the Settings and switch buttons hidden', () => {
     expect(getPopupToolbarButtons(defaultSettings.popupToolbarButtons)).toEqual(
-      POPUP_TOOLBAR_BUTTONS.filter((id) => id !== 'openSettings'),
+      POPUP_TOOLBAR_BUTTONS.filter((id) => !['openSettings', 'switchSurface'].includes(id)),
     );
   });
 

@@ -11904,5 +11904,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "Alle Ordner",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "In der Seitenleiste öffnen",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "Als Pop-up öffnen",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "Wechsel zwischen Pop-up und Seitenleiste nicht möglich",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "Wechsel zwischen Pop-up und Seitenleiste",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "Symbol in der Symbolleiste",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "Symbol öffnet",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "Was ein Klick auf das Symbol von Bookmark Scout in der Symbolleiste öffnet. Die Seitenleiste bleibt beim Surfen geöffnet; ein weiterer Klick auf das Symbol schließt sie.",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "Pop-up",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "Seitenleiste",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "Wechsel merken",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "Der Wechsel über die Schaltfläche neben dem Suchfeld ändert auch, was das Symbol öffnet. Wenn aus, gilt ein Wechsel nur für dieses eine Mal. Die Schaltfläche schalten Sie unter Darstellung > Pop-up > Schaltflächen der Symbolleiste ein.",
+        "description": "Description of the Remember the Switch setting."
     }
 }

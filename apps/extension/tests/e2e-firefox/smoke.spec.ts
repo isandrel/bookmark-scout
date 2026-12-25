@@ -201,6 +201,42 @@ test('side panel page renders the bookmark tree and searches', async ({ extensio
   ).toBe(false);
 });
 
+test('the switch button opens the sidebar, and the toolbar icon can open it instead of the popup', async ({
+  extension,
+}) => {
+  await setSettings(extension, { language: 'en' });
+  await extension.call(
+    (browser, { key, v }) =>
+      browser.storage.local.set({ [key]: { v, data: { popupToolbarButtons: ['switchSurface'] } } }),
+    { key: DEVICE_SETTINGS_KEY, v: STORAGE_ITEMS.deviceSettings.v },
+  );
+  const sidebarIsOpen = () =>
+    extension.call(
+      (browser) =>
+        (
+          browser as unknown as { sidebarAction: { isOpen: (details: object) => Promise<boolean> } }
+        ).sidebarAction.isOpen({}),
+      null,
+    );
+  const iconPopup = () => extension.call((browser) => browser.action.getPopup({}), null);
+  expect(await sidebarIsOpen()).toBe(false);
+
+  // Firefox opens the sidebar only for a real click, which this is. The page then closes itself.
+  const { driver } = extension;
+  const stays = await driver.getWindowHandle();
+  await driver.switchTo().newWindow('tab');
+  const popup = await driver.getWindowHandle();
+  await extension.open('popup.html');
+  await (await extension.find('button[aria-label="Open in side panel"]')).click();
+  await expect.poll(() => driver.getAllWindowHandles()).not.toContain(popup);
+  await driver.switchTo().window(stays);
+  await expect.poll(sidebarIsOpen).toBe(true);
+
+  await expect.poll(iconPopup).toMatch(/\/popup\.html$/);
+  await setSettings(extension, { toolbarClick: 'side_panel' });
+  await expect.poll(iconPopup).toBe('');
+});
+
 test('popup and side panel open the bookmark manager in a new tab', async ({ extension }) => {
   // Firefox cannot replace its bookmarks page, so this button is the way into the manager.
   const { driver } = extension;

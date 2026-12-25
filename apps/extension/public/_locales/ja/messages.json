@@ -11812,5 +11812,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "すべてのフォルダー",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "サイドパネルで開く",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "ポップアップで開く",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "ポップアップとサイドパネルを切り替えられませんでした",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "ポップアップとサイドパネルの切り替え",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "ツールバーアイコン",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "ツールバーアイコンで開くもの",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "ツールバーの Bookmark Scout アイコンをクリックしたときに開くもの。サイドパネルはブラウジング中も開いたままで、アイコンをもう一度クリックすると閉じます。",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "ポップアップ",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "サイドパネル",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "切り替えを記憶",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "検索ボックス横のボタンで切り替えると、ツールバーアイコンで開くものも変わります。オフの場合、切り替えはその 1 回だけです。このボタンは 外観 > ポップアップ > ツールバーのボタン でオンにします。",
+        "description": "Description of the Remember the Switch setting."
     }
 }

@@ -12952,5 +12952,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "Все папки",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "Открыть в боковой панели",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "Открыть во всплывающем окне",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "Не удалось переключиться между всплывающим окном и боковой панелью",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "Переключатель всплывающего окна и боковой панели",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "Значок на панели инструментов",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "Значок открывает",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "Что открывает щелчок по значку Bookmark Scout на панели инструментов. Боковая панель остаётся открытой, пока вы просматриваете страницы; повторный щелчок по значку закрывает её.",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "Всплывающее окно",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "Боковая панель",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "Запоминать переключение",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "Переключение кнопкой рядом с полем поиска меняет и то, что открывает значок. Если выключено, переключение действует только на этот раз. Включите эту кнопку в разделе Внешний вид > Всплывающее окно > Кнопки панели.",
+        "description": "Description of the Remember the Switch setting."
     }
 }

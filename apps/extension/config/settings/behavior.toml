@@ -1,5 +1,13 @@
 # Defaults for Options > Behavior, one table per section.
 
+[toolbar_icon]
+# What clicking the toolbar icon opens: "popup" or "side_panel" (Firefox: its sidebar). Quick
+# Save's result still shows in the popup where a page cannot show it.
+opens = "popup"
+# Whether the popup's and side panel's switch button (switchSurface in `toolbar_buttons`,
+# appearance.toml) also changes `opens` to the one it switched to. Off, a switch is for this once.
+follows_switch = false
+
 [tree]
 # Default sort order: "browser" (the order the browser keeps, as on the bookmarks bar), "date"
 # (newest first), "alphabetical", or "folders" (folders first, then the browser's order)

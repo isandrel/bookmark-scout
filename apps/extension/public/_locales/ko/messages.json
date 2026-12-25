@@ -11812,5 +11812,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "모든 폴더",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "사이드 패널에서 열기",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "팝업으로 열기",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "팝업과 사이드 패널을 전환할 수 없습니다",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "팝업과 사이드 패널 전환",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "툴바 아이콘",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "툴바 아이콘으로 열기",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "툴바의 Bookmark Scout 아이콘을 클릭하면 열리는 화면입니다. 사이드 패널은 탐색하는 동안 열려 있으며, 아이콘을 다시 클릭하면 닫힙니다.",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "팝업",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "사이드 패널",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "전환 기억",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "검색창 옆 버튼으로 전환하면 툴바 아이콘으로 여는 화면도 바뀝니다. 끄면 전환은 그때 한 번만 적용됩니다. 이 버튼은 외관 > 팝업 > 도구 모음 버튼에서 켭니다.",
+        "description": "Description of the Remember the Switch setting."
     }
 }
