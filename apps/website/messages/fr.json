@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "L'IA reste désactivée tant que vous ne l'activez pas",
-          "body": "Les requêtes vont alors directement de votre navigateur à l'entreprise d'IA que vous avez choisie, ou restent sur votre ordinateur avec un programme d'IA local gratuit. Les programmes d'IA de votre ordinateur ne reçoivent rien tant que vous ne les autorisez pas, et leurs modifications attendent votre accord."
+          "body": "Les requêtes vont alors directement de votre navigateur à l'entreprise d'IA que vous avez choisie, ou restent sur votre ordinateur avec un programme d'IA local gratuit. Les programmes d'IA de votre ordinateur ne reçoivent rien tant que vous ne les autorisez pas."
         },
         "exports": {
           "title": "Les exportations font l'objet d'une vérification de confidentialité",

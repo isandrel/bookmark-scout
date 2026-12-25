@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Jawaban lainnya ada di [FAQ]({{ docs_url }}/faq).
 
 ## 🛠️ Untuk developer dan agen AI
 
-Cara membangun dari kode sumber, teknologi yang dipakai, status proyek, dan pengujian ada di [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (dalam bahasa Inggris). Untuk ikut membantu, baca [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). Agen coding AI di komputer Anda, seperti Claude Code, bisa menelusuri dan mengatur bookmark Anda dengan persetujuan Anda: lihat [Menggunakan dengan agen AI lokal]({{ docs_url }}/guides/local-agents).
+Cara membangun dari kode sumber, teknologi yang dipakai, status proyek, dan pengujian ada di [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (dalam bahasa Inggris). Untuk ikut membantu, baca [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). Agen coding AI di komputer Anda, seperti Claude Code, bisa menelusuri dan mengatur bookmark Anda: lihat [Menggunakan dengan agen AI lokal]({{ docs_url }}/guides/local-agents).
 
 ---
 

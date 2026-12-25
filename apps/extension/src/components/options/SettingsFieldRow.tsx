@@ -736,6 +736,19 @@ export function SettingsFieldRow({
       }
 
       case 'folder':
+        if (meta.list) {
+          return (
+            <FolderListSetting
+              id={controlId}
+              aria-labelledby={labelId}
+              aria-describedby={describedBy}
+              aria-invalid={Boolean(invalid)}
+              value={value as string[]}
+              maxItems={meta.maxItems}
+              onChange={(folderIds) => onChange(folderIds)}
+            />
+          );
+        }
         return (
           <FolderSettingSelect
             id={controlId}

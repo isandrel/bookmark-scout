@@ -5,9 +5,11 @@
  *
  * Agents never change a guarded setting: what AI and local agents may do and see, and what leaves
  * the device (`guarded_settings` in config/ai/actions.toml), nor a switch that needs a browser
- * permission (`SETTING_PERMISSIONS`), which only the user can grant. Every change an agent asks
- * for waits for the user's approval (`alwaysAsk`). The `ui` client may change any setting, except
- * turning on a permission switch without its permission, which Options asks for first.
+ * permission (`SETTING_PERMISSIONS`), which only the user can grant. Every change Ask AI asks for
+ * waits for the user's approval (`alwaysAsk`), and so does a local agent's unless the user's rules
+ * allow it (`agentBridgeApproval` and the settings with it, themselves guarded). The `ui` client may
+ * change any setting, except turning on a permission switch without its permission, which Options
+ * asks for first.
  */
 import { z } from 'zod';
 

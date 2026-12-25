@@ -151,6 +151,7 @@ function PopupPage() {
   const { value: expandOnOpen } = useSetting('popupExpandOnOpen');
   const { value: expandFolderId } = useSetting('popupExpandFolderId');
   const { value: duplicateSave } = useSetting('saveTitleDuplicateSave');
+  const { value: afterSave } = useSetting('popupAfterSave');
   // The name every save of the current page uses, edited on the line naming the page.
   const saveTitle = useSaveTitle(folders);
   const saveTitleValue = saveTitle.saveTitle;
@@ -191,6 +192,38 @@ function PopupPage() {
     revealOnOpenRef.current = undefined;
     if (!activeQuery) treeRef.current?.revealRow(rowId);
   }, [activeQuery, isLoading]);
+
+  // Locate: show one bookmark in the whole tree. The search is cleared and the folders around the
+  // bookmark open in the same update; the scroll waits for the tree to have its row, and focus
+  // stays where it is, so no row takes it and no hover card opens.
+  const [locateTarget, setLocateTarget] = useState<{ id: string } | null>(null);
+  const locateBookmark = useCallback(
+    (id: string) => {
+      // Read now, not from this render: a save's new bookmark is in the store before React renders.
+      const around = foldersAroundRow(useBookmarkStore.getState().folders, id);
+      if (!around) return;
+      setQuery('');
+      setDebouncedQuery('');
+      setExpandedFolders((prev) => [...new Set([...prev, ...around])]);
+      setLocateTarget({ id });
+    },
+    [setDebouncedQuery, setExpandedFolders, setQuery],
+  );
+  useEffect(() => {
+    if (!locateTarget || activeQuery) return;
+    treeRef.current?.revealRow(locateTarget.id, { flash: true });
+    setLocateTarget(null);
+  }, [activeQuery, locateTarget]);
+
+  // The button on the line saying where the page is saved, and its shortcut: the page's first
+  // bookmark, then each other copy in turn when pressed again.
+  const locateTurnRef = useRef(0);
+  const savedPageBookmarks = saveTitle.saved;
+  const locateSavedPage = useCallback(() => {
+    if (savedPageBookmarks.length === 0) return;
+    const turn = locateTurnRef.current++ % savedPageBookmarks.length;
+    locateBookmark(savedPageBookmarks[turn].id);
+  }, [locateBookmark, savedPageBookmarks]);
 
   // "As last left": remember the open folders while no search has opened its own.
   useEffect(() => {
@@ -325,11 +358,21 @@ function PopupPage() {
   /** Saves the current page into a folder and tracks the folder as recent; true when saved. */
   const handleSaveToFolder = useCallback(
     async (folderId: string) => {
+      let result: BookmarkOperationResult | undefined;
       const success = await withToast(
-        () => addBookmarkToFolder(folderId, { title: saveTitleValue, onDuplicate: duplicateSave }),
+        async () => {
+          result = await addBookmarkToFolder(folderId, {
+            title: saveTitleValue,
+            onDuplicate: duplicateSave,
+          });
+          return result;
+        },
         t('toast_bookmarkAdded'),
         t('toast_errorAddingBookmark'),
       );
+      // After Saving: show the bookmark the save made, or the one the folder already had.
+      const bookmarkId = result?.bookmarkId;
+      if (afterSave === 'show_bookmark' && bookmarkId) locateBookmark(bookmarkId);
       if (success) {
         try {
           const folder = await getBookmark(folderId);
@@ -340,7 +383,7 @@ function PopupPage() {
       }
       return success;
     },
-    [addBookmarkToFolder, duplicateSave, saveTitleValue, withToast],
+    [addBookmarkToFolder, afterSave, duplicateSave, locateBookmark, saveTitleValue, withToast],
   );
 
   const handleOpenManager = useCallback(() => {
@@ -379,6 +422,7 @@ function PopupPage() {
     onApplyQuery: applyQuery,
     onSaveToFolder: saveCurrentPage,
     onEditSaveTitle: saveTitle.startEditing,
+    onLocateSavedPage: locateSavedPage,
   });
   const setFolderExpanded = useCallback(
     (folderId: string, expanded: boolean) =>
@@ -727,7 +771,7 @@ function PopupPage() {
 
   /** Each part below the search row, drawn in the order of `sections`. */
   const sectionContent: Record<PopupSection, ReactNode> = {
-    currentPage: <CurrentPageLine saveTitle={saveTitle} />,
+    currentPage: <CurrentPageLine saveTitle={saveTitle} onLocate={locateSavedPage} />,
     activeJobs: <ActiveJobsLine />,
     // A quick save made on a page that could not show its notification.
     quickSaveResult: <QuickSaveResultPanel />,

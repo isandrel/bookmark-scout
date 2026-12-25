@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Optional manifest description | 50 |
 | Firefox Add-ons summary | 123 |
-| Full description, Chrome and Edge | 4,399 |
+| Full description, Chrome and Edge | 4,369 |
 | Full description, Firefox | 2,473 |
 | What's new in 0.3.5 | 436 |
 
@@ -136,7 +136,7 @@ AI 是可选的，以上所有功能无需 AI 即可使用。要使用 AI，你�
 • AI 服务可以是云端 AI 服务商、任何兼容 OpenAI 的端点，或在自己电脑上运行的模型服务器，有没有 API 密钥都可以
 • 将所选书签导出为 Markdown 或 XML 上下文，供 AI 对话使用（无需 AI，不发送任何内容）
 • 隐私扫描还会标出敏感的查询参数、网址片段和 UUID
-• 本地 AI 智能体（默认关闭）：让电脑上的 AI 智能体（如 Claude Code）通过单独的开源程序 bookmark-scout-mcp 查找书签。同时开启“允许更改”后，它们可以保存和整理书签，每项更改都会在 Bookmark Scout 窗口中等待批准
+• 本地 AI 智能体（默认关闭）：让电脑上的 AI 智能体（如 Claude Code）通过单独的开源程序 bookmark-scout-mcp 查找书签。同时开启“允许更改”后，它们还可以保存和整理书签
 • 基于 AGPL-3.0 开源：https://github.com/isandrel/bookmark-scout
 
 从早期版本更新

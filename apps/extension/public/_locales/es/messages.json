@@ -4602,7 +4602,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Los agentes solo pueden cambiar tus marcadores si también activas Permitir cambios, y entonces cada cambio espera tu aprobación. Bookmark Scout nunca recibe estos datos, pero un agente puede enviar lo que lee a su propio proveedor de IA. Desactiva el ajuste para detenerlo en cualquier momento.",
+        "message": "Los agentes solo pueden cambiar tus marcadores si también activas Permitir cambios, y ahí eliges si cada cambio te pregunta antes. Bookmark Scout nunca recibe estos datos, pero un agente puede enviar lo que lee a su propio proveedor de IA. Desactiva el ajuste para detenerlo en cualquier momento.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6651,6 +6651,10 @@
         "message": "¿Aprobar este cambio?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "¿Permitir esta consulta?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "Este chat ha leído contenido web, que puede incluir instrucciones dirigidas a la IA. Comprueba que esto es lo que pediste.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7106,6 +7110,10 @@
     "settings_folderNotChosen": {
         "message": "Sin elegir",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Añadir una carpeta",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Carpeta eliminada",
@@ -8377,11 +8385,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Permitir cambios",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Permite que los agentes también guarden páginas y propongan movimientos, cambios de nombre, eliminaciones y carpetas nuevas. Cada cambio abre una ventana de Bookmark Scout donde lo apruebas o lo rechazas, y puedes deshacerlo en el administrador de marcadores.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Permite que los agentes también guarden páginas y muevan, cambien de nombre o eliminen marcadores. Puedes deshacer los cambios en los marcadores en el administrador de marcadores.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Aprobación de cambios",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "«Preguntar antes» abre una ventana de Bookmark Scout donde apruebas o rechazas cada cambio. «Aprobar los cambios seguros» guarda, cambia nombres, mueve y añade etiquetas al momento, y pregunta por lo demás, como las eliminaciones. «No preguntar» hace todos los cambios al momento. «Personalizado» sigue tus propias reglas de abajo.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Preguntar antes",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Aprobar los cambios seguros",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "No preguntar",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Personalizado",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Preguntar por encima de estos elementos",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Una solicitud que cambia más marcadores y carpetas que estos pregunta antes, aunque su regla sea «Permitir». Al eliminar una carpeta cuentan todos los marcadores que contiene.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Carpetas que siempre preguntan",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Los cambios en estas carpetas y en las que contienen preguntan antes, incluso con «No preguntar».",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Reglas para los agentes locales",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "Qué hace «Aprobación de cambios» con cada tipo de acción. Si cambias una regla aquí, pasa a «Personalizado»; elige otra opción allí para volver.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Mostrar las reglas",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Activa «Permitir cambios» para ver las reglas de los cambios.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Permitir",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Preguntar",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Bloquear",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Consultar y buscar marcadores",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Leer páginas web y comprobar enlaces",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Exportar marcadores",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Guardar marcadores y crear carpetas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Cambiar nombres y direcciones",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Mover marcadores y carpetas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Añadir etiquetas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Quitar o reemplazar etiquetas y resúmenes",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Eliminar marcadores y carpetas",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Deshacer cambios",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Importar marcadores",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Cambiar búsquedas guardadas",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Cambiar reglas inteligentes",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Iniciar y controlar herramientas",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Cambiar ajustes",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Ocultar valores privados",
@@ -8396,7 +8532,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Desactiva lo que no quieras que hagan los agentes; entonces no se les ofrece en absoluto. Los cambios necesitan además Permitir cambios, y cada uno espera tu aprobación.",
+        "message": "Desactiva lo que no quieras que hagan los agentes; entonces no se les ofrece en absoluto. Los cambios necesitan además Permitir cambios.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8432,16 +8568,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Cambios de agentes de IA locales a la espera de tu aprobación: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Solicitudes de agentes de IA locales a la espera de tu aprobación: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Aprobar cambios",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Solicitudes de agentes de IA",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "Un agente de IA de este equipo pide cambiar tus marcadores. No cambia nada hasta que lo apruebes, y puedes deshacer un cambio aprobado en el administrador de marcadores.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "Un agente de IA de este equipo pide consultar algo y tus reglas indican que se te pregunte antes. No recibe nada hasta que lo apruebes.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "De «$1» (el nombre que dio el agente)",
@@ -11493,6 +11633,22 @@
         "message": "Una carpeta que elijo",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Después de guardar",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Lo que muestra el árbol después de guardar desde la ventana emergente o el panel lateral. Mostrar el marcador nuevo borra la búsqueda, abre las carpetas que lo rodean y se desplaza hasta él; el cuadro de búsqueda conserva el foco.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Dejarlo como está",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Mostrar el marcador nuevo",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Carpeta que se abre",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11532,6 +11688,10 @@
     "popup_savedTitleLabel": {
         "message": "Guardado como:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Mostrar en marcadores",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Usar este nombre",
@@ -11576,6 +11736,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Editar el nombre de la página para guardar",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Mostrar la página guardada en los marcadores",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Nombre de la página al guardar",

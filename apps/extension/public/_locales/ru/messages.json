@@ -4834,7 +4834,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Агенты могут изменять ваши закладки, только если вы также включите «Разрешить изменения», и тогда каждое изменение ждёт вашего подтверждения. Bookmark Scout никогда не получает эти данные, но агент может отправить прочитанное своему ИИ-провайдеру. Чтобы прекратить, выключите эту настройку в любой момент.",
+        "message": "Агенты могут изменять ваши закладки, только если вы также включите «Разрешить изменения», и там же вы выбираете, спрашивать ли вас перед каждым изменением. Bookmark Scout никогда не получает эти данные, но агент может отправить прочитанное своему ИИ-провайдеру. Чтобы прекратить, выключите эту настройку в любой момент.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -7183,6 +7183,10 @@
         "message": "Подтвердить это изменение?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Разрешить этот просмотр?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "В этом чате был прочитан веб-контент, а он может содержать инструкции, предназначенные для ИИ. Убедитесь, что это именно то, о чём вы просили.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7638,6 +7642,10 @@
     "settings_folderNotChosen": {
         "message": "Не выбрана",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Добавить папку",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Удалённая папка",
@@ -8917,11 +8925,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Разрешить изменения",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Разрешить агентам также сохранять страницы и предлагать перемещения, переименования, удаления и новые папки. Каждое изменение открывает окно Bookmark Scout, где вы подтверждаете или отклоняете его, а отменить его можно в диспетчере закладок.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Разрешить агентам также сохранять страницы и перемещать, переименовывать или удалять закладки. Изменения закладок можно отменить в диспетчере закладок.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Подтверждение изменений",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "«Сначала спрашивать» открывает окно Bookmark Scout, где вы подтверждаете или отклоняете каждое изменение. «Разрешать безопасные изменения» сразу сохраняет, переименовывает, перемещает и добавляет теги, а об остальном, например об удалениях, спрашивает. «Не спрашивать» выполняет все изменения сразу. «Свои правила» следует вашим правилам ниже.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Сначала спрашивать",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Разрешать безопасные изменения",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Не спрашивать",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Свои правила",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Спрашивать, если элементов больше",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Запрос, который изменяет больше закладок и папок, сначала спрашивает, даже если для него выбрано «Разрешить». При удалении папки считается каждая закладка в ней.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Папки, о которых всегда спрашивать",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Изменения в этих папках и вложенных в них папках сначала требуют подтверждения, даже при «Не спрашивать».",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Правила для локальных агентов",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "Что «Подтверждение изменений» делает с каждым видом действий. Измените правило здесь, и выбор переключится на «Свои правила»; чтобы вернуться, выберите там другой вариант.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Показать правила",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Включите «Разрешить изменения», чтобы увидеть правила для изменений.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Разрешить",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Спросить",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Запретить",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Просмотр и поиск закладок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Чтение веб-страниц и проверка ссылок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Экспорт закладок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Сохранение закладок и создание папок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Переименование и изменение адресов",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Перемещение закладок и папок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Добавление тегов",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Удаление или замена тегов и описаний",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Удаление закладок и папок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Отмена изменений",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Импорт закладок",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Изменение сохранённых поисков",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Изменение умных правил",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Запуск инструментов и управление ими",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Изменение настроек",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Скрывать личные значения",
@@ -8936,7 +9072,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Выключите то, что агенты делать не должны; тогда это им вообще не предлагается. Для изменений также нужно «Разрешить изменения», и каждое из них ждёт вашего подтверждения.",
+        "message": "Выключите то, что агенты делать не должны; тогда это им вообще не предлагается. Для изменений также нужно «Разрешить изменения».",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8972,16 +9108,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Изменения от локальных ИИ-агентов, ожидающие вашего подтверждения: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Запросы локальных ИИ-агентов, ожидающие вашего подтверждения: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Подтверждение изменений",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Запросы ИИ-агентов",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "ИИ-агент на этом компьютере просит изменить ваши закладки. Ничего не изменится, пока вы не подтвердите, а подтверждённое изменение можно отменить в диспетчере закладок.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "ИИ-агент на этом компьютере просит кое-что посмотреть, а по вашим правилам сначала нужно спросить вас. Он ничего не получит, пока вы не подтвердите.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "От «$1» (имя, которое указал агент)",
@@ -12541,6 +12681,22 @@
         "message": "Выбранная мной папка",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "После сохранения",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Что показывает дерево после сохранения из всплывающего окна или боковой панели. «Показать новую закладку» очищает поиск, раскрывает папки вокруг закладки и прокручивает к ней; фокус остаётся в поле поиска.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "Оставить как есть",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Показать новую закладку",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Папка для раскрытия",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -12580,6 +12736,10 @@
     "popup_savedTitleLabel": {
         "message": "Сохранено как:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "Показать в закладках",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Использовать это имя",
@@ -12624,6 +12784,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Изменить имя сохраняемой страницы",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Показать сохранённую страницу в закладках",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Имя страницы при сохранении",

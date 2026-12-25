@@ -1,4 +1,4 @@
-{# source: d9794b5f15a5 #}
+{# source: 26eb7f2d0bd4 #}
 {% import "../../_partials/markdown.md.j2" as md %}
 {{ md.language_switcher() }}
 <p align="center">
@@ -94,7 +94,7 @@ Weitere Antworten finden Sie in den [häufigen Fragen]({{ docs_url }}/faq).
 
 ## 🛠️ Für Entwickler und KI-Agenten
 
-Wie Sie die Erweiterung aus dem Quellcode erstellen, die verwendeten Technologien, den Projektstatus und die Tests finden Sie in [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (auf Englisch). Wenn Sie mithelfen möchten, lesen Sie [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). KI-Programmieragenten auf Ihrem Computer, etwa Claude Code, können Ihre Lesezeichen mit Ihrer Zustimmung durchsuchen und ordnen: siehe [Mit lokalen KI-Agenten verwenden]({{ docs_url }}/guides/local-agents).
+Wie Sie die Erweiterung aus dem Quellcode erstellen, die verwendeten Technologien, den Projektstatus und die Tests finden Sie in [DEVELOPMENT.md]({{ links.DEVELOPMENT }}) (auf Englisch). Wenn Sie mithelfen möchten, lesen Sie [CONTRIBUTING.md]({{ links.CONTRIBUTING }}). KI-Programmieragenten auf Ihrem Computer, etwa Claude Code, können Ihre Lesezeichen durchsuchen und ordnen: siehe [Mit lokalen KI-Agenten verwenden]({{ docs_url }}/guides/local-agents).
 
 ---
 

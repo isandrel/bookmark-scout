@@ -108,7 +108,7 @@ Bookmark Scout is made by an independent developer, [@isandrel](https://github.c
 
 ## 🛠️ For developers and AI agents
 
-Building from source, the tech stack, project status, and tests are in [DEVELOPMENT.md](DEVELOPMENT.md). To help out, read [CONTRIBUTING.md](CONTRIBUTING.md). AI coding agents on your computer, such as Claude Code, can search and organize your bookmarks with your approval: see [Use with local AI agents](https://docs.bookmark-scout.com/guides/local-agents).
+Building from source, the tech stack, project status, and tests are in [DEVELOPMENT.md](DEVELOPMENT.md). To help out, read [CONTRIBUTING.md](CONTRIBUTING.md). AI coding agents on your computer, such as Claude Code, can search and organize your bookmarks: see [Use with local AI agents](https://docs.bookmark-scout.com/guides/local-agents).
 
 ---
 

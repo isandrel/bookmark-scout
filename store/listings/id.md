@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Manifest description | 132 |
 | Firefox Add-ons summary | 244 |
-| Full description, Chrome and Edge | 11,994 |
+| Full description, Chrome and Edge | 11,925 |
 | Full description, Firefox | 6,646 |
 | What's new in 0.3.5 | 1,303 |
 
@@ -48,7 +48,7 @@ bookmark AI
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 11,994 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 11,925 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 Bookmark Scout menyimpan setiap halaman ke folder yang tepat dalam hitungan detik, dari toolbar atau dengan satu pintasan keyboard, lalu membantu Anda menemukan dan merapikan bookmark tanpa meninggalkan browser. Gratis, tanpa akun dan tanpa iklan.
@@ -136,7 +136,7 @@ UNTUK DEVELOPER
 • Layanan AI dapat berupa penyedia AI cloud, endpoint apa pun yang kompatibel dengan OpenAI, atau server model di komputer Anda sendiri, dengan atau tanpa kunci API
 • Ekspor bookmark yang dipilih sebagai konteks Markdown atau XML untuk chat AI (berfungsi tanpa AI dan tidak mengirim apa pun)
 • Pemindai Privasi juga menandai parameter kueri sensitif, fragmen URL, dan UUID
-• Agen AI lokal (nonaktif secara default): izinkan agen AI di komputer Anda, seperti Claude Code, mencari bookmark Anda melalui program open source terpisah bookmark-scout-mcp. Jika Izinkan perubahan juga aktif, agen dapat menyimpan dan menata ulang bookmark, dan setiap perubahan menunggu persetujuan Anda di jendela Bookmark Scout
+• Agen AI lokal (nonaktif secara default): izinkan agen AI di komputer Anda, seperti Claude Code, mencari bookmark Anda melalui program open source terpisah bookmark-scout-mcp. Jika Izinkan perubahan juga aktif, agen juga dapat menyimpan dan menata ulang bookmark
 • Open source dengan lisensi AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 MEMPERBARUI DARI VERSI SEBELUMNYA

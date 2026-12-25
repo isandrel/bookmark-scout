@@ -6,7 +6,7 @@ Translation of [`en.md`](en.md). The structure, store limits, and verification n
 | --- | --- |
 | Manifest description | 131 |
 | Firefox Add-ons summary | 243 |
-| Full description, Chrome and Edge | 13,111 |
+| Full description, Chrome and Edge | 13,050 |
 | Full description, Firefox | 7,138 |
 | What's new in 0.3.5 | 1,461 |
 
@@ -48,7 +48,7 @@ marcadores con IA
 
 ## Full description: Chrome Web Store and Edge Add-ons
 
-Plain text, 13,111 characters (2026-10-23); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
+Plain text, 13,050 characters (2026-12-24); the Chrome Web Store allows 16,000. The same Edge condition as in `en.md` applies.
 
 ```text
 Bookmark Scout guarda cada página en la carpeta correcta en segundos, desde la barra de herramientas o con una sola combinación de teclas, y luego te ayuda a encontrar y ordenar tus marcadores sin salir del navegador. Gratis, sin cuenta y sin anuncios.
@@ -136,7 +136,7 @@ PARA DESARROLLADORES
 • Los servicios de IA pueden ser proveedores de IA en la nube, cualquier punto de conexión compatible con OpenAI o un servidor de modelos en tu propio equipo, con o sin clave de API
 • Exporta los marcadores seleccionados como contexto en Markdown o XML para un chat de IA (funciona sin IA y no envía nada)
 • El Escáner de privacidad también señala parámetros de consulta sensibles, fragmentos de URL y UUIDs
-• Agentes de IA locales (desactivado de forma predeterminada): permite que los agentes de IA de tu equipo, como Claude Code, consulten tus marcadores a través del programa de código abierto bookmark-scout-mcp, que se instala aparte. Si además activas Permitir cambios, pueden guardar y reorganizar marcadores, y cada cambio espera tu aprobación en una ventana de Bookmark Scout
+• Agentes de IA locales (desactivado de forma predeterminada): permite que los agentes de IA de tu equipo, como Claude Code, consulten tus marcadores a través del programa de código abierto bookmark-scout-mcp, que se instala aparte. Si además activas Permitir cambios, también pueden guardar y reorganizar marcadores
 • Código abierto con licencia AGPL-3.0: https://github.com/isandrel/bookmark-scout
 
 ACTUALIZACIÓN DESDE UNA VERSIÓN ANTERIOR

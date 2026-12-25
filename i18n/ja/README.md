@@ -108,7 +108,7 @@ Bookmark Scout は企業ではなく、個人の開発者 [@isandrel](https://gi
 
 ## 🛠️ 開発者と AI エージェントの方へ
 
-ソースからのビルド、技術スタック、開発状況、テストは [DEVELOPMENT.md](../../DEVELOPMENT.md)（英語）にあります。協力していただける場合は [CONTRIBUTING.md](CONTRIBUTING.md) をお読みください。Claude Code など、パソコン上の AI コーディングエージェントに、承認したうえでブックマークの検索と整理を任せることもできます。[ローカル AI エージェントで使う](https://docs.bookmark-scout.com/ja/guides/local-agents) をご覧ください。
+ソースからのビルド、技術スタック、開発状況、テストは [DEVELOPMENT.md](../../DEVELOPMENT.md)（英語）にあります。協力していただける場合は [CONTRIBUTING.md](CONTRIBUTING.md) をお読みください。Claude Code など、パソコン上の AI コーディングエージェントに、ブックマークの検索と整理を任せることもできます。[ローカル AI エージェントで使う](https://docs.bookmark-scout.com/ja/guides/local-agents) をご覧ください。
 
 ---
 

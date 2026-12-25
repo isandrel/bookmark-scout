@@ -113,6 +113,8 @@ type PopupShortcutOptions = {
   onSaveToFolder?: (folderId: string) => void;
   /** Starts editing the name the next save uses (`popup.edit_save_title`, F2 unless changed). */
   onEditSaveTitle?: () => void;
+  /** Shows the current page's bookmark in the tree (`popup.locate_saved_page`, F4 unless changed). */
+  onLocateSavedPage?: () => void;
 };
 
 /**
@@ -147,6 +149,7 @@ export function usePopupShortcuts({
   onApplyQuery,
   onSaveToFolder,
   onEditSaveTitle,
+  onLocateSavedPage,
 }: PopupShortcutOptions) {
   const { popup } = usePageShortcuts();
   useEffect(() => {
@@ -154,13 +157,16 @@ export function usePopupShortcuts({
       const input = searchInputRef.current;
       if (!input) return;
 
-      // A key that types nothing, so it works from the search box too (`while_typing`).
-      if (
-        onEditSaveTitle &&
-        findShortcut(event, popup, { allowWhileTyping: true }) === 'editSaveTitle'
-      ) {
+      // Keys that type nothing, so they work from the search box too (`while_typing`).
+      const whileTyping = findShortcut(event, popup, { allowWhileTyping: true });
+      if (onEditSaveTitle && whileTyping === 'editSaveTitle') {
         event.preventDefault();
         onEditSaveTitle();
+        return;
+      }
+      if (onLocateSavedPage && whileTyping === 'locateSavedPage') {
+        event.preventDefault();
+        onLocateSavedPage();
         return;
       }
 
@@ -192,7 +198,16 @@ export function usePopupShortcuts({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [searchInputRef, treeRef, onClearQuery, onApplyQuery, onSaveToFolder, onEditSaveTitle, popup]);
+  }, [
+    searchInputRef,
+    treeRef,
+    onClearQuery,
+    onApplyQuery,
+    onSaveToFolder,
+    onEditSaveTitle,
+    onLocateSavedPage,
+    popup,
+  ]);
 }
 
 /** Where the keyboard is, for what Enter does: the search box, a folder row that saves, or other. */

@@ -4602,7 +4602,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "Agenten können Ihre Lesezeichen nur ändern, wenn Sie auch „Änderungen erlauben“ aktivieren, und dann wartet jede Änderung auf Ihre Zustimmung. Bookmark Scout erhält diese Daten nie, aber ein Agent kann Gelesenes an seinen eigenen KI-Anbieter senden. Schalten Sie die Einstellung aus, um jederzeit aufzuhören.",
+        "message": "Agenten können Ihre Lesezeichen nur ändern, wenn Sie auch „Änderungen erlauben“ aktivieren, und dort wählen Sie, ob Sie vor jeder Änderung gefragt werden. Bookmark Scout erhält diese Daten nie, aber ein Agent kann Gelesenes an seinen eigenen KI-Anbieter senden. Schalten Sie die Einstellung aus, um jederzeit aufzuhören.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6651,6 +6651,10 @@
         "message": "Diese Änderung freigeben?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "Dieses Nachschlagen erlauben?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "Dieser Chat hat Webinhalte gelesen, die Anweisungen an die KI enthalten können. Prüfen Sie, ob dies Ihrer Anfrage entspricht.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7106,6 +7110,10 @@
     "settings_folderNotChosen": {
         "message": "Nicht gewählt",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "Ordner hinzufügen",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "Gelöschter Ordner",
@@ -8377,11 +8385,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "Änderungen erlauben",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "Agenten dürfen auch Seiten speichern und Verschiebungen, Umbenennungen, Löschungen und neue Ordner vorschlagen. Jede Änderung öffnet ein Bookmark-Scout-Fenster, in dem Sie zustimmen oder ablehnen, und Sie können sie in der Lesezeichenverwaltung rückgängig machen.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "Agenten dürfen auch Seiten speichern und Lesezeichen verschieben, umbenennen oder löschen. Änderungen an Lesezeichen können Sie in der Lesezeichenverwaltung rückgängig machen.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "Zustimmung zu Änderungen",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "„Zuerst fragen“ öffnet ein Bookmark-Scout-Fenster, in dem Sie jeder Änderung zustimmen oder sie ablehnen. „Sichere Änderungen zulassen“ speichert, benennt um, verschiebt und fügt Tags sofort hinzu und fragt beim Rest, etwa bei Löschungen. „Nicht fragen“ führt alle Änderungen sofort aus. „Benutzerdefiniert“ folgt Ihren eigenen Regeln unten.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "Zuerst fragen",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "Sichere Änderungen zulassen",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "Nicht fragen",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "Benutzerdefiniert",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "Ab mehr als so vielen Elementen fragen",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "Eine Anfrage, die mehr Lesezeichen und Ordner ändert, fragt zuerst, auch wenn ihre Regel „Erlauben“ ist. Beim Löschen eines Ordners zählt jedes Lesezeichen darin.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "Ordner, die immer fragen",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "Änderungen in diesen Ordnern und ihren Unterordnern fragen zuerst, auch bei „Nicht fragen“.",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "Regeln für lokale Agenten",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "Was „Zustimmung zu Änderungen“ mit jeder Art von Aktion macht. Ändern Sie hier eine Regel, wechselt die Auswahl zu „Benutzerdefiniert“; wählen Sie dort eine andere Option, um zurückzukehren.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "Regeln anzeigen",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "Aktivieren Sie „Änderungen erlauben“, um die Regeln für Änderungen zu sehen.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "Erlauben",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "Fragen",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "Blockieren",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "Lesezeichen nachschlagen und suchen",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "Webseiten lesen und Links prüfen",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "Lesezeichen exportieren",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "Lesezeichen speichern und Ordner erstellen",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "Umbenennen und Adressen ändern",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "Lesezeichen und Ordner verschieben",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "Tags hinzufügen",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "Tags und Zusammenfassungen entfernen oder ersetzen",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "Lesezeichen und Ordner löschen",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "Änderungen rückgängig machen",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "Lesezeichen importieren",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "Gespeicherte Suchen ändern",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "Intelligente Regeln ändern",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "Werkzeuge starten und steuern",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "Einstellungen ändern",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "Private Werte ausblenden",
@@ -8396,7 +8532,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "Schalten Sie aus, was Agenten nicht tun sollen; es wird ihnen dann gar nicht angeboten. Änderungen brauchen außerdem „Änderungen erlauben“, und jede wartet auf Ihre Zustimmung.",
+        "message": "Schalten Sie aus, was Agenten nicht tun sollen; es wird ihnen dann gar nicht angeboten. Änderungen brauchen außerdem „Änderungen erlauben“.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8432,16 +8568,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "Änderungen lokaler KI-Agenten, die auf Ihre Bestätigung warten: $1",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "Anfragen lokaler KI-Agenten, die auf Ihre Bestätigung warten: $1",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "Änderungen bestätigen",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "Anfragen von KI-Agenten",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "Ein KI-Agent auf diesem Computer möchte Ihre Lesezeichen ändern. Nichts ändert sich, bevor Sie zustimmen, und eine bestätigte Änderung können Sie in der Lesezeichenverwaltung rückgängig machen.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "Ein KI-Agent auf diesem Computer möchte etwas nachschlagen, und nach Ihren Regeln werden Sie zuerst gefragt. Er erhält nichts, bevor Sie zustimmen.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "Von „$1“ (der Name, den der Agent angegeben hat)",
@@ -11493,6 +11633,22 @@
         "message": "Ein Ordner meiner Wahl",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "Nach dem Speichern",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "Was der Baum nach dem Speichern im Popup oder in der Seitenleiste zeigt. Neues Lesezeichen zeigen leert die Suche, öffnet die Ordner um das Lesezeichen und scrollt zu ihm; das Suchfeld behält den Fokus.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "So lassen",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "Neues Lesezeichen zeigen",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "Zu öffnender Ordner",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11532,6 +11688,10 @@
     "popup_savedTitleLabel": {
         "message": "Gespeichert als:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "In Lesezeichen zeigen",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "Diesen Namen übernehmen",
@@ -11576,6 +11736,10 @@
     "shortcuts_editSaveTitle": {
         "message": "Namen der zu speichernden Seite bearbeiten",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "Gespeicherte Seite in den Lesezeichen zeigen",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "Seitenname beim Speichern",

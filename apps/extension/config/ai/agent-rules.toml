@@ -1,0 +1,78 @@
+# The rules for what local AI agents (the bookmark-scout-mcp bridge) may do without asking, by kind of
+# action. Read by src/lib/agent-rules.ts. Plain rules decided in code: no AI judges a call.
+
+# The kinds, in the order Options lists them, each with the actions it covers. An action that
+# only looks things up and is named by none is `lookUp`. Editing tags is told apart by its input
+# (`agentCallKinds`): adding tags is `addTags`, removing or replacing them `replaceTags`.
+# `proposeChanges`, `applyChanges`, and `runBatch` hold other changes, and follow the rule of each.
+[kinds]
+lookUp = []
+readPages = ["readPage", "checkLinks"]
+export = ["exportBookmarkFile"]
+save = ["saveBookmark", "createFolder"]
+edit = ["renameBookmark", "changeUrl"]
+move = ["moveBookmarks"]
+addTags = ["editTags"]
+replaceTags = ["editTags", "setBookmarkDetails"]
+delete = ["deleteBookmarks"]
+undo = ["undoChange"]
+import = ["importBookmarkFile"]
+searches = ["saveSearch", "renameSearch", "deleteSearch"]
+smartRules = ["saveRule", "deleteRule"]
+tools = ["startTool", "pauseJob", "resumeJob", "cancelJob", "deleteJob"]
+settings = ["changeSettings"]
+
+# What each choice of "Approval for changes" (`agentBridgeApproval`) does with each kind: allow it,
+# ask the user, or block it. Custom uses the user's own rules (`agentBridgeRules`), and the `ask`
+# rules for a kind the user set none for.
+[presets.ask]
+lookUp = "allow"
+readPages = "allow"
+export = "allow"
+save = "ask"
+edit = "ask"
+move = "ask"
+addTags = "ask"
+replaceTags = "ask"
+delete = "ask"
+undo = "ask"
+import = "ask"
+searches = "ask"
+smartRules = "ask"
+tools = "ask"
+settings = "ask"
+
+# Safe changes only: those Undo in the manager puts back without losing anything, and new tags.
+[presets.auto]
+lookUp = "allow"
+readPages = "allow"
+export = "allow"
+save = "allow"
+edit = "allow"
+move = "allow"
+addTags = "allow"
+replaceTags = "ask"
+delete = "ask"
+undo = "allow"
+import = "ask"
+searches = "ask"
+smartRules = "ask"
+tools = "ask"
+settings = "ask"
+
+[presets.bypass]
+lookUp = "allow"
+readPages = "allow"
+export = "allow"
+save = "allow"
+edit = "allow"
+move = "allow"
+addTags = "allow"
+replaceTags = "allow"
+delete = "allow"
+undo = "allow"
+import = "allow"
+searches = "allow"
+smartRules = "allow"
+tools = "allow"
+settings = "allow"

@@ -226,7 +226,7 @@
         },
         "aiOptIn": {
           "title": "AI is off until you turn it on",
-          "body": "Then requests go straight from your browser to the AI company you chose, or stay on your computer with a free local AI program. AI programs on your computer get nothing until you allow them, and their changes wait for your approval."
+          "body": "Then requests go straight from your browser to the AI company you chose, or stay on your computer with a free local AI program. AI programs on your computer get nothing until you allow them."
         },
         "exports": {
           "title": "Exports get a privacy review",

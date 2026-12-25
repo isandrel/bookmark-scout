@@ -4594,7 +4594,7 @@
         "description": "What turning on access for local AI agents does, in the dialog shown before the browser asks to allow communicating with native applications"
     },
     "permission_agentBridgeDetail": {
-        "message": "에이전트는 변경 허용도 켠 경우에만 북마크를 변경할 수 있으며, 그때도 각 변경은 승인을 기다립니다. Bookmark Scout는 이 데이터를 받지 않지만, 에이전트는 읽은 내용을 자체 AI 제공자에게 보낼 수 있습니다. 설정을 끄면 언제든지 중지할 수 있습니다.",
+        "message": "에이전트는 변경 허용도 켠 경우에만 북마크를 변경할 수 있으며, 변경마다 먼저 물을지도 거기에서 선택합니다. Bookmark Scout는 이 데이터를 받지 않지만, 에이전트는 읽은 내용을 자체 AI 제공자에게 보낼 수 있습니다. 설정을 끄면 언제든지 중지할 수 있습니다.",
         "description": "Privacy note in the dialog shown before turning on access for local AI agents"
     },
     "permission_agentBridgeDenied": {
@@ -6643,6 +6643,10 @@
         "message": "이 변경을 승인할까요?",
         "description": "Ask AI: heading of the card that asks the user to approve a bookmark change the AI wants to make"
     },
+    "askAI_approvalTitleLookup": {
+        "message": "이 조회를 허용할까요?",
+        "description": "Approval of a lookup a local AI agent asks for, which changes nothing"
+    },
     "askAI_approvalUntrusted": {
         "message": "이 채팅은 웹 콘텐츠를 읽었으며, 여기에는 AI를 겨냥한 지시가 들어 있을 수 있습니다. 요청한 내용이 맞는지 확인하세요.",
         "description": "Ask AI: note on an approval card when the chat has read page text or web search results, which could have steered the AI"
@@ -7098,6 +7102,10 @@
     "settings_folderNotChosen": {
         "message": "선택 안 함",
         "description": "Folder setting value when no folder is chosen"
+    },
+    "settings_folderListAdd": {
+        "message": "폴더 추가",
+        "description": "Placeholder of the list that adds a folder to a setting holding several folders"
     },
     "settings_folderMissing": {
         "message": "삭제된 폴더",
@@ -8365,11 +8373,139 @@
     },
     "settings_agentBridgeWrites": {
         "message": "변경 허용",
-        "description": "Setting name: let local AI agents change bookmarks, each change after the user's approval"
+        "description": "Setting name: let local AI agents change bookmarks"
     },
     "settings_agentBridgeWritesDesc": {
-        "message": "에이전트가 페이지를 저장하고 이동, 이름 변경, 삭제, 새 폴더를 제안하는 것도 허용합니다. 각 변경마다 Bookmark Scout 창이 열려 승인하거나 거절할 수 있으며, 북마크 관리자에서 실행 취소할 수 있습니다.",
-        "description": "Setting description: local AI agents may save, move, rename, delete, and undo, each after approval"
+        "message": "에이전트가 페이지를 저장하고 북마크를 이동, 이름 변경, 삭제하는 것도 허용합니다. 북마크 변경은 북마크 관리자에서 실행 취소할 수 있습니다.",
+        "description": "Setting description: local AI agents may save, move, rename, delete, and undo"
+    },
+    "settings_agentBridgeApproval": {
+        "message": "변경 승인",
+        "description": "Setting name, shown while Allow changes is on: whether each change a local AI agent makes waits for the user's approval"
+    },
+    "settings_agentBridgeApprovalDesc": {
+        "message": "‘먼저 묻기’는 변경마다 Bookmark Scout 창을 열어 승인하거나 거절하게 합니다. ‘안전한 변경 자동 승인’은 저장, 이름 변경, 이동, 태그 추가를 바로 적용하고 삭제 같은 나머지 변경은 묻습니다. ‘묻지 않기’는 모든 변경을 바로 적용합니다. ‘사용자 지정’은 아래에서 직접 정한 규칙을 따릅니다.",
+        "description": "Setting description: names the two choices, settings_agentBridgeApprovalAsk and settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeApprovalAsk": {
+        "message": "먼저 묻기",
+        "description": "Approval for changes option: the user approves each change first"
+    },
+    "settings_agentBridgeApprovalAuto": {
+        "message": "안전한 변경 자동 승인",
+        "description": "Approval for changes option: changes that lose nothing are made without asking, by fixed rules (no AI judges them); the rest ask"
+    },
+    "settings_agentBridgeApprovalBypass": {
+        "message": "묻지 않기",
+        "description": "Approval for changes option: changes are made without asking"
+    },
+    "settings_agentBridgeApprovalCustom": {
+        "message": "사용자 지정",
+        "description": "Approval for changes option: the user's own rules for each kind of action (settings_agentBridgeRules)"
+    },
+    "settings_agentBridgeAskAbove": {
+        "message": "이 개수를 넘으면 묻기",
+        "description": "Setting name, shown with Auto-approve safe changes and Custom: how many items one request may change without asking"
+    },
+    "settings_agentBridgeAskAboveDesc": {
+        "message": "한 번의 요청이 이보다 많은 북마크와 폴더를 변경하면 규칙이 ‘허용’이어도 먼저 묻습니다. 폴더를 삭제할 때는 그 안의 모든 북마크를 셉니다.",
+        "description": "Setting description: a request from a local AI agent that changes more items than this asks the user"
+    },
+    "settings_agentBridgeAskFolders": {
+        "message": "항상 묻는 폴더",
+        "description": "Setting name: bookmark folders whose changes by local AI agents always ask the user"
+    },
+    "settings_agentBridgeAskFoldersDesc": {
+        "message": "이 폴더와 그 안의 폴더에서 이루어지는 변경은 ‘묻지 않기’에서도 먼저 묻습니다.",
+        "description": "Setting description; “Don't ask” is settings_agentBridgeApprovalBypass"
+    },
+    "settings_agentBridgeRules": {
+        "message": "로컬 에이전트 규칙",
+        "description": "Options > For developers: panel title, the rules for what local AI agents may do without asking, by kind of action"
+    },
+    "settings_agentBridgeRulesDesc": {
+        "message": "‘변경 승인’이 작업 종류마다 어떻게 처리하는지 보여 줍니다. 여기서 규칙을 바꾸면 ‘사용자 지정’으로 전환되고, 그곳에서 다른 옵션을 선택하면 되돌아갑니다.",
+        "description": "Options > For developers: description of the rules panel; “Approval for changes” is settings_agentBridgeApproval and “Custom” settings_agentBridgeApprovalCustom"
+    },
+    "agentRules_show": {
+        "message": "규칙 보기",
+        "description": "Rules for local agents: button that unfolds the list of rules"
+    },
+    "agentRules_writesOff": {
+        "message": "변경에 대한 규칙을 보려면 ‘변경 허용’을 켜세요.",
+        "description": "Rules for local agents: note while settings_agentBridgeWrites (Allow changes) is off"
+    },
+    "agentRule_allow": {
+        "message": "허용",
+        "description": "Rule for a kind of action: local AI agents may do it without asking"
+    },
+    "agentRule_ask": {
+        "message": "묻기",
+        "description": "Rule for a kind of action: the user is asked each time"
+    },
+    "agentRule_block": {
+        "message": "차단",
+        "description": "Rule for a kind of action: local AI agents may not do it"
+    },
+    "agentRuleKind_lookUp": {
+        "message": "북마크 조회 및 검색",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_readPages": {
+        "message": "웹페이지 읽기 및 링크 확인",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_export": {
+        "message": "북마크 내보내기",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_save": {
+        "message": "북마크 저장 및 폴더 만들기",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_edit": {
+        "message": "이름과 주소 변경",
+        "description": "Kind of action in the rules for local agents: titles of bookmarks and folders, and addresses (URLs) of bookmarks"
+    },
+    "agentRuleKind_move": {
+        "message": "북마크와 폴더 이동",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_addTags": {
+        "message": "태그 추가",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_replaceTags": {
+        "message": "태그와 요약 제거 또는 교체",
+        "description": "Kind of action in the rules for local agents: what was there before is lost"
+    },
+    "agentRuleKind_delete": {
+        "message": "북마크와 폴더 삭제",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_undo": {
+        "message": "변경 실행 취소",
+        "description": "Kind of action in the rules for local agents: undo a change made earlier"
+    },
+    "agentRuleKind_import": {
+        "message": "북마크 가져오기",
+        "description": "Kind of action in the rules for local agents"
+    },
+    "agentRuleKind_searches": {
+        "message": "저장된 검색 변경",
+        "description": "Kind of action in the rules for local agents: save, rename, or delete a saved search"
+    },
+    "agentRuleKind_smartRules": {
+        "message": "스마트 규칙 변경",
+        "description": "Kind of action in the rules for local agents: save or delete a Smart Rule"
+    },
+    "agentRuleKind_tools": {
+        "message": "도구 시작 및 제어",
+        "description": "Kind of action in the rules for local agents: start, pause, resume, cancel, or delete a job of the Tools sidebar"
+    },
+    "agentRuleKind_settings": {
+        "message": "설정 변경",
+        "description": "Kind of action in the rules for local agents"
     },
     "settings_agentBridgeRedactUrls": {
         "message": "개인 값 숨기기",
@@ -8384,7 +8520,7 @@
         "description": "Options > For developers: panel title for choosing what local AI agents may do"
     },
     "settings_agentBridgeDisabledActionsDesc": {
-        "message": "에이전트가 하지 않기를 원하는 작업을 끄면 에이전트에 아예 제공되지 않습니다. 변경에는 변경 허용도 필요하며, 각 변경은 승인을 기다립니다.",
+        "message": "에이전트가 하지 않기를 원하는 작업을 끄면 에이전트에 아예 제공되지 않습니다. 변경에는 변경 허용도 필요합니다.",
         "description": "Options > For developers: description of the panel for choosing what local AI agents may do"
     },
     "agentBridge_statusTitle": {
@@ -8420,16 +8556,20 @@
         "description": "Button: try to start the bridge program again now"
     },
     "agentApproval_waitingTitle": {
-        "message": "승인을 기다리는 로컬 AI 에이전트의 변경: $1개",
-        "description": "Toolbar button title while local AI agent changes wait for approval; $1 is how many (the badge shows the same number)"
+        "message": "승인을 기다리는 로컬 AI 에이전트의 요청: $1개",
+        "description": "Toolbar button title while requests from local AI agents wait for approval; $1 is how many (the badge shows the same number)"
     },
     "agentApproval_title": {
-        "message": "변경 승인",
-        "description": "Title of the window where the user approves changes local AI agents asked for"
+        "message": "AI 에이전트의 요청",
+        "description": "Title of the window where the user answers what local AI agents ask for"
     },
     "agentApproval_desc": {
         "message": "이 컴퓨터의 AI 에이전트가 북마크 변경을 요청합니다. 승인하기 전에는 아무것도 바뀌지 않으며, 승인한 변경은 북마크 관리자에서 실행 취소할 수 있습니다.",
         "description": "Explanation at the top of the approval window for local AI agents"
+    },
+    "agentApproval_descLookup": {
+        "message": "이 컴퓨터의 AI 에이전트가 정보 조회를 요청하며, 규칙에 따라 먼저 묻습니다. 승인하기 전에는 아무것도 전달되지 않습니다.",
+        "description": "Approval window, shown instead of agentApproval_desc when agents ask only to look something up"
     },
     "agentApproval_from": {
         "message": "“$1”에서 요청(에이전트가 밝힌 이름)",
@@ -11401,6 +11541,22 @@
         "message": "내가 선택한 폴더",
         "description": "Expand on Open option: a folder picked in the next setting."
     },
+    "settings_popupAfterSave": {
+        "message": "저장 후",
+        "description": "Options > Behavior > Tree: setting name for what the popup tree shows after a save from it."
+    },
+    "settings_popupAfterSaveDesc": {
+        "message": "팝업이나 사이드 패널에서 저장한 뒤 트리에 보여 줄 내용입니다. 새 북마크 보기를 선택하면 검색을 지우고, 북마크가 있는 폴더를 열어 그 위치로 스크롤합니다. 검색창의 포커스는 유지됩니다.",
+        "description": "Description of the After Saving setting."
+    },
+    "settings_popupAfterSaveStay": {
+        "message": "그대로 두기",
+        "description": "After Saving option: the tree stays as it was, the search included."
+    },
+    "settings_popupAfterSaveShowBookmark": {
+        "message": "새 북마크 보기",
+        "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
+    },
     "settings_popupExpandFolderId": {
         "message": "펼칠 폴더",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
@@ -11440,6 +11596,10 @@
     "popup_savedTitleLabel": {
         "message": "저장된 이름:",
         "description": "Label before the editable name on the line under the popup search box once the page is saved; editing the name renames the bookmark"
+    },
+    "popup_locateSavedPage": {
+        "message": "북마크에서 보기",
+        "description": "Popup: button on the 'Already saved in' line that shows the page's bookmark in the tree"
     },
     "popup_confirmSaveTitle": {
         "message": "이 이름 사용",
@@ -11484,6 +11644,10 @@
     "shortcuts_editSaveTitle": {
         "message": "저장할 페이지 이름 편집",
         "description": "Options: the popup shortcut that starts editing the name the next save uses"
+    },
+    "shortcuts_locateSavedPage": {
+        "message": "저장된 페이지를 북마크에서 보기",
+        "description": "Options: the popup shortcut that shows the current page's bookmark in the tree"
     },
     "settings_sectionSaveTitle": {
         "message": "저장할 때 페이지 이름",

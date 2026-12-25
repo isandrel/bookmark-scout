@@ -108,7 +108,7 @@ O Bookmark Scout é feito por um desenvolvedor independente, [@isandrel](https:/
 
 ## 🛠️ Para desenvolvedores e agentes de IA
 
-Como compilar a partir do código-fonte, as tecnologias usadas, o status do projeto e os testes estão no [DEVELOPMENT.md](../../DEVELOPMENT.md) (em inglês). Para ajudar, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Agentes de programação com IA no seu computador, como o Claude Code, podem pesquisar e organizar seus favoritos com a sua aprovação: veja [Usar com agentes de IA locais](https://docs.bookmark-scout.com/pt-BR/guides/local-agents).
+Como compilar a partir do código-fonte, as tecnologias usadas, o status do projeto e os testes estão no [DEVELOPMENT.md](../../DEVELOPMENT.md) (em inglês). Para ajudar, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Agentes de programação com IA no seu computador, como o Claude Code, podem pesquisar e organizar seus favoritos: veja [Usar com agentes de IA locais](https://docs.bookmark-scout.com/pt-BR/guides/local-agents).
 
 ---
 
