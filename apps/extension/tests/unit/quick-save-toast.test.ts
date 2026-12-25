@@ -5,6 +5,7 @@ import {
   counterZoom,
   isBoundPage,
   isToastOnScreen,
+  placeTooltip,
   TOAST_FONT_FAMILIES,
   TOAST_THEME,
   type ToastPlacement,
@@ -77,6 +78,28 @@ describe('counterZoom', () => {
     // Browsers without CSS zoom report nothing.
     expect(counterZoom('')).toBe('1');
     expect(counterZoom('normal')).toBe('1');
+  });
+});
+
+describe('placeTooltip', () => {
+  const host = { left: 824, top: 16, width: 360 };
+  const button = { left: 900, right: 960, top: 110, bottom: 134 };
+
+  it('centers it over the button', () => {
+    expect(placeTooltip(button, host, { width: 100, height: 28 }, 4)).toEqual({
+      left: 56,
+      top: 62,
+    });
+  });
+
+  it('keeps it within the notification’s width', () => {
+    expect(placeTooltip(button, host, { width: 300, height: 28 }, 4).left).toBe(0);
+    const last = { ...button, left: 1120, right: 1180 };
+    expect(placeTooltip(last, host, { width: 300, height: 28 }, 4).left).toBe(60);
+  });
+
+  it('goes under the button when there is no room above', () => {
+    expect(placeTooltip(button, host, { width: 100, height: 106 }, 4).top).toBe(122);
   });
 });
 

@@ -3,7 +3,8 @@
  * a closed shadow root, so the page's styles and scripts cannot reach it and it adds no framework
  * to the page. Every string arrives from the background already in the app language, and is set as
  * text, never as HTML. It never takes focus: it is a polite live region the keyboard can tab to,
- * Escape closes it, and its countdown pauses while it is hovered or focused.
+ * Escape closes it, and its countdown pauses while it is hovered or focused. A folder button's
+ * tooltip has the folder's full path, after the Tooltip Delay setting or at once on keyboard focus.
  *
  * The host hangs off `<html>`, not `<body>`, and goes in the top layer (a manual popover) where the
  * browser has one, so a `filter` or `transform` on the page's elements cannot move it (nor, in
@@ -114,20 +115,21 @@ function themeProperties(theme: 'light' | 'dark'): string {
 /** A family name as CSS writes it: generic families and keywords bare, others quoted. */
 const cssFamily = (family: string) => (/^[a-z-]+$/.test(family) ? family : `"${family}"`);
 
+/** The space between a folder button and its tooltip, and between the tooltip and the edges. */
+const TOOLTIP_GAP_PX = 4;
+
 /** Light values first, dark in the `[data-theme=dark]` rule. */
 const STYLES = `
 :host { all: initial; }
+.toast, .tooltip { ${themeProperties('light')} }
+.toast[data-theme="dark"], .tooltip[data-theme="dark"] { ${themeProperties('dark')} }
 .toast {
-  ${themeProperties('light')}
   box-sizing: border-box; position: relative; width: 100%; margin: 0; padding: 12px 12px 14px;
   overflow: hidden; display: flex; flex-direction: column; gap: 10px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: var(--shadow);
   font: 400 14px/1.45 ${TOAST_FONT_FAMILIES.map(cssFamily).join(', ')};
   text-align: start; letter-spacing: normal; text-transform: none;
-}
-.toast[data-theme="dark"] {
-  ${themeProperties('dark')}
 }
 .toast *, .toast *::before, .toast *::after { box-sizing: border-box; }
 .head { display: flex; align-items: flex-start; gap: 10px; }
@@ -175,6 +177,14 @@ button:disabled { cursor: default; opacity: 0.6; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .chip:hover { background: var(--teal-wash); }
+.tooltip {
+  box-sizing: border-box; position: absolute; width: max-content; max-width: 100%;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+  font: 400 12px/1.4 ${TOAST_FONT_FAMILIES.map(cssFamily).join(', ')};
+  text-align: start; overflow-wrap: anywhere; pointer-events: none;
+}
+.tooltip[hidden] { display: none; }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
 .progress span {
   display: block; height: 100%; background: var(--teal); transform-origin: left;
@@ -326,9 +336,32 @@ function measure(host: HTMLElement): ToastPlacement {
   };
 }
 
+/**
+ * Where a tooltip goes, relative to the notification's box: centered over its button, or under it
+ * where there is no room above in the viewport, and within the notification's width.
+ */
+export function placeTooltip(
+  button: { left: number; right: number; top: number; bottom: number },
+  host: { left: number; top: number; width: number },
+  tooltip: { width: number; height: number },
+  gap: number,
+): { left: number; top: number } {
+  const centered = (button.left + button.right - tooltip.width) / 2 - host.left;
+  const above = button.top - gap - tooltip.height;
+  return {
+    left: Math.max(0, Math.min(centered, host.width - tooltip.width)),
+    top: (above >= gap ? above : button.bottom + gap) - host.top,
+  };
+}
+
 type Mounted = {
   host: HTMLElement;
   toast: HTMLElement;
+  /** Beside the notification, not in it: outside its live region, and never clipped by it. */
+  tooltip: HTMLElement;
+  tooltipTimer?: ReturnType<typeof setTimeout>;
+  /** The button the open tooltip is for. */
+  tooltipButton?: HTMLElement;
   view?: QuickSaveToastView;
   timer?: ReturnType<typeof setTimeout>;
   /** Milliseconds left on the countdown, and when it last resumed. */
@@ -370,6 +403,59 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     state.timer = setTimeout(() => dismiss(true), Math.max(0, state.remaining));
   };
 
+  const hideTooltip = (state: Mounted) => {
+    clearTimeout(state.tooltipTimer);
+    state.tooltipButton = undefined;
+    state.tooltip.hidden = true;
+  };
+
+  const positionTooltip = ({ host, tooltip }: Mounted, button: HTMLElement) => {
+    // Measured from the start edge, where the box is as wide as its text needs.
+    tooltip.style.left = '0';
+    const { left, top } = placeTooltip(
+      button.getBoundingClientRect(),
+      host.getBoundingClientRect(),
+      tooltip.getBoundingClientRect(),
+      TOOLTIP_GAP_PX,
+    );
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  };
+
+  const showTooltip = (state: Mounted, button: HTMLElement, text: string) => {
+    hideTooltip(state);
+    state.tooltipButton = button;
+    state.tooltip.textContent = text;
+    state.tooltip.hidden = false;
+    positionTooltip(state, button);
+  };
+
+  /** Keeps the tooltip at its button while the list scrolls, until the button scrolls away. */
+  const followScroll = (state: Mounted, list: HTMLElement) => {
+    const button = state.tooltipButton;
+    if (!button) return;
+    const { top, bottom } = button.getBoundingClientRect();
+    const middle = (top + bottom) / 2;
+    const view = list.getBoundingClientRect();
+    if (middle < view.top || middle > view.bottom) hideTooltip(state);
+    else positionTooltip(state, button);
+  };
+
+  /** Gives a folder button its tooltip, and the same text as its description. */
+  const addTooltip = (state: Mounted, button: HTMLElement, text: string, delayMs: number) => {
+    button.setAttribute('aria-description', text);
+    button.addEventListener('pointerenter', () => {
+      hideTooltip(state);
+      state.tooltipTimer = setTimeout(() => showTooltip(state, button, text), delayMs);
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) showTooltip(state, button, text);
+    });
+    for (const type of ['pointerleave', 'blur']) {
+      button.addEventListener(type, () => hideTooltip(state));
+    }
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && !event.isComposing) dismiss(true);
   };
@@ -379,6 +465,7 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     if (!state) return;
     mounted = undefined;
     stopTimer(state);
+    hideTooltip(state);
     document.removeEventListener('keydown', onKeyDown, true);
     state.host.remove();
     if (notify && state.view)
@@ -391,6 +478,7 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     // Only real clicks: a script in the page cannot press these buttons for the user.
     if (!event.isTrusted || !mounted) return;
     const state = mounted;
+    hideTooltip(state);
     for (const button of state.toast.querySelectorAll('button')) button.disabled = true;
     try {
       const response = await send(message);
@@ -418,8 +506,12 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     const toast = element('section', 'toast');
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
-    root.append(toast);
-    const state: Mounted = { host, toast, hovered: false, focused: false };
+    const tooltip = element('div', 'tooltip');
+    // The button's description says the same.
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltip.hidden = true;
+    root.append(toast, tooltip);
+    const state: Mounted = { host, toast, tooltip, hovered: false, focused: false };
     toast.addEventListener('pointerenter', () => {
       state.hovered = true;
       syncTimer(state);
@@ -467,8 +559,9 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     const state = mounted ?? mount();
     mounted = state;
     stopTimer(state);
+    hideTooltip(state);
     state.view = view;
-    const { host, toast } = state;
+    const { host, toast, tooltip } = state;
     host.style.setProperty('direction', view.dir, 'important');
     host.style.setProperty(
       'zoom',
@@ -477,6 +570,7 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
     );
     toast.dataset.status = view.status;
     toast.dataset.theme = resolveTheme(view.theme);
+    tooltip.dataset.theme = toast.dataset.theme;
     toast.setAttribute('lang', view.lang);
     toast.setAttribute('dir', view.dir);
     toast.setAttribute('aria-label', view.label);
@@ -522,10 +616,11 @@ export function createQuickSaveToast(send: QuickSaveToastSend) {
       label.id = 'alternatives-label';
       group.setAttribute('aria-labelledby', label.id);
       group.append(label);
+      group.addEventListener('scroll', () => followScroll(state, group));
       for (const alternative of view.alternatives) {
         const chip = element('button', 'chip', alternative.label);
         chip.type = 'button';
-        chip.title = alternative.title;
+        addTooltip(state, chip, alternative.title, view.tooltipDelayMs);
         chip.dataset.alternative = String(alternative.index);
         chip.addEventListener('click', (event) =>
           act(

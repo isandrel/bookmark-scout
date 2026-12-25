@@ -243,6 +243,7 @@ function viewFrame(settings: Settings) {
     dir: languageDirection(lang),
     label: t('extName'),
     alternativesLabel: t('quickSave_moveTo'),
+    tooltipDelayMs: settings.tooltipDelayMs,
     dismissLabel: t('action_dismiss'),
     visibleTolerancePx: quickSaveConfig.visible_tolerance_px,
     documentTokenBytes: INPUT_LIMITS.ids.document_token_bytes,
