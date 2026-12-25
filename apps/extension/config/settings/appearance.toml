@@ -79,6 +79,7 @@ sections = { default = [
 # only once AI is set up, and Expand all only while a search is typed
 toolbar_buttons = { default = [
   "expandAll",
+  "!foldersOnly",
   "openManager",
   "theme",
   "!switchSurface",

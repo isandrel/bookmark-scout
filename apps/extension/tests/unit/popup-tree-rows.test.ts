@@ -63,14 +63,22 @@ describe('flattenVisibleTree', () => {
     expect(rows[0]).toMatchObject({ level: 1, parentId: undefined, expanded: true });
   });
 
+  it('leaves out bookmarks when showing folders only, so a folder of bookmarks is a leaf', () => {
+    const rows = flattenVisibleTree(tree, new Set(['bar', 'work', 'deep']), { foldersOnly: true });
+    expect(rows.map((row) => row.node.id)).toEqual(['bar', 'work', 'deep', 'other']);
+    expect(rows.map((row) => row.expandable)).toEqual([true, true, false, false]);
+    // Positions count the rows shown, not the hidden bookmarks.
+    expect(rows[1]).toMatchObject({ posInSet: 1, setSize: 1, expanded: true });
+  });
+
   it('marks the temporary new-folder node', () => {
     const withNew = [
       folder('bar', '0', [{ id: 'temp', parentId: 'bar', title: '', isTemporary: true }]),
     ];
-    expect(flattenVisibleTree(withNew, new Set(['bar'])).map((row) => row.kind)).toEqual([
-      'folder',
-      'new-folder',
-    ]);
+    for (const foldersOnly of [false, true]) {
+      const rows = flattenVisibleTree(withNew, new Set(['bar']), { foldersOnly });
+      expect(rows.map((row) => row.kind)).toEqual(['folder', 'new-folder']);
+    }
   });
 
   it('flattens a large library in linear time', () => {

@@ -443,6 +443,10 @@
         "message": "Luaskan semua",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Tampilkan folder saja",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Ciutkan semua",
         "description": "Collapse all button tooltip"
@@ -1066,6 +1070,14 @@
     "settings_groupByFoldersDesc": {
         "message": "Di popup dan panel samping, tampilkan subfolder sebelum bookmark; urutan berlaku di dalam setiap kelompok",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Folder Saja",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Di popup dan panel samping, sembunyikan bookmark di hierarki agar folder lebih mudah dilihat. Penelusuran tetap menampilkan bookmark yang ditemukan. Untuk mengubahnya dari popup, tampilkan tombolnya di Tampilan > Popup.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Konfirmasi Sebelum Menghapus",

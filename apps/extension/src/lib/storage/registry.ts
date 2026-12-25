@@ -293,10 +293,11 @@ export const DEVICE_SETTING_KEYS = [
   'previewFields',
   /**
    * The popup and side panel's layout suits one screen as well: their parts and toolbar buttons,
-   * row height, and the hover card's details. (Their row menus, like every menu, sync.)
+   * whether the tree shows only folders, row height, and the hover card's details. (Their row menus, like every menu, sync.)
    */
   'popupSections',
   'popupToolbarButtons',
+  'popupFoldersOnly',
   'treeDensity',
   'hoverCardFields',
   /** Keys typed on this device's keyboard, with its platform's modifiers (Cmd or Ctrl). */

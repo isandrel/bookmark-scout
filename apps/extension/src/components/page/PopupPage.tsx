@@ -112,6 +112,7 @@ function PopupPage({ surface }: { surface: Surface }) {
   const { value: defaultNewFolderName } = useSetting('defaultNewFolderName');
   const { value: sortOrder } = useSetting('sortOrder');
   const { value: groupByFolders } = useSetting('groupByFolders');
+  const { value: foldersOnly, setValue: setFoldersOnly } = useSetting('popupFoldersOnly');
   const { value: treeDragAndDrop } = useSetting('treeDragAndDrop');
   const { value: maxSearchResults } = useSetting('maxSearchResults');
   const { value: expandFoldersOnSearch } = useSetting('expandFoldersOnSearch');
@@ -730,6 +731,12 @@ function PopupPage({ surface }: { surface: Surface }) {
     [],
   );
 
+  const toggleFoldersOnly = useCallback(() => {
+    setFoldersOnly(!foldersOnly).catch((error: unknown) => {
+      toast.error({ title: t('toast_errorSavingSettings'), description: getErrorMessage(error) });
+    });
+  }, [foldersOnly, setFoldersOnly]);
+
   const { requestDeletion } = deletion;
   const handleDeleteRequest = useCallback(
     (node: BookmarkTreeNode, type: BookmarkDeletionTarget['type']) => {
@@ -978,6 +985,8 @@ function PopupPage({ surface }: { surface: Surface }) {
                   roots={displayFolders}
                   expandedIds={expandedFolders}
                   setFolderExpanded={setFolderExpanded}
+                  // A search shows what it finds, bookmarks too.
+                  foldersOnly={foldersOnly && !activeQuery}
                   scrollRef={treeScrollRef}
                   onKeyDown={handleTreeKeyDown}
                   handleRef={treeRef}
@@ -1038,6 +1047,8 @@ function PopupPage({ surface }: { surface: Surface }) {
           onQueryChange={setQuery}
           allExpanded={allResultsExpanded}
           onToggleExpandAll={() => setSearchExpansion(allResultsExpanded ? 'collapse' : 'expand')}
+          foldersOnly={foldersOnly}
+          onToggleFoldersOnly={toggleFoldersOnly}
           inputRef={inputRef}
           isAIEnabled={aiReady || askAIReady}
           isAILoading={aiLoading}

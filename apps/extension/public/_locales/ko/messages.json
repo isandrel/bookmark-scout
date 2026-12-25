@@ -443,6 +443,10 @@
         "message": "모두 펼치기",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "폴더만 표시",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "모두 접기",
         "description": "Collapse all button tooltip"
@@ -1066,6 +1070,14 @@
     "settings_groupByFoldersDesc": {
         "message": "팝업과 사이드 패널에서 하위 폴더를 북마크보다 먼저 표시합니다. 정렬 순서는 각 그룹 안에서 적용됩니다",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "폴더만",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "팝업과 사이드 패널의 트리에서 북마크를 숨겨 폴더를 쉽게 훑어봅니다. 검색하면 찾은 북마크는 계속 표시됩니다. 팝업에서 바꾸려면 '외관 > 팝업'에서 버튼을 표시하세요.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "삭제 전 확인",

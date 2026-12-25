@@ -467,6 +467,10 @@
         "message": "Развернуть все",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Показывать только папки",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Свернуть все",
         "description": "Collapse all button tooltip"
@@ -1090,6 +1094,14 @@
     "settings_groupByFoldersDesc": {
         "message": "Во всплывающем окне и на боковой панели показывать вложенные папки перед закладками; порядок сортировки применяется внутри каждой группы",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Только папки",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "Во всплывающем окне и на боковой панели скрывает закладки в дереве, чтобы легче просматривать папки. Поиск по-прежнему показывает найденные закладки. Чтобы переключать из всплывающего окна, включите кнопку в разделе «Внешний вид > Всплывающее окно».",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Подтверждать удаление",

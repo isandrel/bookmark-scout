@@ -1149,6 +1149,7 @@ const fields = {
   ),
   sortOrder: enumField('behavior.tree.sort_order', 'sortOrder', sortOrderSchema, getSortOrderLabel),
   groupByFolders: switchField('behavior.tree.group_by_folders', 'groupByFolders'),
+  popupFoldersOnly: switchField('behavior.tree.folders_only', 'popupFoldersOnly'),
   treeDragAndDrop: switchField('behavior.tree.drag_and_drop', 'treeDragAndDrop'),
   popupExpandOnOpen: enumField(
     'behavior.tree.expand_on_open',
@@ -2271,6 +2272,7 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         fields: [
           'sortOrder',
           'groupByFolders',
+          'popupFoldersOnly',
           'treeDragAndDrop',
           'popupExpandOnOpen',
           'popupExpandFolderId',

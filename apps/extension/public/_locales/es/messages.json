@@ -451,6 +451,10 @@
         "message": "Desplegar todo",
         "description": "Expand all button tooltip"
     },
+    "popup_foldersOnly": {
+        "message": "Mostrar solo carpetas",
+        "description": "Toggle button beside the popup's search box: hides the bookmarks in the tree so only folders show"
+    },
     "popup_collapseAll": {
         "message": "Contraer todo",
         "description": "Collapse all button tooltip"
@@ -1074,6 +1078,14 @@
     "settings_groupByFoldersDesc": {
         "message": "En la ventana emergente y en el panel lateral, muestra las subcarpetas antes que los marcadores; el orden se aplica dentro de cada grupo",
         "description": "Group by folders setting description"
+    },
+    "settings_popupFoldersOnly": {
+        "message": "Solo carpetas",
+        "description": "Label of the setting that hides the bookmarks in the popup and side panel tree"
+    },
+    "settings_popupFoldersOnlyDesc": {
+        "message": "En la ventana emergente y el panel lateral, oculta los marcadores del árbol para ver mejor las carpetas. Una búsqueda sigue mostrando los marcadores que encuentra. Para cambiarlo desde la ventana emergente, muestra su botón en Aspecto > Ventana emergente.",
+        "description": "Description of the Folders Only setting. The last sentence names a section of Options (Appearance > Popup), where a toggle button for it can be shown beside the popup's search box"
     },
     "settings_confirmDelete": {
         "message": "Confirmar antes de eliminar",
