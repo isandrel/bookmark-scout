@@ -3,7 +3,7 @@
  * `--popup-width`/`--popup-height` variables; the side panel always fills its pane.
  */
 
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 /** CSS variables popup.html sizes itself with; its inline defaults are unit-tested. */
 export const POPUP_SIZE_CSS_VARS = { width: '--popup-width', height: '--popup-height' } as const;
@@ -23,16 +23,40 @@ export function clampPopupSize(width: number, height: number): { width: number; 
   };
 }
 
+function applySize({ width, height }: { width: number; height: number }): void {
+  const root = document.documentElement.style;
+  root.setProperty(POPUP_SIZE_CSS_VARS.width, `${width}px`);
+  root.setProperty(POPUP_SIZE_CSS_VARS.height, `${height}px`);
+}
+
+/**
+ * Sizes the popup from the page's cache, before anything is awaited: the browser shows the popup
+ * once its scripts have run, while the settings are still being read, so a changed size showed
+ * the default one first. Without a cached size (a new install), the popup opens at the default.
+ */
+export function applyCachedPopupSize(): void {
+  const cached = localStorage.getItem(POPUP_SIZE_CACHE_STORAGE_KEY)?.match(/^(\d+)x(\d+)$/);
+  if (cached) applySize(clampPopupSize(Number(cached[1]), Number(cached[2])));
+}
+
+/** Keeps the size `applyCachedPopupSize` reads, on the pages that apply or change it. */
+export function usePopupSizeCache(): void {
+  const { settings, isLoading } = useSettings();
+  const { popupWidth, popupHeight } = settings;
+  useEffect(() => {
+    if (isLoading) return;
+    const { width, height } = clampPopupSize(popupWidth, popupHeight);
+    localStorage.setItem(POPUP_SIZE_CACHE_STORAGE_KEY, `${width}x${height}`);
+  }, [isLoading, popupWidth, popupHeight]);
+}
+
 export function usePopupSize(): void {
   const { settings, isLoading } = useSettings();
   const { popupWidth, popupHeight } = settings;
+  usePopupSizeCache();
 
   // Before paint: with settings read before the first render, the first frame has the right size.
   useLayoutEffect(() => {
-    if (isLoading) return;
-    const { width, height } = clampPopupSize(popupWidth, popupHeight);
-    const root = document.documentElement.style;
-    root.setProperty(POPUP_SIZE_CSS_VARS.width, `${width}px`);
-    root.setProperty(POPUP_SIZE_CSS_VARS.height, `${height}px`);
+    if (!isLoading) applySize(clampPopupSize(popupWidth, popupHeight));
   }, [isLoading, popupWidth, popupHeight]);
 }

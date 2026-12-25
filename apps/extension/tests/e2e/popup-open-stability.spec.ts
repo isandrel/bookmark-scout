@@ -2,13 +2,22 @@
  * The popup and side panel open in their final layout: with AI on, a recent folder, the current
  * page already saved elsewhere, and the shortcut notice, nothing on the first frame moves or
  * changes afterwards, and nothing appears later except the tree's rows in place of the loading
- * skeleton. Every frame of the first second is recorded from inside the page.
+ * skeleton. Every frame of the first second is recorded from inside the page. The popup also has
+ * its size from Options before the settings are read.
  */
 import type { Page } from '@playwright/test';
 import { e2eCoverageEnabled } from '../../build/e2e-coverage';
+import { POPUP_SIZE_CACHE_STORAGE_KEY } from '../../src/lib/storage/registry';
 import { expect, test } from './fixtures';
+import { openOptionsTab, settingRow } from './options-helpers';
 import { seedFolder } from './popup-helpers';
-import { replaceSettings, STORAGE_ITEMS, seedAIServices, writeStored } from './storage';
+import {
+  replaceSettings,
+  STORAGE_ITEMS,
+  seedAIServices,
+  setSettings,
+  writeStored,
+} from './storage';
 
 // The side panel reads the current page only with `tabs`; the toolbar popup has activeTab.
 test.use({ grantPermissions: ['tabs'] });
@@ -208,3 +217,31 @@ for (const surface of ['popup', 'sidepanel'] as const) {
     });
   }
 }
+
+test('the popup has the size set in Options at once, before the settings are read', async ({
+  context,
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await setSettings(extensionWorker, { language: 'en' });
+  await openOptionsTab(page, extensionId, 'Appearance');
+  const width = settingRow(page, 'popupWidth').getByRole('textbox');
+  await width.fill('640');
+  await width.press('Enter');
+  // Options keeps the copy the popup starts from, right after it saves the setting.
+  await expect
+    .poll(() => page.evaluate((key) => localStorage.getItem(key), POPUP_SIZE_CACHE_STORAGE_KEY))
+    .toMatch(/^640x/);
+
+  const popup = await context.newPage();
+  // The browser shows the popup without waiting for storage, so here storage never answers.
+  await popup.addInitScript(() => {
+    chrome.storage.sync.get = (() => new Promise(() => {})) as never;
+  });
+  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  // Waits a frame at most: the tests run with reduced motion, whose 0.01 ms transitions start from
+  // the width in the page's HTML.
+  await expect(popup.locator('body')).toHaveCSS('width', '640px');
+  await expect(popup.getByRole('tree')).toHaveCount(0);
+});
