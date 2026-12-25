@@ -89,6 +89,15 @@ export async function openPopup(page: Page, extensionId: string) {
   ).toBeVisible();
 }
 
+/** Makes the popup's current page a fixed tab, as a real popup opened over a page sees it. */
+export async function fakeCurrentPage(page: Page, url: string) {
+  await page.addInitScript((address) => {
+    chrome.tabs.query = (async () => [
+      { id: 99, index: 0, windowId: 1, active: true, title: 'E2E Current Page', url: address },
+    ]) as unknown as typeof chrome.tabs.query;
+  }, url);
+}
+
 /**
  * The bookmarks bar ("Favorites bar" in Edge), by the browser's `folderType`, else the first
  * permanent folder, as the extension finds it.

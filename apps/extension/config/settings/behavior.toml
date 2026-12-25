@@ -45,6 +45,15 @@ duplicate_save = "rename"
 # folder the line lists) or "all" (every bookmark of the page)
 multi_saved_target = "shown"
 
+[saved_page]
+# The "Already saved in" line under the popup and side panel search box, shown while the current
+# page is bookmarked.
+# What clicking a folder in its path does: "none" (the path is plain text), "show_in_tree" (clears
+# the search, opens the folder and those around it, and scrolls to it, highlighted), or
+# "open_manager" (opens the bookmark manager on that folder in a new tab). How much of a long path
+# shows as buttons is config/ui/popup-breadcrumb.toml.
+folder_click = "none"
+
 [links]
 # Where a clicked link opens: "new_tab" (switch to it), "background_tab" (stay here), or
 # "current_tab" (replace the page). Middle-click and Ctrl/Cmd-click keep the browser's behavior.

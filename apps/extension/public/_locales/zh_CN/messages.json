@@ -11163,6 +11163,34 @@
         "message": "显示新书签",
         "description": "After Saving option: clear the search and scroll to the new bookmark, with its folders opened."
     },
+    "settings_sectionSavedPage": {
+        "message": "页面已保存时",
+        "description": "Settings section heading: the 'Already saved in' line the popup shows for a page that is bookmarked"
+    },
+    "settings_savedPageFolderClick": {
+        "message": "点击路径中的文件夹",
+        "description": "Options > Behavior > Page already saved: setting name for what clicking a folder in the 'Already saved in' path does"
+    },
+    "settings_savedPageFolderClickDesc": {
+        "message": "在弹出窗口和侧边栏的“已保存在”那一行，点击某个文件夹时做什么。",
+        "description": "Description of the Click a Folder in the Path setting. 'Already saved in' is the line's own text (qaPopup_alreadySavedIn)"
+    },
+    "settings_savedPageFolderClickNone": {
+        "message": "无操作",
+        "description": "Click a Folder in the Path option: the path is plain text"
+    },
+    "settings_savedPageFolderClickShowInTree": {
+        "message": "在列表中显示",
+        "description": "Click a Folder in the Path option: show the folder in the popup's bookmark tree"
+    },
+    "settings_savedPageFolderClickOpenManager": {
+        "message": "在管理器中打开",
+        "description": "Click a Folder in the Path option: open the folder in the bookmark manager, in a new tab"
+    },
+    "popup_savedPageOtherFolders": {
+        "message": "还保存了此页面的其他文件夹：$1",
+        "description": "Label of the '+N' button on the 'Already saved in' line, which lists the other folders the page is saved in. $1 is how many."
+    },
     "settings_popupExpandFolderId": {
         "message": "要展开的文件夹",
         "description": "Setting label: the folder Expand on Open opens to when it is 'A folder I choose'"
