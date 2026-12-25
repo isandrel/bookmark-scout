@@ -13,7 +13,7 @@ import type { BookmarkTreeNode } from '@/types';
 
 /** What the popup and side panel tree's row actions can ask of the page, for one row's node. */
 export type ActionPopupHost = {
-  /** Whether the node may be deleted: not a permanent folder, not managed by the browser. */
+  /** Whether the node may be renamed or deleted: not a permanent folder, not managed by the browser. */
   canModify: (node: BookmarkTreeNode) => boolean;
   /** Whether bookmarks and folders can be added inside the folder. */
   canAddTo: (folder: BookmarkTreeNode) => boolean;
@@ -29,6 +29,8 @@ export type ActionPopupHost = {
   addBookmark: (folder: BookmarkTreeNode) => void;
   /** Shows the new-folder input inside the folder. */
   addFolder: (folder: BookmarkTreeNode) => void;
+  /** Turns the row's name into a field (`RenameRow`). */
+  rename: (node: BookmarkTreeNode) => void;
   /** Starts the popup's delete flow: confirmation when enabled, then an undo toast. */
   requestDeletion: (node: BookmarkTreeNode) => void;
   /** The URLs opening the node would open: the bookmark, or the bookmarks directly in a folder. */

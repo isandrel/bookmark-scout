@@ -11765,6 +11765,10 @@
         "message": "Lesezeichen umbenannt",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "Ordner umbenannt",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "Jetzt „$title$\" in „$folder$\"",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11796,6 +11800,10 @@
     "toast_errorRenamingBookmark": {
         "message": "Lesezeichen konnte nicht umbenannt werden",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "Ordner konnte nicht umbenannt werden",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "Namen der zu speichernden Seite bearbeiten",
@@ -11838,7 +11846,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "Wann der geänderte Name das Lesezeichen umbenennt. Jede Umbenennung bietet Rückgängig an.",
+        "message": "Wann der geänderte Name das Lesezeichen umbenennt, auch bei „Umbenennen“ in einer Zeile. Jede Umbenennung bietet Rückgängig an.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

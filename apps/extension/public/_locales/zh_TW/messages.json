@@ -11279,6 +11279,10 @@
         "message": "書籤已改名",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "資料夾已改名",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "「$folder$」中的書籤已改名為「$title$」",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11310,6 +11314,10 @@
     "toast_errorRenamingBookmark": {
         "message": "無法為書籤改名",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "無法為資料夾改名",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "編輯要儲存頁面的名稱",
@@ -11352,7 +11360,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "修改後的名稱什麼時候生效為書籤改名。每次改名都會提供復原。",
+        "message": "修改後的名稱什麼時候生效為書籤改名，也適用於樹中各列的「重新命名」。每次改名都會提供復原。",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

@@ -11251,6 +11251,10 @@
         "message": "Bookmark diganti namanya",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "Folder diganti namanya",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "Sekarang \"$title$\" di \"$folder$\"",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11282,6 +11286,10 @@
     "toast_errorRenamingBookmark": {
         "message": "Tidak dapat mengganti nama bookmark",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "Tidak dapat mengganti nama folder",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "Ubah nama halaman yang disimpan",
@@ -11324,7 +11332,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "Kapan nama yang diubah mengganti nama bookmark. Setiap penggantian nama menampilkan Urungkan.",
+        "message": "Kapan nama yang diubah mengganti nama bookmark, juga dengan Ganti nama pada baris. Setiap penggantian nama menampilkan Urungkan.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {
