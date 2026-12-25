@@ -1,8 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLanguage } from '@/hooks/use-i18n';
-import { POPUP_SIZE_CSS_VARS, POPUP_SIZE_LIMITS } from '@/hooks/use-popup-size';
+import {
+  applyCachedPopupSize,
+  POPUP_SIZE_CSS_VARS,
+  POPUP_SIZE_LIMITS,
+} from '@/hooks/use-popup-size';
 import {
   defaultSettings,
   getSectionFields,
@@ -152,6 +156,28 @@ describe('popup size', () => {
   it('clamps to the configured popupWidth and popupHeight bounds', () => {
     expect(POPUP_SIZE_LIMITS.width).toBe(SETTING_NUMBER_BOUNDS.popupWidth);
     expect(POPUP_SIZE_LIMITS.height).toBe(SETTING_NUMBER_BOUNDS.popupHeight);
+  });
+
+  it('applies a cached size within the bounds, and keeps the default without one', () => {
+    const setProperty = vi.fn();
+    vi.stubGlobal('document', { documentElement: { style: { setProperty } } });
+    const withCache = (cached: string | null) => {
+      vi.stubGlobal('localStorage', { getItem: () => cached });
+      setProperty.mockClear();
+      applyCachedPopupSize();
+      return setProperty.mock.calls;
+    };
+    expect(withCache('640x480')).toEqual([
+      [POPUP_SIZE_CSS_VARS.width, '640px'],
+      [POPUP_SIZE_CSS_VARS.height, '480px'],
+    ]);
+    expect(withCache('5000x1')).toEqual([
+      [POPUP_SIZE_CSS_VARS.width, `${POPUP_SIZE_LIMITS.width.max}px`],
+      [POPUP_SIZE_CSS_VARS.height, `${POPUP_SIZE_LIMITS.height.min}px`],
+    ]);
+    expect(withCache(null)).toEqual([]);
+    expect(withCache('wide')).toEqual([]);
+    vi.unstubAllGlobals();
   });
 
   it('opens popup.html at the configured default size and minimums', () => {
