@@ -305,10 +305,16 @@ export async function toastTooltip(page: Page): Promise<{ text: string; box: Box
     const host = find(root, 'data-bookmark-scout', 'quick-save');
     const tooltip = host && find(host, 'class', 'tooltip');
     if (!tooltip || tooltip.attributes?.includes('hidden')) return null;
-    return {
-      text: tooltip.children?.[0]?.nodeValue ?? '',
-      box: await borderBox(page, tooltip.backendNodeId),
-    };
+    const text = tooltip.children?.[0]?.nodeValue ?? '';
+    try {
+      return { text, box: await borderBox(page, tooltip.backendNodeId) };
+    } catch (error) {
+      // It closed after the tree was read, so it has no box any more.
+      if (error instanceof Error && error.message.includes('Could not compute box model')) {
+        return null;
+      }
+      throw error;
+    }
   } finally {
     await cdp.detach();
   }
