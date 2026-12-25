@@ -7607,6 +7607,22 @@
         "message": "«Отменить» и «Переместить в» работают только для последнего быстрого сохранения. Измените эту закладку в диспетчере закладок.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Открыть всплывающее окно",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Открыть боковую панель",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Показать в диспетчере закладок",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "Браузер не открыл его. Нажмите значок Bookmark Scout на панели инструментов.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Быстрые клавиши для быстрого сохранения",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -10284,6 +10300,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Сколько уведомление о быстром сохранении остаётся на экране; пока указатель на нём, оно не закрывается",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Кнопка открытия в уведомлении",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Кнопка рядом с «Отменить» в уведомлении о быстром сохранении, чтобы изменить закладку после сохранения. Она открывает Bookmark Scout и не меняет сохранённое.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Без кнопки",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Сохранять обложку при быстром сохранении",

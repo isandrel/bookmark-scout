@@ -7067,6 +7067,22 @@
         "message": "실행 취소와 이동은 가장 최근의 빠른 저장에만 적용됩니다. 이 북마크는 북마크 관리자에서 변경하세요.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "팝업 열기",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "사이드 패널 열기",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "북마크 관리자에서 보기",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "브라우저가 열지 않았습니다. 대신 도구 모음의 Bookmark Scout 아이콘을 클릭하세요.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "빠른 저장 단축키",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9608,6 +9624,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "빠른 저장 알림이 닫히기 전까지 표시되는 시간. 포인터를 올려 두면 계속 열려 있습니다",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "알림의 열기 버튼",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "빠른 저장 알림의 실행 취소 옆에 표시되는, 저장한 뒤 북마크를 변경하기 위한 버튼입니다. Bookmark Scout를 열기만 하며 저장한 내용은 그대로 둡니다.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "버튼 없음",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "빠른 저장 시 표지 저장",

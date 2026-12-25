@@ -220,6 +220,69 @@ test.describe('the quick save notification in the page', () => {
     ]);
   });
 
+  test('the Open button opens the popup, the side panel, or the manager, and keeps the save', async ({
+    context,
+    extensionWorker,
+    extensionId,
+  }) => {
+    const reading = await seedFolder(extensionWorker, 'Reading', []);
+    await setSettings(extensionWorker, {
+      quickSaveFolderStrategy: 'fixed',
+      quickSaveFixedFolder: reading.folderId,
+    });
+    const page = await context.newPage();
+    /** The extension's open pages of one kind; the popup and side panel are not tabs. */
+    const openViews = (contextType: 'POPUP' | 'SIDE_PANEL') =>
+      extensionWorker.evaluate(
+        async (type) =>
+          (await chrome.runtime.getContexts({ contextTypes: [type] })).map(
+            ({ documentUrl }) => documentUrl,
+          ),
+        contextType,
+      );
+    const url = (path: string) => `chrome-extension://${extensionId}${path}`;
+
+    // Off by default.
+    await openArticle(page, 'Without-a-button');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastButtons(page)).toEqual(['Dismiss', 'Undo']);
+
+    await setSettings(extensionWorker, { quickSaveOpenButton: 'side_panel' });
+    await openArticle(page, 'Side-panel-article');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastButtons(page)).toEqual(['Dismiss', 'Undo', 'Open side panel']);
+    // A real click in the page, answered by the background: the click has to survive the message.
+    await clickToastButton(page, 'Open side panel');
+    await expect.poll(() => openViews('SIDE_PANEL')).toEqual([url('/sidepanel.html')]);
+    // The notification stays, and its Undo still works.
+    await expect.poll(() => toastTexts(page)).toContain('Saved to Reading');
+    await clickToastButton(page, 'Undo');
+    await expect.poll(() => toastTexts(page)).toContain('Bookmark removed');
+    expect(await toastButtons(page)).toEqual(['Dismiss']);
+
+    await setSettings(extensionWorker, { quickSaveOpenButton: 'popup' });
+    await openArticle(page, 'Popup-article');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastButtons(page)).toContain('Open popup');
+    await clickToastButton(page, 'Open popup');
+    await expect.poll(() => openViews('POPUP')).toEqual([url('/popup.html')]);
+    expect(await bookmarksWithUrl(extensionWorker, page.url())).toHaveLength(1);
+
+    await setSettings(extensionWorker, { quickSaveOpenButton: 'manager' });
+    await openArticle(page, 'Manager-article');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastButtons(page)).toContain('Show in bookmark manager');
+    const opened = context.waitForEvent('page');
+    await clickToastButton(page, 'Show in bookmark manager');
+    const manager = await opened;
+    await expect(manager).toHaveURL(url(`/bookmarks.html?id=${reading.folderId}`));
+    await expect(manager.getByText('Manager article').first()).toBeVisible();
+  });
+
   test('Undo in an older tab after a newer quick save says the newer one replaced it', async ({
     context,
     extensionWorker,

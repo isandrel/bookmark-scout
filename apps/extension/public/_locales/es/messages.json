@@ -7075,6 +7075,22 @@
         "message": "Deshacer y Mover a solo funcionan con el último guardado rápido. Cambia este marcador en el administrador de marcadores.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Abrir ventana emergente",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Abrir panel lateral",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Mostrar en el administrador de marcadores",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "El navegador no lo abrió. Haz clic en el icono de Bookmark Scout de la barra de herramientas.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Atajos de guardado rápido",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9656,6 +9672,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Cuánto dura la notificación del guardado rápido antes de cerrarse; señalarla la mantiene abierta",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Botón para abrir en la notificación",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Un botón junto a Deshacer en la notificación del guardado rápido, para cambiar el marcador después de guardarlo. Abre Bookmark Scout y deja el marcador como está.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Sin botón",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Guardar una portada con el guardado rápido",

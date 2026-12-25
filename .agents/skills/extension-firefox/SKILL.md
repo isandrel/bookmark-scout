@@ -20,6 +20,7 @@ Firefox is a supported browser with its own build (`dist/firefox-mv3`). Most cod
 - **Permission requests first.** Firefox rejects `permissions.request` after any `await` in the click handler: call `requestPermission(feature)` first. Optional data collection categories are requested with the permission that sends the data, and Firefox shows them in its own prompt (`dataCollectionNoteKey` in the catalog).
 - **No `browser_style`.** Manifest V3 has none; the MV2 build used to default it on for the options page and sidebar, which restyled them.
 - **Private windows.** Mozilla's policies forbid storing data from private browsing: check `inPrivateWindow()` before keeping anything a page collects from its own use (`apps/extension/AGENTS.md`).
+- **Opening the popup or sidebar from a page.** A click in a web page does not count as a click for the background that gets its message, so the notification's Open button offers no sidebar in Firefox (`side_panel_from_page` in the profiles), and `action.openPopup()` works there only from Firefox 149 (no click needed). `services/open-surface.ts` holds both calls; make them before any `await`.
 - **No markup in address bar suggestions.** Firefox shows Chrome's `<match>` markup as text (`omnibox_markup` in the profiles).
 
 ## Mozilla's develop guidance, as applied

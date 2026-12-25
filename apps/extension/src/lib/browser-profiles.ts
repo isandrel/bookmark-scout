@@ -38,6 +38,7 @@ const profileSchema = z.strictObject({
   shortcut_settings_url: optionalUrl(false),
   omnibox_markup: z.boolean(),
   chat_keep_alive_seconds: z.number().int().nonnegative(),
+  side_panel_from_page: z.boolean(),
 });
 
 // Every supported browser has exactly one profile; an unknown or missing table fails the load.
@@ -66,6 +67,8 @@ export type BrowserProfile = {
   omniboxMarkup: boolean;
   /** How often an open Ask AI chat keeps the background awake, in ms; null where it need not. */
   chatKeepAliveMs: number | null;
+  /** A button the extension draws in a web page can open the side panel. */
+  sidePanelFromPage: boolean;
 };
 
 const BROWSER_PROFILES = Object.fromEntries(
@@ -85,6 +88,7 @@ const BROWSER_PROFILES = Object.fromEntries(
           profile.chat_keep_alive_seconds > 0
             ? profile.chat_keep_alive_seconds * MS_PER_SECOND
             : null,
+        sidePanelFromPage: profile.side_panel_from_page,
       } satisfies BrowserProfile),
     ];
   }),

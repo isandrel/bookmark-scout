@@ -7075,6 +7075,22 @@
         "message": "Rückgängig und Verschieben nach gelten nur für das letzte Schnellspeichern. Ändern Sie dieses Lesezeichen im Lesezeichen-Manager.",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "Pop-up öffnen",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "Seitenleiste öffnen",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "Im Lesezeichen-Manager zeigen",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "Ihr Browser hat es nicht geöffnet. Klicken Sie stattdessen auf das Bookmark-Scout-Symbol in der Symbolleiste.",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "Tastenkürzel zum Schnellspeichern",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9656,6 +9672,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "Wie lange die Schnellspeichern-Benachrichtigung bleibt; zeigt der Zeiger darauf, bleibt sie offen",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "Öffnen-Schaltfläche in der Benachrichtigung",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "Eine Schaltfläche neben Rückgängig in der Schnellspeichern-Benachrichtigung, um das Lesezeichen nach dem Speichern zu ändern. Sie öffnet Bookmark Scout und lässt das gespeicherte Lesezeichen unverändert.",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "Keine Schaltfläche",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "Beim Schnellspeichern ein Titelbild speichern",

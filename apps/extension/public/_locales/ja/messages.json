@@ -7067,6 +7067,22 @@
         "message": "「元に戻す」と「移動先」は最新のクイック保存にのみ使えます。このブックマークはブックマークマネージャーで変更してください。",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "ポップアップを開く",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "サイドパネルを開く",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "ブックマークマネージャーで表示",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "ブラウザで開けませんでした。ツールバーの Bookmark Scout アイコンをクリックしてください。",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "クイック保存ショートカット",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9608,6 +9624,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "クイック保存の通知が閉じるまでの時間。ポインタを合わせている間は開いたままです",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "通知の「開く」ボタン",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "クイック保存の通知で「元に戻す」の横に表示する、保存後にブックマークを変更するためのボタンです。Bookmark Scout を開くだけで、保存した内容は変わりません。",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "ボタンなし",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "クイック保存でカバー画像も保存",

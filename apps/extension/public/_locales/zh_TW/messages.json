@@ -6829,6 +6829,22 @@
         "message": "「復原」和「移動到」僅適用於最近一次快速儲存。請在書籤管理員中變更此書籤。",
         "description": "Quick save notification note under quickSave_replaced: why its buttons no longer work and where to change the bookmark instead"
     },
+    "quickSave_openPopup": {
+        "message": "開啟彈出式視窗",
+        "description": "Optional button in the quick save notification that opens the extension popup over the page; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openSidePanel": {
+        "message": "開啟側邊面板",
+        "description": "Optional button in the quick save notification that opens the side panel; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_showInManager": {
+        "message": "在書籤管理員中顯示",
+        "description": "Optional button in the quick save notification that opens the bookmark's folder in the bookmark manager; also an option of the Open Button in the Notification setting"
+    },
+    "quickSave_openFailedNote": {
+        "message": "瀏覽器沒有開啟它。請改為點選工具列上的 Bookmark Scout 圖示。",
+        "description": "Quick save notification note when the browser refused to open the popup or side panel"
+    },
     "settings_sectionQuickSave": {
         "message": "快速儲存快捷鍵",
         "description": "Options section heading for the quick save keyboard shortcuts"
@@ -9370,6 +9386,18 @@
     "settings_quickSaveNotificationDesc": {
         "message": "快速儲存通知自動關閉前顯示多久；指標停留時保持開啟",
         "description": "Setting description: quickSaveNotification"
+    },
+    "settings_quickSaveOpenButton": {
+        "message": "通知中的開啟按鈕",
+        "description": "Setting label: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonDesc": {
+        "message": "快速儲存通知中「復原」旁邊的按鈕，用於在儲存後變更書籤。它只會開啟 Bookmark Scout，不會改動已儲存的書籤。",
+        "description": "Setting description: quickSaveOpenButton"
+    },
+    "settings_quickSaveOpenButtonNone": {
+        "message": "不顯示按鈕",
+        "description": "Option of Open Button in the Notification: no such button"
     },
     "settings_quickSaveCover": {
         "message": "快速儲存時儲存封面",
