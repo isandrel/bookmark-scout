@@ -205,12 +205,13 @@ type AXNode = {
   nodeId: string;
   role?: { value?: string };
   name?: { value?: string };
+  description?: { value?: string };
   childIds?: string[];
   backendDOMNodeId?: number;
   ignored?: boolean;
 };
 
-type ToastItem = { role: string; name: string; backendId?: number };
+type ToastItem = { role: string; name: string; description?: string; backendId?: number };
 
 /** The notification's accessibility tree: its texts and buttons, or null when none is shown. */
 export async function readToast(page: Page): Promise<ToastItem[] | null> {
@@ -227,7 +228,12 @@ export async function readToast(page: Page): Promise<ToastItem[] | null> {
       const role = node.role?.value ?? '';
       const name = node.name?.value ?? '';
       if (!node.ignored && name && (role === 'StaticText' || role === 'button')) {
-        items.push({ role, name, backendId: node.backendDOMNodeId });
+        items.push({
+          role,
+          name,
+          description: node.description?.value,
+          backendId: node.backendDOMNodeId,
+        });
       }
       for (const child of node.childIds ?? []) {
         const next = byId.get(child);
@@ -266,6 +272,59 @@ async function borderBox(page: Page, backendNodeId: number): Promise<Box> {
   } finally {
     await cdp.detach();
   }
+}
+
+type DomNode = {
+  backendNodeId: number;
+  nodeValue?: string;
+  attributes?: string[];
+  children?: DomNode[];
+  shadowRoots?: DomNode[];
+};
+
+/**
+ * The open tooltip of the notification: its text and where it is, or null. It is hidden from the
+ * accessibility tree (the button's description says the same), so it is read from the DOM, which
+ * the browser's own tools see through the closed shadow root.
+ */
+export async function toastTooltip(page: Page): Promise<{ text: string; box: Box } | null> {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { root } = (await cdp.send('DOM.getDocument', { depth: -1, pierce: true })) as {
+      root: DomNode;
+    };
+    const find = (node: DomNode, attribute: string, value: string): DomNode | undefined => {
+      const at = node.attributes?.indexOf(attribute) ?? -1;
+      if (at % 2 === 0 && node.attributes?.[at + 1] === value) return node;
+      for (const child of [...(node.shadowRoots ?? []), ...(node.children ?? [])]) {
+        const found = find(child, attribute, value);
+        if (found) return found;
+      }
+      return undefined;
+    };
+    const host = find(root, 'data-bookmark-scout', 'quick-save');
+    const tooltip = host && find(host, 'class', 'tooltip');
+    if (!tooltip || tooltip.attributes?.includes('hidden')) return null;
+    const text = tooltip.children?.[0]?.nodeValue ?? '';
+    try {
+      return { text, box: await borderBox(page, tooltip.backendNodeId) };
+    } catch (error) {
+      // It closed after the tree was read, so it has no box any more.
+      if (error instanceof Error && error.message.includes('Could not compute box model')) {
+        return null;
+      }
+      throw error;
+    }
+  } finally {
+    await cdp.detach();
+  }
+}
+
+/** The descriptions screen readers get for the notification's buttons named `name`. */
+export async function toastButtonDescriptions(page: Page, name: string): Promise<string[]> {
+  return ((await readToast(page)) ?? [])
+    .filter((item) => item.role === 'button' && item.name === name)
+    .map((item) => item.description ?? '');
 }
 
 /** Where a notification button is on screen, in CSS pixels of the viewport. */

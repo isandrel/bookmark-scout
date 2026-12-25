@@ -13,9 +13,11 @@ import {
   readToast,
   startQuickSaveServer,
   toastButtonBox,
+  toastButtonDescriptions,
   toastButtons,
   toastPlacement,
   toastTexts,
+  toastTooltip,
 } from './quick-save-helpers';
 import { readStored, STORAGE_ITEMS, seedAIServices } from './storage';
 
@@ -321,6 +323,117 @@ test.describe('the quick save notification in the page', () => {
     const manager = await opened;
     await expect(manager).toHaveURL(url(`/bookmarks.html?id=${reading.folderId}`));
     await expect(manager.getByText('Manager article').first()).toBeVisible();
+  });
+
+  test('a folder under Move to shows its full path on hover and keyboard focus', async ({
+    context,
+    extensionWorker,
+  }) => {
+    const reading = await seedFolder(extensionWorker, 'Reading', []);
+    // Two folders of the same name, which only their paths tell apart.
+    const work = await seedFolder(extensionWorker, 'Work', [{ title: 'Recipes', children: [] }]);
+    const home = await seedFolder(extensionWorker, 'Home', [{ title: 'Recipes', children: [] }]);
+    const paths = [`${work.barTitle} / Work / Recipes`, `${home.barTitle} / Home / Recipes`];
+    await setSettings(extensionWorker, {
+      quickSaveFolderStrategy: 'fixed',
+      quickSaveFixedFolder: reading.folderId,
+      tooltipDelayMs: 0,
+    });
+    const page = await context.newPage();
+    await openArticle(page, 'Recipes-to-try');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect
+      .poll(async () => (await toastButtons(page)).filter((name) => name === 'Recipes'))
+      .toHaveLength(2);
+    expect((await toastButtonDescriptions(page, 'Recipes')).sort()).toEqual([...paths].sort());
+    const [first] = await toastButtonDescriptions(page, 'Recipes');
+    const chip = await toastButtonBox(page, 'Recipes');
+    const center = [chip.x + chip.width / 2, chip.y + chip.height / 2] as const;
+
+    expect(await toastTooltip(page)).toBeNull();
+    await page.mouse.move(...center);
+    await expect.poll(async () => (await toastTooltip(page))?.text).toBe(first);
+    // Over its button, and within the notification's width.
+    const { box } = (await toastTooltip(page)) as NonNullable<
+      Awaited<ReturnType<typeof toastTooltip>>
+    >;
+    const placement = await toastPlacement(page);
+    if (!placement) throw new Error('No notification');
+    expect(box.y + box.height).toBeLessThanOrEqual(chip.y);
+    expect(box.x).toBeGreaterThanOrEqual(placement.box.x - 1);
+    expect(box.x + box.width).toBeLessThanOrEqual(placement.box.x + placement.box.width + 1);
+    await page.mouse.move(5, 5);
+    await expect.poll(() => toastTooltip(page)).toBeNull();
+
+    // With the longest delay: not yet on hover, but at once when the keyboard reaches it.
+    await setSettings(extensionWorker, { tooltipDelayMs: 2000 });
+    await openArticle(page, 'More-recipes');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastButtons(page)).toContain('Recipes');
+    await page.mouse.move(...center);
+    await page.waitForTimeout(600);
+    expect(await toastTooltip(page)).toBeNull();
+    await page.mouse.move(5, 5);
+    // Dismiss, Undo, then the first folder.
+    for (let press = 0; press < 3; press += 1) await page.keyboard.press('Tab');
+    await expect.poll(async () => (await toastTooltip(page))?.text, { timeout: 1000 }).toBe(first);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => toastButtons(page)).toEqual([]);
+  });
+
+  test('a folder tooltip stays with its button while a long list scrolls', async ({
+    context,
+    extensionWorker,
+  }) => {
+    const { max } = (
+      readConfigToml('settings/search.toml') as { quick_save: { alternatives: { max: number } } }
+    ).quick_save.alternatives;
+    await setSettings(extensionWorker, { quickSaveAlternatives: max });
+    await seedFolder(
+      extensionWorker,
+      'Library',
+      Array.from({ length: max + 1 }, (_, index) => ({
+        title: `Gardening shelf ${index + 1}`,
+        children: [],
+      })),
+    );
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 480, height: 420 });
+    await openArticle(page, 'Gardening-shelf-ideas');
+    await pressShortcut(extensionWorker, page, 'quick-save');
+    await finishedRecord(extensionWorker);
+    await expect.poll(() => toastPlacement(page)).not.toBeNull();
+    const offered = (await toastButtons(page)).filter((name) => name.startsWith('Gardening shelf'));
+    expect(offered).toHaveLength(max);
+
+    // Dismiss, then Undo, then the folders.
+    for (let press = 0; press < 2; press += 1) await page.keyboard.press('Tab');
+    const gapTo = async (name: string) => {
+      const tooltip = await toastTooltip(page);
+      const chip = await toastButtonBox(page, name);
+      if (!tooltip?.text.endsWith(` / ${name}`)) return tooltip?.text ?? null;
+      const above = chip.y - (tooltip.box.y + tooltip.box.height);
+      const below = tooltip.box.y - (chip.y + chip.height);
+      return Math.round(Math.max(above, below));
+    };
+    for (const name of offered) {
+      await page.keyboard.press('Tab');
+      await expect.poll(() => gapTo(name), name).toBe(4);
+    }
+
+    // The wheel moves the focused folder, over the list's edge where no other folder is hovered.
+    const last = offered.at(-1) as string;
+    const before = await toastButtonBox(page, last);
+    const placement = await toastPlacement(page);
+    if (!placement) throw new Error('No notification');
+    await page.mouse.move(placement.box.x + 22, before.y);
+    await page.mouse.wheel(0, -8);
+    await expect.poll(async () => (await toastButtonBox(page, last)).y).toBe(before.y + 8);
+    await expect.poll(() => gapTo(last)).toBe(4);
+    await page.mouse.wheel(0, -2000);
+    await expect.poll(() => toastTooltip(page)).toBeNull();
   });
 
   test('Undo in an older tab after a newer quick save says the newer one replaced it', async ({

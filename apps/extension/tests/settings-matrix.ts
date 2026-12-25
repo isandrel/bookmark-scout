@@ -574,6 +574,10 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
   ),
   tooltipDelayMs: tested('components/ui/tooltip.tsx', [
     e2e(SETTINGS_E2E, 'tooltip delay setting controls when a tooltip opens'),
+    e2e(
+      'quick-save-notification.spec.ts',
+      'a folder under Move to shows its full path on hover and keyboard focus',
+    ),
   ]),
   toastDurationMs: tested(
     'components/ui/toaster.tsx',
