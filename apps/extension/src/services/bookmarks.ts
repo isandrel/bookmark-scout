@@ -201,13 +201,16 @@ export async function getBookmarksById(
   return first === undefined ? [] : requireBookmarksApi().get([first, ...rest]);
 }
 
+/** A folder on the way to an item. */
+export type PathFolder = { id: string; title: string };
+
 /**
  * Gets the named folders containing an item, from the browser's bookmark root
  * down to its immediate parent. The synthetic "Root" used by the manager is
  * not a browser bookmark ID.
  */
-export async function getBookmarkFolderPath(parentId?: string): Promise<string[]> {
-  const path: string[] = [];
+export async function getBookmarkPathFolders(parentId?: string): Promise<PathFolder[]> {
+  const path: PathFolder[] = [];
   const visited = new Set<string>();
   let folderId = parentId;
 
@@ -215,11 +218,16 @@ export async function getBookmarkFolderPath(parentId?: string): Promise<string[]
     visited.add(folderId);
     const folder = await getBookmark(folderId);
     // The browser's unnamed root has no parent and is represented by the UI label.
-    if (folder.parentId) path.unshift(folder.title);
+    if (folder.parentId) path.unshift({ id: folder.id, title: folder.title });
     folderId = folder.parentId;
   }
 
   return path;
+}
+
+/** The titles of `getBookmarkPathFolders`. */
+export async function getBookmarkFolderPath(parentId?: string): Promise<string[]> {
+  return (await getBookmarkPathFolders(parentId)).map((folder) => folder.title);
 }
 
 /**
@@ -962,12 +970,16 @@ export async function openUrl(url: string, target: LinkOpenTarget): Promise<void
 export const BOOKMARK_MANAGER_PATH = '/bookmarks.html';
 
 /**
- * Opens the bookmark manager in a new foreground tab. Firefox cannot replace its bookmarks page,
+ * Opens the bookmark manager in a new foreground tab, on `folderId` when given. Firefox cannot replace its bookmarks page,
  * so this is the only way in there. A new tab needs no permission; finding an open manager tab to
  * reuse would need `tabs`.
  */
-export async function openBookmarkManager(): Promise<void> {
-  await browser.tabs.create({ url: browser.runtime.getURL(BOOKMARK_MANAGER_PATH), active: true });
+export async function openBookmarkManager(folderId?: string): Promise<void> {
+  const query = folderId ? `?${new URLSearchParams({ [MANAGER_FOLDER_PARAM]: folderId })}` : '';
+  await browser.tabs.create({
+    url: browser.runtime.getURL(`${BOOKMARK_MANAGER_PATH}${query}`),
+    active: true,
+  });
 }
 
 /**

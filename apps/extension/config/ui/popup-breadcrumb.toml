@@ -1,0 +1,7 @@
+# The folder path of the "Already saved in" line in the popup and side panel, while its folders can
+# be clicked (Settings > Behavior > Click a Folder of a Saved Page). Read by
+# src/components/bookmark/SavedFolderPath.tsx.
+
+# Folders the path shows. A longer path shows its first folder, a "…" menu with the folders in
+# between, and its last folders, as the bookmark manager's path does
+max_folders = 3
