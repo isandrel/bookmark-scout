@@ -47,6 +47,8 @@ export default defineBackground(() => {
     });
   });
 
+  // The popup or the side panel for a click on the toolbar icon, as Options says.
+  registerToolbarClick();
   // Quick save shortcuts; listeners must be added synchronously so a key press can wake the worker.
   registerQuickSave();
   // Address Bar Search: the keyword in the address bar, answered while the setting is on.

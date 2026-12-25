@@ -1,4 +1,4 @@
 import '@/styles/theme.css';
 
 applyCachedPopupSize();
-mountExtensionPage(<PopupPage />, { preload: preloadPopupPage });
+mountExtensionPage(<PopupPage surface="popup" />, { preload: preloadPopupPage });

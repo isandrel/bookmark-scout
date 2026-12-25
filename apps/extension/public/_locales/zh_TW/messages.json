@@ -11418,5 +11418,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "所有資料夾",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "在側邊面板中開啟",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "以彈出式視窗開啟",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "無法在彈出式視窗與側邊面板之間切換",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "彈出式視窗與側邊面板切換",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "工具列圖示",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "點選工具列圖示開啟",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "點選工具列上的 Bookmark Scout 圖示時開啟什麼。側邊面板在您瀏覽時保持開啟，再次點選圖示即可關閉。",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "彈出式視窗",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "側邊面板",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "記住切換",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "用搜尋框旁的按鈕切換後，工具列圖示也會改為開啟切換到的那一個。關閉時，切換只對這一次有效。這個按鈕需在 外觀 > 彈出式視窗 > 工具列按鈕 中開啟。",
+        "description": "Description of the Remember the Switch setting."
     }
 }

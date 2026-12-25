@@ -11904,5 +11904,49 @@
     "settings_saveTitleMultiSavedTargetAll": {
         "message": "Todas as pastas",
         "description": "Page Saved in Several Folders option: every bookmark of the page"
+    },
+    "popup_switchToSidePanel": {
+        "message": "Abrir no painel lateral",
+        "description": "Popup toolbar button (tooltip and accessible name): close the popup and open the same view in the browser's side panel."
+    },
+    "popup_switchToPopup": {
+        "message": "Abrir como pop-up",
+        "description": "Side panel toolbar button (tooltip and accessible name): close the side panel and open the same view as the toolbar popup."
+    },
+    "popup_switchFailed": {
+        "message": "Não foi possível alternar entre o pop-up e o painel lateral",
+        "description": "Error toast title when the browser did not open the other of the popup and side panel."
+    },
+    "settings_popupToolbarSwitchSurface": {
+        "message": "Alternância entre pop-up e painel lateral",
+        "description": "Options > Appearance > Popup > Toolbar buttons: name of the button that switches between the popup and the side panel."
+    },
+    "settings_sectionToolbarIcon": {
+        "message": "Ícone da barra de ferramentas",
+        "description": "Options > Behavior: section title for what clicking the extension's toolbar icon does."
+    },
+    "settings_toolbarClick": {
+        "message": "O ícone abre",
+        "description": "Options > Behavior > Toolbar icon: setting name for what clicking the toolbar icon opens; the options are Popup and Side panel."
+    },
+    "settings_toolbarClickDesc": {
+        "message": "O que um clique no ícone do Bookmark Scout na barra de ferramentas abre. O painel lateral continua aberto enquanto você navega; outro clique no ícone o fecha.",
+        "description": "Description of the Toolbar Icon Opens setting."
+    },
+    "settings_toolbarClickPopup": {
+        "message": "Pop-up",
+        "description": "Toolbar Icon Opens option: the popup under the icon."
+    },
+    "settings_toolbarClickSidePanel": {
+        "message": "Painel lateral",
+        "description": "Toolbar Icon Opens option: the browser's side panel."
+    },
+    "settings_toolbarClickFollowsSwitch": {
+        "message": "Lembrar a alternância",
+        "description": "Options > Behavior > Toolbar icon: setting name; when on, switching with the popup's button also changes Toolbar Icon Opens."
+    },
+    "settings_toolbarClickFollowsSwitchDesc": {
+        "message": "Alternar com o botão ao lado da caixa de pesquisa também muda o que o ícone abre. Desativado, a alternância vale só para aquela vez. Ative esse botão em Aparência > Pop-up > Botões da barra.",
+        "description": "Description of the Remember the Switch setting."
     }
 }

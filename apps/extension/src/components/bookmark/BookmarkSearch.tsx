@@ -12,6 +12,8 @@ import {
   type LucideIcon,
   MessageCircle,
   Moon,
+  PanelRight,
+  PictureInPicture2,
   Regex,
   Search,
   Settings,
@@ -193,6 +195,10 @@ interface BookmarkSearchProps {
   onAskAI?: () => void;
   /** Opens the bookmark manager in a new tab. */
   onOpenManager?: () => void;
+  /** Where this page is open, which names the switch button after the other one. */
+  surface: Surface;
+  /** Opens the other of the popup and side panel; undefined where the browser cannot. */
+  onSwitchSurface?: () => void;
   isAIEnabled?: boolean;
   isAILoading?: boolean;
   searchOptions: SearchOptions;
@@ -215,6 +221,8 @@ export function BookmarkSearch({
   onAIRecommend,
   onAskAI,
   onOpenManager,
+  surface,
+  onSwitchSurface,
   isAIEnabled = false,
   isAILoading = false,
   searchOptions,
@@ -350,6 +358,9 @@ export function BookmarkSearch({
         : 'text-muted-foreground hover:bg-card hover:text-foreground'
     }`;
 
+  const inPopup = surface === 'popup';
+  const switchLabel = inPopup ? t('popup_switchToSidePanel') : t('popup_switchToPopup');
+  const SwitchIcon = inPopup ? PanelRight : PictureInPicture2;
   const sample = { [ROW_ACTION_SAMPLE_ATTRIBUTE]: true };
   /** Each button beside the search box, drawn in the order of `toolbarButtons`. */
   const toolbarButton: Record<PopupToolbarButton, ReactNode> = {
@@ -404,6 +415,19 @@ export function BookmarkSearch({
         {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </Button>
     ),
+    switchSurface: onSwitchSurface ? (
+      <Button
+        variant="ghost"
+        size="icon"
+        className="shrink-0"
+        {...sample}
+        onClick={onSwitchSurface}
+        title={switchLabel}
+        aria-label={switchLabel}
+      >
+        <SwitchIcon className="h-4 w-4" />
+      </Button>
+    ) : null,
     aiRecommend:
       isAIEnabled && onAIRecommend ? (
         <Button

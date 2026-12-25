@@ -381,6 +381,23 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
   settingsSearchTabCounts: tested(OPTIONS_PAGE, [e2e(OPTIONS_SPEC, SETTINGS_SEARCH_DISPLAY_TEST)]),
 
   // Behavior
+  toolbarClick: tested('services/open-surface.ts', [
+    unit('open-surface.test.ts', 'starts as the popup, and follows the setting in Chrome'),
+    unit(
+      'open-surface.test.ts',
+      'takes the popup off the icon in Firefox, whose click then toggles the sidebar',
+    ),
+    e2e(
+      'surface-switch.spec.ts',
+      'Toolbar Icon Opens in Options makes the icon open the side panel, keeping the popup available',
+    ),
+  ]),
+  toolbarClickFollowsSwitch: tested('hooks/use-surface-switch.ts', [
+    e2e(
+      'surface-switch.spec.ts',
+      'the switch button opens the other surface and closes its own, once or from now on',
+    ),
+  ]),
   sortOrder: tested(POPUP, [
     e2e(
       'bookmark-workflows.spec.ts',

@@ -409,6 +409,10 @@ export const popupExpandOnOpenSchema = z.enum([
 ]);
 export type PopupExpandOnOpen = z.infer<typeof popupExpandOnOpenSchema>;
 
+/** The two places the extension's main view opens in; also what the toolbar icon can open. */
+export const surfaceSchema = z.enum(['popup', 'side_panel']);
+export type Surface = z.infer<typeof surfaceSchema>;
+
 /** What the popup and side panel tree shows after a save from it. */
 export const popupAfterSaveSchema = z.enum(['stay', 'show_bookmark']);
 export type PopupAfterSave = z.infer<typeof popupAfterSaveSchema>;
@@ -1129,6 +1133,20 @@ const fields = {
     'settingsSearchTabCounts',
   ),
 
+  toolbarClick: enumField(
+    'behavior.toolbar_icon.opens',
+    'toolbarClick',
+    surfaceSchema,
+    (value) =>
+      ({
+        popup: t('settings_toolbarClickPopup'),
+        side_panel: t('settings_toolbarClickSidePanel'),
+      })[value],
+  ),
+  toolbarClickFollowsSwitch: switchField(
+    'behavior.toolbar_icon.follows_switch',
+    'toolbarClickFollowsSwitch',
+  ),
   sortOrder: enumField('behavior.tree.sort_order', 'sortOrder', sortOrderSchema, getSortOrderLabel),
   groupByFolders: switchField('behavior.tree.group_by_folders', 'groupByFolders'),
   treeDragAndDrop: switchField('behavior.tree.drag_and_drop', 'treeDragAndDrop'),
@@ -2242,6 +2260,11 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       },
     ]),
     behavior: category('settings_behavior', 'settings_behaviorDesc', [
+      {
+        id: 'toolbarIcon',
+        labelKey: 'settings_sectionToolbarIcon',
+        fields: ['toolbarClick', 'toolbarClickFollowsSwitch'],
+      },
       {
         id: 'tree',
         labelKey: 'settings_sectionTree',

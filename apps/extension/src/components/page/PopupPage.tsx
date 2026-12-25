@@ -49,7 +49,7 @@ function tryResolveFolderPath(
   }
 }
 
-function PopupPage() {
+function PopupPage({ surface }: { surface: Surface }) {
   useThinkingRejectedToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const treeRef = useRef<PopupTreeHandle>(null);
@@ -245,6 +245,7 @@ function PopupPage() {
   // Follow changes made elsewhere (manager page, browser UI, sync) without losing expansion.
   useBookmarkEvents(applyBookmarkEvents);
   usePopupSize();
+  const onSwitchSurface = useSurfaceSwitch(surface);
 
   // Its title differs per browser and language, so it is read from the tree.
   const barTitle = useMemo(() => findBookmarksBarFolder(folders)?.title, [folders]);
@@ -1043,6 +1044,8 @@ function PopupPage() {
           onAIRecommend={aiReady ? recommendForCurrentPage : undefined}
           onAskAI={askAIReady ? () => setAskAIOpen(true) : undefined}
           onOpenManager={handleOpenManager}
+          surface={surface}
+          onSwitchSurface={onSwitchSurface}
           searchOptions={searchOptions}
           onSearchOptionsChange={setSearchOptions}
           searchHistory={searchHistory.history}
