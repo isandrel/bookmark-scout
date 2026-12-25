@@ -11737,6 +11737,10 @@
         "message": "Marcador renombrado",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "Carpeta renombrada",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "Ahora «$title$» en «$folder$»",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11768,6 +11772,10 @@
     "toast_errorRenamingBookmark": {
         "message": "No se pudo renombrar el marcador",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "No se pudo renombrar la carpeta",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "Editar el nombre de la página para guardar",
@@ -11810,7 +11818,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "Cuándo el nombre editado renombra el marcador. Cada cambio de nombre ofrece Deshacer.",
+        "message": "Cuándo el nombre editado renombra el marcador, también con Cambiar nombre en una fila. Cada cambio de nombre ofrece Deshacer.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

@@ -11645,6 +11645,10 @@
         "message": "북마크 이름을 바꿨습니다",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "폴더 이름을 바꿨습니다",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "\"$folder$\"의 북마크 이름을 \"$title$\"(으)로 바꿨습니다",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11676,6 +11680,10 @@
     "toast_errorRenamingBookmark": {
         "message": "북마크 이름을 바꾸지 못했습니다",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "폴더 이름을 바꾸지 못했습니다",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "저장할 페이지 이름 편집",
@@ -11718,7 +11726,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "편집한 이름으로 북마크 이름을 바꾸는 시점입니다. 이름을 바꿀 때마다 실행 취소가 표시됩니다.",
+        "message": "편집한 이름으로 북마크 이름을 바꾸는 시점입니다. 행의 이름 바꾸기에도 적용됩니다. 이름을 바꿀 때마다 실행 취소가 표시됩니다.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

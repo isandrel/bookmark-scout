@@ -11737,6 +11737,10 @@
         "message": "Favori renommé",
         "description": "Toast title after a bookmark was renamed from the popup or side panel"
     },
+    "toast_folderRenamed": {
+        "message": "Dossier renommé",
+        "description": "Toast title after a folder was renamed from the popup or side panel"
+    },
     "toast_bookmarkRenamedDesc": {
         "message": "Désormais « $title$ » dans « $folder$ »",
         "description": "Toast description after renaming a bookmark of the current page; $1 is the new name, $2 the folder it is in",
@@ -11768,6 +11772,10 @@
     "toast_errorRenamingBookmark": {
         "message": "Impossible de renommer le favori",
         "description": "Toast title when renaming a bookmark from the popup fails"
+    },
+    "toast_errorRenamingFolder": {
+        "message": "Impossible de renommer le dossier",
+        "description": "Toast title when renaming a folder from the popup or side panel fails"
     },
     "shortcuts_editSaveTitle": {
         "message": "Modifier le nom de la page à enregistrer",
@@ -11810,7 +11818,7 @@
         "description": "Options > Behavior > Page name when saving: when an edited name of a saved page renames its bookmark"
     },
     "settings_saveTitleRenameCommitDesc": {
-        "message": "Quand le nom modifié renomme le favori. Chaque renommage propose Annuler.",
+        "message": "Quand le nom modifié renomme le favori, aussi avec Renommer sur une ligne. Chaque renommage propose Annuler.",
         "description": "Description of the Rename a Saved Page setting"
     },
     "settings_saveTitleRenameCommitExplicit": {

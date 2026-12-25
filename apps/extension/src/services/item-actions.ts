@@ -106,6 +106,13 @@ export const ITEM_ACTIONS = {
         single(items) !== undefined && !isSeparatorItem(items[0]) && allModifiable(items),
       run: (items, host) => host.edit(items[0]),
     },
+    // The popup changes only the name, in place on the row.
+    popupMenu: {
+      labelKey: 'menu_rename',
+      // Firefox cannot rename a separator.
+      available: (node, host) => !isSeparatorNode(node) && host.canModify(node),
+      run: (node, host) => host.rename(node),
+    },
   }),
   viewDetails: defineMenuAction({
     risk: 'read',
