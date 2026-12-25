@@ -1107,6 +1107,22 @@
         "message": "Название новых папок по умолчанию",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Место новой закладки",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "Куда в папке попадает страница, сохранённая из всплывающего окна, боковой панели, сочетанием клавиш или из контекстного меню.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "В конце папки",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "В начале папки",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Ширина всплывающего окна",
         "description": "Popup width setting label"

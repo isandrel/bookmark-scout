@@ -377,6 +377,7 @@ async function saveIntoRecommendedFolder(
       parentId: folderId,
       title: bookmark.title || t('popup_newBookmark'),
       url: bookmark.url,
+      ...(await getSavePlacement()),
     });
 
     return {

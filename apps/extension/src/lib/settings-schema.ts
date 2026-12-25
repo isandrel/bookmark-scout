@@ -417,6 +417,10 @@ export type PopupAfterSave = z.infer<typeof popupAfterSaveSchema>;
 export const saveTitleSavedSourceSchema = z.enum(['bookmark', 'page']);
 export type SaveTitleSavedSource = z.infer<typeof saveTitleSavedSourceSchema>;
 
+/** Where a page the user saves goes in its folder. */
+export const savePositionSchema = z.enum(['bottom', 'top']);
+export type SavePosition = z.infer<typeof savePositionSchema>;
+
 /** When an edited name of a saved page renames its bookmark. */
 export const saveTitleRenameCommitSchema = z.enum(['explicit', 'blur']);
 export type SaveTitleRenameCommit = z.infer<typeof saveTitleRenameCommitSchema>;
@@ -1222,6 +1226,13 @@ const fields = {
   historyRecordOutsideChanges: switchField(
     'behavior.history.record_outside_changes',
     'historyRecordOutsideChanges',
+  ),
+  savePosition: enumField(
+    'search.saving.save_position',
+    'savePosition',
+    savePositionSchema,
+    (value) =>
+      ({ bottom: t('settings_savePositionBottom'), top: t('settings_savePositionTop') })[value],
   ),
   defaultNewFolderName: textField('search.saving.default_new_folder_name', 'defaultFolderName'),
   recentFoldersMax: numberField('search.saving.recent_folders_max', 'recentFoldersMax'),
@@ -2163,7 +2174,12 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'saving',
         labelKey: 'settings_sectionSaving',
-        fields: ['recentFoldersEnabled', 'recentFoldersMax', 'defaultNewFolderName'],
+        fields: [
+          'savePosition',
+          'recentFoldersEnabled',
+          'recentFoldersMax',
+          'defaultNewFolderName',
+        ],
       },
       {
         id: 'quickSave',

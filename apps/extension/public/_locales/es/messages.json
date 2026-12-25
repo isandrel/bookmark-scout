@@ -1091,6 +1091,22 @@
         "message": "Nombre predeterminado para las carpetas nuevas",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Posición de los marcadores nuevos",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "En qué lugar de su carpeta queda una página al guardarla desde la ventana emergente, el panel lateral, un atajo o el menú del clic derecho.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "Al final de la carpeta",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "Al principio de la carpeta",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Ancho de la ventana emergente",
         "description": "Popup width setting label"

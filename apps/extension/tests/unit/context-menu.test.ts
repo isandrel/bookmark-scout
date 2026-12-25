@@ -278,6 +278,27 @@ describe('context menu bookmarks bar item', () => {
     );
   });
 
+  it('saves at the top of the folder only when New Bookmark Position says so', async () => {
+    await contextMenu.initializeContextMenu();
+    const click = () =>
+      contextMenu.contextMenuManager.handleClick(
+        {
+          menuItemId: MENU_ID,
+          linkUrl: 'https://example.test/story',
+          editable: false,
+          pageUrl: '',
+        },
+        { title: 'Page title' } as Browser.tabs.Tab,
+      );
+    await click();
+    expect(vi.mocked(createBookmark).mock.lastCall?.[0]).not.toHaveProperty('index');
+    await setSettings({ savePosition: 'top' });
+    await click();
+    expect(createBookmark).toHaveBeenLastCalledWith(
+      expect.objectContaining({ parentId: '1', index: 0 }),
+    );
+  });
+
   it('finds the bar by folderType, the Firefox toolbar id, then the first permanent folder', async () => {
     const { findBookmarksBarFolder } = await import('@/services/bookmarks');
     const legacyChrome = [

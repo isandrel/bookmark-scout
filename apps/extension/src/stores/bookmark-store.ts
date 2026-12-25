@@ -319,9 +319,11 @@ export const useBookmarkStore = create<BookmarkState>()(
               : undefined;
 
             // Recorded like every other change, so the manager's undo can take it back.
+            const placement = await getSavePlacement();
             const { result: created } = await recordBookmarkWrites(
               { action: 'add', title },
-              (writer) => writer.create({ parentId: folderId, title, url: tab.url || '' }),
+              (writer) =>
+                writer.create({ parentId: folderId, title, url: tab.url || '', ...placement }),
             );
             // Shown right away; its event arrives later and finds it already there.
             await treeSync.applyChanges([{ type: 'created', node: created }]);

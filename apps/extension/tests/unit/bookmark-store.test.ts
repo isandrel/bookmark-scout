@@ -41,7 +41,7 @@ function findNode(id: string): FakeNode {
   return node;
 }
 
-function addNode(parentId: string, title: string, url?: string): FakeNode {
+function addNode(parentId: string, title: string, url?: string, index?: number): FakeNode {
   const parent = findNode(parentId);
   const node: FakeNode = {
     id: String(nextId++),
@@ -49,7 +49,7 @@ function addNode(parentId: string, title: string, url?: string): FakeNode {
     title,
     ...(url ? { url } : { children: [] }),
   };
-  parent.children?.push(node);
+  parent.children?.splice(index ?? parent.children.length, 0, node);
   nodes.set(node.id, node);
   return node;
 }
@@ -89,7 +89,7 @@ beforeEach(async () => {
   );
   vi.spyOn(fakeBrowser.bookmarks, 'create').mockImplementation(async (details) => {
     await createGate;
-    return toApi(addNode(details.parentId ?? '', details.title ?? '', details.url));
+    return toApi(addNode(details.parentId ?? '', details.title ?? '', details.url, details.index));
   });
   // Chrome semantics: within one folder, the index counts positions before the item is removed.
   vi.spyOn(fakeBrowser.bookmarks, 'move').mockImplementation(async (id, destination) => {
@@ -112,6 +112,11 @@ beforeEach(async () => {
     if (changes.title !== undefined) node.title = changes.title;
     if (changes.url !== undefined) node.url = changes.url;
     return toApi(node);
+  });
+  vi.spyOn(fakeBrowser.bookmarks, 'removeTree').mockImplementation(async (id) => {
+    const siblings = findNode(findNode(id).parentId ?? '').children;
+    siblings?.splice(siblings.indexOf(findNode(id)), 1);
+    nodes.delete(id);
   });
   vi.spyOn(fakeBrowser.tabs, 'query').mockImplementation(async () => [
     { ...PAGE, id: 1, index: 0, active: true } as Browser.tabs.Tab,
@@ -169,6 +174,37 @@ describe('addBookmarkToFolder', () => {
 
     expect(childTitles(folder.id)).toEqual([PAGE.title]);
     expect(childTitles(other.id)).toEqual([PAGE.title]);
+  });
+});
+
+describe('New Bookmark Position', () => {
+  const TOP_TITLES = [PAGE.title, 'First', 'Second'];
+
+  beforeEach(() => {
+    addNode(folder.id, 'First', 'https://example.test/first');
+    addNode(folder.id, 'Second', 'https://example.test/second');
+  });
+
+  it('saves a page after everything else by default', async () => {
+    await useBookmarkStore.getState().addBookmarkToFolder(folder.id);
+    expect(childTitles(folder.id)).toEqual(['First', 'Second', PAGE.title]);
+  });
+
+  it('saves a page before everything else when set to top, and redo puts it back there', async () => {
+    await saveSettings({ savePosition: 'top' });
+    await useBookmarkStore.getState().addBookmarkToFolder(folder.id);
+    expect(childTitles(folder.id)).toEqual(TOP_TITLES);
+
+    await undoBookmarkChange();
+    expect(childTitles(folder.id)).toEqual(['First', 'Second']);
+    await redoBookmarkChange();
+    expect(childTitles(folder.id)).toEqual(TOP_TITLES);
+  });
+
+  it('does not apply to a new folder', async () => {
+    await saveSettings({ savePosition: 'top' });
+    await useBookmarkStore.getState().createFolder(folder.id, 'Third');
+    expect(childTitles(folder.id)).toEqual(['First', 'Second', 'Third']);
   });
 });
 

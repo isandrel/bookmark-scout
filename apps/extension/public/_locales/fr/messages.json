@@ -1091,6 +1091,22 @@
         "message": "Nom par défaut des nouveaux dossiers",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "Position des nouveaux favoris",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "L'endroit du dossier où va une page enregistrée depuis la fenêtre, le panneau latéral, un raccourci ou le menu du clic droit.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "En bas du dossier",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "En haut du dossier",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "Largeur de la fenêtre pop-up",
         "description": "Popup width setting label"

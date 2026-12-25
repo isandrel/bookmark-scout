@@ -1067,6 +1067,22 @@
         "message": "新規フォルダのデフォルト名",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "新しいブックマークの位置",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "ポップアップ、サイドパネル、ショートカット、右クリックメニューから保存したページを、フォルダ内のどこに置くかを選びます。",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "フォルダの一番下",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "フォルダの一番上",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "ポップアップ幅",
         "description": "Popup width setting label"

@@ -716,7 +716,11 @@ function PopupPage() {
         return;
       }
       try {
-        await addDroppedLinks(links, { parentId: folder.id, beforeId: null });
+        // Several links keep their order, before the folder's first item or after its last.
+        const { index } = await getSavePlacement();
+        const first =
+          index === undefined ? undefined : (await getBookmarkChildren(folder.id))[index];
+        await addDroppedLinks(links, { parentId: folder.id, beforeId: first?.id ?? null });
         toast.success({ title: tPlural('toast_linksAdded', links.length) });
       } catch (error) {
         toast.error({ title: t('toast_linksAddFailed'), description: getErrorMessage(error) });

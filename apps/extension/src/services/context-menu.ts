@@ -312,9 +312,16 @@ class ContextMenuManager {
       const bookmarkTitle = getBookmarkTitle(settings.naming, info, tab, saved.target);
 
       // Create the bookmark, recorded in the History (and undoable with Ctrl+Z in the manager)
+      const placement = await getSavePlacement();
       const { result: bookmark } = await recordBookmarkWrites(
         { action: 'add', title: bookmarkTitle },
-        (writer) => writer.create({ parentId: folderId, title: bookmarkTitle, url: saved.url }),
+        (writer) =>
+          writer.create({
+            parentId: folderId,
+            title: bookmarkTitle,
+            url: saved.url,
+            ...placement,
+          }),
         { source: 'context_menu' },
       );
 

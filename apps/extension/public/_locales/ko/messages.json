@@ -1083,6 +1083,22 @@
         "message": "새 폴더의 기본 이름",
         "description": "Default folder name setting description"
     },
+    "settings_savePosition": {
+        "message": "새 북마크 위치",
+        "description": "Label of the setting for where a saved page goes in its folder: before or after everything else in it"
+    },
+    "settings_savePositionDesc": {
+        "message": "팝업, 사이드 패널, 단축키, 마우스 오른쪽 버튼 메뉴로 저장한 페이지를 폴더 안 어디에 둘지 정합니다.",
+        "description": "Description of the setting for where a saved page goes in its folder"
+    },
+    "settings_savePositionBottom": {
+        "message": "폴더 맨 아래",
+        "description": "Choice of New Bookmark Position: after everything else in the folder"
+    },
+    "settings_savePositionTop": {
+        "message": "폴더 맨 위",
+        "description": "Choice of New Bookmark Position: before everything else in the folder"
+    },
     "settings_popupWidth": {
         "message": "팝업 너비",
         "description": "Popup width setting label"
