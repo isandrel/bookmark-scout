@@ -354,6 +354,9 @@ export function findStorageItem(key: string): { id: StorageItemId; entryId?: str
  */
 export const THEME_CACHE_STORAGE_KEY = 'theme';
 
+/** The page `localStorage` cache of the popup's size, for its first frame (`use-popup-size.ts`). */
+export const POPUP_SIZE_CACHE_STORAGE_KEY = 'popup-size';
+
 /**
  * IndexedDB databases the extension keeps, next to the storage items above, for data too large
  * or too structured for extension storage. Device-local like `local` and never synced. `backup`
