@@ -506,6 +506,12 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     ],
     'Shortens the page title in the popup AI suggestions header and titles quoted in toasts.',
   ),
+  hoverCardSide: tested('components/bookmark/BookmarkHoverCard.lazy.tsx', [
+    e2e(
+      'bookmark-hover-card.spec.ts',
+      'popup: Hover Card Side lines the card up with the left or right of the row, inside the window',
+    ),
+  ]),
   showHoverDetails: tested('components/bookmark/PopupTree.tsx', [
     e2e(
       'bookmark-hover-card.spec.ts',

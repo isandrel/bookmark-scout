@@ -11868,5 +11868,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "検索ボックス横のボタンで切り替えると、ツールバーアイコンで開くものも変わります。オフの場合、切り替えはその 1 回だけです。このボタンは 外観 > ポップアップ > ツールバーのボタン でオンにします。",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "詳細カードの位置",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "詳細カードを行のどちら側に揃えるか。幅の広いポップアップやサイドパネルでは、「右」にすると左側の名前が隠れません。",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "左",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "右",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

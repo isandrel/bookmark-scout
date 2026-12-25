@@ -41,6 +41,9 @@ truncate_length = { default = 50, min = 20, max = 200, step = 10 }
 # shows its details (address, folder, tags, summary, cover, date added) in a card; the delays and
 # sizes are in config/ui/hover-card.toml. Off, the row keeps the browser's plain tooltip
 show_hover_details = true
+# Which edge of the row the hover card lines up with: "left" or "right". The card moves in from the
+# window's edge either way, so the narrower the popup, the less this changes
+hover_card_side = "left"
 # The lists below and the tree density are the popup's layout, kept on this device
 # (DEVICE_SETTING_KEYS in src/lib/storage/registry.ts), since it suits one screen.
 # What the hover card shows, in order: ids from HOVER_CARD_FIELDS in src/lib/hover-card.ts, then

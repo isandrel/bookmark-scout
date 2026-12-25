@@ -36,6 +36,7 @@ export function BookmarkHoverCardPopup({
   onCardHover,
   onDismiss,
 }: BookmarkHoverCardPopupProps) {
+  const { value: side } = useSetting('hoverCardSide');
   return (
     <HoverCard
       open={open}
@@ -48,7 +49,9 @@ export function BookmarkHoverCardPopup({
         anchor={anchor}
         // Above the row first, so a pointer moving on down the list never lands on the card.
         side="top"
-        align="start"
+        align={side === 'right' ? 'end' : 'start'}
+        // A row that ends right at the edge gap would otherwise send the card back to its left side.
+        collisionAvoidance={side === 'right' ? { align: 'shift' } : undefined}
         sideOffset={HOVER_CARD_ROW_GAP_PX}
         collisionPadding={HOVER_CARD_EDGE_GAP_PX}
         data-testid="bookmark-hover-card"

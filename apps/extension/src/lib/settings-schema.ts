@@ -390,6 +390,8 @@ export function getManagerFieldLabel(field: ManagerCardField | PreviewField): st
   }[field];
 }
 /** How tall the popup and side panel tree's rows are (`config/ui/popup-tree-view.toml`). */
+export const hoverCardSideSchema = z.enum(['left', 'right']);
+
 export const treeDensitySchema = z.enum(['comfortable', 'compact']);
 export type TreeDensity = z.infer<typeof treeDensitySchema>;
 
@@ -1263,6 +1265,16 @@ const fields = {
     unit: 'chars',
   }),
   showHoverDetails: switchField('appearance.popup.show_hover_details', 'showHoverDetails'),
+  hoverCardSide: enumField(
+    'appearance.popup.hover_card_side',
+    'hoverCardSide',
+    hoverCardSideSchema,
+    (value) =>
+      ({
+        left: t('settings_hoverCardSideLeft'),
+        right: t('settings_hoverCardSideRight'),
+      })[value],
+  ),
   hoverCardFields: idListField(
     'appearance.popup.hover_card_fields',
     'hoverCardFields',
@@ -2251,7 +2263,14 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
       {
         id: 'popup',
         labelKey: 'settings_sectionPopup',
-        fields: ['popupWidth', 'popupHeight', 'truncateLength', 'treeDensity', 'showHoverDetails'],
+        fields: [
+          'popupWidth',
+          'popupHeight',
+          'truncateLength',
+          'treeDensity',
+          'showHoverDetails',
+          'hoverCardSide',
+        ],
         panel: 'popupLayout',
       },
       {

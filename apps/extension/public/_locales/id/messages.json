@@ -11446,5 +11446,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "Beralih dengan tombol di samping kotak pencarian juga mengubah yang dibuka ikon toolbar. Jika nonaktif, peralihan hanya berlaku untuk kali itu. Aktifkan tombol itu di Tampilan > Popup > Tombol bilah alat.",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "Sisi Kartu Detail",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "Sisi baris tempat kartu detail diratakan. Di popup atau panel samping yang lebar, Kanan membuat nama di sebelah kiri tetap terlihat.",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "Kiri",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "Kanan",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }

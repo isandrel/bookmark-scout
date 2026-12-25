@@ -16,7 +16,13 @@ const HoverCardContent = React.forwardRef<
   Omit<PreviewCardPrimitive.Popup.Props, 'className'> &
     Pick<
       PreviewCardPrimitive.Positioner.Props,
-      'align' | 'alignOffset' | 'side' | 'sideOffset' | 'anchor' | 'collisionPadding'
+      | 'align'
+      | 'alignOffset'
+      | 'side'
+      | 'sideOffset'
+      | 'anchor'
+      | 'collisionPadding'
+      | 'collisionAvoidance'
     > & {
       className?: string;
     }
@@ -30,6 +36,7 @@ const HoverCardContent = React.forwardRef<
       sideOffset = 4,
       anchor,
       collisionPadding,
+      collisionAvoidance,
       ...props
     },
     ref,
@@ -43,6 +50,7 @@ const HoverCardContent = React.forwardRef<
         sideOffset={sideOffset}
         anchor={anchor}
         collisionPadding={collisionPadding}
+        collisionAvoidance={collisionAvoidance}
         // A row scrolled out of view takes its card with it.
         className="isolate z-50 data-anchor-hidden:invisible"
       >

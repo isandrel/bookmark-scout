@@ -220,6 +220,42 @@ test('Show Details on Hover off shows no card and keeps the plain tooltip', asyn
   await expect(hoverCard(page)).toBeVisible();
 });
 
+test('popup: Hover Card Side lines the card up with the left or right of the row, inside the window', async ({
+  extensionId,
+  extensionWorker,
+  page,
+}) => {
+  await openPopupOnSeed(page, extensionId, extensionWorker, { popupWidth: 700 });
+  await page.setViewportSize({ width: 700, height: 600 });
+  await searchBox(page).fill('Hovercard');
+  const row = bookmarkRow(page, 'Hovercard release notes');
+  const card = hoverCard(page);
+  /** How far the card's sides are from the row's. */
+  const offsets = async () => {
+    await page.mouse.move(2, 2);
+    await expect(card).toBeHidden();
+    await row.hover();
+    await expect(card).toBeVisible();
+    await expectCardFits(page, card);
+    const [cardBox, rowBox] = [await card.boundingBox(), await row.boundingBox()];
+    if (!cardBox || !rowBox) throw new Error('No card or row box');
+    return {
+      left: cardBox.x - rowBox.x,
+      right: rowBox.x + rowBox.width - (cardBox.x + cardBox.width),
+    };
+  };
+
+  const byDefault = await offsets();
+  expect(byDefault.left).toBeLessThan(byDefault.right);
+  await setSettings(extensionWorker, { hoverCardSide: 'right' });
+  await expect
+    .poll(async () => {
+      const { left, right } = await offsets();
+      return right < left;
+    })
+    .toBe(true);
+});
+
 test('popup: the card reads in dark mode and fits the narrowest popup', async ({
   extensionId,
   extensionWorker,

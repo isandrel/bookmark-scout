@@ -11474,5 +11474,21 @@
     "settings_toolbarClickFollowsSwitchDesc": {
         "message": "用搜尋框旁的按鈕切換後，工具列圖示也會改為開啟切換到的那一個。關閉時，切換只對這一次有效。這個按鈕需在 外觀 > 彈出式視窗 > 工具列按鈕 中開啟。",
         "description": "Description of the Remember the Switch setting."
+    },
+    "settings_hoverCardSide": {
+        "message": "詳細資訊卡片位置",
+        "description": "Options > Appearance > Popup: setting name for which side of a bookmark row its details card lines up with."
+    },
+    "settings_hoverCardSideDesc": {
+        "message": "詳細資訊卡片與書籤列的哪一側對齊。彈出式視窗或側邊面板較寬時，選「右側」不會擋住左邊的名稱。",
+        "description": "Description of the Hover Card Side setting; \"Right\" is the settings_hoverCardSideRight option."
+    },
+    "settings_hoverCardSideLeft": {
+        "message": "左側",
+        "description": "Hover Card Side option: line up with the left side of the row."
+    },
+    "settings_hoverCardSideRight": {
+        "message": "右側",
+        "description": "Hover Card Side option: line up with the right side of the row."
     }
 }
