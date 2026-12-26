@@ -20,8 +20,8 @@ type Edge = PageBarView['position'];
 
 /** How far apart two edges may be and still count as the same, for rounding on zoomed pages. */
 const SAME_EDGE_PX = 1;
-/** How many places along the bar's width the page is looked at. */
-const SCAN_COLUMNS = 16;
+/** How far apart the page is looked at along the bar: the width of a small button, so none is missed. */
+const SCAN_STEP_PX = 32;
 /** Bars stacked under one another (a header, its tabs, a sidebar) that move together, at most. */
 const MAX_STACKED_BARS = 6;
 /** Nested layout elements looked at for being as high as the window, at most. */
@@ -80,6 +80,8 @@ export type PageShift = {
  */
 export function createPageShift(edge: Edge, barPx: number, ownHost: Element): PageShift {
   const changes = new Map<HTMLElement, Change[]>();
+  /** The bars moved out from under the bar, and how each was positioned then. */
+  const moved = new Map<HTMLElement, string>();
 
   const isOurs = (element: HTMLElement, property: string) => {
     const change = changes.get(element)?.find((entry) => entry.property === property);
@@ -102,6 +104,18 @@ export function createPageShift(edge: Edge, barPx: number, ownHost: Element): Pa
       ...kept.filter((entry) => entry !== known),
       { property, value: written, before, beforePriority },
     ]);
+  };
+
+  /** Puts back what this changed on `element`, unless the page has set it itself since. */
+  const restore = (element: HTMLElement) => {
+    for (const { property, value, before, beforePriority } of changes.get(element) ?? []) {
+      if (element.style.getPropertyValue(property) !== value) continue;
+      if (before) element.style.setProperty(property, before, beforePriority);
+      else element.style.removeProperty(property);
+    }
+    if (element.getAttribute('style') === '') element.removeAttribute('style');
+    changes.delete(element);
+    moved.delete(element);
   };
 
   /** The distance from the bar's edge of the window to an edge of `rect`. */
@@ -158,6 +172,7 @@ export function createPageShift(edge: Edge, barPx: number, ownHost: Element): Pa
     const own = Number.parseFloat(style.getPropertyValue(property)) || 0;
     const before = element.getBoundingClientRect();
     set(element, property, `${own + barPx}px`);
+    moved.set(element, position);
     if (position !== 'fixed') return;
     const after = element.getBoundingClientRect();
     const windowPx = window.innerHeight;
@@ -168,12 +183,24 @@ export function createPageShift(edge: Edge, barPx: number, ownHost: Element): Pa
     set(element, 'max-height', `calc(100vh - ${barPx}px)`);
   };
 
+  /** Whether nothing around `element` moves it along: the window or the document places it. */
+  const standsAlone = (element: HTMLElement, position: string) =>
+    position === 'fixed' ||
+    (position === 'sticky' && sticksToWindow(element)) ||
+    (position === 'absolute' && placedFromDocument(element));
+
   const hasToMove = (element: HTMLElement, position: string) => {
-    if (position === 'fixed') return true;
-    if (position === 'sticky') return sticksToWindow(element);
-    // Once the page is scrolled, it passes under the bar like the rest of the page.
+    // Once the page is scrolled, an absolute one passes under the bar like the rest of the page.
     const atStart = edge === 'top' && window.scrollY < SAME_EDGE_PX;
-    return position === 'absolute' && atStart && placedFromDocument(element);
+    return (position !== 'absolute' || atStart) && standsAlone(element, position);
+  };
+
+  /** Lets go of bars the page has since put inside another one, which moves them already. */
+  const letGoOfPlaced = () => {
+    for (const [element, position] of [...moved]) {
+      const now = getComputedStyle(element).position;
+      if (now !== position || !standsAlone(element, now)) restore(element);
+    }
   };
 
   /** What is on screen between `from` and `to`, counted from the bar's edge, that has to move. */
@@ -181,8 +208,7 @@ export function createPageShift(edge: Edge, barPx: number, ownHost: Element): Pa
     const found = new Map<HTMLElement, string>();
     for (const distance of [(from + to) / 2, to - 2 * SAME_EDGE_PX]) {
       const y = edge === 'top' ? distance : window.innerHeight - distance;
-      for (let column = 0; column < SCAN_COLUMNS; column += 1) {
-        const x = (window.innerWidth * (column + 1 / 2)) / SCAN_COLUMNS;
+      for (let x = SCAN_STEP_PX / 2; x < window.innerWidth; x += SCAN_STEP_PX) {
         for (const hit of elementsAt(x, y)) {
           for (
             let element: Element | null = hit === ownHost ? null : hit;
@@ -232,19 +258,12 @@ export function createPageShift(edge: Edge, barPx: number, ownHost: Element): Pa
     update: () => {
       makeRoom();
       if (!document.body) return;
+      letGoOfPlaced();
       cutWindowHigh(document.documentElement, 0);
       moveBars();
     },
     release: () => {
-      for (const [element, kept] of changes) {
-        for (const { property, value, before, beforePriority } of kept) {
-          if (element.style.getPropertyValue(property) !== value) continue;
-          if (before) element.style.setProperty(property, before, beforePriority);
-          else element.style.removeProperty(property);
-        }
-        if (element.getAttribute('style') === '') element.removeAttribute('style');
-      }
-      changes.clear();
+      for (const element of [...changes.keys()]) restore(element);
     },
   };
 }

@@ -245,6 +245,11 @@ test.describe('with website access', () => {
           '#tail{height:3000px}</style>' +
           '<div id="head"></div><main><h1>Fixed</h1><div id="side"></div><div id="tail"></div></main>',
       },
+      '/buttons': {
+        body:
+          '<style>button{position:fixed;top:4px;width:32px;height:32px}</style>' +
+          '<button id="menu" style="left:40px"></button><button id="close" style="right:4px"></button>',
+      },
       '/app': {
         body:
           '<style>html,body{height:100%;margin:0}#app{height:100vh;display:flex;flex-direction:column}' +
@@ -264,6 +269,28 @@ test.describe('with website access', () => {
     await page.mouse.wheel(0, 1000);
     await expect.poll(() => top(page, '#side')).toBe(BAR_PX + 50);
     expect(await top(page, '#head')).toBe(BAR_PX);
+
+    // Small buttons of the page's own, in a corner or between other things, move as well.
+    await page.goto(`${PAGE}buttons`);
+    await expect.poll(() => top(page, '#menu')).toBe(BAR_PX + 4);
+    expect(await top(page, '#close')).toBe(BAR_PX + 4);
+
+    // A header moved while the page loads, and then put inside a fixed part of the page, as on
+    // YouTube, moves once.
+    await page.goto(`${PAGE}fixed`);
+    await expect.poll(() => top(page, '#head')).toBe(BAR_PX);
+    await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.id = 'box';
+      box.style.cssText = 'position:fixed;top:0;left:0;right:0';
+      const head = document.querySelector<HTMLElement>('#head');
+      if (!head) throw new Error('The page has no header.');
+      head.style.position = 'static';
+      document.body.append(box);
+      box.append(head);
+    });
+    await expect.poll(() => top(page, '#box')).toBe(BAR_PX);
+    await expect.poll(() => top(page, '#head')).toBe(BAR_PX);
 
     // An app as high as the window still ends at its bottom, with nothing to scroll.
     await page.goto(`${PAGE}app`);

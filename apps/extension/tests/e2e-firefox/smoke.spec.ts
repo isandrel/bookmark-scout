@@ -1755,7 +1755,7 @@ test('the bookmark bar in web pages asks Firefox for website access, then draws 
       'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'",
     });
     res.end(
-      '<title>Site</title><style>body{margin:0}header{position:fixed;top:0;height:40px}</style><header>Site</header>',
+      '<title>Site</title><style>body{margin:0}header{position:fixed;top:0;width:100%;height:40px}</style><header>Site</header>',
     );
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
