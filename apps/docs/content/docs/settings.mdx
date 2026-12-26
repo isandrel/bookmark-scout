@@ -12,7 +12,7 @@ Open the settings page from the extension's **Options** entry, for example by ri
 - Each tab is split into titled sections. A tool's on/off switch sits next to its heading; while it is off, the rest of its settings are folded away. Technical settings, such as timeouts and file name lengths, are under **Advanced settings**, which stays closed until you open it or a search finds something in it.
 - A changed setting is marked **Modified**, with a button to reset it to its default. **Reset All** resets every setting.
 - **Back up settings** saves a backup file with the parts you select: settings, this computer's settings, saved searches and the table view, prompts and About me, smart rules, Ask AI skills, AI services (with **Base URL** and provider-specific fields), covers, and, only when you select them and confirm, the AI service keys, protected with a password by default. **Restore settings** shows what each part of a backup would change, lets you pick parts and **Merge** or **Replace**, and keeps a safety copy for **Undo import**; it also merges a plain settings file onto your settings. Neither touches your bookmarks. **Export Bookmarks** next to them opens the bookmarks manager on its export tool. See [Back up and restore settings](/guides/import-export#back-up-and-restore-settings).
-- Settings you change are stored in the browser's sync storage, so they follow you to other devices when browser sync is on. Settings that suit one screen or name something that differs on each computer stay on the device where you change them: the layout of the popup and the bookmark manager, the manager and popup shortcuts, smart rules, storage limits, taking covers while browsing or with quick save, the folder chosen for quick save, AI activity recording, Ask AI's web search, the actions Ask AI may use, and local AI agents. Each of them says so below (**Kept on this device only**, or **for this device only**). AI services, with their API keys, **Base URL**, and **Extra Headers JSON**, also stay on this device. See [Privacy](/privacy).
+- Settings you change are stored in the browser's sync storage, so they follow you to other devices when browser sync is on. Settings that suit one screen or name something that differs on each computer stay on the device where you change them: the layout of the popup and the bookmark manager, the manager and popup shortcuts, smart rules, storage limits, taking covers while browsing or with quick save, the bookmark bar in web pages, the folder chosen for quick save, AI activity recording, Ask AI's web search, the actions Ask AI may use, and local AI agents. Each of them says so below (**Kept on this device only**, or **for this device only**). AI services, with their API keys, **Base URL**, and **Extra Headers JSON**, also stay on this device. See [Privacy](/privacy).
 - In the lists you check and reorder (the popup's parts, buttons, and hover card details, card and preview details, sidebar tools, menus, and right-click menu entries), anything a later version adds shows until you hide it, and what you hid stays hidden.
 
 ## Essentials [#essentials]
@@ -168,6 +168,21 @@ Below the table, three lists arrange the popup and side panel. Check an item to 
 | **Tooltip Delay** | <SettingDefault path="appearance.notifications.tooltip_delay_ms" /> ms | How long the pointer rests on a control before its explanation appears |
 | **Hover Card Delay** | <SettingDefault path="appearance.notifications.hover_card_delay_ms" /> ms | How long the pointer rests on a bookmark, or keyboard focus stays on it, before its hover card opens. Also the delay for the manager's cut-short summaries |
 | **Toast Position** | Bottom right | Where messages such as **Undo** appear on every Bookmark Scout page: a bottom or top corner, or the middle of the bottom or top edge |
+
+### Bookmark bar in web pages [#page-bar]
+
+A bookmark bar drawn inside the web pages you open, for when the browser's own bar is hidden. Folders open menus, what does not fit is behind **»**, and **⋮** hides the bar on that site or opens these settings. It does not show on the browser's or the extension's own pages, in pop-up windows without a tab bar, over full-screen videos, or on paper. A website can notice that a bar is there, but cannot read what is in it. Every setting here is kept on this device only.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Show a Bookmark Bar in Web Pages** | Off | Shows your bookmarks bar inside the pages you open, for when the browser's own bar is hidden. Turning it on asks your browser for access to all websites. Kept on this device, with the settings below |
+| **When to Show the Bar** | Always | Always keeps the bar on screen and moves the page to make room. On hover shows it over the page while the pointer is at that edge, and never moves the page |
+| **Bar Position** | Top | The edge of the page the bar sits on |
+| **Bar Buttons** | Icon and title | Icon only fits more bookmarks. A bookmark without an icon keeps its title |
+| **Button Width** | <SettingDefault path="appearance.page_bar.item_width_px" /> px | The widest a button gets. A longer title is cut short, and shows whole when you rest the pointer on it |
+| **Open Bar Bookmarks In** | Current tab | Where a click on the bar opens a bookmark. Middle-click and Cmd/Ctrl-click open a background tab, and Shift-click a new window |
+| **Folder in the Bar** | Not chosen | The folder whose bookmarks the bar shows. Not chosen, or deleted, it is the bookmarks bar |
+| **Never Show on These Sites** | None | The bar never shows on these sites and their subdomains, and nothing is added to their pages. Type a site such as example.com, or paste an address. "Hide on this site" in the bar's menu adds a site here |
 
 ## Behavior [#behavior]
 
