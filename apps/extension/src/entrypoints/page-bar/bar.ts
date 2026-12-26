@@ -40,9 +40,9 @@ const ICONS = {
 } as const;
 
 const STYLES = `
-:host { font-family: ${PAGE_OVERLAY_FONT_STACK}; }
 * { box-sizing: border-box; }
-.frame { ${pageOverlayThemeProperties('light')} color: var(--ink); font-size: 13px; line-height: 1.3;
+.frame { ${pageOverlayThemeProperties('light')} color: var(--ink);
+  font-family: ${PAGE_OVERLAY_FONT_STACK}; font-size: 13px; line-height: 1.3;
   -webkit-font-smoothing: antialiased; }
 .frame[data-theme="dark"] { ${pageOverlayThemeProperties('dark')} }
 .bar { display: flex; align-items: center; gap: 2px; height: var(--bar-height); padding: 0 6px;
@@ -66,6 +66,7 @@ const STYLES = `
 .item > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .item svg, .item img { flex: none; width: 16px; height: 16px; }
 .item svg { color: var(--ink-soft); }
+.item .dots { stroke-width: 3; }
 .item img { object-fit: contain; border-radius: 2px; }
 .divider { flex: none; width: 1px; height: 16px; margin: 0 4px; background: var(--line); }
 .menu { position: absolute; display: flex; flex-direction: column; min-width: 160px;
@@ -175,6 +176,8 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
   let submenuTimer: ReturnType<typeof setTimeout> | undefined;
   /** What had the focus before a menu took it, to give it back on Escape. */
   let focusBefore: HTMLElement | null = null;
+  /** The button of the bar whose menu opened because the pointer moved onto it. */
+  let openedByHover: HTMLElement | null = null;
   /** Counts what the pointer asked for, so a folder that answers late opens no menu. */
   let asked = 0;
 
@@ -197,10 +200,14 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
   /** Closes the menus from `level` on and puts the focus back on what opened the first of them. */
   const closeToOpener = (level: number) => {
     const opener = menus[level]?.opener;
+    const hadFocus = root.activeElement !== null;
     closeMenus(level);
-    if (level > 0 || root.activeElement || !focusBefore?.isConnected) focusItem(opener);
-    else focusBefore.focus({ preventScroll: true });
-    focusBefore = null;
+    // Opened with the pointer, it never had the focus, which stays where it is in the page.
+    if (hadFocus) {
+      if (level === 0 && focusBefore?.isConnected) focusBefore.focus({ preventScroll: true });
+      else focusItem(opener);
+    }
+    if (level === 0) focusBefore = null;
   };
 
   const place = (panel: HTMLElement, opener: HTMLElement, isSubmenu: boolean) => {
@@ -325,7 +332,10 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
     keyActions.set(node, () => openIt(node, true));
     node.addEventListener('click', (event) => {
       if (!event.isTrusted) return;
-      if (level === 0 && node.getAttribute('aria-expanded') === 'true') closeMenus();
+      const isOpen = node.getAttribute('aria-expanded') === 'true';
+      // Moving onto it opened its menu a moment before the click that was meant to.
+      if (isOpen && openedByHover === node) openedByHover = null;
+      else if (isOpen && level === 0) closeMenus();
       // A click from the keyboard has no press count.
       else openIt(node, event.detail === 0);
     });
@@ -335,7 +345,10 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
       clearTimeout(submenuTimer);
       if (level > 0) submenuTimer = setTimeout(() => openIt(node, false), view.submenuDelayMs);
       // With a menu open, moving along the bar opens the next one, as in the browser.
-      else if (menus.length > 0) openIt(node, false);
+      else if (menus.length > 0) {
+        openedByHover = node;
+        openIt(node, false);
+      }
     });
     return node;
   };
@@ -344,8 +357,12 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
     const node = openerNode(item.title, level, (opener, focusFirst) => {
       void openFolder(opener, item.id, level, focusFirst);
     });
-    node.title = item.title;
-    node.append(createOverlayIcon(ICONS.folder), textOf(item.title));
+    const text = textOf(item.title);
+    node.append(createOverlayIcon(ICONS.folder), text);
+    // Only a title cut short is told again: a tooltip would cover the menu that opens.
+    node.addEventListener('pointerenter', () => {
+      node.title = text.scrollWidth > text.clientWidth ? item.title : '';
+    });
     if (level > 0) node.append(createOverlayIcon(ICONS.submenu, 'submenu'));
     return node;
   };
@@ -411,7 +428,7 @@ export function createPageBar(view: PageBarView, actions: PageBarActions): PageB
   });
   ownMenu.title = labels.menu;
   ownMenu.classList.add('square');
-  ownMenu.append(createOverlayIcon(ICONS.menu));
+  ownMenu.append(createOverlayIcon(ICONS.menu, 'dots'));
   if (barItems.length === 0) items.append(createOverlayElement('div', 'note', labels.empty));
   bar.append(items, overflow, ownMenu);
   frame.append(bar);
