@@ -13024,5 +13024,145 @@
     "settings_hoverCardSideRight": {
         "message": "Справа",
         "description": "Hover Card Side option: line up with the right side of the row."
+    },
+    "permission_pageBarTitle": {
+        "message": "Разрешить панель закладок на веб-страницах",
+        "description": "Title of the dialog shown before turning on the bookmark bar in web pages, which asks for access to all websites"
+    },
+    "permission_pageBarDesc": {
+        "message": "Чтобы показывать панель закладок на страницах, которые вы открываете, Bookmark Scout нужен доступ ко всем сайтам. Затем браузер спросит, разрешить ли доступ к вашим данным на всех сайтах.",
+        "description": "Why the bookmark bar in web pages needs website access, in the dialog shown before the browser's prompt"
+    },
+    "permission_pageBarDetail": {
+        "message": "Панель только показывает ваши закладки. Она ничего не читает на посещаемых страницах и ничего никуда не отправляет. Сайт может заметить, что панель есть, но не может прочитать её содержимое. Тот же доступ позволяет инструментам, которые читают сайты, работать без повторного запроса. Чтобы убрать панель, выключите настройку; доступ удаляется в настройках расширений браузера.",
+        "description": "Privacy note in the dialog shown before turning on the bookmark bar in web pages: nothing is read or sent, sites can notice the bar but not its contents, the same access lets the website tools run without asking, and how to stop"
+    },
+    "permission_pageBarDenied": {
+        "message": "Панель закладок на веб-страницах остаётся выключенной. При включении у браузера запрашивается доступ ко всем сайтам.",
+        "description": "Toast text when website access for the bookmark bar in web pages is declined"
+    },
+    "settings_sectionPageBar": {
+        "message": "Панель закладок на веб-страницах",
+        "description": "Options > Appearance: heading of the settings for the bookmark bar drawn inside web pages"
+    },
+    "settings_pageBarEnabled": {
+        "message": "Показывать панель закладок на веб-страницах",
+        "description": "Setting name: shows a bookmark bar inside the web pages the user opens"
+    },
+    "settings_pageBarEnabledDesc": {
+        "message": "Показывает панель закладок на страницах, которые вы открываете, — для случаев, когда панель самого браузера скрыта. При включении у браузера запрашивается доступ ко всем сайтам. Хранится на этом устройстве вместе с настройками ниже.",
+        "description": "Description of the setting that shows a bookmark bar inside web pages"
+    },
+    "settings_pageBarEnabledKeywords": {
+        "message": "панель избранного, панель инструментов, панель на странице, оверлей, встроить",
+        "description": "Other words to find the bookmark bar in web pages setting by in the settings search, separated by commas; never shown"
+    },
+    "settings_pageBarDisplay": {
+        "message": "Когда показывать панель",
+        "description": "Setting name: whether the bookmark bar in web pages is always on screen or only on hover"
+    },
+    "settings_pageBarDisplayDesc": {
+        "message": "«Всегда» оставляет панель на экране и сдвигает страницу, чтобы освободить место. «При наведении» показывает её поверх страницы, пока указатель у этого края, и никогда не сдвигает страницу.",
+        "description": "Description of the When to Show the Bar setting; names its two options"
+    },
+    "settings_pageBarDisplayAlways": {
+        "message": "Всегда",
+        "description": "When to Show the Bar option: always on screen"
+    },
+    "settings_pageBarDisplayHover": {
+        "message": "При наведении",
+        "description": "When to Show the Bar option: only while the pointer is at the edge of the page"
+    },
+    "settings_pageBarPosition": {
+        "message": "Положение панели",
+        "description": "Setting name: which edge of the page the bookmark bar in web pages sits on"
+    },
+    "settings_pageBarPositionDesc": {
+        "message": "Край страницы, у которого находится панель.",
+        "description": "Description of the Bar Position setting"
+    },
+    "settings_pageBarPositionTop": {
+        "message": "Сверху",
+        "description": "Bar Position option: top of the page"
+    },
+    "settings_pageBarPositionBottom": {
+        "message": "Снизу",
+        "description": "Bar Position option: bottom of the page"
+    },
+    "settings_pageBarButtonStyle": {
+        "message": "Кнопки панели",
+        "description": "Setting name: what the buttons of the bookmark bar in web pages show"
+    },
+    "settings_pageBarButtonStyleDesc": {
+        "message": "С вариантом «Только значок» помещается больше закладок. Закладка без значка показывает название.",
+        "description": "Description of the Bar Buttons setting"
+    },
+    "settings_pageBarButtonStyleIconTitle": {
+        "message": "Значок и название",
+        "description": "Bar Buttons option: the icon and the title"
+    },
+    "settings_pageBarButtonStyleIcon": {
+        "message": "Только значок",
+        "description": "Bar Buttons option: only the icon"
+    },
+    "settings_pageBarItemWidth": {
+        "message": "Ширина кнопок",
+        "description": "Setting name: the widest a button of the bookmark bar in web pages gets, in pixels"
+    },
+    "settings_pageBarItemWidthDesc": {
+        "message": "Наибольшая ширина кнопки. Более длинное название обрезается и показывается целиком, если задержать на нём указатель.",
+        "description": "Description of the Button Width setting"
+    },
+    "settings_pageBarOpenTarget": {
+        "message": "Открывать закладки панели",
+        "description": "Setting name: where a click on the bookmark bar in web pages opens a bookmark"
+    },
+    "settings_pageBarOpenTargetDesc": {
+        "message": "Где щелчок по панели открывает закладку. Щелчок средней кнопкой и Cmd/Ctrl+щелчок открывают фоновую вкладку, Shift+щелчок — новое окно.",
+        "description": "Description of the Open Bar Bookmarks In setting"
+    },
+    "settings_pageBarFolderId": {
+        "message": "Папка на панели",
+        "description": "Setting name: the folder the bookmark bar in web pages shows"
+    },
+    "settings_pageBarFolderIdDesc": {
+        "message": "Папка, закладки которой показывает панель. Если она не выбрана или удалена, это панель закладок браузера.",
+        "description": "Description of the Folder in the Bar setting"
+    },
+    "settings_pageBarNeverSites": {
+        "message": "Никогда не показывать на этих сайтах",
+        "description": "Setting name: sites that never get the bookmark bar"
+    },
+    "settings_pageBarNeverSitesDesc": {
+        "message": "Панель никогда не появляется на этих сайтах и их поддоменах, и на их страницы ничего не добавляется. Введите сайт, например example.com, или вставьте адрес. Пункт «Скрыть на этом сайте» в меню панели добавляет сайт сюда.",
+        "description": "Description of the Never Show on These Sites list; names the bar's \"Hide on this site\" menu item"
+    },
+    "pageBar_label": {
+        "message": "Панель закладок",
+        "description": "Name of the bookmark bar shown inside web pages, read by screen readers"
+    },
+    "pageBar_overflow": {
+        "message": "Другие закладки",
+        "description": "Tooltip of the button at the end of the bookmark bar in web pages that lists the bookmarks that do not fit"
+    },
+    "pageBar_menu": {
+        "message": "Параметры панели закладок",
+        "description": "Tooltip of the button that opens the bookmark bar's own menu in web pages"
+    },
+    "pageBar_hideSite": {
+        "message": "Скрыть на этом сайте",
+        "description": "Item of the bookmark bar's menu in web pages: never show the bar on the site of this page"
+    },
+    "pageBar_settings": {
+        "message": "Настройки панели закладок",
+        "description": "Item of the bookmark bar's menu in web pages: opens its settings"
+    },
+    "pageBar_empty": {
+        "message": "Здесь нет закладок",
+        "description": "Shown in the bookmark bar in web pages, or in a menu of it, for a folder without bookmarks"
+    },
+    "pageBar_showAll": {
+        "message": "Показать все в диспетчере закладок",
+        "description": "Last item of a long folder menu in the bookmark bar in web pages: shows the folder in the bookmark manager"
     }
 }

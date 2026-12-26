@@ -11884,5 +11884,145 @@
     "settings_hoverCardSideRight": {
         "message": "右",
         "description": "Hover Card Side option: line up with the right side of the row."
+    },
+    "permission_pageBarTitle": {
+        "message": "Web ページ内のブックマークバーを許可",
+        "description": "Title of the dialog shown before turning on the bookmark bar in web pages, which asks for access to all websites"
+    },
+    "permission_pageBarDesc": {
+        "message": "開いたページの中にブックマークバーを表示するには、Bookmark Scout がすべての Web サイトにアクセスできる必要があります。続いてブラウザが、すべての Web サイトのデータへのアクセスを許可するか確認します。",
+        "description": "Why the bookmark bar in web pages needs website access, in the dialog shown before the browser's prompt"
+    },
+    "permission_pageBarDetail": {
+        "message": "バーはブックマークを表示するだけです。閲覧中のページの内容は読み取らず、どこにも送信しません。Web サイトはバーがあることには気付けますが、その中身は読み取れません。同じアクセス権により、Web サイトを読み込むツールも再確認なしで動作します。やめるには設定をオフにし、アクセス権はブラウザの拡張機能の設定で削除してください。",
+        "description": "Privacy note in the dialog shown before turning on the bookmark bar in web pages: nothing is read or sent, sites can notice the bar but not its contents, the same access lets the website tools run without asking, and how to stop"
+    },
+    "permission_pageBarDenied": {
+        "message": "Web ページ内のブックマークバーはオフのままです。オンにすると、ブラウザにすべての Web サイトへのアクセスを求めます。",
+        "description": "Toast text when website access for the bookmark bar in web pages is declined"
+    },
+    "settings_sectionPageBar": {
+        "message": "Web ページ内のブックマークバー",
+        "description": "Options > Appearance: heading of the settings for the bookmark bar drawn inside web pages"
+    },
+    "settings_pageBarEnabled": {
+        "message": "Web ページ内にブックマークバーを表示",
+        "description": "Setting name: shows a bookmark bar inside the web pages the user opens"
+    },
+    "settings_pageBarEnabledDesc": {
+        "message": "開いたページの中にブックマークバーを表示します。ブラウザのブックマークバーを隠しているときに便利です。オンにすると、ブラウザにすべての Web サイトへのアクセスを求めます。以下の設定とともに、この端末に保存されます。",
+        "description": "Description of the setting that shows a bookmark bar inside web pages"
+    },
+    "settings_pageBarEnabledKeywords": {
+        "message": "お気に入りバー, ツールバー, ページ内バー, オーバーレイ, 挿入",
+        "description": "Other words to find the bookmark bar in web pages setting by in the settings search, separated by commas; never shown"
+    },
+    "settings_pageBarDisplay": {
+        "message": "バーを表示するタイミング",
+        "description": "Setting name: whether the bookmark bar in web pages is always on screen or only on hover"
+    },
+    "settings_pageBarDisplayDesc": {
+        "message": "「常に表示」ではバーを画面に残し、その分ページをずらします。「ポインタを合わせたとき」では、ポインタが端にある間だけページの上に表示し、ページは動かしません。",
+        "description": "Description of the When to Show the Bar setting; names its two options"
+    },
+    "settings_pageBarDisplayAlways": {
+        "message": "常に表示",
+        "description": "When to Show the Bar option: always on screen"
+    },
+    "settings_pageBarDisplayHover": {
+        "message": "ポインタを合わせたとき",
+        "description": "When to Show the Bar option: only while the pointer is at the edge of the page"
+    },
+    "settings_pageBarPosition": {
+        "message": "バーの位置",
+        "description": "Setting name: which edge of the page the bookmark bar in web pages sits on"
+    },
+    "settings_pageBarPositionDesc": {
+        "message": "バーを表示するページの端です。",
+        "description": "Description of the Bar Position setting"
+    },
+    "settings_pageBarPositionTop": {
+        "message": "上",
+        "description": "Bar Position option: top of the page"
+    },
+    "settings_pageBarPositionBottom": {
+        "message": "下",
+        "description": "Bar Position option: bottom of the page"
+    },
+    "settings_pageBarButtonStyle": {
+        "message": "バーのボタン",
+        "description": "Setting name: what the buttons of the bookmark bar in web pages show"
+    },
+    "settings_pageBarButtonStyleDesc": {
+        "message": "「アイコンのみ」ではより多くのブックマークが収まります。アイコンのないブックマークはタイトルを表示します。",
+        "description": "Description of the Bar Buttons setting"
+    },
+    "settings_pageBarButtonStyleIconTitle": {
+        "message": "アイコンとタイトル",
+        "description": "Bar Buttons option: the icon and the title"
+    },
+    "settings_pageBarButtonStyleIcon": {
+        "message": "アイコンのみ",
+        "description": "Bar Buttons option: only the icon"
+    },
+    "settings_pageBarItemWidth": {
+        "message": "ボタンの幅",
+        "description": "Setting name: the widest a button of the bookmark bar in web pages gets, in pixels"
+    },
+    "settings_pageBarItemWidthDesc": {
+        "message": "ボタンの最大幅です。長いタイトルは省略され、ポインタを合わせると全体が表示されます。",
+        "description": "Description of the Button Width setting"
+    },
+    "settings_pageBarOpenTarget": {
+        "message": "バーのブックマークを開く場所",
+        "description": "Setting name: where a click on the bookmark bar in web pages opens a bookmark"
+    },
+    "settings_pageBarOpenTargetDesc": {
+        "message": "バーをクリックしたときにブックマークを開く場所です。中クリックと Cmd/Ctrl+クリックではバックグラウンドのタブで、Shift+クリックでは新しいウィンドウで開きます。",
+        "description": "Description of the Open Bar Bookmarks In setting"
+    },
+    "settings_pageBarFolderId": {
+        "message": "バーに表示するフォルダ",
+        "description": "Setting name: the folder the bookmark bar in web pages shows"
+    },
+    "settings_pageBarFolderIdDesc": {
+        "message": "バーに中身を表示するフォルダです。選択していない場合や削除された場合は、ブラウザのブックマークバーを表示します。",
+        "description": "Description of the Folder in the Bar setting"
+    },
+    "settings_pageBarNeverSites": {
+        "message": "表示しないサイト",
+        "description": "Setting name: sites that never get the bookmark bar"
+    },
+    "settings_pageBarNeverSitesDesc": {
+        "message": "これらのサイトとそのサブドメインにはバーを表示せず、ページにも何も追加しません。example.com のようにサイトを入力するか、アドレスを貼り付けてください。バーのメニューの「このサイトで非表示にする」を選ぶと、サイトがここに追加されます。",
+        "description": "Description of the Never Show on These Sites list; names the bar's \"Hide on this site\" menu item"
+    },
+    "pageBar_label": {
+        "message": "ブックマークバー",
+        "description": "Name of the bookmark bar shown inside web pages, read by screen readers"
+    },
+    "pageBar_overflow": {
+        "message": "その他のブックマーク",
+        "description": "Tooltip of the button at the end of the bookmark bar in web pages that lists the bookmarks that do not fit"
+    },
+    "pageBar_menu": {
+        "message": "ブックマークバーのオプション",
+        "description": "Tooltip of the button that opens the bookmark bar's own menu in web pages"
+    },
+    "pageBar_hideSite": {
+        "message": "このサイトで非表示にする",
+        "description": "Item of the bookmark bar's menu in web pages: never show the bar on the site of this page"
+    },
+    "pageBar_settings": {
+        "message": "ブックマークバーの設定",
+        "description": "Item of the bookmark bar's menu in web pages: opens its settings"
+    },
+    "pageBar_empty": {
+        "message": "ブックマークはありません",
+        "description": "Shown in the bookmark bar in web pages, or in a menu of it, for a folder without bookmarks"
+    },
+    "pageBar_showAll": {
+        "message": "ブックマークマネージャーですべて表示",
+        "description": "Last item of a long folder menu in the bookmark bar in web pages: shows the folder in the bookmark manager"
     }
 }

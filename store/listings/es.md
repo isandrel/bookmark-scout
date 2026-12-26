@@ -71,6 +71,7 @@ ENCUENTRA TUS MARCADORES
 • Árbol de carpetas con arrastrar y soltar, desplegar y contraer todo, y creación de carpetas
 • Panel lateral con el mismo árbol, la misma búsqueda y las carpetas coincidentes
 • Deja el puntero sobre un marcador para ver su dirección, carpeta, etiquetas y resumen
+• Mostrar una barra de marcadores en las páginas web (desactivado de forma predeterminada): tu barra de marcadores, o la carpeta que elijas, dentro de las páginas web que abres, para cuando la del navegador está oculta
 • Eliminación con confirmación (activada de forma predeterminada) y opción de deshacer durante 10 segundos
 
 ADMINISTRADOR DE MARCADORES
@@ -101,7 +102,7 @@ LIMPIA AÑOS DE MARCADORES
 QUÉ TE PEDIRÁ EL NAVEGADOR Y POR QUÉ
 Al instalarla, el navegador pide una sola cosa: «Leer y modificar tus marcadores», para que Bookmark Scout pueda guardarlos, buscarlos y ordenarlos. Todo lo demás se pide solo cuando usas la función que lo necesita, después de una breve explicación. Si dices que no, solo esa función queda desactivada.
 • «Leer los iconos de los sitios web que visites»: cuando haces clic en Mostrar iconos del navegador en Actualizar iconos de sitios, o activas Usar la caché de iconos del navegador, para mostrar junto a tus marcadores los iconos que tu navegador ya guardó
-• «Leer y modificar tus datos en todos los sitios de example.com» (o «en una serie de sitios web»): cuando ejecutas el Comprobador de enlaces rotos, el Extractor de metadatos, Actualizar iconos de sitios, Indexar texto de páginas u Obtener portadas, solo para los sitios de esa ejecución. Una ejecución de más de 20 sitios, el ajuste de IA Leer el contenido de la página y Capturar portadas al navegar piden «Leer y cambiar todos tus datos en todos los sitios web»; las imágenes que toma Capturar portadas al navegar se quedan en este dispositivo. Las solicitudes se envían sin cookies. Una vez permitidos todos los sitios web, Preguntar a la IA también puede comprobar si los enlaces de tus marcadores siguen funcionando
+• «Leer y modificar tus datos en todos los sitios de example.com» (o «en una serie de sitios web»): cuando ejecutas el Comprobador de enlaces rotos, el Extractor de metadatos, Actualizar iconos de sitios, Indexar texto de páginas u Obtener portadas, solo para los sitios de esa ejecución. Una ejecución de más de 20 sitios, el ajuste de IA Leer el contenido de la página y Capturar portadas al navegar piden «Leer y cambiar todos tus datos en todos los sitios web»; las imágenes que toma Capturar portadas al navegar se quedan en este dispositivo. También lo pide Mostrar una barra de marcadores en las páginas web, que muestra tus marcadores en las páginas que abres, no lee nada de ellas y no envía nada a ningún sitio. Las solicitudes se envían sin cookies. Una vez permitidos todos los sitios web, Preguntar a la IA también puede comprobar si los enlaces de tus marcadores siguen funcionando
 • «Leer tu historial de navegación»: solo para guardar la página actual u obtener sugerencias de carpeta desde el panel lateral. El botón de la barra de herramientas y el atajo de guardado rápido no necesitan ningún permiso, y Bookmark Scout solo lee el título y la dirección de la pestaña abierta
 • «Comunicarse con aplicaciones nativas cooperativas»: solo cuando activas Agentes de IA locales (consulta Para desarrolladores, más abajo)
 El menú del clic derecho también es opcional, pero no tiene advertencia, así que el navegador lo añade sin preguntar.
@@ -169,6 +170,7 @@ ENCUENTRA TUS MARCADORES
 • Busca en todos tus marcadores mientras escribes, directamente desde la barra de herramientas: títulos, direcciones, carpetas, etiquetas y resúmenes, con operadores como tag:, domain: y folder:
 • Árbol de carpetas con arrastrar y soltar, desplegar y contraer todo, y creación de carpetas
 • El mismo árbol, la misma búsqueda y las carpetas coincidentes en la barra lateral de Firefox, que sigue abierta mientras navegas
+• Mostrar una barra de marcadores en las páginas web (desactivado de forma predeterminada): tu barra de marcadores, o la carpeta que elijas, dentro de las páginas web que abres, para cuando la del navegador está oculta
 • Eliminación con confirmación (activada de forma predeterminada) y opción de deshacer durante 10 segundos
 
 ADMINISTRADOR DE MARCADORES
@@ -183,6 +185,7 @@ Al instalarla, Firefox pide una sola cosa: permiso para leer y modificar los mar
 • Activar la IA: Firefox pide compartir información de autenticación, marcadores y actividad de navegación (tu clave de API, tus marcadores y carpetas, y el título y la dirección de la página actual). Su aviso dice que el desarrollador quiere recopilarlos; aquí eso significa el servicio de IA que elegiste, que los recibe directamente desde tu navegador. Nada llega a Bookmark Scout
 • Leer el contenido de la página: acceso a tus datos en todos los sitios web, y compartir el contenido de los sitios web con tu servicio de IA
 • Capturar portadas al navegar (desactivado de forma predeterminada), que guarda en este dispositivo imágenes de las páginas marcadas que abres: acceso a tus datos en todos los sitios web, sin compartir nada
+• Mostrar una barra de marcadores en las páginas web (desactivado de forma predeterminada), que muestra tus marcadores en las páginas que abres: acceso a tus datos en todos los sitios web, sin compartir nada
 • Verificar servicio: acceso a la dirección de tu servicio de IA, y compartir con él información de autenticación (tu clave de API)
 
 PRIVACIDAD

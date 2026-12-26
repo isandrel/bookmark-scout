@@ -71,6 +71,7 @@ TEMUKAN BOOKMARK ANDA
 • Hierarki folder dengan tarik dan lepas, luaskan dan ciutkan semua, serta folder baru
 • Panel samping dengan hierarki, penelusuran, dan folder yang cocok yang sama
 • Arahkan penunjuk ke bookmark untuk melihat alamat, folder, tag, dan ringkasannya
+• Tampilkan Bilah Bookmark di Halaman Web (nonaktif secara default): bilah bookmark Anda, atau folder yang Anda pilih, di dalam halaman web yang Anda buka, untuk saat bilah milik browser disembunyikan
 • Hapus dengan konfirmasi (aktif secara default) dan Urungkan selama 10 detik
 
 PENGELOLA BOOKMARK
@@ -101,7 +102,7 @@ RAPIKAN BOOKMARK BERTAHUN-TAHUN
 APA YANG AKAN DITANYAKAN BROWSER ANDA, DAN MENGAPA
 Saat instalasi, browser hanya meminta satu hal: "Membaca dan mengubah bookmark Anda", agar Bookmark Scout dapat menyimpan, menelusuri, dan menata bookmark. Izin lainnya hanya diminta saat Anda menggunakan fitur yang memerlukannya, setelah penjelasan singkat. Jika Anda menolak, hanya fitur tersebut yang tetap nonaktif.
 • "Membaca ikon situs yang Anda kunjungi": saat Anda mengklik Tampilkan ikon browser di Perbarui Ikon Situs, atau mengaktifkan Gunakan cache ikon browser, untuk menampilkan ikon yang sudah disimpan browser Anda di samping bookmark
-• "Membaca dan mengubah data Anda di semua situs example.com" (atau "di sejumlah situs"): saat Anda menjalankan Pemeriksa Link Mati, Pengambil Metadata, Perbarui Ikon Situs, Indeks Teks Halaman, atau Ambil Sampul, hanya untuk situs dalam proses tersebut. Proses untuk lebih dari 20 situs, setelan AI Baca konten halaman, dan Tangkap Sampul Saat Menjelajah meminta "Membaca dan mengubah semua data Anda di semua situs"; gambar dari Tangkap Sampul Saat Menjelajah tetap di perangkat ini. Permintaan dikirim tanpa cookie. Setelah semua situs diizinkan, Tanya AI juga dapat memeriksa apakah link yang di-bookmark masih berfungsi
+• "Membaca dan mengubah data Anda di semua situs example.com" (atau "di sejumlah situs"): saat Anda menjalankan Pemeriksa Link Mati, Pengambil Metadata, Perbarui Ikon Situs, Indeks Teks Halaman, atau Ambil Sampul, hanya untuk situs dalam proses tersebut. Proses untuk lebih dari 20 situs, setelan AI Baca konten halaman, dan Tangkap Sampul Saat Menjelajah meminta "Membaca dan mengubah semua data Anda di semua situs"; gambar dari Tangkap Sampul Saat Menjelajah tetap di perangkat ini. Tampilkan Bilah Bookmark di Halaman Web juga memintanya: setelan ini menampilkan bookmark Anda di halaman yang Anda buka, tidak membaca apa pun darinya, dan tidak mengirim apa pun ke mana pun. Permintaan dikirim tanpa cookie. Setelah semua situs diizinkan, Tanya AI juga dapat memeriksa apakah link yang di-bookmark masih berfungsi
 • "Membaca histori penjelajahan Anda": hanya untuk menyimpan halaman saat ini atau mendapatkan saran folder dari panel samping. Tombol toolbar dan pintasan simpan cepat tidak memerlukan izin, dan Bookmark Scout hanya membaca judul dan alamat tab yang terbuka
 • "Berkomunikasi dengan aplikasi native yang bekerja sama": hanya saat Anda mengaktifkan Agen AI lokal (lihat Untuk developer di bawah)
 Menu klik kanan juga opsional, tetapi tidak memiliki peringatan, jadi browser menambahkannya tanpa bertanya.
@@ -169,6 +170,7 @@ TEMUKAN BOOKMARK ANDA
 • Telusuri semua bookmark Anda sambil mengetik, langsung dari toolbar: judul, alamat, folder, tag, dan ringkasan, dengan operator seperti tag:, domain:, dan folder:
 • Hierarki folder dengan tarik dan lepas, luaskan dan ciutkan semua, serta folder baru
 • Hierarki, penelusuran, dan folder yang cocok yang sama di bilah samping Firefox, yang tetap terbuka saat Anda menjelajah
+• Tampilkan Bilah Bookmark di Halaman Web (nonaktif secara default): bilah bookmark Anda, atau folder yang Anda pilih, di dalam halaman web yang Anda buka, untuk saat bilah milik browser disembunyikan
 • Hapus dengan konfirmasi (aktif secara default) dan Urungkan selama 10 detik
 
 PENGELOLA BOOKMARK
@@ -183,6 +185,7 @@ Saat instalasi, Firefox hanya meminta satu hal: "Membaca dan mengubah markah". I
 • Mengaktifkan AI: Firefox meminta izin untuk membagikan "informasi autentikasi, markah, aktivitas penjelajahan" (kunci API Anda, bookmark dan folder Anda, serta judul dan alamat halaman saat ini). Prompt-nya menyebut bahwa pengembang ingin mengumpulkannya; di sini, artinya layanan AI pilihan Anda, yang menerimanya langsung dari browser Anda. Tidak ada yang sampai ke Bookmark Scout
 • Baca konten halaman: "Mengakses data Anda untuk semua situs web", dan membagikan "konten situs web" dengan layanan AI Anda
 • Tangkap Sampul Saat Menjelajah (nonaktif secara default), yang menyimpan gambar halaman ber-bookmark yang Anda buka di perangkat ini: "Mengakses data Anda untuk semua situs web", tanpa membagikan apa pun
+• Tampilkan Bilah Bookmark di Halaman Web (nonaktif secara default), yang menampilkan bookmark Anda di halaman yang Anda buka: "Mengakses data Anda untuk semua situs web", tanpa membagikan apa pun
 • Verifikasi Layanan: akses ke alamat layanan AI Anda, dan membagikan "informasi autentikasi" (kunci API Anda) dengan layanan tersebut
 
 PRIVASI

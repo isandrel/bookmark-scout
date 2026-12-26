@@ -11976,5 +11976,145 @@
     "settings_hoverCardSideRight": {
         "message": "Direita",
         "description": "Hover Card Side option: line up with the right side of the row."
+    },
+    "permission_pageBarTitle": {
+        "message": "Permitir uma barra de favoritos nas páginas da web",
+        "description": "Title of the dialog shown before turning on the bookmark bar in web pages, which asks for access to all websites"
+    },
+    "permission_pageBarDesc": {
+        "message": "Para mostrar sua barra de favoritos dentro das páginas que você abre, o Bookmark Scout precisa de acesso a todos os sites. O navegador então pede permissão para acessar seus dados em todos os sites.",
+        "description": "Why the bookmark bar in web pages needs website access, in the dialog shown before the browser's prompt"
+    },
+    "permission_pageBarDetail": {
+        "message": "A barra só mostra seus favoritos. Ela não lê nada das páginas que você visita e não envia nada a lugar nenhum. Um site pode perceber que há uma barra, mas não consegue ler o que está nela. O mesmo acesso permite que as ferramentas que leem sites funcionem sem perguntar de novo. Desative a configuração para parar; remova o acesso nas configurações de extensões do navegador.",
+        "description": "Privacy note in the dialog shown before turning on the bookmark bar in web pages: nothing is read or sent, sites can notice the bar but not its contents, the same access lets the website tools run without asking, and how to stop"
+    },
+    "permission_pageBarDenied": {
+        "message": "A barra de favoritos nas páginas da web continua desativada. Ativar pede ao navegador acesso a todos os sites.",
+        "description": "Toast text when website access for the bookmark bar in web pages is declined"
+    },
+    "settings_sectionPageBar": {
+        "message": "Barra de favoritos nas páginas da web",
+        "description": "Options > Appearance: heading of the settings for the bookmark bar drawn inside web pages"
+    },
+    "settings_pageBarEnabled": {
+        "message": "Mostrar uma barra de favoritos nas páginas da web",
+        "description": "Setting name: shows a bookmark bar inside the web pages the user opens"
+    },
+    "settings_pageBarEnabledDesc": {
+        "message": "Mostra sua barra de favoritos dentro das páginas que você abre, para quando a do navegador está oculta. Ativar pede ao navegador acesso a todos os sites. Fica neste dispositivo, com as configurações abaixo.",
+        "description": "Description of the setting that shows a bookmark bar inside web pages"
+    },
+    "settings_pageBarEnabledKeywords": {
+        "message": "barra de marcadores, barra de ferramentas, barra na página, sobreposição, inserir",
+        "description": "Other words to find the bookmark bar in web pages setting by in the settings search, separated by commas; never shown"
+    },
+    "settings_pageBarDisplay": {
+        "message": "Quando mostrar a barra",
+        "description": "Setting name: whether the bookmark bar in web pages is always on screen or only on hover"
+    },
+    "settings_pageBarDisplayDesc": {
+        "message": "Sempre mantém a barra na tela e move a página para abrir espaço. Ao passar o mouse mostra a barra sobre a página enquanto o ponteiro está nessa borda, e nunca move a página.",
+        "description": "Description of the When to Show the Bar setting; names its two options"
+    },
+    "settings_pageBarDisplayAlways": {
+        "message": "Sempre",
+        "description": "When to Show the Bar option: always on screen"
+    },
+    "settings_pageBarDisplayHover": {
+        "message": "Ao passar o mouse",
+        "description": "When to Show the Bar option: only while the pointer is at the edge of the page"
+    },
+    "settings_pageBarPosition": {
+        "message": "Posição da barra",
+        "description": "Setting name: which edge of the page the bookmark bar in web pages sits on"
+    },
+    "settings_pageBarPositionDesc": {
+        "message": "A borda da página em que a barra fica.",
+        "description": "Description of the Bar Position setting"
+    },
+    "settings_pageBarPositionTop": {
+        "message": "Em cima",
+        "description": "Bar Position option: top of the page"
+    },
+    "settings_pageBarPositionBottom": {
+        "message": "Embaixo",
+        "description": "Bar Position option: bottom of the page"
+    },
+    "settings_pageBarButtonStyle": {
+        "message": "Botões da barra",
+        "description": "Setting name: what the buttons of the bookmark bar in web pages show"
+    },
+    "settings_pageBarButtonStyleDesc": {
+        "message": "Com Só ícone cabem mais favoritos. Um favorito sem ícone mantém o título.",
+        "description": "Description of the Bar Buttons setting"
+    },
+    "settings_pageBarButtonStyleIconTitle": {
+        "message": "Ícone e título",
+        "description": "Bar Buttons option: the icon and the title"
+    },
+    "settings_pageBarButtonStyleIcon": {
+        "message": "Só ícone",
+        "description": "Bar Buttons option: only the icon"
+    },
+    "settings_pageBarItemWidth": {
+        "message": "Largura dos botões",
+        "description": "Setting name: the widest a button of the bookmark bar in web pages gets, in pixels"
+    },
+    "settings_pageBarItemWidthDesc": {
+        "message": "A largura máxima de um botão. Um título mais longo é cortado e aparece inteiro quando você deixa o ponteiro sobre ele.",
+        "description": "Description of the Button Width setting"
+    },
+    "settings_pageBarOpenTarget": {
+        "message": "Abrir favoritos da barra em",
+        "description": "Setting name: where a click on the bookmark bar in web pages opens a bookmark"
+    },
+    "settings_pageBarOpenTargetDesc": {
+        "message": "Onde um clique na barra abre um favorito. O clique do meio e Cmd/Ctrl+clique abrem uma guia em segundo plano, e Shift+clique uma nova janela.",
+        "description": "Description of the Open Bar Bookmarks In setting"
+    },
+    "settings_pageBarFolderId": {
+        "message": "Pasta na barra",
+        "description": "Setting name: the folder the bookmark bar in web pages shows"
+    },
+    "settings_pageBarFolderIdDesc": {
+        "message": "A pasta cujos favoritos a barra mostra. Se nenhuma for escolhida ou ela for excluída, é a barra de favoritos.",
+        "description": "Description of the Folder in the Bar setting"
+    },
+    "settings_pageBarNeverSites": {
+        "message": "Nunca mostrar nestes sites",
+        "description": "Setting name: sites that never get the bookmark bar"
+    },
+    "settings_pageBarNeverSitesDesc": {
+        "message": "A barra nunca aparece nestes sites e em seus subdomínios, e nada é adicionado às páginas deles. Digite um site como example.com ou cole um endereço. Ocultar neste site, no menu da barra, adiciona um site aqui.",
+        "description": "Description of the Never Show on These Sites list; names the bar's \"Hide on this site\" menu item"
+    },
+    "pageBar_label": {
+        "message": "Barra de favoritos",
+        "description": "Name of the bookmark bar shown inside web pages, read by screen readers"
+    },
+    "pageBar_overflow": {
+        "message": "Mais favoritos",
+        "description": "Tooltip of the button at the end of the bookmark bar in web pages that lists the bookmarks that do not fit"
+    },
+    "pageBar_menu": {
+        "message": "Opções da barra de favoritos",
+        "description": "Tooltip of the button that opens the bookmark bar's own menu in web pages"
+    },
+    "pageBar_hideSite": {
+        "message": "Ocultar neste site",
+        "description": "Item of the bookmark bar's menu in web pages: never show the bar on the site of this page"
+    },
+    "pageBar_settings": {
+        "message": "Configurações da barra de favoritos",
+        "description": "Item of the bookmark bar's menu in web pages: opens its settings"
+    },
+    "pageBar_empty": {
+        "message": "Nenhum favorito aqui",
+        "description": "Shown in the bookmark bar in web pages, or in a menu of it, for a folder without bookmarks"
+    },
+    "pageBar_showAll": {
+        "message": "Mostrar tudo no gerenciador de favoritos",
+        "description": "Last item of a long folder menu in the bookmark bar in web pages: shows the folder in the bookmark manager"
     }
 }

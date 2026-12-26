@@ -71,6 +71,7 @@ IHRE LESEZEICHEN FINDEN
 • Ordnerbaum mit Drag-and-drop, „Alle ausklappen“ und „Alle einklappen“ sowie neuen Ordnern
 • Seitenleiste mit demselben Ordnerbaum, derselben Suche und den passenden Ordnern
 • Mit dem Mauszeiger auf einem Lesezeichen sehen Sie Adresse, Ordner, Tags und Zusammenfassung
+• „Lesezeichenleiste auf Webseiten anzeigen“ (standardmäßig aus): Ihre Lesezeichenleiste oder ein Ordner Ihrer Wahl auf den Webseiten, die Sie öffnen, etwa wenn die Leiste des Browsers ausgeblendet ist
 • Löschen mit Bestätigung (standardmäßig aktiviert) und 10 Sekunden Zeit zum Rückgängigmachen
 
 LESEZEICHEN-MANAGER
@@ -101,7 +102,7 @@ JAHRE AN LESEZEICHEN AUFRÄUMEN
 WAS IHR BROWSER FRAGT UND WARUM
 Bei der Installation fragt der Browser nur nach einem: „Deine Lesezeichen lesen und ändern“, damit Bookmark Scout sie speichern, durchsuchen und organisieren kann. Alles andere wird erst angefragt, wenn Sie die Funktion verwenden, die es benötigt, nach einer kurzen Erklärung. Wenn Sie ablehnen, bleibt nur diese Funktion deaktiviert.
 • „Die Symbole der von dir besuchten Websites lesen“: wenn Sie bei „Website-Symbole aktualisieren“ auf „Browser-Symbole anzeigen“ klicken oder „Symbol-Cache des Browsers verwenden“ aktivieren, um die Symbole, die Ihr Browser bereits gespeichert hat, neben Ihren Lesezeichen anzuzeigen
-• „Eigene Daten auf alle example.com-Websites lesen und ändern“ (oder „Eigene Daten auf verschiedenen Websites lesen und ändern“): wenn Sie die Linkprüfung, den Metadatenabruf, „Website-Symbole aktualisieren“, „Seitentext indexieren“ oder „Titelbilder laden“ ausführen, nur für die Websites in diesem Durchlauf. Ein Durchlauf über mehr als 20 Websites, die KI-Einstellung „Seiteninhalt lesen“ und „Titelbilder beim Surfen aufnehmen“ fragen nach „Alle deine Daten auf allen Websites lesen und ändern“; die Bilder von „Titelbilder beim Surfen aufnehmen“ bleiben auf diesem Gerät. Anfragen werden ohne Cookies gesendet. Sobald alle Websites erlaubt sind, kann „KI fragen“ auch prüfen, ob Links in Ihren Lesezeichen noch funktionieren
+• „Eigene Daten auf alle example.com-Websites lesen und ändern“ (oder „Eigene Daten auf verschiedenen Websites lesen und ändern“): wenn Sie die Linkprüfung, den Metadatenabruf, „Website-Symbole aktualisieren“, „Seitentext indexieren“ oder „Titelbilder laden“ ausführen, nur für die Websites in diesem Durchlauf. Ein Durchlauf über mehr als 20 Websites, die KI-Einstellung „Seiteninhalt lesen“ und „Titelbilder beim Surfen aufnehmen“ fragen nach „Alle deine Daten auf allen Websites lesen und ändern“; die Bilder von „Titelbilder beim Surfen aufnehmen“ bleiben auf diesem Gerät. Auch „Lesezeichenleiste auf Webseiten anzeigen“ fragt danach: Es zeigt Ihre Lesezeichen auf den Seiten an, die Sie öffnen, liest nichts aus ihnen und sendet nichts irgendwohin. Anfragen werden ohne Cookies gesendet. Sobald alle Websites erlaubt sind, kann „KI fragen“ auch prüfen, ob Links in Ihren Lesezeichen noch funktionieren
 • „Browserverlauf lesen“: nur, um die aktuelle Seite aus der Seitenleiste zu speichern oder dort Ordnervorschläge zu erhalten. Die Schaltfläche in der Symbolleiste und das Tastenkürzel zum Schnellspeichern benötigen keine Berechtigung, und Bookmark Scout liest nur Titel und Adresse des geöffneten Tabs
 • „Mit zusammenarbeitenden nativen Anwendungen kommunizieren“: nur wenn Sie „Lokale KI-Agenten“ aktivieren (siehe „Für Entwickler“ unten)
 Das Rechtsklickmenü ist ebenfalls optional, löst aber keine Warnung aus, daher fügt der Browser es ohne Nachfrage hinzu.
@@ -169,6 +170,7 @@ IHRE LESEZEICHEN FINDEN
 • Alle Ihre Lesezeichen schon beim Tippen durchsuchen, direkt in der Symbolleiste: Titel, Adressen, Ordner, Tags und Zusammenfassungen, mit Operatoren wie tag:, domain: und folder:
 • Ordnerbaum mit Drag-and-drop, „Alle ausklappen“ und „Alle einklappen“ sowie neuen Ordnern
 • Derselbe Ordnerbaum, dieselbe Suche und die passenden Ordner in der Firefox-Sidebar, die beim Surfen geöffnet bleibt
+• „Lesezeichenleiste auf Webseiten anzeigen“ (standardmäßig aus): Ihre Lesezeichenleiste oder ein Ordner Ihrer Wahl auf den Webseiten, die Sie öffnen, etwa wenn die Leiste des Browsers ausgeblendet ist
 • Löschen mit Bestätigung (standardmäßig aktiviert) und 10 Sekunden Zeit zum Rückgängigmachen
 
 LESEZEICHEN-MANAGER
@@ -183,6 +185,7 @@ Bei der Installation fragt Firefox nur nach einem: der Berechtigung, Lesezeichen
 • KI aktivieren: Firefox fragt, ob Authentifizierungsinformationen, Lesezeichen und Browseraktivität geteilt werden dürfen (Ihr API-Schlüssel, Ihre Lesezeichen und Ordner sowie Titel und Adresse der aktuellen Seite). Laut der Abfrage möchte der Entwickler sie erfassen; gemeint ist hier der von Ihnen gewählte KI-Dienst, der sie direkt von Ihrem Browser erhält. An Bookmark Scout gelangt nichts
 • „Seiteninhalt lesen“: Zugriff auf Ihre Daten für alle Websites und Weitergabe von Website-Inhalten an Ihren KI-Dienst
 • „Titelbilder beim Surfen aufnehmen“ (standardmäßig aus), das Bilder der geöffneten Lesezeichen-Seiten auf diesem Gerät behält: Zugriff auf Ihre Daten für alle Websites, ohne Weitergabe
+• „Lesezeichenleiste auf Webseiten anzeigen“ (standardmäßig aus), das Ihre Lesezeichen auf den geöffneten Seiten anzeigt: Zugriff auf Ihre Daten für alle Websites, ohne Weitergabe
 • „Dienst überprüfen“: Zugriff auf die Adresse Ihres KI-Dienstes und Weitergabe von Authentifizierungsinformationen (Ihrem API-Schlüssel) an ihn
 
 DATENSCHUTZ

@@ -11490,5 +11490,145 @@
     "settings_hoverCardSideRight": {
         "message": "右側",
         "description": "Hover Card Side option: line up with the right side of the row."
+    },
+    "permission_pageBarTitle": {
+        "message": "允許在網頁中顯示書籤列",
+        "description": "Title of the dialog shown before turning on the bookmark bar in web pages, which asks for access to all websites"
+    },
+    "permission_pageBarDesc": {
+        "message": "要在你開啟的網頁中顯示書籤列，Bookmark Scout 需要存取所有網站的權限。接著瀏覽器會詢問是否允許存取你在所有網站上的資料。",
+        "description": "Why the bookmark bar in web pages needs website access, in the dialog shown before the browser's prompt"
+    },
+    "permission_pageBarDetail": {
+        "message": "書籤列只顯示你的書籤，不會讀取你造訪的網頁，也不會傳送任何內容。網站可以察覺到有一個書籤列，但無法讀取其中的內容。同一權限也讓讀取網站的工具不必再次詢問即可執行。關閉此設定即可停止；存取權可在瀏覽器的擴充功能設定中移除。",
+        "description": "Privacy note in the dialog shown before turning on the bookmark bar in web pages: nothing is read or sent, sites can notice the bar but not its contents, the same access lets the website tools run without asking, and how to stop"
+    },
+    "permission_pageBarDenied": {
+        "message": "網頁中的書籤列維持關閉。開啟時會向瀏覽器要求存取所有網站的權限。",
+        "description": "Toast text when website access for the bookmark bar in web pages is declined"
+    },
+    "settings_sectionPageBar": {
+        "message": "網頁中的書籤列",
+        "description": "Options > Appearance: heading of the settings for the bookmark bar drawn inside web pages"
+    },
+    "settings_pageBarEnabled": {
+        "message": "在網頁中顯示書籤列",
+        "description": "Setting name: shows a bookmark bar inside the web pages the user opens"
+    },
+    "settings_pageBarEnabledDesc": {
+        "message": "在你開啟的網頁中顯示書籤列，適合瀏覽器內建的書籤列隱藏時使用。開啟時會向瀏覽器要求存取所有網站的權限。此設定及下方各項僅保存在這部裝置上。",
+        "description": "Description of the setting that shows a bookmark bar inside web pages"
+    },
+    "settings_pageBarEnabledKeywords": {
+        "message": "我的最愛列, 工具列, 頁內書籤列, 懸浮列, 注入",
+        "description": "Other words to find the bookmark bar in web pages setting by in the settings search, separated by commas; never shown"
+    },
+    "settings_pageBarDisplay": {
+        "message": "書籤列顯示時機",
+        "description": "Setting name: whether the bookmark bar in web pages is always on screen or only on hover"
+    },
+    "settings_pageBarDisplayDesc": {
+        "message": "「一律顯示」會讓書籤列一直留在畫面上，並移動網頁為它騰出位置。「指標停留時顯示」只在指標位於該邊緣時把它顯示在網頁上方，從不移動網頁。",
+        "description": "Description of the When to Show the Bar setting; names its two options"
+    },
+    "settings_pageBarDisplayAlways": {
+        "message": "一律顯示",
+        "description": "When to Show the Bar option: always on screen"
+    },
+    "settings_pageBarDisplayHover": {
+        "message": "指標停留時顯示",
+        "description": "When to Show the Bar option: only while the pointer is at the edge of the page"
+    },
+    "settings_pageBarPosition": {
+        "message": "書籤列位置",
+        "description": "Setting name: which edge of the page the bookmark bar in web pages sits on"
+    },
+    "settings_pageBarPositionDesc": {
+        "message": "書籤列位於網頁的哪一側。",
+        "description": "Description of the Bar Position setting"
+    },
+    "settings_pageBarPositionTop": {
+        "message": "頂端",
+        "description": "Bar Position option: top of the page"
+    },
+    "settings_pageBarPositionBottom": {
+        "message": "底部",
+        "description": "Bar Position option: bottom of the page"
+    },
+    "settings_pageBarButtonStyle": {
+        "message": "書籤列按鈕",
+        "description": "Setting name: what the buttons of the bookmark bar in web pages show"
+    },
+    "settings_pageBarButtonStyleDesc": {
+        "message": "「僅圖示」可以放下更多書籤。沒有圖示的書籤仍會顯示標題。",
+        "description": "Description of the Bar Buttons setting"
+    },
+    "settings_pageBarButtonStyleIconTitle": {
+        "message": "圖示和標題",
+        "description": "Bar Buttons option: the icon and the title"
+    },
+    "settings_pageBarButtonStyleIcon": {
+        "message": "僅圖示",
+        "description": "Bar Buttons option: only the icon"
+    },
+    "settings_pageBarItemWidth": {
+        "message": "按鈕寬度",
+        "description": "Setting name: the widest a button of the bookmark bar in web pages gets, in pixels"
+    },
+    "settings_pageBarItemWidthDesc": {
+        "message": "按鈕的最大寬度。較長的標題會被截短，指標停留在上面時顯示完整標題。",
+        "description": "Description of the Button Width setting"
+    },
+    "settings_pageBarOpenTarget": {
+        "message": "書籤列中的書籤開啟位置",
+        "description": "Setting name: where a click on the bookmark bar in web pages opens a bookmark"
+    },
+    "settings_pageBarOpenTargetDesc": {
+        "message": "點選書籤列中的書籤時要在哪裡開啟。按滑鼠中鍵和 Cmd/Ctrl+點選會在背景分頁中開啟，Shift+點選會在新視窗中開啟。",
+        "description": "Description of the Open Bar Bookmarks In setting"
+    },
+    "settings_pageBarFolderId": {
+        "message": "書籤列顯示的資料夾",
+        "description": "Setting name: the folder the bookmark bar in web pages shows"
+    },
+    "settings_pageBarFolderIdDesc": {
+        "message": "書籤列顯示哪個資料夾中的書籤。未選擇或資料夾已被刪除時，顯示瀏覽器的書籤列。",
+        "description": "Description of the Folder in the Bar setting"
+    },
+    "settings_pageBarNeverSites": {
+        "message": "永不在這些網站上顯示",
+        "description": "Setting name: sites that never get the bookmark bar"
+    },
+    "settings_pageBarNeverSitesDesc": {
+        "message": "書籤列絕不在這些網站及其子網域上顯示，也不會在其網頁中加入任何內容。輸入 example.com 這類網站，或貼上一個網址。書籤列選單中的「在此網站上隱藏」會把網站加入這裡。",
+        "description": "Description of the Never Show on These Sites list; names the bar's \"Hide on this site\" menu item"
+    },
+    "pageBar_label": {
+        "message": "書籤列",
+        "description": "Name of the bookmark bar shown inside web pages, read by screen readers"
+    },
+    "pageBar_overflow": {
+        "message": "更多書籤",
+        "description": "Tooltip of the button at the end of the bookmark bar in web pages that lists the bookmarks that do not fit"
+    },
+    "pageBar_menu": {
+        "message": "書籤列選項",
+        "description": "Tooltip of the button that opens the bookmark bar's own menu in web pages"
+    },
+    "pageBar_hideSite": {
+        "message": "在此網站上隱藏",
+        "description": "Item of the bookmark bar's menu in web pages: never show the bar on the site of this page"
+    },
+    "pageBar_settings": {
+        "message": "書籤列設定",
+        "description": "Item of the bookmark bar's menu in web pages: opens its settings"
+    },
+    "pageBar_empty": {
+        "message": "這裡沒有書籤",
+        "description": "Shown in the bookmark bar in web pages, or in a menu of it, for a folder without bookmarks"
+    },
+    "pageBar_showAll": {
+        "message": "在書籤管理員中顯示全部",
+        "description": "Last item of a long folder menu in the bookmark bar in web pages: shows the folder in the bookmark manager"
     }
 }

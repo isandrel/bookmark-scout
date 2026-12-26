@@ -207,6 +207,21 @@ const coversRun = e2e(
   'a fetched cover shows on its card after the review saves it, and Options deletes it, leaving bookmarks, tags, and the History unchanged (V32)',
 );
 const BROWSE_COVERS = 'services/browse-covers.ts';
+const PAGE_BAR = 'services/page-bar.ts';
+const PAGE_BAR_E2E = 'page-bar.spec.ts';
+const PAGE_BAR_UNIT = 'page-bar.test.ts';
+const pageBarView = unit(
+  PAGE_BAR_UNIT,
+  'follows the settings, in the extension language and its direction',
+);
+const pageBarFits = e2e(
+  PAGE_BAR_E2E,
+  'what does not fit is in the overflow menu, and Bar Buttons and Button Width change what fits',
+);
+const pageBarRoom = e2e(
+  PAGE_BAR_E2E,
+  "Always moves the page and its own fixed bars out of the bar's way, and On hover moves nothing",
+);
 const QUICK_SAVE_COVER = 'services/quick-save-cover.ts';
 const QUICK_SAVE_COVER_UNIT = 'quick-save-cover.test.ts';
 const QUICK_SAVE_COVER_E2E = 'quick-save-cover.spec.ts';
@@ -626,6 +641,45 @@ export const settingsMatrix: Record<keyof Settings, SettingCoverage> = {
     unit(
       'toast-stack.test.ts',
       'places and moves toasts for every Toast Position choice, swiped toward their side',
+    ),
+  ]),
+  pageBarEnabled: tested(PAGE_BAR, [
+    e2e(
+      PAGE_BAR_E2E,
+      'turning it on in Options shows the bar in open and new pages, and turning it off removes it',
+    ),
+    e2e(
+      PAGE_BAR_E2E,
+      'the bookmark bar in web pages is off by default and stays off without website access',
+    ),
+    unit(PAGE_BAR_UNIT, 'is not registered while the bar is off, whatever access the browser gave'),
+  ]),
+  pageBarDisplay: tested(PAGE_BAR, [pageBarRoom, pageBarView]),
+  pageBarPosition: tested(PAGE_BAR, [pageBarRoom, pageBarView]),
+  pageBarButtonStyle: tested(PAGE_BAR, [pageBarFits, pageBarView]),
+  pageBarItemWidth: tested(PAGE_BAR, [pageBarFits, pageBarView]),
+  pageBarOpenTarget: tested(PAGE_BAR, [
+    e2e(
+      PAGE_BAR_E2E,
+      'folders open their menus, and bookmarks open where Open Bar Bookmarks In says',
+    ),
+    unit(PAGE_BAR_UNIT, 'follows Open Bar Bookmarks In only for a plain click'),
+  ]),
+  pageBarFolderId: tested(PAGE_BAR, [
+    unit(
+      PAGE_BAR_UNIT,
+      'is the folder chosen in Folder in the Bar, or the bookmarks bar without it',
+    ),
+    e2e(PAGE_BAR_E2E, 'the bar follows bookmark changes and works from the keyboard'),
+  ]),
+  pageBarNeverSites: tested(PAGE_BAR, [
+    e2e(
+      PAGE_BAR_E2E,
+      'Hide on this site adds the site to Never Show on These Sites, and nothing is left there',
+    ),
+    unit(
+      PAGE_BAR_UNIT,
+      'is registered once, runs in the open pages, and leaves out Never Show on These Sites',
     ),
   ]),
 

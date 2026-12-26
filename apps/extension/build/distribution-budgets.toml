@@ -12,11 +12,11 @@
 # the same way after a change that removes a lot. Earlier limits and their reasons are in this
 # file's git history.
 #
-# Measured 2026-12-12 with the AI SDK update of PR #941 (Bun 1.4.4), Firefox, the largest: ZIP
-# 2,523,193 B; uncompressed 8,669,155 B; javascript 5,142,539, css 92,576, fonts 138,180, locales
-# 2,954,841, images 309,981, other 31,038 B (Chrome and Edge within a few hundred bytes). The AI SDK
-# provider packages added model capability tables (about 158 KB raw JS over main). The ZIP,
-# uncompressed, and javascript limits were reset for it; the others are unchanged.
+# Measured 2026-12-26 with the bookmark bar in web pages, PR #995 (Bun 1.4.5), Firefox, the largest:
+# ZIP 2,600,192 B; uncompressed 8,980,277 B; javascript 5,254,226, css 94,021, fonts 138,084, locales
+# 3,153,087, images 309,981, other 30,878 B (Chrome and Edge within a few hundred bytes). The texts of
+# the features added since 2026-12-12, in 12 languages, passed the locales limit, which was reset;
+# the others are unchanged.
 
 [targets.chrome]
 zip_bytes = 2_780_000
@@ -34,6 +34,6 @@ raw_bytes = 9_540_000
 javascript = 5_660_000
 css = 102_000
 fonts = 152_000
-locales = 3_130_000
+locales = 3_470_000
 images = 341_000
 other = 34_500

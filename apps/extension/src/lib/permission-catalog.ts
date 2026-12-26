@@ -178,6 +178,20 @@ export const PERMISSION_FEATURES = {
     },
     denied: { titleKey: 'permission_deniedTitle', descriptionKey: 'permission_browseCoversDenied' },
   },
+  /**
+   * Bookmark Bar in Web Pages: a script draws the bar in the pages the user opens
+   * (`services/page-bar.ts`), registered only while the setting is on. It reads nothing from the
+   * page and sends nothing anywhere, so no data collection is asked for.
+   */
+  pageBar: {
+    origins: WEB_ORIGINS,
+    explanation: {
+      titleKey: 'permission_pageBarTitle',
+      descriptionKey: 'permission_pageBarDesc',
+      detailKey: 'permission_pageBarDetail',
+    },
+    denied: { titleKey: 'permission_deniedTitle', descriptionKey: 'permission_pageBarDenied' },
+  },
   /** Every AI feature that sends bookmarks or the current page to the provider. */
   ai: {
     dataCollection: AI_DATA_COLLECTION,

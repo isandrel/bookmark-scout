@@ -103,6 +103,8 @@ select_toggle = [{ key = "click", mod = true }]
 select_range = [{ key = "click", shift = true }]
 # The browser's own: opens a link in a new background tab
 open_in_background = [{ key = "click", mod = true }]
+# The browser's own: opens a link in a new window
+open_in_window = [{ key = "click", shift = true }]
 
 # Popup and side panel.
 [popup]

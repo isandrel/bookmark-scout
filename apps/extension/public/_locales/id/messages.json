@@ -11462,5 +11462,145 @@
     "settings_hoverCardSideRight": {
         "message": "Kanan",
         "description": "Hover Card Side option: line up with the right side of the row."
+    },
+    "permission_pageBarTitle": {
+        "message": "Izinkan bilah bookmark di halaman web",
+        "description": "Title of the dialog shown before turning on the bookmark bar in web pages, which asks for access to all websites"
+    },
+    "permission_pageBarDesc": {
+        "message": "Untuk menampilkan bilah bookmark di dalam halaman yang Anda buka, Bookmark Scout memerlukan akses ke semua situs web. Browser Anda lalu meminta izin agar ekstensi dapat mengakses data Anda di semua situs web.",
+        "description": "Why the bookmark bar in web pages needs website access, in the dialog shown before the browser's prompt"
+    },
+    "permission_pageBarDetail": {
+        "message": "Bilah ini hanya menampilkan bookmark Anda. Bilah tidak membaca apa pun dari halaman yang Anda kunjungi dan tidak mengirim apa pun ke mana pun. Situs web dapat mengetahui bahwa ada bilah, tetapi tidak dapat membaca isinya. Akses yang sama membuat alat yang membaca situs web berjalan tanpa meminta lagi. Nonaktifkan setelan untuk berhenti; hapus akses di setelan ekstensi browser Anda.",
+        "description": "Privacy note in the dialog shown before turning on the bookmark bar in web pages: nothing is read or sent, sites can notice the bar but not its contents, the same access lets the website tools run without asking, and how to stop"
+    },
+    "permission_pageBarDenied": {
+        "message": "Bilah bookmark di halaman web tetap nonaktif. Mengaktifkannya meminta akses ke semua situs web dari browser Anda.",
+        "description": "Toast text when website access for the bookmark bar in web pages is declined"
+    },
+    "settings_sectionPageBar": {
+        "message": "Bilah bookmark di halaman web",
+        "description": "Options > Appearance: heading of the settings for the bookmark bar drawn inside web pages"
+    },
+    "settings_pageBarEnabled": {
+        "message": "Tampilkan Bilah Bookmark di Halaman Web",
+        "description": "Setting name: shows a bookmark bar inside the web pages the user opens"
+    },
+    "settings_pageBarEnabledDesc": {
+        "message": "Menampilkan bilah bookmark di dalam halaman yang Anda buka, untuk saat bilah milik browser disembunyikan. Mengaktifkannya meminta akses ke semua situs web dari browser Anda. Disimpan di perangkat ini, bersama setelan di bawahnya.",
+        "description": "Description of the setting that shows a bookmark bar inside web pages"
+    },
+    "settings_pageBarEnabledKeywords": {
+        "message": "bilah favorit, toolbar, bilah dalam halaman, overlay, sisipkan",
+        "description": "Other words to find the bookmark bar in web pages setting by in the settings search, separated by commas; never shown"
+    },
+    "settings_pageBarDisplay": {
+        "message": "Kapan Menampilkan Bilah",
+        "description": "Setting name: whether the bookmark bar in web pages is always on screen or only on hover"
+    },
+    "settings_pageBarDisplayDesc": {
+        "message": "Selalu membuat bilah tetap di layar dan menggeser halaman untuk memberi ruang. Saat kursor diarahkan menampilkannya di atas halaman selama kursor berada di tepi itu, dan tidak pernah menggeser halaman.",
+        "description": "Description of the When to Show the Bar setting; names its two options"
+    },
+    "settings_pageBarDisplayAlways": {
+        "message": "Selalu",
+        "description": "When to Show the Bar option: always on screen"
+    },
+    "settings_pageBarDisplayHover": {
+        "message": "Saat kursor diarahkan",
+        "description": "When to Show the Bar option: only while the pointer is at the edge of the page"
+    },
+    "settings_pageBarPosition": {
+        "message": "Posisi Bilah",
+        "description": "Setting name: which edge of the page the bookmark bar in web pages sits on"
+    },
+    "settings_pageBarPositionDesc": {
+        "message": "Tepi halaman tempat bilah berada.",
+        "description": "Description of the Bar Position setting"
+    },
+    "settings_pageBarPositionTop": {
+        "message": "Atas",
+        "description": "Bar Position option: top of the page"
+    },
+    "settings_pageBarPositionBottom": {
+        "message": "Bawah",
+        "description": "Bar Position option: bottom of the page"
+    },
+    "settings_pageBarButtonStyle": {
+        "message": "Tombol Bilah",
+        "description": "Setting name: what the buttons of the bookmark bar in web pages show"
+    },
+    "settings_pageBarButtonStyleDesc": {
+        "message": "Hanya ikon memuat lebih banyak bookmark. Bookmark tanpa ikon tetap menampilkan judulnya.",
+        "description": "Description of the Bar Buttons setting"
+    },
+    "settings_pageBarButtonStyleIconTitle": {
+        "message": "Ikon dan judul",
+        "description": "Bar Buttons option: the icon and the title"
+    },
+    "settings_pageBarButtonStyleIcon": {
+        "message": "Hanya ikon",
+        "description": "Bar Buttons option: only the icon"
+    },
+    "settings_pageBarItemWidth": {
+        "message": "Lebar Tombol",
+        "description": "Setting name: the widest a button of the bookmark bar in web pages gets, in pixels"
+    },
+    "settings_pageBarItemWidthDesc": {
+        "message": "Lebar maksimum sebuah tombol. Judul yang lebih panjang dipotong, dan tampil utuh saat kursor diam di atasnya.",
+        "description": "Description of the Button Width setting"
+    },
+    "settings_pageBarOpenTarget": {
+        "message": "Buka Bookmark Bilah di",
+        "description": "Setting name: where a click on the bookmark bar in web pages opens a bookmark"
+    },
+    "settings_pageBarOpenTargetDesc": {
+        "message": "Tempat klik pada bilah membuka bookmark. Klik tengah dan Cmd/Ctrl-klik membuka tab latar belakang, dan Shift-klik membuka jendela baru.",
+        "description": "Description of the Open Bar Bookmarks In setting"
+    },
+    "settings_pageBarFolderId": {
+        "message": "Folder di Bilah",
+        "description": "Setting name: the folder the bookmark bar in web pages shows"
+    },
+    "settings_pageBarFolderIdDesc": {
+        "message": "Folder yang bookmark-nya ditampilkan bilah. Jika tidak dipilih atau dihapus, yang tampil adalah bilah bookmark.",
+        "description": "Description of the Folder in the Bar setting"
+    },
+    "settings_pageBarNeverSites": {
+        "message": "Jangan Pernah Tampilkan di Situs Ini",
+        "description": "Setting name: sites that never get the bookmark bar"
+    },
+    "settings_pageBarNeverSitesDesc": {
+        "message": "Bilah tidak pernah tampil di situs ini dan subdomainnya, dan tidak ada yang ditambahkan ke halamannya. Ketik situs seperti example.com, atau tempel alamat. Sembunyikan di situs ini di menu bilah menambahkan situs ke sini.",
+        "description": "Description of the Never Show on These Sites list; names the bar's \"Hide on this site\" menu item"
+    },
+    "pageBar_label": {
+        "message": "Bilah bookmark",
+        "description": "Name of the bookmark bar shown inside web pages, read by screen readers"
+    },
+    "pageBar_overflow": {
+        "message": "Bookmark lainnya",
+        "description": "Tooltip of the button at the end of the bookmark bar in web pages that lists the bookmarks that do not fit"
+    },
+    "pageBar_menu": {
+        "message": "Opsi bilah bookmark",
+        "description": "Tooltip of the button that opens the bookmark bar's own menu in web pages"
+    },
+    "pageBar_hideSite": {
+        "message": "Sembunyikan di situs ini",
+        "description": "Item of the bookmark bar's menu in web pages: never show the bar on the site of this page"
+    },
+    "pageBar_settings": {
+        "message": "Setelan bilah bookmark",
+        "description": "Item of the bookmark bar's menu in web pages: opens its settings"
+    },
+    "pageBar_empty": {
+        "message": "Tidak ada bookmark di sini",
+        "description": "Shown in the bookmark bar in web pages, or in a menu of it, for a folder without bookmarks"
+    },
+    "pageBar_showAll": {
+        "message": "Tampilkan semua di pengelola bookmark",
+        "description": "Last item of a long folder menu in the bookmark bar in web pages: shows the folder in the bookmark manager"
     }
 }

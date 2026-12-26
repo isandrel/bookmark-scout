@@ -71,6 +71,7 @@ RETROUVER VOS FAVORIS
 • Arborescence de dossiers avec glisser-déposer, Tout développer, Tout réduire et création de dossiers
 • Panneau latéral avec la même arborescence, la même recherche et les dossiers correspondants
 • Laissez le pointeur sur un favori pour voir son adresse, son dossier, ses étiquettes et son résumé
+• Afficher une barre de favoris dans les pages Web (désactivé par défaut) : votre barre de favoris, ou un dossier de votre choix, dans les pages Web que vous ouvrez, pour quand celle du navigateur est masquée
 • Suppression avec confirmation (activée par défaut) et annulation possible pendant 10 secondes
 
 GESTIONNAIRE DE FAVORIS
@@ -101,7 +102,7 @@ FAIRE LE TRI DANS DES ANNÉES DE FAVORIS
 CE QUE VOTRE NAVIGATEUR VA DEMANDER, ET POURQUOI
 À l'installation, le navigateur ne demande qu'une chose : « Accéder à vos favoris et les modifier », pour que Bookmark Scout puisse les enregistrer, y faire des recherches et les ranger. Tout le reste n'est demandé que lorsque vous utilisez la fonctionnalité qui en a besoin, après une courte explication. Si vous refusez, seule cette fonctionnalité reste désactivée.
 • « Accéder aux icônes des sites Web que vous consultez » : lorsque vous cliquez sur Afficher les icônes du navigateur dans Actualiser les icônes de site, ou activez Utiliser le cache d'icônes du navigateur, pour afficher à côté de vos favoris les icônes que votre navigateur a déjà enregistrées
-• « Lire et modifier vos données sur tous les sites example.com » (ou « sur certains sites Web ») : lorsque vous lancez le vérificateur de liens morts, la récupération des métadonnées, Actualiser les icônes de site, Indexer le texte des pages ou Récupérer les couvertures, uniquement pour les sites concernés par cette exécution. Une exécution portant sur plus de 20 sites, le paramètre d'IA Lire le contenu des pages et Capturer les couvertures en naviguant demandent « Lire et modifier toutes vos données sur tous les sites Web » ; les images prises par Capturer les couvertures en naviguant restent sur cet appareil. Les requêtes sont envoyées sans cookies. Une fois tous les sites Web autorisés, Demander à l'IA peut aussi vérifier si les liens de vos favoris fonctionnent toujours
+• « Lire et modifier vos données sur tous les sites example.com » (ou « sur certains sites Web ») : lorsque vous lancez le vérificateur de liens morts, la récupération des métadonnées, Actualiser les icônes de site, Indexer le texte des pages ou Récupérer les couvertures, uniquement pour les sites concernés par cette exécution. Une exécution portant sur plus de 20 sites, le paramètre d'IA Lire le contenu des pages et Capturer les couvertures en naviguant demandent « Lire et modifier toutes vos données sur tous les sites Web » ; les images prises par Capturer les couvertures en naviguant restent sur cet appareil. Afficher une barre de favoris dans les pages Web le demande aussi : ce paramètre affiche vos favoris dans les pages que vous ouvrez, n'y lit rien et n'envoie rien nulle part. Les requêtes sont envoyées sans cookies. Une fois tous les sites Web autorisés, Demander à l'IA peut aussi vérifier si les liens de vos favoris fonctionnent toujours
 • « Consulter votre historique de navigation » : uniquement pour enregistrer la page actuelle ou obtenir des suggestions de dossiers depuis le panneau latéral. Le bouton de la barre d'outils et le raccourci d'enregistrement rapide ne nécessitent aucune autorisation, et Bookmark Scout ne lit que le titre et l'adresse de l'onglet ouvert
 • « Communiquer avec les applications natives associées » : uniquement lorsque vous activez Agents d'IA locaux (voir Pour les développeurs ci-dessous)
 Le menu du clic droit est lui aussi facultatif, mais il ne déclenche aucun avertissement : le navigateur l'ajoute donc sans rien demander.
@@ -169,6 +170,7 @@ RETROUVER VOS FAVORIS
 • Recherchez dans tous vos favoris pendant la saisie, directement depuis la barre d'outils : titres, adresses, dossiers, étiquettes et résumés, avec des opérateurs comme tag:, domain: et folder:
 • Arborescence de dossiers avec glisser-déposer, Tout développer, Tout réduire et création de dossiers
 • La même arborescence, la même recherche et les dossiers correspondants dans la barre latérale de Firefox, qui reste ouverte pendant votre navigation
+• Afficher une barre de favoris dans les pages Web (désactivé par défaut) : votre barre de favoris, ou un dossier de votre choix, dans les pages Web que vous ouvrez, pour quand celle du navigateur est masquée
 • Suppression avec confirmation (activée par défaut) et annulation possible pendant 10 secondes
 
 GESTIONNAIRE DE FAVORIS
@@ -183,6 +185,7 @@ CE QUE FIREFOX VA DEMANDER, ET POURQUOI
 • Activation de l'IA : Firefox demande l'autorisation de partager des informations d'authentification, vos favoris et votre activité de navigation (votre clé API, vos favoris et dossiers, ainsi que le titre et l'adresse de la page actuelle). Sa demande indique que le développeur souhaite collecter ces données ; ici, il s'agit du service d'IA que vous avez choisi, qui les reçoit directement depuis votre navigateur. Rien ne parvient à Bookmark Scout
 • Lire le contenu des pages : l'accès à vos données pour tous les sites Web, et le partage du contenu des sites Web avec votre service d'IA
 • Capturer les couvertures en naviguant (désactivé par défaut), qui garde sur cet appareil des images des pages en favori que vous ouvrez : l'accès à vos données pour tous les sites Web, sans rien partager
+• Afficher une barre de favoris dans les pages Web (désactivé par défaut), qui affiche vos favoris dans les pages que vous ouvrez : l'accès à vos données pour tous les sites Web, sans rien partager
 • Vérifier le service : l'accès à l'adresse de votre service d'IA, et le partage des informations d'authentification (votre clé API) avec celui-ci
 
 CONFIDENTIALITÉ
