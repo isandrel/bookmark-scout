@@ -1745,3 +1745,58 @@ test('Capture Covers While Browsing asks Firefox for all pages, then pictures a 
     server.closeAllConnections();
   }
 });
+
+test('the bookmark bar in web pages asks Firefox for website access, then draws under a strict policy and opens a bookmark', async ({
+  extension,
+}) => {
+  const server = createServer((_req, res) => {
+    res.writeHead(200, {
+      'content-type': 'text/html',
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'",
+    });
+    res.end(
+      '<title>Site</title><style>body{margin:0}header{position:fixed;top:0;height:40px}</style><header>Site</header>',
+    );
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const site = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
+  const { driver } = extension;
+  const headerTop = () =>
+    driver.executeScript<number>(
+      'return Math.round(document.querySelector("header").getBoundingClientRect().top)',
+    );
+  try {
+    await setSettings(extension, { language: 'en' });
+    await extension.call(async (browser, url) => {
+      await browser.bookmarks.create({ parentId: 'toolbar_____', title: 'Story', url });
+    }, `${site}story`);
+    const registered = () =>
+      extension.call(
+        async (browser) => (await browser.scripting.getRegisteredContentScripts()).length,
+        null,
+      );
+    expect(await registered()).toBe(0);
+
+    await extension.open('options.html?category=appearance');
+    const toggle = '[data-setting="pageBarEnabled"] [role="switch"]';
+    expect(await (await extension.find(toggle)).getAttribute('aria-checked')).toBe('false');
+    await clickCentered(extension, toggle);
+    const dialog = await extension.findByText(
+      '[role="dialog"]',
+      'Allow a bookmark bar in web pages',
+    );
+    await dialog.findElement(By.xpath('.//button[normalize-space()="Allow access"]')).click();
+    await expect.poll(registered).toBe(1);
+
+    await driver.get(site);
+    // The bar takes 32px at the top, and the page's own fixed header moves below it.
+    await expect.poll(headerTop).toBe(32);
+    // Its shadow root is closed to the page, so it is used by place: its first bookmark.
+    await driver.actions().move({ x: 40, y: 16 }).click().perform();
+    await expect.poll(() => driver.getCurrentUrl()).toBe(`${site}story`);
+    await expect.poll(headerTop).toBe(32);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});

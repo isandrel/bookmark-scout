@@ -82,6 +82,8 @@ Permissions in Firefox: the AI data collection explanation (it names the AI comp
 
 The shortcut workflow preserves the application's smooth scrolling: `clickCentered` waits for stable, visible, hit-tested bounds before each native WebDriver click, while the assertions still read the browser's actual command assignments.
 
+The bookmark bar in web pages in Firefox: turned on from Options with website access granted from a real click, it draws on a page with a strict CSP, moves the page's fixed header below it, and opens a bookmark. A sandboxed container that cannot pass files between Firefox's processes ("Received an invalid file descriptor", "Unable to load script") fails this test for any injected script; CI does not.
+
 Not covered in Firefox: context-menu saves, the quick save action itself, drag and drop in the popup and real mouse drags, network and AI tools, and the browser favicon cache. The quick save notification's rendering under a strict CSP was checked by hand.
 
 ## Unit only
