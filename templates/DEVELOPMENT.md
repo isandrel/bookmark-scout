@@ -89,6 +89,7 @@
 - [x] ↕️ **Configurable Sorting** — Sort bookmark views in the browser's own order (the default), by date added, in natural alphabetical order, or folders first
 - [x] ⚙️ **Settings Page** — Opens on **Essentials**, the few settings most people change; eleven more categories sit under **Advanced** (Saving & Search, Appearance, Behavior, AI, AI Tools, Maintenance, Page Details, Security, Analytics, Import & Export, and For developers), with a settings search, list and segment editors, and folded Advanced settings. Layout is customizable: which commands each menu shows, in what order and section, the popup's parts and toolbar buttons, the Tools sidebar's layout and tool order, and where notifications show
 - [x] 👋 **Welcome Page** — Opens once after a new install with the first steps: pin the icon, save a page, and the keys the quick save shortcut got
+- [x] 📑 **Bookmark Bar in Web Pages** — Off by default. **Show a Bookmark Bar in Web Pages** draws the bookmarks bar, or a folder you choose, inside the web pages you open, for when the browser's own bar is hidden: folder menus, an overflow menu, at the top or bottom, always or on hover, and **Hide on this site**. Website access is asked for when it is turned on; the script runs only while it is on, reads nothing from pages, and sends nothing
 - [x] 🌙 **Dark Mode** — Use light, dark, or system theme settings
 - [x] 🎯 **Expand/Collapse All** — Quickly expand or collapse nested folders
 - [x] 📁 **Create Folders** — Create new folders directly from the popup

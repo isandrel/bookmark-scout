@@ -71,6 +71,7 @@ TROVA I TUOI PREFERITI
 • Albero delle cartelle con trascinamento, espandi e comprimi tutto e nuove cartelle
 • Riquadro laterale con lo stesso albero, la ricerca e le cartelle corrispondenti
 • Fermando il puntatore su un preferito ne vedi indirizzo, cartella, tag e riassunto
+• Mostra una barra dei preferiti nelle pagine web (disattivato per impostazione predefinita): la barra dei preferiti, o una cartella a tua scelta, dentro le pagine web che apri, per quando quella del browser è nascosta
 • Eliminazione con conferma (attiva per impostazione predefinita) e Annulla per 10 secondi
 
 GESTIONE PREFERITI
@@ -101,7 +102,7 @@ RIORDINA ANNI DI PREFERITI
 COSA TI CHIEDERÀ IL BROWSER, E PERCHÉ
 All'installazione, il browser chiede una sola cosa: "Leggere e modificare i preferiti", così Bookmark Scout può salvarli, cercarli e organizzarli. Tutto il resto viene chiesto solo quando usi la funzione che ne ha bisogno, dopo una breve spiegazione. Se rispondi di no, resta disattivata solo quella funzione.
 • "Leggere le icone dei siti web che visiti": quando fai clic su Mostra le icone del browser in Aggiorna icone dei siti, o attivi Usa la cache delle icone del browser, per mostrare accanto ai preferiti le icone che il browser ha già salvato
-• "Leggere e modificare i tuoi dati su tutti i siti example.com" (o "su diversi siti web"): quando esegui Controlla link non funzionanti, Recupero metadati, Aggiorna icone dei siti, Indicizza il testo delle pagine o Recupera copertine, solo per i siti di quell'esecuzione. Un'esecuzione su più di 20 siti, l'impostazione IA Leggi il contenuto delle pagine e Cattura copertine durante la navigazione chiedono "Leggere e modificare tutti i tuoi dati su tutti i siti web"; le immagini scattate da Cattura copertine durante la navigazione restano su questo dispositivo. Le richieste vengono inviate senza cookie. Una volta consentiti tutti i siti web, Chiedi all'IA può anche controllare se i link salvati funzionano ancora
+• "Leggere e modificare i tuoi dati su tutti i siti example.com" (o "su diversi siti web"): quando esegui Controlla link non funzionanti, Recupero metadati, Aggiorna icone dei siti, Indicizza il testo delle pagine o Recupera copertine, solo per i siti di quell'esecuzione. Un'esecuzione su più di 20 siti, l'impostazione IA Leggi il contenuto delle pagine e Cattura copertine durante la navigazione chiedono "Leggere e modificare tutti i tuoi dati su tutti i siti web"; le immagini scattate da Cattura copertine durante la navigazione restano su questo dispositivo. Lo chiede anche Mostra una barra dei preferiti nelle pagine web, che mostra i tuoi preferiti nelle pagine che apri, non legge nulla da esse e non invia nulla. Le richieste vengono inviate senza cookie. Una volta consentiti tutti i siti web, Chiedi all'IA può anche controllare se i link salvati funzionano ancora
 • "Leggere la cronologia di navigazione": solo per salvare la pagina corrente o ricevere suggerimenti di cartelle dal riquadro laterale. Il pulsante nella barra degli strumenti e la scorciatoia di salvataggio rapido non richiedono autorizzazioni, e Bookmark Scout legge solo il titolo e l'indirizzo della scheda aperta
 • "Comunicare con applicazioni native di cooperazione": solo quando attivi Agenti IA locali (vedi Per sviluppatori più avanti)
 Anche il menu contestuale è facoltativo, ma non comporta avvisi, quindi il browser lo aggiunge senza chiedere.
@@ -169,6 +170,7 @@ TROVA I TUOI PREFERITI
 • Cerca in tutti i tuoi preferiti mentre digiti, direttamente dalla barra degli strumenti: titoli, indirizzi, cartelle, tag e riassunti, con operatori come tag:, domain: e folder:
 • Albero delle cartelle con trascinamento, espandi e comprimi tutto e nuove cartelle
 • Lo stesso albero, la ricerca e le cartelle corrispondenti nella barra laterale di Firefox, che resta aperta mentre navighi
+• Mostra una barra dei preferiti nelle pagine web (disattivato per impostazione predefinita): la barra dei preferiti, o una cartella a tua scelta, dentro le pagine web che apri, per quando quella del browser è nascosta
 • Eliminazione con conferma (attiva per impostazione predefinita) e Annulla per 10 secondi
 
 GESTIONE PREFERITI
@@ -183,6 +185,7 @@ All'installazione, Firefox chiede una sola cosa: "Leggere e modificare i segnali
 • Attivazione dell'IA: Firefox chiede di condividere "informazioni di autenticazione, segnalibri, attività di navigazione" (la tua chiave API, i tuoi preferiti e le cartelle, e il titolo e l'indirizzo della pagina corrente). Il suo messaggio dice che lo sviluppatore vuole raccoglierli; qui significa il servizio di IA che hai scelto, che li riceve direttamente dal tuo browser. Nulla arriva a Bookmark Scout
 • Leggi il contenuto delle pagine: "Accedere ai dati di tutti i siti web" e condividere "contenuti dei siti web" con il tuo servizio di IA
 • Cattura copertine durante la navigazione (disattivato per impostazione predefinita), che tiene su questo dispositivo le immagini delle pagine salvate che apri: "Accedere ai dati di tutti i siti web", senza condividere nulla
+• Mostra una barra dei preferiti nelle pagine web (disattivato per impostazione predefinita), che mostra i tuoi preferiti nelle pagine che apri: "Accedere ai dati di tutti i siti web", senza condividere nulla
 • Verifica servizio: accesso all'indirizzo del tuo servizio di IA e condivisione delle "informazioni di autenticazione" (la tua chiave API) con esso
 
 PRIVACY

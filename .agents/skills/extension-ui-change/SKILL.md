@@ -72,10 +72,14 @@ Read `apps/extension/DESIGN.md` and the UI section of `apps/extension/AGENTS.md`
 
 ## UI drawn inside web pages
 
-The quick save notification (`src/entrypoints/quick-save-toast/toast.ts`) is drawn into arbitrary sites, which style it in ways extension pages never do (PR #642):
+The quick save notification (`src/entrypoints/quick-save-toast/toast.ts`) and the bookmark bar in web pages (`src/entrypoints/page-bar/bar.ts`) are drawn into arbitrary sites, which style them in ways extension pages never do (PR #642):
 - Attach it to `<html>`, not `<body>`, and put it in the top layer (`popover="manual"` and `showPopover()`, chosen by feature detection). A `filter`, `transform`, `will-change`, or `contain` on `body` makes it the containing block for `position: fixed`; the notification once rendered at y = -1451.
 - After inserting, measure: the box must be inside the viewport (`visible_tolerance_px` in `config/ui/quick-save.toml`) and `elementFromPoint` at its center must hit it. If not, remove it and fall back to the badge and popup.
 - `:host { all: initial }` does not reset `direction`, and `zoom` or `filter` on `<html>` still reach the element. Reset with inline `!important`, take the direction from the app language (`languageDirection`), and undo page zoom (`counterZoom`). Firefox still applies a `filter` on `<html>` to top-layer elements; that is accepted.
+- What both share (the closed shadow root, the top layer, the theme tokens and fonts, page zoom and direction) is in `src/lib/page-overlay.ts`; add to it rather than copy it.
+- Set the font on an element inside the shadow root, not on `:host`: the page's own rules for the host win over `:host`.
+- Something that stays on screen covers the page's fixed and sticky headers. `src/entrypoints/page-bar/page-shift.ts` moves them and puts them back; try a change to it on real sites, at the top and scrolled, not only on test pages.
+- Act only on the user's own events (`event.isTrusted`), since the page can dispatch its own.
 - Bind each result to the page that asked for it (a random token per document plus the URL without its fragment, `isBoundPage`), or a late AI answer lands on the next page.
 - Test pages to keep: right-to-left, `zoom: 2`, `filter: invert(1)`, a transformed `body`, and a strict CSP (checked by hand in Firefox).
 

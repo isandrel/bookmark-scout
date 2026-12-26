@@ -71,6 +71,7 @@ ENCONTRE SEUS FAVORITOS
 • Árvore de pastas com arrastar e soltar, expandir e recolher tudo e criação de novas pastas
 • Painel lateral com a mesma árvore, a mesma pesquisa e as pastas correspondentes
 • Pare o ponteiro sobre um favorito para ver o endereço, a pasta, as tags e o resumo
+• Mostrar uma barra de favoritos nas páginas da web (desativado por padrão): sua barra de favoritos, ou uma pasta que você escolher, dentro das páginas da web que você abre, para quando a do navegador está oculta
 • Exclusão com confirmação (ativada por padrão) e opção de desfazer por 10 segundos
 
 GERENCIADOR DE FAVORITOS
@@ -101,7 +102,7 @@ ARRUME ANOS DE FAVORITOS
 O QUE O NAVEGADOR VAI PEDIR E POR QUÊ
 Na instalação, o navegador pede uma coisa: "Ler e alterar seus favoritos", para que o Bookmark Scout possa salvá-los, pesquisá-los e organizá-los. Todo o resto é pedido somente quando você usa o recurso que precisa disso, depois de uma breve explicação. Se você disser não, somente esse recurso continua desativado.
 • "Ler os ícones dos websites que você visitar": quando você clica em Mostrar ícones do navegador em Atualizar ícones dos sites, ou ativa Usar o cache de ícones do navegador, para mostrar ao lado dos seus favoritos os ícones que o navegador já salvou
-• "Ler e alterar seus dados em todos os sites de example.com" (ou "em vários websites"): quando você executa o Verificador de links quebrados, o Buscador de metadados, Atualizar ícones dos sites, Indexar texto das páginas ou Buscar capas, somente para os sites dessa execução. Uma execução com mais de 20 sites, a configuração de IA Ler conteúdo da página e Capturar capas ao navegar pedem "Ler e mudar seus dados em qualquer site"; as imagens que Capturar capas ao navegar tira ficam neste dispositivo. As solicitações são enviadas sem cookies. Depois que todos os sites são permitidos, o Perguntar à IA também pode verificar se os links dos favoritos ainda funcionam
+• "Ler e alterar seus dados em todos os sites de example.com" (ou "em vários websites"): quando você executa o Verificador de links quebrados, o Buscador de metadados, Atualizar ícones dos sites, Indexar texto das páginas ou Buscar capas, somente para os sites dessa execução. Uma execução com mais de 20 sites, a configuração de IA Ler conteúdo da página e Capturar capas ao navegar pedem "Ler e mudar seus dados em qualquer site"; as imagens que Capturar capas ao navegar tira ficam neste dispositivo. Mostrar uma barra de favoritos nas páginas da web também pede esse acesso: a configuração mostra seus favoritos nas páginas que você abre, não lê nada delas e não envia nada a lugar nenhum. As solicitações são enviadas sem cookies. Depois que todos os sites são permitidos, o Perguntar à IA também pode verificar se os links dos favoritos ainda funcionam
 • "Ler seu histórico de navegação": somente para salvar a página atual ou receber sugestões de pasta pelo painel lateral. O botão da barra de ferramentas e o atalho de salvamento rápido não precisam de permissão, e o Bookmark Scout lê somente o título e o endereço da guia aberta
 • "Comunicar-se com aplicativos nativos de colaboração": somente quando você ativa Agentes de IA locais (veja Para desenvolvedores, mais abaixo)
 O menu de clique com o botão direito também é opcional, mas não tem aviso, então o navegador o adiciona sem perguntar.
@@ -169,6 +170,7 @@ ENCONTRE SEUS FAVORITOS
 • Pesquise em todos os seus favoritos enquanto digita, direto pela barra de ferramentas: títulos, endereços, pastas, tags e resumos, com operadores como tag:, domain: e folder:
 • Árvore de pastas com arrastar e soltar, expandir e recolher tudo e criação de novas pastas
 • A mesma árvore, a mesma pesquisa e as pastas correspondentes no painel lateral do Firefox, que continua aberto enquanto você navega
+• Mostrar uma barra de favoritos nas páginas da web (desativado por padrão): sua barra de favoritos, ou uma pasta que você escolher, dentro das páginas da web que você abre, para quando a do navegador está oculta
 • Exclusão com confirmação (ativada por padrão) e opção de desfazer por 10 segundos
 
 GERENCIADOR DE FAVORITOS
@@ -183,6 +185,7 @@ Na instalação, o Firefox pede uma coisa: ler e modificar os favoritos. Todo o 
 • Ativar a IA: o Firefox pede para compartilhar informações de autenticação, favoritos e atividade de navegação (sua chave de API, seus favoritos e pastas, e o título e o endereço da página atual). O pedido dele diz que o desenvolvedor quer coletá-los; aqui, isso significa o serviço de IA que você escolheu, que os recebe diretamente do seu navegador. Nada chega ao Bookmark Scout
 • Ler conteúdo da página: acesso aos seus dados de todos os sites e compartilhamento do conteúdo dos sites com seu serviço de IA
 • Capturar capas ao navegar (desativado por padrão), que guarda neste dispositivo imagens das páginas favoritadas que você abre: acesso aos seus dados de todos os sites, sem compartilhar nada
+• Mostrar uma barra de favoritos nas páginas da web (desativado por padrão), que mostra seus favoritos nas páginas que você abre: acesso aos seus dados de todos os sites, sem compartilhar nada
 • Verificar serviço: acesso ao endereço do seu serviço de IA e compartilhamento das informações de autenticação (sua chave de API) com ele
 
 PRIVACIDADE

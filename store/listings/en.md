@@ -73,6 +73,7 @@ FIND YOUR BOOKMARKS
 • Folder tree with drag and drop, expand and collapse all, and new folders
 • Side panel with the same tree, search, and folder matches
 • Rest the pointer on a bookmark to see its address, folder, tags, and summary
+• Show a Bookmark Bar in Web Pages (off by default): your bookmarks bar, or a folder you choose, inside the web pages you open, for when the browser's own bar is hidden
 • Delete with a confirmation (on by default) and a 10-second Undo
 
 BOOKMARKS MANAGER
@@ -103,7 +104,7 @@ CLEAN UP YEARS OF BOOKMARKS
 WHAT YOUR BROWSER WILL ASK, AND WHY
 At install, the browser asks for one thing: "Read and change your bookmarks", so Bookmark Scout can save, search, and organize them. Anything else is asked for only when you use the feature that needs it, after a short explanation. If you say no, only that feature stays off.
 • "Read the icons of the websites you visit": when you click Show browser icons on Refresh Site Icons, or turn on Use the browser's icon cache, to show the icons your browser already saved next to your bookmarks
-• "Read and change your data on all example.com sites" (or "on a number of websites"): when you run the Dead Link Checker, Metadata Fetcher, Refresh Site Icons, Index Page Text, or Fetch Covers, for only the sites in that run. A run over more than 20 sites, the Read page content AI setting, and Capture Covers While Browsing ask for "Read and change all your data on all websites"; the pictures Capture Covers While Browsing takes stay on this device. Requests are sent without cookies. Once all websites are allowed, Ask AI can also check whether bookmarked links still work
+• "Read and change your data on all example.com sites" (or "on a number of websites"): when you run the Dead Link Checker, Metadata Fetcher, Refresh Site Icons, Index Page Text, or Fetch Covers, for only the sites in that run. A run over more than 20 sites, the Read page content AI setting, and Capture Covers While Browsing ask for "Read and change all your data on all websites"; the pictures Capture Covers While Browsing takes stay on this device. Show a Bookmark Bar in Web Pages asks for it too: it draws your bookmarks in the pages you open, reads nothing from them, and sends nothing anywhere. Requests are sent without cookies. Once all websites are allowed, Ask AI can also check whether bookmarked links still work
 • "Read your browsing history": only to save the current page or get folder suggestions from the side panel. The toolbar button and the quick save shortcut need no permission, and Bookmark Scout reads only the open tab's title and address
 • "Communicate with cooperating native applications": only when you turn on Local AI agents (see For developers below)
 The right-click menu is optional too, but has no warning, so the browser adds it without asking.
@@ -173,6 +174,7 @@ FIND YOUR BOOKMARKS
 • Search all your bookmarks as you type, right from the toolbar: titles, addresses, folders, tags, and summaries, with operators such as tag:, domain:, and folder:
 • Folder tree with drag and drop, expand and collapse all, and new folders
 • The same tree, search, and folder matches in the Firefox sidebar, which stays open while you browse
+• Show a Bookmark Bar in Web Pages (off by default): your bookmarks bar, or a folder you choose, inside the web pages you open, for when the browser's own bar is hidden
 • Delete with a confirmation (on by default) and a 10-second Undo
 
 BOOKMARKS MANAGER
@@ -187,6 +189,7 @@ At install, Firefox asks for one thing: "Read and modify bookmarks". Anything el
 • Turning on AI: Firefox asks to share "authentication information, bookmarks, browsing activity" (your API key, your bookmarks and folders, and the current page's title and address). Its prompt says the developer wants to collect them; here that means the AI service you chose, which receives them straight from your browser. Nothing reaches Bookmark Scout
 • Read page content: "Access your data for all websites", and sharing "website content" with your AI service
 • Capture Covers While Browsing (off by default), which keeps pictures of the bookmarked pages you open on this device: "Access your data for all websites", with nothing shared
+• Show a Bookmark Bar in Web Pages (off by default), which draws your bookmarks in the pages you open: "Access your data for all websites", with nothing shared
 • Verify Service: access to your AI service's address, and sharing "authentication information" (your API key) with it
 
 PRIVACY

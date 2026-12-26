@@ -29,6 +29,7 @@ Automated Chromium tests cover most flows, but test the uploaded artifact once i
 - [ ] Right-click a link: no save menu until Right-Click Menu is turned on in Settings; turning it on adds the menu without a prompt.
 - [ ] Turning on Use the browser's icon cache asks to read site icons; icons from the cache appear only after allowing it.
 - [ ] Turning on Capture Covers While Browsing (Settings > Page Details, with Fetch Covers on) explains it first, then asks to "Read and change all your data on all websites"; declining leaves it off.
+- [ ] Turning on Show a Bookmark Bar in Web Pages (Settings > Appearance) explains it first, then asks to "Read and change all your data on all websites"; declining leaves it off. Then the bar shows in open and new web pages, not on the browser's own pages; **Hide on this site** in its menu removes it from that site; turning the setting off, or taking the access back in the browser, removes it everywhere.
 - [ ] Options: AI is off by default; AI tools in the Tools sidebar say to turn on AI.
 
 ## 3. Store listing tab
