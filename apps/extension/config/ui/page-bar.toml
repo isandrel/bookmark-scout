@@ -1,0 +1,33 @@
+# The bookmark bar in web pages (Bookmark Bar in Web Pages). What the user chooses (where it sits,
+# when it shows, what a button shows) is in config/settings/appearance.toml. Read by
+# src/services/page-bar.ts, which hands the page what it needs with each view, since the script in
+# the page reads no config of its own.
+
+# The bar's height, in CSS pixels: 28px buttons with a 1px line
+height_px = { value = 32, min = 24, max = 64 }
+
+# While the bar shows only on hover: how close to the edge the pointer has to be, how long it rests
+# there before the bar slides in, and how long the bar stays after the pointer left it
+reveal_edge_px = { value = 4, min = 1, max = 40 }
+reveal_delay_ms = { value = 150, min = 0, max = 2000 }
+hide_delay_ms = { value = 400, min = 0, max = 5000 }
+
+# How long the pointer rests on a folder inside a menu before its own menu opens
+submenu_delay_ms = { value = 200, min = 0, max = 2000 }
+# The widest a folder's menu gets
+menu_max_width_px = { value = 320, min = 160, max = 640 }
+
+# How many bookmarks and folders of one folder a page gets. A menu with more ends with an entry
+# that shows the folder in the bookmark manager
+max_items = { value = 300, min = 20, max = 2000 }
+
+# How long the background gathers bookmark changes before telling the open pages, so moving a
+# hundred bookmarks redraws each bar once
+changed_delay_ms = { value = 300, min = 0, max = 5000 }
+
+# While the bar is always on screen, it moves the page's own fixed bars out of its way. They come
+# and go as the page scrolls and changes, so the page is looked at again at most this often
+scan_interval_ms = { value = 150, min = 50, max = 5000 }
+
+# A page that keeps removing the bar gets it back this many times, then no more
+reattach_limit = { value = 5, min = 0, max = 100 }

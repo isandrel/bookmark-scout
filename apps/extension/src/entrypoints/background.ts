@@ -68,6 +68,8 @@ export default defineBackground(() => {
   registerPageTextAccessCleanup();
   // Capture Covers While Browsing, while the user has it on and allowed.
   registerBrowseCovers();
+  // Bookmark Bar in Web Pages, while the user has it on and allowed.
+  registerPageBar();
 
   // A background worker may be started by any event, not only install or startup.
   void initializeContextMenu().catch((error) => {

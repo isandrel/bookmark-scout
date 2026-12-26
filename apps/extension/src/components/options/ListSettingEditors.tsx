@@ -18,6 +18,7 @@ const listSettingsConfig = readConfig(
       privacyScannerSensitiveParams: z.array(z.string().min(1)),
       pageTextExcludedSites: z.array(z.string().min(1)),
       coversNeverCaptureSites: z.array(z.string().min(1)),
+      pageBarNeverSites: z.array(z.string().min(1)),
     }),
     status_codes: z.array(
       z.strictObject({ code: httpStatusCodeSchema, reason: z.string().min(1) }),
@@ -51,6 +52,7 @@ const TOKEN_PARSERS: Record<
   },
   pageTextExcludedSites: { parse: toTypedSiteName, invalidKey: 'settings_listInvalidSite' },
   coversNeverCaptureSites: { parse: toTypedSiteName, invalidKey: 'settings_listInvalidSite' },
+  pageBarNeverSites: { parse: toTypedSiteName, invalidKey: 'settings_listInvalidSite' },
 };
 
 /** The checklist's codes by class (2xx, 3xx, 4xx), in configured order. */

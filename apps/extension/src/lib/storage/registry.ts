@@ -300,6 +300,18 @@ export const DEVICE_SETTING_KEYS = [
   'popupFoldersOnly',
   'treeDensity',
   'hoverCardFields',
+  /**
+   * The bookmark bar in web pages needs access to all websites, which is granted per browser, so it
+   * is turned on, and set up, on each device.
+   */
+  'pageBarEnabled',
+  'pageBarDisplay',
+  'pageBarPosition',
+  'pageBarButtonStyle',
+  'pageBarItemWidth',
+  'pageBarOpenTarget',
+  'pageBarFolderId',
+  'pageBarNeverSites',
   /** Keys typed on this device's keyboard, with its platform's modifiers (Cmd or Ctrl). */
   'pageShortcutOverrides',
   /**

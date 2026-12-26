@@ -19,6 +19,8 @@ privacyScannerSensitiveParams = [
 pageTextExcludedSites = []
 # Fetch Covers' Never Capture These Sites: the same, every user's private sites differ
 coversNeverCaptureSites = []
+# Bookmark Bar in Web Pages' Never Show on These Sites: the same
+pageBarNeverSites = []
 
 # HTTP status codes the Success Status Codes checklist offers, grouped by class in this order.
 # The reason phrases are the protocol's own (RFC 9110), so they are not translated.

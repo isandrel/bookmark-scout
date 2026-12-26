@@ -446,6 +446,18 @@ export type SavedPageFolderClick = z.infer<typeof savedPageFolderClickSchema>;
 export const linkOpenTargetSchema = z.enum(['new_tab', 'background_tab', 'current_tab']);
 export type LinkOpenTarget = z.infer<typeof linkOpenTargetSchema>;
 
+/** When the bookmark bar in web pages shows: all the time, or at the pointer's touch of the edge. */
+export const pageBarDisplaySchema = z.enum(['always', 'hover']);
+export type PageBarDisplay = z.infer<typeof pageBarDisplaySchema>;
+
+/** Which edge of the page the bookmark bar in web pages sits on. */
+export const pageBarPositionSchema = z.enum(['top', 'bottom']);
+export type PageBarPosition = z.infer<typeof pageBarPositionSchema>;
+
+/** What a button of the bookmark bar in web pages shows. */
+export const pageBarButtonStyleSchema = z.enum(['icon_title', 'icon']);
+export type PageBarButtonStyle = z.infer<typeof pageBarButtonStyleSchema>;
+
 export const languageSchema = z.enum([AUTO_LANGUAGE, ...SUPPORTED_LOCALES]);
 export type Language = z.infer<typeof languageSchema>;
 
@@ -1314,6 +1326,53 @@ const fields = {
     z.enum(TOAST_POSITIONS),
     (value) => t(TOAST_POSITION_LABEL_KEYS[value]),
   ),
+  pageBarEnabled: switchField('appearance.page_bar.enabled', 'pageBarEnabled'),
+  pageBarDisplay: enumField(
+    'appearance.page_bar.display',
+    'pageBarDisplay',
+    pageBarDisplaySchema,
+    (value) =>
+      ({
+        always: t('settings_pageBarDisplayAlways'),
+        hover: t('settings_pageBarDisplayHover'),
+      })[value],
+  ),
+  pageBarPosition: enumField(
+    'appearance.page_bar.position',
+    'pageBarPosition',
+    pageBarPositionSchema,
+    (value) =>
+      ({
+        top: t('settings_pageBarPositionTop'),
+        bottom: t('settings_pageBarPositionBottom'),
+      })[value],
+  ),
+  pageBarButtonStyle: enumField(
+    'appearance.page_bar.button_style',
+    'pageBarButtonStyle',
+    pageBarButtonStyleSchema,
+    (value) =>
+      ({
+        icon_title: t('settings_pageBarButtonStyleIconTitle'),
+        icon: t('settings_pageBarButtonStyleIcon'),
+      })[value],
+  ),
+  pageBarItemWidth: numberField('appearance.page_bar.item_width_px', 'pageBarItemWidth', {
+    unit: 'px',
+  }),
+  pageBarOpenTarget: enumField(
+    'appearance.page_bar.open_target',
+    'pageBarOpenTarget',
+    linkOpenTargetSchema,
+    (value) =>
+      ({
+        new_tab: t('settings_linkOpenNewTab'),
+        background_tab: t('settings_linkOpenBackgroundTab'),
+        current_tab: t('settings_linkOpenCurrentTab'),
+      })[value],
+  ),
+  pageBarFolderId: folderField('appearance.page_bar.folder_id', 'pageBarFolderId'),
+  pageBarNeverSites: siteListField('appearance.page_bar.never_sites', 'pageBarNeverSites'),
   openConfirmAbove: numberField('behavior.links.confirm_open_above', 'openConfirmAbove'),
   searchHistoryMax: numberField('search.search.history_max', 'searchHistoryMax'),
   quickSaveAlternatives: numberField('search.quick_save.alternatives', 'quickSaveAlternatives'),
@@ -2278,6 +2337,20 @@ function buildCategories(): Record<string, SettingsCategoryMeta> {
         labelKey: 'settings_sectionNotifications',
         fields: ['toastDurationMs', 'tooltipDelayMs', 'hoverCardOpenDelayMs', 'toastPosition'],
       },
+      {
+        id: 'pageBar',
+        labelKey: 'settings_sectionPageBar',
+        fields: [
+          'pageBarEnabled',
+          'pageBarDisplay',
+          'pageBarPosition',
+          'pageBarButtonStyle',
+          'pageBarItemWidth',
+          'pageBarOpenTarget',
+          'pageBarFolderId',
+          'pageBarNeverSites',
+        ],
+      },
     ]),
     behavior: category('settings_behavior', 'settings_behaviorDesc', [
       {
@@ -2666,6 +2739,7 @@ export const SETTING_PERMISSIONS = {
   browserIconCache: 'browserIcons',
   contextMenuEnabled: 'contextMenu',
   coversBrowseCapture: 'browseCovers',
+  pageBarEnabled: 'pageBar',
 } as const satisfies Partial<Record<keyof Settings, PermissionFeature>>;
 
 /**
@@ -2688,6 +2762,13 @@ export const SETTING_SHOWN_WHEN = {
   managerStartFolderId: { key: 'managerStartFolder', equals: 'chosen' },
   // The folder the tree opens to, only while Expand on Open says to use a chosen one.
   popupExpandFolderId: { key: 'popupExpandOnOpen', equals: 'chosen' },
+  pageBarDisplay: 'pageBarEnabled',
+  pageBarPosition: 'pageBarEnabled',
+  pageBarButtonStyle: 'pageBarEnabled',
+  pageBarItemWidth: 'pageBarEnabled',
+  pageBarOpenTarget: 'pageBarEnabled',
+  pageBarFolderId: 'pageBarEnabled',
+  pageBarNeverSites: 'pageBarEnabled',
   // The tab the Tools sidebar opens on, only while it shows tabs.
   toolsSidebarDefaultTab: { key: 'toolsSidebarLayout', equals: 'tabs' },
 } as const satisfies Partial<Record<keyof Settings, ShownWhen>>;

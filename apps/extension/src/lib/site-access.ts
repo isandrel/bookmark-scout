@@ -87,7 +87,11 @@ export const urlSiteSchema = z
  * the configured limit and the run should ask for all websites.
  */
 export function getSiteAccessOrigins(sites: readonly string[]): string[] | null {
-  if (sites.length > SITE_ACCESS_MAX_SITES) return null;
+  return sites.length > SITE_ACCESS_MAX_SITES ? null : getSiteOrigins(sites);
+}
+
+/** The match patterns of every page of `sites` and their subdomains. */
+export function getSiteOrigins(sites: readonly string[]): string[] {
   return sites.flatMap((site) => {
     const host = isHostOnly(site) ? site : `*.${site}`;
     return SITE_SCHEMES.map((scheme) => `${scheme}://${host}/*`);

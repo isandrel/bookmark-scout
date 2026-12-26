@@ -956,14 +956,25 @@ export async function canOpenPrivateWindows(): Promise<boolean> {
 
 /**
  * Opens a clicked link where Settings > Behavior > Open links in says. The current tab is the
- * page showing the link: the manager or options tab, or the page behind the popup or side panel.
+ * page showing the link: the manager or options tab, or the page behind the popup or side panel; or
+ * `from`, the tab a page of its own shows the link in, which new tabs then open beside.
  */
-export async function openUrl(url: string, target: LinkOpenTarget): Promise<void> {
+export async function openUrl(
+  url: string,
+  target: LinkOpenTarget,
+  from?: Pick<Browser.tabs.Tab, 'id' | 'index' | 'windowId'>,
+): Promise<void> {
   if (target === 'current_tab') {
-    await browser.tabs.update({ url });
+    await (from?.id === undefined
+      ? browser.tabs.update({ url })
+      : browser.tabs.update(from.id, { url }));
     return;
   }
-  await browser.tabs.create({ url, active: target === 'new_tab' });
+  await browser.tabs.create({
+    url,
+    active: target === 'new_tab',
+    ...(from ? { index: from.index + 1, windowId: from.windowId, openerTabId: from.id } : {}),
+  });
 }
 
 /** The manager page, which Chrome and Edge also show as their Bookmarks page. */
