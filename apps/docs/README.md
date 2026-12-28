@@ -25,7 +25,7 @@ The site serves every language in `[locales] supported` of `config/project.toml`
 ### Translating a docs page
 
 1. Copy the English file next to itself with the language tag before the extension, spelled exactly as in config: `faq.mdx` becomes `faq.ja.mdx`, `guides/search.mdx` becomes `guides/search.zh-CN.mdx`. Do not rename or move files; the URL comes from the English file name.
-2. Translate `title` and `description` in the frontmatter and leave any other field as it is.
+2. Translate `title`, `description`, and `searchTitle` (where the English page has one) in the frontmatter and leave any other field as it is.
 3. Translate the body. Keep MDX components and their props unchanged: `<Contact role="support" />`, `<RepoLink path="/issues">`, `<StoreListing browser="chrome" />`, `<Screenshot name="manager" />`, `<StartHere />`, `<Shortcut id="manager.undo" />` (it adds the Mac keys and its note in the page language, so do not write them). Translate only the text between tags, such as `<SiteLink to="privacy">privacy policy</SiteLink>`. In `<Tabs items={[...]}>`, each `<Tab value>` must still match an item; keep the browser names. Bold UI labels should match the extension's own wording in that language (`apps/extension/public/_locales/`).
 4. Keep links as English page URLs (`/guides/search`) or relative file paths; they open the translated page when there is one. Other pages link to headings by their English id (`/settings#ai`), so keep that id on the translated heading: `## <translated heading> [#ai]`.
 5. To translate the sidebar, copy `meta.json` to `meta.<tag>.json` (and `guides/meta.json` to `guides/meta.<tag>.json`) and translate `title`, `description`, and the `---Section---` names. A translated `meta` file replaces the English one for that language, so keep the full `pages` list in the same order.
@@ -53,7 +53,7 @@ bun run build
 bun run verify
 ```
 
-`verify` checks the static export in `out/`: legacy URLs, every page in every language, `<html lang>`, sitemap and hreflang alternates, canonical and social image URLs, titles, `robots.txt`, the search index of each language, and the LLM text files.
+`verify` checks the static export in `out/`: legacy URLs, every page in every language, `<html lang>`, sitemap and hreflang alternates, canonical and social image URLs, titles, the home page's site name data, `robots.txt`, the search index of each language, the `noindex` headers, and the LLM text files.
 
 ## Maintenance notes
 

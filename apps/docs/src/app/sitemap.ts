@@ -12,7 +12,6 @@ const absolute = (url: string) => new URL(url, site.docs.origin).toString();
  * one language list each version as an hreflang alternate.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const { changeFrequency, homePriority, pagePriority } = site.docs.sitemap;
   return getTranslatedPages().map((page) => {
     const languages = getHreflangAlternates(page);
     return {
@@ -20,9 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: page.data.lastModified
         ? new Date(page.data.lastModified)
         : undefined,
-      changeFrequency:
-        changeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"],
-      priority: page.slugs.length === 0 ? homePriority : pagePriority,
       alternates: languages
         ? {
             languages: Object.fromEntries(

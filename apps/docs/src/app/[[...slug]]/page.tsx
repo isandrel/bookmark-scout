@@ -1,4 +1,4 @@
-import { site } from "@bookmark-scout/config";
+import { site, webSiteData } from "@bookmark-scout/config";
 import { Callout } from "fumadocs-ui/components/callout";
 import {
   DocsBody,
@@ -74,6 +74,17 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
+      {isHome && locale === DEFAULT_LOCALE ? (
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON built from config values.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              webSiteData(site.docs.name, site.docs.origin),
+            ),
+          }}
+        />
+      ) : null}
       <DocsTitle lang={contentLang}>
         {isHome ? site.docs.name : page.data.title}
       </DocsTitle>
@@ -121,7 +132,9 @@ export async function generateMetadata(
 
   const translated = isTranslated(page);
   const isHome = page.slugs.length === 0;
-  const title = isHome ? site.docs.name : page.data.title;
+  const title = isHome
+    ? site.docs.name
+    : (page.data.searchTitle ?? page.data.title);
   // A page without a translation is a copy of the English page, which stays the canonical URL.
   const canonical = translated
     ? page.url

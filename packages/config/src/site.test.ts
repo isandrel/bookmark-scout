@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SCREENSHOTS } from "./screenshots";
-import { createSite, joinUrl, titleTemplate, withSiteName } from "./site";
+import { createSite, joinUrl, titleTemplate, webSiteData, withSiteName } from "./site";
 import { findConfigDir, parseProjectConfig, parseWebConfig, readWorkspaceConfig } from "./workspace";
 
 // Fixture values on purpose: the expectations below are written out by hand, so a builder
@@ -101,11 +101,6 @@ name = "Example Docs"
 url = "https://docs.example.com"
 description = "Docs."
 
-[docs.sitemap]
-change_frequency = "weekly"
-home_priority = 1.0
-page_priority = 0.8
-
 [security_txt]
 expires = "2030-01-01T00:00:00.000Z"
 warn_days = 30
@@ -167,6 +162,15 @@ describe("site.repo", () => {
 		expect(site.repo.releasesLatest).toBe("https://github.com/owner/repo/releases/latest");
 		expect(site.repo.newIssue).toBe("https://github.com/owner/repo/issues/new/choose");
 		expect(site.license.fileUrl).toBe("https://github.com/owner/repo/blob/trunk/LICENSE.txt");
+	});
+});
+
+test("webSiteData names the site at the root of its host", () => {
+	expect(webSiteData("Example Docs", "https://docs.example.com")).toEqual({
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "Example Docs",
+		url: "https://docs.example.com/",
 	});
 });
 

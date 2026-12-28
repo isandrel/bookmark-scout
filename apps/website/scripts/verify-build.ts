@@ -12,6 +12,7 @@ import { join, resolve } from "node:path";
 import { site } from "@bookmark-scout/config";
 import { LEGACY_DOCS_REDIRECTS } from "../lib/content/docs-redirects";
 import { INDEXABLE_ROUTES } from "../lib/content/routes";
+import { hasFullHistory } from "../lib/git-date";
 import { IMAGE_BYTE_BUDGET, IMAGE_FORMATS, IMAGE_SOURCE_DIRS, SCREENSHOT_WIDTHS, variantPath } from "../lib/images";
 
 const appRoot = resolve(import.meta.dir, "..");
@@ -145,9 +146,20 @@ function checkSitemap() {
             attr(entry, /hreflang="([^"]+)"/g).filter((tag) => tag !== "x-default"),
         );
     }
+    if (/<(?:priority|changefreq)>/.test(sitemap)) fail("sitemap.xml: priority and changefreq are ignored; leave them out");
+    // A shallow checkout has no dates to give, so only a full one, such as the deploy's, must.
+    const dated = sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length ?? 0;
+    const expectedDates = hasFullHistory() ? LOCALES.length * INDEXABLE_ROUTES.length : 0;
+    if (dated !== expectedDates) fail(`sitemap.xml: ${dated} pages have a lastmod day, expected ${expectedDates}`);
     if (/<lastmod>[^<]*T\d{2}:\d{2}:\d{2}\.\d{3}Z<\/lastmod>/.test(sitemap)) {
         fail("sitemap.xml: lastmod looks like the build time; use a content date or omit it");
     }
+}
+
+/** The site name search results show comes from WebSite data on the root home page only. */
+function checkSiteName() {
+    const expected = `"@type":"WebSite","name":"${site.name}","url":"${SITE_URL}/"`;
+    if (!readOut("index.html")?.includes(expected)) fail(`/: missing WebSite structured data for "${site.name}"`);
 }
 
 /** The default language is served only without a prefix; `/en/...` exists only as redirects. */
@@ -294,6 +306,7 @@ for (const locale of LOCALES) {
     for (const route of INDEXABLE_ROUTES) checkPage(locale, route);
 }
 checkSitemap();
+checkSiteName();
 checkNoDefaultPrefix();
 checkRedirects();
 checkManifest();

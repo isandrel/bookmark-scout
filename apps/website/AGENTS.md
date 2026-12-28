@@ -100,13 +100,13 @@ Rules:
 
 ### Shared config and content data
 
-Values come from `config/project.toml` and `config/web.toml` through the `site` model in `@bookmark-scout/config`: page URLs (`site.url.path(locale, route, anchor)` for links, `site.url.page(...)` and `site.url.alternates(route)` for metadata; the default language has no prefix, so `site.url.path("en", "/privacy")` is `/privacy/`), client-side path switching (`pathInLocale` from `@bookmark-scout/config/locale-path`, with `site.locales.routing` passed as a prop), repository URLs (`site.repo.url`, `site.repo.file`, `site.repo.releasesLatest`, `site.repo.newIssue`), `site.docs.url(path)`, `site.contact.mailto(role)`, `site.store(browser)` (store listings; not live until a URL is set), `site.license`, `site.locales`, and `site.legal.privacyEffectiveDate`. The package reads files with `node:fs`, so client components get these values as props.
+Values come from `config/project.toml` and `config/web.toml` through the `site` model in `@bookmark-scout/config`: page URLs (`site.url.path(locale, route, anchor)` for links, `site.url.page(...)` and `site.url.alternates(route)` for metadata; the default language has no prefix, so `site.url.path("en", "/privacy")` is `/privacy/`), client-side path switching (`pathInLocale` from `@bookmark-scout/config/locale-path`, with `site.locales.routing` passed as a prop), repository URLs (`site.repo.url`, `site.repo.file`, `site.repo.releasesLatest`, `site.repo.newIssue`), `site.docs.page(locale, path)` (docs links open in the reader's language), `site.contact.mailto(role)`, `site.store(browser)` (store listings; not live until a URL is set), `site.license`, `site.locales`, and `site.legal.privacyEffectiveDate`. The package reads files with `node:fs`, so client components get these values as props.
 
 - never hardcode URLs, email addresses, dates, or store links in components
 - SEO keywords (`metadata.keywords`) and the structured-data feature list (`structuredData.features`) are copy, so they live in messages per locale; browser theme colors come from `[website.theme]` in `config/web.toml` (a test checks they match `app/globals.css`); shared paths and the title template come from `PUBLIC_PATHS` and `titleTemplate`
 - keep lists (demo bookmarks, tour tabs, install steps, FAQ, page sections, routes) in typed modules under `lib/content/`; copy stays in messages
 - when a store listing goes live, set its URL in `[stores]`; download buttons switch from the GitHub release automatically
-- add new indexable pages to `lib/content/routes.ts` so the sitemap, verify script, and browser tests cover them
+- add new indexable pages to `lib/content/routes.ts` so the sitemap, verify script, and browser tests cover them. The sitemap dates each page by the last commit to its message file (`lib/git-date.ts`), so the deploy checks out the full history; a shallow checkout leaves the dates out
 - keep public claims aligned with the actual product and repository documentation
 
 ### Store-required pages

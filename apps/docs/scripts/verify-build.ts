@@ -203,6 +203,8 @@ function checkSitemap(): string[] {
     (match) => match[1] ?? "",
   );
   if (urls.length === 0) fail("sitemap.xml: lists no URLs");
+  if (/<(?:priority|changefreq)>/.test(sitemap))
+    fail("sitemap.xml: priority and changefreq are ignored; leave them out");
 
   const paths: string[] = [];
   for (const url of urls) {
@@ -278,6 +280,22 @@ function checkLlmFiles() {
   }
 }
 
+/** Cloudflare Pages reads `_headers` from the output root. */
+function checkHeaders() {
+  const headers = readOut("_headers") ?? "";
+  for (const path of ["/llms.mdx/*", "/api/search/*"]) {
+    if (!headers.includes(`${path}\n  X-Robots-Tag: noindex\n`))
+      fail(`_headers: ${path} should be noindex`);
+  }
+}
+
+/** The site name search results show comes from WebSite data on the root home page only. */
+function checkSiteName() {
+  const expected = `"@type":"WebSite","name":"${DOCS_NAME}","url":"${DOCS_URL}/"`;
+  if (!readOut("index.html")?.includes(expected))
+    fail(`/: missing WebSite structured data for "${DOCS_NAME}"`);
+}
+
 function checkNoLocalUrls() {
   for (const file of listHtmlFiles(outDir)) {
     const html = readFileSync(file, "utf8");
@@ -301,6 +319,8 @@ for (const path of pagePaths) checkPage(path);
 checkRobots();
 checkLlmFiles();
 checkSearchIndexes();
+checkHeaders();
+checkSiteName();
 checkNoLocalUrls();
 
 if (failures.length > 0) {

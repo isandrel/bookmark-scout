@@ -14,7 +14,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
         { href: site.url.path(locale, "", "features"), label: t("features"), external: false },
         { href: site.url.path(locale, "/privacy"), label: t("privacy"), external: false },
         { href: site.url.path(locale, "", "install"), label: t("install"), external: false },
-        { href: site.docs.url(), label: t("docs"), external: true },
+        { href: site.docs.page(locale), label: t("docs"), external: true },
         { href: site.repo.url(), label: t("github"), external: true },
     ];
 

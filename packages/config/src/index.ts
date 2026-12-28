@@ -42,6 +42,7 @@ export {
 	type StoreListing,
 	TITLE_SEPARATOR,
 	titleTemplate,
+	webSiteData,
 	withSiteName,
 } from "./site";
 export {

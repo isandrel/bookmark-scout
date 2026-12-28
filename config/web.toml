@@ -34,12 +34,6 @@ name        = "Bookmark Scout Docs"
 url         = "https://docs.bookmark-scout.com"
 description = "Save each page to the right bookmark folder with Bookmark Scout, a browser extension that also finds, tidies, and cleans up your bookmarks inside your browser."
 
-# Crawl hints for the docs sitemap.
-[docs.sitemap]
-change_frequency = "weekly"
-home_priority    = 1.0
-page_priority    = 0.8
-
 # The website's /.well-known/security.txt (RFC 9116), generated at build time.
 # Renew `expires` before it lapses; the website verify step warns `warn_days` ahead.
 [security_txt]
