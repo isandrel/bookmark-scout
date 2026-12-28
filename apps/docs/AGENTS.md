@@ -28,6 +28,7 @@ The docs app is both content-driven and code-driven. Many changes are simple MDX
 - `content/docs/`: documentation pages in MDX; translations sit next to the English file (`faq.ja.mdx`, `meta.ja.json`)
 - `content/docs/meta.json`: page order and the sidebar sections (Get started, Guides, Reference, About, Contribute) as `---Name---` separators
 - `content/docs/guides/`: task guides, ordered by their own `meta.json`
+- `public/_headers`: Cloudflare Pages response headers (`noindex` for the Markdown copies and search indexes, which stay readable by AI tools)
 - `src/app/`: routes (`layout.tsx`, `[[...slug]]/page.tsx`, `sitemap.ts`, `robots.ts`, `og/`)
 - `src/components/docs-shell.tsx`: the document shell (`<html lang>`, providers, `DocsLayout`) in the language of the current URL, plus `platform-attribute.tsx`, which marks `<html data-platform>` so `<Shortcut>` shows the reader's keys
 - `src/app/llms.txt/`, `src/app/llms-full.txt/`, `src/app/llms.mdx/`: the LLM index, the full text, and one static Markdown copy per page (used by the page actions)
@@ -56,7 +57,7 @@ Minimum for most docs changes:
 
 - `nx run docs:lint` when anything under `src/` or `scripts/` changed, including the UI copy in `src/lib/copy*.ts` (CI runs the same Biome check)
 - `nx run docs:build`
-- `nx run docs:verify`, which checks that the legacy URLs (`/`, `/installation`, `/features`, `/status`, `/contributing`) still exist, that every English page also exists under `/<tag>/` for every other language, that each page's `<html lang>` matches its URL, that every sitemap URL and hreflang alternate is on `DOCS_URL` and has an HTML file, that canonical and `og:image` URLs are absolute on `DOCS_URL`, that titles use the `DOCS_NAME` template, that `robots.txt` names the sitemap, that `llms.txt` and `llms-full.txt` have content, that each language has a search index, and that no HTML links to a local address
+- `nx run docs:verify`, which checks that the legacy URLs (`/`, `/installation`, `/features`, `/status`, `/contributing`) still exist, that every English page also exists under `/<tag>/` for every other language, that each page's `<html lang>` matches its URL, that every sitemap URL and hreflang alternate is on `DOCS_URL` and has an HTML file, that canonical and `og:image` URLs are absolute on `DOCS_URL`, that titles use the `DOCS_NAME` template, that `robots.txt` names the sitemap, that `llms.txt` and `llms-full.txt` have content, that each language has a search index, that `_headers` keeps the Markdown copies and search indexes out of search results, that the home page names the site in WebSite structured data, and that no HTML links to a local address
 
 Also run `bun run types:check` when the task affects:
 
@@ -83,6 +84,7 @@ Rules:
 ### MDX editing
 
 - keep frontmatter accurate and minimal
+- `title` is the page heading and the sidebar label, and `<title>` in search results unless the page sets `searchTitle`. A title says what the page is about in the words people search for ("Export and import bookmarks", not "Import and export"). Where a one-word `title` reads better in the sidebar ("Settings"), add a `searchTitle` that names the subject. Leave the product name out: the title template adds it
 - preserve the current docs tone and structure unless the task calls for a rewrite
 - prefer simple headings, lists, and code blocks
 - keep examples concise and runnable where possible

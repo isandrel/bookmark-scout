@@ -13,7 +13,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             links: [
                 { href: site.url.path(locale, "", "features"), label: t("features"), internal: true },
                 { href: site.url.path(locale, "", "install"), label: t("install"), internal: true },
-                { href: site.docs.url(), label: t("docs") },
+                { href: site.docs.page(locale), label: t("docs") },
                 { href: site.repo.releases, label: t("releases") },
             ],
         },
@@ -21,7 +21,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             title: t("project"),
             links: [
                 { href: site.repo.url(), label: t("github") },
-                { href: site.docs.url("/contributing"), label: t("contributing") },
+                { href: site.docs.page(locale, "/contributing"), label: t("contributing") },
                 { href: site.license.fileUrl, label: t("license", { license: site.license.spdx }) },
             ],
         },

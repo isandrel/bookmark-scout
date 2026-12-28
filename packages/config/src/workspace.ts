@@ -83,14 +83,6 @@ const webSchema = table({
 		name: text(),
 		url: url({ kind: "origin" }),
 		description: text(),
-		sitemap: table({
-			change_frequency: text({
-				pattern: /^(always|hourly|daily|weekly|monthly|yearly|never)$/,
-				hint: "a sitemap change frequency such as weekly",
-			}),
-			home_priority: number({ min: 0, max: 1 }),
-			page_priority: number({ min: 0, max: 1 }),
-		}),
 	}),
 	security_txt: table({ expires: isoDateTime, warn_days: number({ min: 1 }) }),
 });

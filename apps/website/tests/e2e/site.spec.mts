@@ -165,6 +165,17 @@ test("store-required pages publish the contact addresses", async ({ page }) => {
     await expect(page.locator(`main a[href="mailto:${site.contact.address("support")}"]`).first()).toBeVisible();
 });
 
+test("docs links open the docs in the page's language", async ({ page }) => {
+    for (const locale of LOCALES) {
+        const docs = locale === DEFAULT_LOCALE ? DOCS_URL : `${DOCS_URL}/${locale}`;
+        await page.goto(pagePath(locale, "/support"));
+        for (const area of ["header", "main", "footer"]) {
+            await expect(page.locator(`${area} a[href="${docs}"]`).first(), `${locale} ${area}`).toBeAttached();
+        }
+        await expect(page.locator(`footer a[href="${docs}/contributing"]`), locale).toBeVisible();
+    }
+});
+
 test("legacy docs pages move permanently to the docs site", async ({ request }) => {
     for (const locale of LOCALES) {
         for (const [path, target] of Object.entries(LEGACY_DOCS_REDIRECTS)) {

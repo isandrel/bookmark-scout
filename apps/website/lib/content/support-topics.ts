@@ -9,7 +9,7 @@ export const SUPPORT_SECTIONS = ["start-here", "common-problems", "report-a-bug"
 
 /** Self-serve starting points. Copy: `sections.start-here.items.<id>` (`title`, `body`). */
 export const SUPPORT_START = [
-    { id: "docs", href: () => site.docs.url() },
+    { id: "docs", href: (locale: string) => site.docs.page(locale) },
     { id: "faq", href: (locale: string) => site.url.path(locale, "", "faq") },
 ] as const;
 

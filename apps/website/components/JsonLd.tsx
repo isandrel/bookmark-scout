@@ -1,5 +1,5 @@
 import { primaryDownload } from "@/lib/download";
-import { site, SOCIAL_SCREENSHOT } from "@bookmark-scout/config";
+import { site, SOCIAL_SCREENSHOT, webSiteData } from "@bookmark-scout/config";
 import { getTranslations } from "next-intl/server";
 
 /** schema.org SoftwareApplication data, in the page's language. */
@@ -32,10 +32,12 @@ export async function JsonLd({ locale }: { locale: string }) {
         featureList: t.raw("structuredData.features") as string[],
     };
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-    );
+    return <JsonLdScript data={structuredData} />;
 }
+
+/** The site name for search results. Render it on the default language's home page only. */
+export const WebSiteJsonLd = () => <JsonLdScript data={webSiteData(site.name, site.url.origin)} />;
+
+const JsonLdScript = ({ data }: { data: object }) => (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+);

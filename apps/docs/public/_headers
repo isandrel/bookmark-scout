@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers.
+# The Markdown copies of the pages and the search indexes are for tools and the search dialog:
+# anyone can fetch them, but search engines should list the pages instead.
+/llms.mdx/*
+  X-Robots-Tag: noindex
+
+/api/search/*
+  X-Robots-Tag: noindex

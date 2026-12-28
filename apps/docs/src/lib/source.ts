@@ -5,6 +5,7 @@ import {
 } from "@bookmark-scout/config/locale-path";
 import { type InferPageType, llms, loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+import { pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { DEFAULT_LOCALE, i18n, LOCALE_ROUTING, LOCALES } from "@/lib/i18n";
 import { absolutizeLinks, resolveMdxForText } from "@/lib/mdx-text";
@@ -17,6 +18,9 @@ const docs = defineDocs({
   docs: {
     async: false,
     lastModified: true,
+    // `searchTitle`: an optional longer title for search results and shared links, for a page whose
+    // `title` (heading and sidebar) is too short to say what it is about on its own.
+    schema: pageSchema.extend({ searchTitle: pageSchema.shape.title }),
   },
 });
 

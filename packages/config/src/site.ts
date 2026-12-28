@@ -23,6 +23,17 @@ export const titleTemplate = (siteName: string) => `%s${TITLE_SEPARATOR}${siteNa
 /** `title` followed by the site name, the way the title template renders it. */
 export const withSiteName = (title: string, siteName: string) => `${title}${TITLE_SEPARATOR}${siteName}`;
 
+/**
+ * schema.org WebSite data, which Google reads for the site name in its results. It belongs only on
+ * the home page at the root of a host: Google ignores it on `/ja/` and other paths.
+ */
+export const webSiteData = (name: string, origin: string) => ({
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name,
+	url: `${origin}/`,
+});
+
 export type ContactRole = keyof ProjectConfig["contact"];
 
 export type StoreListing = {
@@ -157,11 +168,6 @@ export function createSite(project: ProjectConfig, web: WebConfig) {
 				const [route = "", ...anchor] = subpath.split("#");
 				const segments = localizedSegments(locale, route.split("/").filter(Boolean), routing);
 				return joinUrl(joinUrl(web.docs.url, segments.join("/")), anchor.length ? `#${anchor.join("#")}` : "");
-			},
-			sitemap: {
-				changeFrequency: web.docs.sitemap.change_frequency,
-				homePriority: web.docs.sitemap.home_priority,
-				pagePriority: web.docs.sitemap.page_priority,
 			},
 		},
 
