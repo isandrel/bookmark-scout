@@ -14,7 +14,7 @@
   "dependencies": {
     "@bookmark-scout/config": "workspace:*",
     "next": "catalog:",
-    "next-intl": "^4.17.4",
+    "next-intl": "^4.17.5",
     "react": "catalog:",
     "react-dom": "catalog:",
     "smol-toml": "catalog:"
